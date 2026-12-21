@@ -1,5 +1,28 @@
 import axios from "axios";
 
+const TOKEN_KEY = "hotfix_auth_token";
+
+export function getAuthToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+export function setAuthToken(token) {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function clearAuthToken() {
+  setAuthToken("");
+}
+
 export class ApiError extends Error {
   constructor(message, status, code = "API_ERROR") {
     super(message);
@@ -14,6 +37,15 @@ export const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+api.interceptors.request.use((config) => {
+  const token = getAuthToken();
+  if (token && !config.headers?.Authorization) {
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export async function apiFetch(path, options = {}) {

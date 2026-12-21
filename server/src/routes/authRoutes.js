@@ -52,7 +52,7 @@ authRouter.post('/register', authRateLimiter, validateBody(registerSchema), asyn
   try {
     const { user, token } = await registerUser(req.body);
     setAuthCookie(res, token);
-    res.status(201).json({ user });
+    res.status(201).json({ user, token });
   } catch (err) {
     next(err);
   }
@@ -62,7 +62,7 @@ authRouter.post('/login', authRateLimiter, validateBody(loginSchema), async (req
   try {
     const { user, token } = await loginUser(req.body);
     setAuthCookie(res, token);
-    res.json({ user });
+    res.json({ user, token });
   } catch (err) {
     next(err);
   }
@@ -235,7 +235,8 @@ authRouter.get('/oauth/google/callback', async (req, res) => {
     });
 
     setAuthCookie(res, token);
-    res.redirect(user.preferences?.onboardingCompleted ? `${env.CLIENT_URL}/` : `${env.CLIENT_URL}/onboarding`);
+    const targetPath = user.preferences?.onboardingCompleted ? '/' : '/onboarding';
+    res.redirect(`${env.CLIENT_URL}${targetPath}#token=${encodeURIComponent(token)}`);
   } catch {
     res.redirect(`${env.CLIENT_URL}/auth?error=oauth_failed`);
   }
