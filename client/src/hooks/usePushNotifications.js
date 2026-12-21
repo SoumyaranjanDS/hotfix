@@ -82,11 +82,15 @@ export function usePushNotifications() {
         let subscriptionPayload = { endpoint: `browser-permission://${location.origin}`, keys: {} };
 
         if (vapid.enabled && vapid.publicKey && 'serviceWorker' in navigator) {
-          const reg = await navigator.serviceWorker.getRegistration();
-          if (reg?.pushManager) {
-            let sub = await reg.pushManager.getSubscription();
+          let reg = await navigator.serviceWorker.getRegistration();
+          if (!reg) {
+            reg = await navigator.serviceWorker.register('/sw.js').catch(() => null);
+          }
+          const readyReg = await navigator.serviceWorker.ready.catch(() => reg);
+          if (readyReg?.pushManager) {
+            let sub = await readyReg.pushManager.getSubscription();
             if (!sub) {
-              sub = await reg.pushManager.subscribe({
+              sub = await readyReg.pushManager.subscribe({
                 userVisibleOnly: true,
                 applicationServerKey: urlBase64ToUint8Array(vapid.publicKey),
               });
@@ -104,6 +108,7 @@ export function usePushNotifications() {
           data: subscriptionPayload,
         });
         setSubscribed(true);
+        setStatusMessage('Push reminders enabled!');
       } catch {
         setStatusMessage('Could not update notification settings.');
       } finally {
@@ -113,6 +118,23 @@ export function usePushNotifications() {
     [supported]
   );
 
+  const sendTestPush = useCallback(async () => {
+    setBusy(true);
+    setStatusMessage('');
+    try {
+      const res = await apiFetch('/api/push/test', { method: 'POST' });
+      if (res.sent > 0) {
+        setStatusMessage('Test notification sent!');
+      } else {
+        setStatusMessage('No active browser push subscription found.');
+      }
+    } catch {
+      setStatusMessage('Failed to send test notification.');
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
   return {
     supported,
     permission,
@@ -120,5 +142,6 @@ export function usePushNotifications() {
     busy,
     statusMessage,
     togglePush,
+    sendTestPush,
   };
 }
