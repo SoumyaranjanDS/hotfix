@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { env } from '../config/env.js';
 import { PushSubscription } from '../models/PushSubscription.js';
 import { User } from '../models/User.js';
