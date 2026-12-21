@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { BottomNav } from './components/common/BottomNav';
+import { InstallPwaPrompt } from './components/common/InstallPwaPrompt';
 import { LiquidBackdrop } from './components/common/LiquidBackdrop';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BackdropProvider, useBackdrop } from './context/BackdropContext';
@@ -131,6 +132,7 @@ function AnimatedRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
+      <InstallPwaPrompt />
       {showBottomNav && <BottomNav />}
     </div>
   );
