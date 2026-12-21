@@ -1,5 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 function GoogleIcon() {
   return (
     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -69,7 +71,7 @@ export function AuthPage() {
           )}
 
           <a
-            href="/api/auth/oauth/google"
+            href={`${API_BASE}/api/auth/oauth/google`}
             className="al-tile w-full py-3.5 px-5 rounded-[14px] font-semibold text-sm text-[#f4f4f5] flex items-center justify-center gap-3 hover:brightness-115 active:scale-[0.985] transition ring-1 ring-white/15"
           >
             <GoogleIcon />
