@@ -538,11 +538,11 @@ export function AnimatedList({
                       </span>
                     )}
                     <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
-                      <span className="overflow-hidden text-[14.5px] leading-[1.3] font-semibold tracking-[-0.01em] text-ellipsis whitespace-nowrap">
+                      <span className="text-[13.5px] sm:text-[14.5px] leading-[1.35] font-semibold tracking-[-0.01em] whitespace-normal break-words">
                         {entry.title}
                       </span>
                       {entry.description && (
-                        <span className="overflow-hidden text-[13px] leading-[1.35] text-ellipsis whitespace-nowrap text-[color:var(--al-muted)]">
+                        <span className="text-[12.5px] sm:text-[13px] leading-[1.35] whitespace-normal break-words text-[color:var(--al-muted)]">
                           {entry.description}
                         </span>
                       )}
