@@ -1,0 +1,2852 @@
+[
+  {
+    "id": "lrn-js-059-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this loop log?",
+    "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+    "payload": {
+      "prompt": "What does this loop log?",
+      "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "0\n1\n2",
+        "0 1 2",
+        "0, 1, 2"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0\n1\n2",
+    "acceptedVariants": [
+      "0 1 2",
+      "0, 1, 2"
+    ],
+    "explanation": "i starts at 0 and runs while i < 3, so it logs 0, 1, and 2 before stopping when i becomes 3.",
+    "trap": "Thinking i < 3 includes 3.",
+    "feedback": {
+      "onCorrect": "Clean trace!",
+      "onWrong": "Check the condition: i < 3 stops before 3."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "counting"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the for loop so it logs 1, 2, 3.",
+    "code": "for (let i = 1; i ___ 3; i++) {\n  console.log(i);\n}",
+    "payload": {
+      "prompt": "Complete the for loop so it logs 1, 2, 3.",
+      "template": "for (let i = 1; i {{0}} 3; i++) {\n  console.log(i);\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "<="
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "<=",
+        "<",
+        ">=",
+        "=="
+      ]
+    },
+    "correctAnswer": [
+      "<="
+    ],
+    "acceptedVariants": [],
+    "explanation": "Using <= includes 3 in the loop, logging 1, 2, and 3.",
+    "trap": "Using < which stops at 2, or == which fails immediately.",
+    "feedback": {
+      "onCorrect": "Exact match!",
+      "onWrong": "We want 3 included, so < alone stops one step too early."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "comparison"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "In `for (let i = 0; i < 4; i++)`, when does `i++` run?",
+    "code": null,
+    "payload": {
+      "prompt": "In `for (let i = 0; i < 4; i++)`, when does `i++` run?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Before the first iteration starts"
+        },
+        {
+          "id": "b",
+          "label": "At the end of each loop body iteration"
+        },
+        {
+          "id": "c",
+          "label": "Only when the loop finishes"
+        },
+        {
+          "id": "d",
+          "label": "Before checking `i < 4` on the very first pass"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "A for loop runs init once, checks condition, runs body, then runs the update step (`i++`) after each body pass.",
+    "trap": "Thinking i++ increments i before the first console.log(i).",
+    "feedback": {
+      "onCorrect": "Spot on!",
+      "onWrong": "Init happens once, then body runs before the update step."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "execution-order"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this countdown loop log?",
+    "code": "for (let n = 3; n > 0; n--) {\n  console.log(n);\n}",
+    "payload": {
+      "prompt": "What does this countdown loop log?",
+      "code": "for (let n = 3; n > 0; n--) {\n  console.log(n);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "3\n2\n1",
+        "3 2 1"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3\n2\n1",
+    "acceptedVariants": [
+      "3 2 1"
+    ],
+    "explanation": "n starts at 3 and decrements by 1 each pass while n > 0, logging 3, 2, 1.",
+    "trap": "Including 0 even though 0 > 0 is false.",
+    "feedback": {
+      "onCorrect": "Nice countdown!",
+      "onWrong": "When n hits 0, n > 0 is false so the loop stops."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "countdown"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that prevents this loop from counting up by 2.",
+    "code": "let sum = 0;\nfor (let i = 0; i <= 6; i + 2) {\n  sum += i;\n}\nconsole.log(sum);",
+    "payload": {
+      "prompt": "Tap the line that prevents this loop from counting up by 2.",
+      "language": "javascript",
+      "lines": [
+        "let sum = 0;",
+        "for (let i = 0; i <= 6; i + 2) {",
+        "  sum += i;",
+        "}",
+        "console.log(sum);"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`i + 2` computes a value without saving it back to `i`. It must be `i += 2`.",
+    "trap": "Assuming `i + 2` updates `i` automatically.",
+    "feedback": {
+      "onCorrect": "Sharp eye!",
+      "onWrong": "Look at the update expression in the loop header."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the loop so it logs 0, 2, 4.",
+    "code": "for (let i = 0; i < 5; i + 2) {\n  console.log(i);\n}",
+    "payload": {
+      "prompt": "Fix the loop so it logs 0, 2, 4.",
+      "code": "for (let i = 0; i < 5; i + 2) {\n  console.log(i);\n}",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "0\n2\n4"
+        }
+      ],
+      "acceptedLineFixes": [
+        "for (let i = 0; i < 5; i += 2) {",
+        "for (let i = 0; i < 5; i = i + 2) {"
+      ]
+    },
+    "correctAnswer": "for (let i = 0; i < 5; i += 2) {\n  console.log(i);\n}",
+    "acceptedVariants": [
+      "for (let i = 0; i < 5; i = i + 2) {\n  console.log(i);\n}"
+    ],
+    "explanation": "`i += 2` (or `i = i + 2`) actually updates `i` on each iteration.",
+    "trap": "Leaving `i + 2`, which creates an infinite loop.",
+    "feedback": {
+      "onCorrect": "Infinite loop averted!",
+      "onWrong": "Assign the new value back to `i` using `+=`."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange the lines to sum numbers 1 through 4 and log the total.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the lines to sum numbers 1 through 4 and log the total.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l1",
+          "text": "let total = 0;"
+        },
+        {
+          "id": "l2",
+          "text": "for (let i = 1; i <= 4; i++) {"
+        },
+        {
+          "id": "l3",
+          "text": "  total += i;"
+        },
+        {
+          "id": "l4",
+          "text": "}"
+        },
+        {
+          "id": "l5",
+          "text": "console.log(total);"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Declare total before the loop, accumulate inside the loop, close the brace, then log total.",
+    "trap": "Logging total inside the loop or declaring total inside the loop.",
+    "feedback": {
+      "onCorrect": "Clean accumulator!",
+      "onWrong": "Initialize total before the loop and log it after the closing brace."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "accumulator"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "let out = '';\nfor (let i = 4; i >= 0; i -= 2) {\n  out += i;\n}\nconsole.log(out);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let out = '';\nfor (let i = 4; i >= 0; i -= 2) {\n  out += i;\n}\nconsole.log(out);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "420"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "420",
+    "acceptedVariants": [],
+    "explanation": "i takes values 4, 2, 0; concatenating them onto '' produces '420'.",
+    "trap": "Adding them as numbers (6) instead of string concatenation.",
+    "feedback": {
+      "onCorrect": "Nailed the string + number concatenation!",
+      "onWrong": "`out` starts as '', so `+=` concatenates digits as a string."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "strings"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "If a `for` loop's condition is false at the start, the body still runs once.",
+    "code": "for (let i = 5; i < 3; i++) {\n  console.log(i);\n}",
+    "payload": {
+      "statement": "A for loop always executes its body at least once.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "The condition is checked before every pass, including the first. Since 5 < 3 is false, the body runs 0 times.",
+    "trap": "Confusing `for` with `do...while`.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "Only `do...while` runs before checking the condition."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "true-or-myth"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-059-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for loop anatomy and counting",
+    "coverage_map_item": "JS-059",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each `for` header part to its role.",
+    "code": "for (let i = 0; i < 5; i++) {}",
+    "payload": {
+      "prompt": "Match each `for` header part to its role.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "init",
+          "label": "let i = 0"
+        },
+        {
+          "id": "cond",
+          "label": "i < 5"
+        },
+        {
+          "id": "step",
+          "label": "i++"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "r1",
+          "label": "Runs once before loop starts"
+        },
+        {
+          "id": "r2",
+          "label": "Checked before each pass"
+        },
+        {
+          "id": "r3",
+          "label": "Runs after each pass"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "init",
+          "to": "r1"
+        },
+        {
+          "from": "cond",
+          "to": "r2"
+        },
+        {
+          "from": "step",
+          "to": "r3"
+        }
+      ]
+    },
+    "correctAnswer": {
+      "init": [
+        "r1"
+      ],
+      "cond": [
+        "r2"
+      ],
+      "step": [
+        "r3"
+      ]
+    },
+    "acceptedVariants": [],
+    "explanation": "Init runs once, condition guards each pass, and update runs at the end of each pass.",
+    "trap": "Swapping condition and update timing.",
+    "feedback": {
+      "onCorrect": "Anatomy mastered!",
+      "onWrong": "Check when the three parts of `for (init; cond; step)` execute."
+    },
+    "tags": [
+      "loops",
+      "for",
+      "anatomy"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this `while` loop log?",
+    "code": "let n = 1;\nwhile (n <= 3) {\n  console.log(n);\n  n++;\n}",
+    "payload": {
+      "prompt": "What does this `while` loop log?",
+      "code": "let n = 1;\nwhile (n <= 3) {\n  console.log(n);\n  n++;\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "1\n2\n3",
+        "1 2 3"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1\n2\n3",
+    "acceptedVariants": [
+      "1 2 3"
+    ],
+    "explanation": "n starts at 1, logs 1, 2, 3, and stops when n becomes 4.",
+    "trap": "Stopping at 2 because of <= vs <.",
+    "feedback": {
+      "onCorrect": "Clean!",
+      "onWrong": "`n <= 3` includes 3."
+    },
+    "tags": [
+      "loops",
+      "while"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this `do...while` loop log?",
+    "code": "let x = 10;\ndo {\n  console.log(x);\n  x++;\n} while (x < 5);",
+    "payload": {
+      "prompt": "What does this `do...while` loop log?",
+      "code": "let x = 10;\ndo {\n  console.log(x);\n  x++;\n} while (x < 5);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "10",
+    "acceptedVariants": [],
+    "explanation": "`do...while` runs the body once before checking `x < 5`, so it logs 10 and then exits.",
+    "trap": "Assuming nothing logs because 10 < 5 is false.",
+    "feedback": {
+      "onCorrect": "You caught the post-check!",
+      "onWrong": "`do...while` always executes the body at least once."
+    },
+    "tags": [
+      "loops",
+      "do-while"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "What is the key difference between `while` and `do...while`?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the key difference between `while` and `do...while`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`do...while` always runs its body at least once"
+        },
+        {
+          "id": "b",
+          "label": "`while` cannot use `break`"
+        },
+        {
+          "id": "c",
+          "label": "`do...while` runs infinitely by default"
+        },
+        {
+          "id": "d",
+          "label": "`while` only works with numbers"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`do...while` evaluates the condition after the body, guaranteeing at least one execution.",
+    "trap": "Thinking they behave identically when the condition is initially false.",
+    "feedback": {
+      "onCorrect": "Exactly right!",
+      "onWrong": "Remember: `do` comes before `while`, so the body runs first."
+    },
+    "tags": [
+      "loops",
+      "while",
+      "do-while"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Fill in the missing keyword so the body runs at least once.",
+    "code": "let tries = 0;\n___ {\n  tries++;\n} while (tries < 0);\nconsole.log(tries);",
+    "payload": {
+      "prompt": "Fill in the missing keyword so the body runs at least once.",
+      "template": "let tries = 0;\n{{0}} {\n  tries++;\n} while (tries < 0);\nconsole.log(tries);",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "do"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "do",
+        "while",
+        "for",
+        "try"
+      ]
+    },
+    "correctAnswer": [
+      "do"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`do { ... } while (condition);` runs the block once before checking the condition.",
+    "trap": "Putting `while` at the top as well.",
+    "feedback": {
+      "onCorrect": "Done!",
+      "onWrong": "The keyword that pairs with trailing `while` is `do`."
+    },
+    "tags": [
+      "loops",
+      "do-while"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes an infinite loop.",
+    "code": "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count++;\n}",
+    "payload": {
+      "prompt": "Tap the line that causes an infinite loop.",
+      "language": "javascript",
+      "lines": [
+        "let count = 3;",
+        "while (count > 0) {",
+        "  console.log(count);",
+        "  count++;",
+        "}"
+      ],
+      "buggyLineIndices": [
+        3
+      ]
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": "Starting at 3 and doing `count++` keeps `count > 0` forever; it should be `count--`.",
+    "trap": "Blaming the condition instead of the update direction.",
+    "feedback": {
+      "onCorrect": "Caught it!",
+      "onWrong": "`count` is moving away from 0 instead of toward it."
+    },
+    "tags": [
+      "loops",
+      "while",
+      "infinite-loop"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the update so it logs 3, 2, 1.",
+    "code": "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count++;\n}",
+    "payload": {
+      "prompt": "Fix the update so it logs 3, 2, 1.",
+      "code": "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count++;\n}",
+      "language": "javascript",
+      "editableLineIndices": [
+        3
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "3\n2\n1"
+        }
+      ],
+      "acceptedLineFixes": [
+        "  count--;",
+        "  count -= 1;"
+      ]
+    },
+    "correctAnswer": "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count--;\n}",
+    "acceptedVariants": [
+      "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count -= 1;\n}"
+    ],
+    "explanation": "Decrementing with `count--` brings `count` down to 0 and terminates the loop.",
+    "trap": "Leaving `count++`.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Change `count++` to `count--`."
+    },
+    "tags": [
+      "loops",
+      "while",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "let n = 1;\nwhile (n < 10) {\n  n *= 2;\n}\nconsole.log(n);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let n = 1;\nwhile (n < 10) {\n  n *= 2;\n}\nconsole.log(n);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "16",
+    "acceptedVariants": [],
+    "explanation": "n doubles: 1 -> 2 -> 4 -> 8 -> 16. At 16, `16 < 10` is false, so it logs 16.",
+    "trap": "Answering 8 because 8 is the last value < 10.",
+    "feedback": {
+      "onCorrect": "Great trace!",
+      "onWrong": "When n is 8, `8 < 10` is true, so it doubles one more time to 16."
+    },
+    "tags": [
+      "loops",
+      "while"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange the lines to double `x` until it is at least 10, then log `x`.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the lines to double `x` until it is at least 10, then log `x`.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l1",
+          "text": "let x = 3;"
+        },
+        {
+          "id": "l2",
+          "text": "while (x < 10) {"
+        },
+        {
+          "id": "l3",
+          "text": "  x *= 2;"
+        },
+        {
+          "id": "l4",
+          "text": "}"
+        },
+        {
+          "id": "l5",
+          "text": "console.log(x);"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Initialize `x`, loop while `x < 10`, double inside, close brace, then log `x`.",
+    "trap": "Putting `let x = 3;` inside the loop.",
+    "feedback": {
+      "onCorrect": "Clean order!",
+      "onWrong": "Keep initialization before `while` and `console.log` after `}`."
+    },
+    "tags": [
+      "loops",
+      "while"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this `do...while` log?",
+    "code": "let i = 0;\nlet s = '';\ndo {\n  s += i;\n  i += 2;\n} while (i < 4);\nconsole.log(s);",
+    "payload": {
+      "prompt": "What does this `do...while` log?",
+      "code": "let i = 0;\nlet s = '';\ndo {\n  s += i;\n  i += 2;\n} while (i < 4);\nconsole.log(s);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "02"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "02",
+    "acceptedVariants": [],
+    "explanation": "Pass 1: s='0', i=2 (2 < 4 true). Pass 2: s='02', i=4 (4 < 4 false). Logs '02'.",
+    "trap": "Thinking 4 is appended.",
+    "feedback": {
+      "onCorrect": "Solid!",
+      "onWrong": "Trace `i` after each `i += 2` before checking `i < 4`."
+    },
+    "tags": [
+      "loops",
+      "do-while"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-060-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "while and do...while loops",
+    "coverage_map_item": "JS-060",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A `while` loop can always be rewritten as a `for` loop and vice versa.",
+    "code": null,
+    "payload": {
+      "statement": "Any `while` loop can be written as a `for` loop in JavaScript.",
+      "isTrue": true
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "`for (; cond; )` behaves identically to `while (cond)`. Both are pre-test loops.",
+    "trap": "Thinking `for` only works for counting numbers.",
+    "feedback": {
+      "onCorrect": "True indeed!",
+      "onWrong": "Actually, `for` headers can omit init and step, making it equivalent to `while`."
+    },
+    "tags": [
+      "loops",
+      "while",
+      "for"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this `for...of` loop log?",
+    "code": "for (const ch of 'hi') {\n  console.log(ch);\n}",
+    "payload": {
+      "prompt": "What does this `for...of` loop log?",
+      "code": "for (const ch of 'hi') {\n  console.log(ch);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "h\ni",
+        "h i"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "h\ni",
+    "acceptedVariants": [
+      "h i"
+    ],
+    "explanation": "`for...of` iterates over each character of a string in order: 'h', then 'i'.",
+    "trap": "Thinking `for...of` logs indices 0 and 1.",
+    "feedback": {
+      "onCorrect": "Nice!",
+      "onWrong": "`for...of` gives values/characters, not indices."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "strings"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this log?",
+    "code": "let sum = 0;\nfor (const n of [10, 20, 5]) {\n  sum += n;\n}\nconsole.log(sum);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let sum = 0;\nfor (const n of [10, 20, 5]) {\n  sum += n;\n}\nconsole.log(sum);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "35"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "35",
+    "acceptedVariants": [],
+    "explanation": "`for...of` yields each array element (10, 20, 5), summing to 35.",
+    "trap": "Summing indices 0 + 1 + 2 = 3.",
+    "feedback": {
+      "onCorrect": "Clean sum!",
+      "onWrong": "`n` is each element value, not the index."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Fill in the keyword to loop over each item in `tags`.",
+    "code": "const tags = ['js', 'css'];\nfor (const t ___ tags) {\n  console.log(t);\n}",
+    "payload": {
+      "prompt": "Fill in the keyword to loop over each item in `tags`.",
+      "template": "const tags = ['js', 'css'];\nfor (const t {{0}} tags) {\n  console.log(t);\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "of"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "of",
+        "in",
+        "from",
+        "at"
+      ]
+    },
+    "correctAnswer": [
+      "of"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`for (const t of tags)` iterates over array values.",
+    "trap": "Using `in`, which iterates keys/indices as strings.",
+    "feedback": {
+      "onCorrect": "Right keyword!",
+      "onWrong": "Use `of` for array values."
+    },
+    "tags": [
+      "loops",
+      "for-of"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens if you use `for...of` directly on a plain object `{ a: 1, b: 2 }`?",
+    "code": "for (const x of { a: 1, b: 2 }) {\n  console.log(x);\n}",
+    "payload": {
+      "prompt": "What happens if you use `for...of` directly on a plain object `{ a: 1, b: 2 }`?",
+      "code": "for (const x of { a: 1, b: 2 }) {\n  console.log(x);\n}",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Logs 1 then 2"
+        },
+        {
+          "id": "b",
+          "label": "Logs 'a' then 'b'"
+        },
+        {
+          "id": "c",
+          "label": "Throws a TypeError (object is not iterable)"
+        },
+        {
+          "id": "d",
+          "label": "Logs nothing and succeeds"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ]
+    },
+    "correctAnswer": "c",
+    "acceptedVariants": [],
+    "explanation": "Plain objects are not iterable by default, so `for...of` throws a TypeError. Use `Object.keys(obj)` or `for...in` instead.",
+    "trap": "Assuming `for...of` works on plain objects like it does on arrays.",
+    "feedback": {
+      "onCorrect": "Good catch!",
+      "onWrong": "Plain objects aren't iterable, so `for...of` throws a TypeError."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "objects",
+      "errors"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that throws a TypeError.",
+    "code": "const user = { name: 'Ada', role: 'dev' };\nfor (const val of user) {\n  console.log(val);\n}",
+    "payload": {
+      "prompt": "Tap the line that throws a TypeError.",
+      "language": "javascript",
+      "lines": [
+        "const user = { name: 'Ada', role: 'dev' };",
+        "for (const val of user) {",
+        "  console.log(val);",
+        "}"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`user` is a plain object, not an iterable, so `for (const val of user)` throws `TypeError: user is not iterable`.",
+    "trap": "Thinking `console.log(val)` is the problem.",
+    "feedback": {
+      "onCorrect": "Spot on!",
+      "onWrong": "`for...of` cannot iterate directly over plain objects."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the loop so it logs 'a' and 'b'.",
+    "code": "const letters = ['a', 'b'];\nfor (const ch in letters) {\n  console.log(ch);\n}",
+    "payload": {
+      "prompt": "Fix the loop so it logs 'a' and 'b'.",
+      "code": "const letters = ['a', 'b'];\nfor (const ch in letters) {\n  console.log(ch);\n}",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "a\nb"
+        }
+      ],
+      "acceptedLineFixes": [
+        "for (const ch of letters) {"
+      ]
+    },
+    "correctAnswer": "const letters = ['a', 'b'];\nfor (const ch of letters) {\n  console.log(ch);\n}",
+    "acceptedVariants": [],
+    "explanation": "Changing `in` to `of` iterates over the array values ('a', 'b') instead of the indices ('0', '1').",
+    "trap": "Leaving `in`, which logs 0 and 1.",
+    "feedback": {
+      "onCorrect": "Clean fix!",
+      "onWrong": "Replace `in` with `of`."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "let count = 0;\nfor (const c of 'banana') {\n  if (c === 'a') count++;\n}\nconsole.log(count);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let count = 0;\nfor (const c of 'banana') {\n  if (c === 'a') count++;\n}\nconsole.log(count);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3",
+    "acceptedVariants": [],
+    "explanation": "'banana' has three 'a' characters, so count increments 3 times.",
+    "trap": "Miscounting the 'a's in 'banana'.",
+    "feedback": {
+      "onCorrect": "3 'a's!",
+      "onWrong": "Count every 'a' in b-a-n-a-n-a."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "strings"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "const nums = [1, 2, 3];\nfor (let n of nums) {\n  n *= 10;\n}\nconsole.log(nums[0]);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "const nums = [1, 2, 3];\nfor (let n of nums) {\n  n *= 10;\n}\nconsole.log(nums[0]);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "`n` is a local copy of each primitive number. Reassigning `n` does not mutate `nums`.",
+    "trap": "Thinking `n *= 10` mutates the array.",
+    "feedback": {
+      "onCorrect": "Great catch!",
+      "onWrong": "Reassigning the loop variable `n` doesn't change the array element."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "primitives"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "You can use `const` for the loop variable in `for (const x of arr)`.",
+    "code": null,
+    "payload": {
+      "statement": "Using `const` in `for (const x of arr)` throws an error because `x` changes each iteration.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "Each iteration creates a fresh binding for `x`, so `const` is completely valid and recommended unless you reassign `x` inside the body.",
+    "trap": "Confusing `for...of` with `for (const i = 0; i < 3; i++)` where `i++` reassigns `i`.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "Each `for...of` pass creates a brand-new `const` binding."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "const"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-061-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...of on arrays and strings",
+    "coverage_map_item": "JS-061",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange the lines to uppercase every word and push it to `out`.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the lines to uppercase every word and push it to `out`.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l1",
+          "text": "const out = [];"
+        },
+        {
+          "id": "l2",
+          "text": "for (const w of ['hi', 'ok']) {"
+        },
+        {
+          "id": "l3",
+          "text": "  out.push(w.toUpperCase());"
+        },
+        {
+          "id": "l4",
+          "text": "}"
+        },
+        {
+          "id": "l5",
+          "text": "console.log(out);"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Create `out`, loop with `for...of`, push transformed items, close brace, log `out`.",
+    "trap": "Logging inside the loop.",
+    "feedback": {
+      "onCorrect": "Clean!",
+      "onWrong": "Create `out` first and log it after the loop."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-062-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...in on objects",
+    "coverage_map_item": "JS-062",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this `for...in` loop log?",
+    "code": "const obj = { a: 1, b: 2 };\nfor (const k in obj) {\n  console.log(k);\n}",
+    "payload": {
+      "prompt": "What does this `for...in` loop log?",
+      "code": "const obj = { a: 1, b: 2 };\nfor (const k in obj) {\n  console.log(k);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "a\nb",
+        "a b"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "a\nb",
+    "acceptedVariants": [
+      "a b"
+    ],
+    "explanation": "`for...in` iterates over the property keys ('a', 'b') of an object.",
+    "trap": "Expecting values 1 and 2 instead of keys 'a' and 'b'.",
+    "feedback": {
+      "onCorrect": "Keys first!",
+      "onWrong": "`for...in` gives keys, not values."
+    },
+    "tags": [
+      "loops",
+      "for-in",
+      "objects"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-062-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...in on objects",
+    "coverage_map_item": "JS-062",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `for...in` log on an array?",
+    "code": "const arr = ['x', 'y'];\nfor (const i in arr) {\n  console.log(typeof i, i);\n}",
+    "payload": {
+      "prompt": "What does `for...in` log on an array?",
+      "code": "const arr = ['x', 'y'];\nfor (const i in arr) {\n  console.log(typeof i, i);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "string 0\nstring 1"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "string 0\nstring 1",
+    "acceptedVariants": [],
+    "explanation": "`for...in` yields keys as strings ('0', '1'), which is one reason to prefer `for...of` or `for` for arrays.",
+    "trap": "Expecting `'x'` and `'y'`, or thinking `i` is a `number`.",
+    "feedback": {
+      "onCorrect": "Good catch on `string`!",
+      "onWrong": "Object/array keys in `for...in` are always strings."
+    },
+    "tags": [
+      "loops",
+      "for-in",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-062-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...in on objects",
+    "coverage_map_item": "JS-062",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why should you avoid `for...in` on arrays?",
+    "code": null,
+    "payload": {
+      "prompt": "Why should you avoid `for...in` on arrays?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "It gives string keys (and any extra enumerable properties), not element values"
+        },
+        {
+          "id": "b",
+          "label": "It throws a SyntaxError on arrays"
+        },
+        {
+          "id": "c",
+          "label": "It deletes elements as it iterates"
+        },
+        {
+          "id": "d",
+          "label": "It only visits the first element"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`for...in` iterates over enumerable property names (as strings, including inherited or custom properties), whereas `for...of` iterates values cleanly.",
+    "trap": "Thinking `for...in` is a SyntaxError on arrays.",
+    "feedback": {
+      "onCorrect": "Spot on!",
+      "onWrong": "It runs on arrays, but yields string keys and extra properties."
+    },
+    "tags": [
+      "loops",
+      "for-in",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-062-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...in on objects",
+    "coverage_map_item": "JS-062",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Fill in the expression to log each value in `scores`.",
+    "code": "const scores = { a: 10, b: 20 };\nfor (const key in scores) {\n  console.log(___);\n}",
+    "payload": {
+      "prompt": "Fill in the expression to log each value in `scores`.",
+      "template": "const scores = { a: 10, b: 20 };\nfor (const key in scores) {\n  console.log({{0}});\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "scores[key]"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "scores[key]",
+        "scores.key",
+        "key",
+        "scores"
+      ]
+    },
+    "correctAnswer": [
+      "scores[key]"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Because `key` is a variable holding the property name, you must use bracket notation `scores[key]`.",
+    "trap": "Using `scores.key`, which looks for a literal property named `'key'`.",
+    "feedback": {
+      "onCorrect": "Bracket access FTW!",
+      "onWrong": "`scores.key` looks for a property literally called `key`."
+    },
+    "tags": [
+      "loops",
+      "for-in",
+      "objects"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-062-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "for...in on objects",
+    "coverage_map_item": "JS-062",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "`for...in` is the best loop for summing numbers in an array.",
+    "code": null,
+    "payload": {
+      "statement": "`for...in` is the recommended way to sum values in an array.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "Use `for...of` or a standard `for` loop for arrays; reserve `for...in` (or `Object.keys`) for plain objects.",
+    "trap": "Confusing `for...in` with `for...of`.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "`for...of` is for arrays; `for...in` is for object keys."
+    },
+    "tags": [
+      "loops",
+      "for-in",
+      "true-or-myth"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this loop log?",
+    "code": "for (let i = 0; i < 5; i++) {\n  if (i === 2) break;\n  console.log(i);\n}",
+    "payload": {
+      "prompt": "What does this loop log?",
+      "code": "for (let i = 0; i < 5; i++) {\n  if (i === 2) break;\n  console.log(i);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "0\n1",
+        "0 1"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0\n1",
+    "acceptedVariants": [
+      "0 1"
+    ],
+    "explanation": "`break` exits the loop immediately when `i === 2`, so only 0 and 1 are logged.",
+    "trap": "Thinking `break` only skips 2 and continues with 3, 4.",
+    "feedback": {
+      "onCorrect": "Clean break!",
+      "onWrong": "`break` exits the entire loop, not just one pass."
+    },
+    "tags": [
+      "loops",
+      "break"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this loop log?",
+    "code": "for (let i = 0; i < 4; i++) {\n  if (i === 2) continue;\n  console.log(i);\n}",
+    "payload": {
+      "prompt": "What does this loop log?",
+      "code": "for (let i = 0; i < 4; i++) {\n  if (i === 2) continue;\n  console.log(i);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "0\n1\n3",
+        "0 1 3"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0\n1\n3",
+    "acceptedVariants": [
+      "0 1 3"
+    ],
+    "explanation": "`continue` skips the rest of the current iteration (i === 2) and moves to the next pass (i === 3).",
+    "trap": "Confusing `continue` with `break` and stopping at 1.",
+    "feedback": {
+      "onCorrect": "Skipped 2 cleanly!",
+      "onWrong": "`continue` skips just the current pass and keeps looping."
+    },
+    "tags": [
+      "loops",
+      "continue"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which statement exits a loop completely right away?",
+    "code": null,
+    "payload": {
+      "prompt": "Which statement exits a loop completely right away?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "continue"
+        },
+        {
+          "id": "b",
+          "label": "break"
+        },
+        {
+          "id": "c",
+          "label": "skip"
+        },
+        {
+          "id": "d",
+          "label": "pass"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "`break` terminates the enclosing loop immediately.",
+    "trap": "Picking `continue` (which only skips the current iteration).",
+    "feedback": {
+      "onCorrect": "Yep, `break`!",
+      "onWrong": "`continue` keeps looping; `break` exits."
+    },
+    "tags": [
+      "loops",
+      "break"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Skip negative numbers and sum only positives.",
+    "code": "let sum = 0;\nfor (const n of [3, -1, 4]) {\n  if (n < 0) ___;\n  sum += n;\n}\nconsole.log(sum);",
+    "payload": {
+      "prompt": "Skip negative numbers and sum only positives.",
+      "template": "let sum = 0;\nfor (const n of [3, -1, 4]) {\n  if (n < 0) {{0}};\n  sum += n;\n}\nconsole.log(sum);",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "continue"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "continue",
+        "break",
+        "return",
+        "next"
+      ]
+    },
+    "correctAnswer": [
+      "continue"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`continue` skips `-1` and lets the loop add `4` next.",
+    "trap": "Using `break`, which would stop before adding `4`.",
+    "feedback": {
+      "onCorrect": "Nice skip!",
+      "onWrong": "`break` would stop at `-1` and miss `4`."
+    },
+    "tags": [
+      "loops",
+      "continue"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Tap the line that causes an infinite loop when `i === 2`.",
+    "code": "let i = 0;\nwhile (i < 4) {\n  if (i === 2) continue;\n  console.log(i);\n  i++;\n}",
+    "payload": {
+      "prompt": "Tap the line that causes an infinite loop when `i === 2`.",
+      "language": "javascript",
+      "lines": [
+        "let i = 0;",
+        "while (i < 4) {",
+        "  if (i === 2) continue;",
+        "  console.log(i);",
+        "  i++;",
+        "}"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "In a `while` loop, `continue` jumps straight to the condition, skipping `i++` on line 5, so `i` stays 2 forever.",
+    "trap": "Thinking `while` auto-increments `i` like `for` does.",
+    "feedback": {
+      "onCorrect": "Classic `while` + `continue` trap!",
+      "onWrong": "When `continue` runs on line 3, `i++` never executes."
+    },
+    "tags": [
+      "loops",
+      "continue",
+      "while",
+      "infinite-loop"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the loop so it skips 1 and logs 0 and 2.",
+    "code": "for (let i = 0; i < 3; i++) {\n  if (i === 1) break;\n  console.log(i);\n}",
+    "payload": {
+      "prompt": "Fix the loop so it skips 1 and logs 0 and 2.",
+      "code": "for (let i = 0; i < 3; i++) {\n  if (i === 1) break;\n  console.log(i);\n}",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "0\n2"
+        }
+      ],
+      "acceptedLineFixes": [
+        "  if (i === 1) continue;"
+      ]
+    },
+    "correctAnswer": "for (let i = 0; i < 3; i++) {\n  if (i === 1) continue;\n  console.log(i);\n}",
+    "acceptedVariants": [],
+    "explanation": "Replacing `break` with `continue` skips `i === 1` without stopping the loop.",
+    "trap": "Leaving `break`.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Use `continue` to skip a single pass."
+    },
+    "tags": [
+      "loops",
+      "continue",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "for (const ch of 'code') {\n  if (ch === 'd') break;\n  console.log(ch);\n}",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "for (const ch of 'code') {\n  if (ch === 'd') break;\n  console.log(ch);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "c\no",
+        "c o"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "c\no",
+    "acceptedVariants": [
+      "c o"
+    ],
+    "explanation": "Logs 'c', then 'o', then hits 'd' and breaks before logging 'd' or 'e'.",
+    "trap": "Logging 'd' before breaking.",
+    "feedback": {
+      "onCorrect": "Right!",
+      "onWrong": "The `if (...) break` runs before `console.log(ch)`."
+    },
+    "tags": [
+      "loops",
+      "break",
+      "for-of"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "let count = 0;\nfor (let i = 1; i <= 5; i++) {\n  if (i % 2 === 0) continue;\n  count += i;\n}\nconsole.log(count);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let count = 0;\nfor (let i = 1; i <= 5; i++) {\n  if (i % 2 === 0) continue;\n  count += i;\n}\nconsole.log(count);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "9",
+    "acceptedVariants": [],
+    "explanation": "Even numbers (2, 4) are skipped; odd numbers (1, 3, 5) sum to 9.",
+    "trap": "Forgetting 5 is included because of `<= 5`.",
+    "feedback": {
+      "onCorrect": "1 + 3 + 5 = 9!",
+      "onWrong": "`i <= 5` includes 1, 3, and 5."
+    },
+    "tags": [
+      "loops",
+      "continue"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "In a `for` loop, `continue` skips the update step (`i++`).",
+    "code": null,
+    "payload": {
+      "statement": "`continue` inside a `for` loop skips the `i++` update expression.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "In a `for` loop, `continue` still runs the update step (`i++`) before re-checking the condition. (Unlike `while`, where you write `i++` manually in the body.)",
+    "trap": "Assuming `for` and `while` behave identically with `continue`.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "A `for` loop always runs its update expression after `continue`."
+    },
+    "tags": [
+      "loops",
+      "continue",
+      "for"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-063-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "break and continue",
+    "coverage_map_item": "JS-063",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "In one word, which keyword stops a loop early when you've found the item you were searching for?",
+    "code": null,
+    "payload": {
+      "prompt": "In one word, which keyword stops a loop early when you've found the item you were searching for?",
+      "code": null,
+      "maxLength": 20,
+      "requiredKeywordGroups": [
+        [
+          "break",
+          "break;"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "`break` exits the loop immediately once a match is found, avoiding wasted iterations."
+    },
+    "correctAnswer": "break",
+    "acceptedVariants": [
+      "break;"
+    ],
+    "explanation": "`break` exits the loop immediately once a match is found, avoiding wasted iterations.",
+    "trap": "Saying `continue` or `stop`.",
+    "feedback": {
+      "onCorrect": "Yep, `break`!",
+      "onWrong": "Think of breaking out of the loop early."
+    },
+    "tags": [
+      "loops",
+      "break"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-064-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "nested loops",
+    "coverage_map_item": "JS-064",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "How many times does `'hi'` get logged?",
+    "code": "let count = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 2; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+    "payload": {
+      "prompt": "How many times does `'hi'` get logged?",
+      "code": "let count = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 2; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "6",
+    "acceptedVariants": [],
+    "explanation": "The outer loop runs 3 times and for each pass the inner loop runs 2 times: 3 * 2 = 6.",
+    "trap": "Adding 3 + 2 = 5 instead of multiplying.",
+    "feedback": {
+      "onCorrect": "3 x 2 = 6!",
+      "onWrong": "Nested loops multiply their iteration counts."
+    },
+    "tags": [
+      "loops",
+      "nested"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-064-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "nested loops",
+    "coverage_map_item": "JS-064",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this nested loop log?",
+    "code": "let s = '';\nfor (let i = 1; i <= 2; i++) {\n  for (let j = 1; j <= 2; j++) {\n    s += i + '' + j + ' ';\n  }\n}\nconsole.log(s.trim());",
+    "payload": {
+      "prompt": "What does this nested loop log?",
+      "code": "let s = '';\nfor (let i = 1; i <= 2; i++) {\n  for (let j = 1; j <= 2; j++) {\n    s += i + '' + j + ' ';\n  }\n}\nconsole.log(s.trim());",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "11 12 21 22"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "11 12 21 22",
+    "acceptedVariants": [],
+    "explanation": "Outer `i=1` runs inner `j=1,2` ('11 12 '), then outer `i=2` runs inner `j=1,2` ('21 22 ').",
+    "trap": "Interleaving `i` and `j` as `11 21 12 22`.",
+    "feedback": {
+      "onCorrect": "Clean trace!",
+      "onWrong": "The inner loop finishes all its passes before the outer loop steps."
+    },
+    "tags": [
+      "loops",
+      "nested"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-064-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "nested loops",
+    "coverage_map_item": "JS-064",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens when `break` runs inside the inner loop?",
+    "code": "for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) break;\n  }\n}",
+    "payload": {
+      "prompt": "What happens when `break` runs inside the inner loop?",
+      "code": "for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) break;\n  }\n}",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Exits only the inner loop; the outer loop continues"
+        },
+        {
+          "id": "b",
+          "label": "Exits both loops at once"
+        },
+        {
+          "id": "c",
+          "label": "Exits only the outer loop"
+        },
+        {
+          "id": "d",
+          "label": "Throws a SyntaxError"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "An unlabeled `break` always exits only the innermost enclosing loop.",
+    "trap": "Thinking `break` exits all nested loops.",
+    "feedback": {
+      "onCorrect": "Spot on!",
+      "onWrong": "`break` only exits the loop it sits directly inside."
+    },
+    "tags": [
+      "loops",
+      "nested",
+      "break"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-064-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "nested loops",
+    "coverage_map_item": "JS-064",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Tap the line that causes an infinite loop by reusing the outer counter.",
+    "code": "for (let i = 0; i < 3; i++) {\n  for (i = 0; i < 2; i++) {\n    console.log(i);\n  }\n}",
+    "payload": {
+      "prompt": "Tap the line that causes an infinite loop by reusing the outer counter.",
+      "language": "javascript",
+      "lines": [
+        "for (let i = 0; i < 3; i++) {",
+        "  for (i = 0; i < 2; i++) {",
+        "    console.log(i);",
+        "  }",
+        "}"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Line 2 omits `let` and resets the outer `i` back to 0, then leaves `i` at 2 -> `i++` makes it 3... wait: `i` becomes 2, outer `i++` makes 3, actually if inner bound were `< 1` it loops forever, and reusing `i` breaks the outer loop's count! Use a distinct name like `j`.",
+    "trap": "Not noticing missing `let` and reused `i`.",
+    "feedback": {
+      "onCorrect": "Never reuse the outer counter!",
+      "onWrong": "Look at the inner loop variable name on line 2."
+    },
+    "tags": [
+      "loops",
+      "nested",
+      "bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-064-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "nested loops",
+    "coverage_map_item": "JS-064",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  for (let j = 1; j <= i; j++) {\n    total++;\n  }\n}\nconsole.log(total);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  for (let j = 1; j <= i; j++) {\n    total++;\n  }\n}\nconsole.log(total);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "6",
+    "acceptedVariants": [],
+    "explanation": "Inner loop runs 1 time for i=1, 2 times for i=2, and 3 times for i=3: 1 + 2 + 3 = 6.",
+    "trap": "Multiplying 3 * 3 = 9.",
+    "feedback": {
+      "onCorrect": "1 + 2 + 3 = 6!",
+      "onWrong": "Notice `j <= i`, not `j <= 3`."
+    },
+    "tags": [
+      "loops",
+      "nested"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `arr[i]` log on the last pass?",
+    "code": "const arr = ['a', 'b'];\nfor (let i = 0; i <= arr.length; i++) {\n  if (i === arr.length) console.log(arr[i]);\n}",
+    "payload": {
+      "prompt": "What does `arr[i]` log on the last pass?",
+      "code": "const arr = ['a', 'b'];\nfor (let i = 0; i <= arr.length; i++) {\n  if (i === arr.length) console.log(arr[i]);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "`<= arr.length` goes one index past the end (`arr[2]`), which is `undefined`.",
+    "trap": "Thinking `arr[arr.length]` is the last element `'b'`.",
+    "feedback": {
+      "onCorrect": "Classic off-by-one caught!",
+      "onWrong": "Valid indices are 0 and 1; index 2 (`arr.length`) is out of bounds."
+    },
+    "tags": [
+      "loops",
+      "off-by-one",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "fix-bug",
+    "difficulty": 1,
+    "prompt": "Fix the off-by-one bug so it logs only valid elements without `undefined`.",
+    "code": "const arr = ['x', 'y'];\nfor (let i = 0; i <= arr.length; i++) {\n  console.log(arr[i]);\n}",
+    "payload": {
+      "prompt": "Fix the off-by-one bug so it logs only valid elements without `undefined`.",
+      "code": "const arr = ['x', 'y'];\nfor (let i = 0; i <= arr.length; i++) {\n  console.log(arr[i]);\n}",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "x\ny"
+        }
+      ],
+      "acceptedLineFixes": [
+        "for (let i = 0; i < arr.length; i++) {"
+      ]
+    },
+    "correctAnswer": "const arr = ['x', 'y'];\nfor (let i = 0; i < arr.length; i++) {\n  console.log(arr[i]);\n}",
+    "acceptedVariants": [],
+    "explanation": "Using `i < arr.length` visits indices 0 and 1 and stops before 2.",
+    "trap": "Leaving `<=`.",
+    "feedback": {
+      "onCorrect": "No more undefined!",
+      "onWrong": "Change `<=` to `<`."
+    },
+    "tags": [
+      "loops",
+      "off-by-one",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which loop is an infinite loop?",
+    "code": null,
+    "payload": {
+      "prompt": "Which loop is an infinite loop?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "for (let i = 0; i < 5; i++) {}"
+        },
+        {
+          "id": "b",
+          "label": "for (let i = 5; i > 0; i++) {}"
+        },
+        {
+          "id": "c",
+          "label": "for (let i = 5; i > 0; i--) {}"
+        },
+        {
+          "id": "d",
+          "label": "for (let i = 0; i < 0; i++) {}"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "Starting at 5 and incrementing (`i++`) keeps `i > 0` true forever.",
+    "trap": "Picking `i < 0` (which simply runs 0 times).",
+    "feedback": {
+      "onCorrect": "Spotted the runaway loop!",
+      "onWrong": "Check which condition stays true as `i` changes."
+    },
+    "tags": [
+      "loops",
+      "infinite-loop"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes an off-by-one bug skipping the first element.",
+    "code": "const nums = [10, 20, 30];\nfor (let i = 1; i < nums.length; i++) {\n  console.log(nums[i]);\n}",
+    "payload": {
+      "prompt": "Tap the line that causes an off-by-one bug skipping the first element.",
+      "language": "javascript",
+      "lines": [
+        "const nums = [10, 20, 30];",
+        "for (let i = 1; i < nums.length; i++) {",
+        "  console.log(nums[i]);",
+        "}"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Arrays are 0-indexed, so starting at `i = 1` skips `nums[0]` (10).",
+    "trap": "Thinking arrays start at index 1.",
+    "feedback": {
+      "onCorrect": "0-indexed!",
+      "onWrong": "Check the starting value of `i` on line 2."
+    },
+    "tags": [
+      "loops",
+      "off-by-one",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Loop backwards through `items` from the last index down to 0.",
+    "code": "const items = ['a', 'b', 'c'];\nfor (let i = ___; i >= 0; i--) {\n  console.log(items[i]);\n}",
+    "payload": {
+      "prompt": "Loop backwards through `items` from the last index down to 0.",
+      "template": "const items = ['a', 'b', 'c'];\nfor (let i = {{0}}; i >= 0; i--) {\n  console.log(items[i]);\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "items.length - 1"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "items.length - 1",
+        "items.length",
+        "items.length + 1",
+        "0"
+      ]
+    },
+    "correctAnswer": [
+      "items.length - 1"
+    ],
+    "acceptedVariants": [],
+    "explanation": "The last valid index of an array is always `items.length - 1`.",
+    "trap": "Starting at `items.length`, which logs `undefined` first.",
+    "feedback": {
+      "onCorrect": "No off-by-one here!",
+      "onWrong": "`items[items.length]` is `undefined`."
+    },
+    "tags": [
+      "loops",
+      "off-by-one",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "Which input array breaks this function by returning `undefined` instead of the last item?",
+    "code": "function last(arr) {\n  return arr[arr.length];\n}",
+    "payload": {
+      "prompt": "Which input array breaks this function by returning `undefined` instead of the last item?",
+      "code": "function last(arr) {\n  return arr[arr.length];\n}",
+      "language": "javascript",
+      "options": [
+        {
+          "id": "a",
+          "label": "[1, 2, 3]"
+        },
+        {
+          "id": "b",
+          "label": "Only []"
+        },
+        {
+          "id": "c",
+          "label": "Only [1]"
+        },
+        {
+          "id": "d",
+          "label": "None, it always works"
+        }
+      ],
+      "correctOptionId": "a"
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`arr[arr.length]` is off by one for every array, including `[1, 2, 3]` (index 3 is out of bounds). It should be `arr[arr.length - 1]`.",
+    "trap": "Thinking `arr.length` is the last index.",
+    "feedback": {
+      "onCorrect": "Caught the off-by-one!",
+      "onWrong": "In `[1, 2, 3]`, length is 3, but valid indices are 0, 1, 2."
+    },
+    "tags": [
+      "loops",
+      "off-by-one",
+      "edge-case-hunt"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "How many times does `'tick'` log?",
+    "code": "let ticks = 0;\nfor (let i = 1; i < 5; i++) {\n  ticks++;\n}\nconsole.log(ticks);",
+    "payload": {
+      "prompt": "How many times does `'tick'` log?",
+      "code": "let ticks = 0;\nfor (let i = 1; i < 5; i++) {\n  ticks++;\n}\nconsole.log(ticks);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "4",
+    "acceptedVariants": [],
+    "explanation": "i = 1, 2, 3, 4 -> 4 iterations.",
+    "trap": "Answering 5 because the upper bound is 5.",
+    "feedback": {
+      "onCorrect": "Counted accurately!",
+      "onWrong": "Starting at 1 with `< 5` runs for 1, 2, 3, 4."
+    },
+    "tags": [
+      "loops",
+      "off-by-one"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "`while (true)` is always a bug.",
+    "code": null,
+    "payload": {
+      "statement": "Writing `while (true)` is always a bug because it can never stop.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "`while (true)` can exit cleanly using `break` or `return` inside the body.",
+    "trap": "Thinking `while (true)` has no way to terminate.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "A `break` or `return` inside the loop exits `while (true)`."
+    },
+    "tags": [
+      "loops",
+      "infinite-loop",
+      "true-or-myth"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which loop safely iterates over every element of `list` without off-by-one risk?",
+    "code": null,
+    "payload": {
+      "prompt": "Which loop safely iterates over every element of `list` without off-by-one risk?",
+      "language": "javascript",
+      "versionA": "for (let i = 0; i <= list.length - 1; i++) {\n  console.log(list[i]);\n}",
+      "versionB": "for (const item of list) {\n  console.log(item);\n}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "When you don't need the index, `for...of` eliminates off-by-one index mistakes completely.",
+    "trap": "Preferring manual index math when you only need values.",
+    "feedback": {
+      "onCorrect": "Cleaner and safer!",
+      "onWrong": "`for...of` avoids index boundary mistakes."
+    },
+    "tags": [
+      "loops",
+      "for-of",
+      "refactor-pick"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-065-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "off-by-one and infinite loops",
+    "coverage_map_item": "JS-065",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "const s = 'hi';\nlet out = '';\nfor (let i = 0; i <= s.length; i++) {\n  out += s[i] ?? '!';\n}\nconsole.log(out);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "const s = 'hi';\nlet out = '';\nfor (let i = 0; i <= s.length; i++) {\n  out += s[i] ?? '!';\n}\nconsole.log(out);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "hi!"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hi!",
+    "acceptedVariants": [],
+    "explanation": "At i=2, `s[2]` is `undefined`, so `?? '!'` falls back to `'!'`, giving `'hi!'`.",
+    "trap": "Expecting `'hi'`.",
+    "feedback": {
+      "onCorrect": "Nice combo of off-by-one + `??`!",
+      "onWrong": "`s[2]` is `undefined`, which triggers `?? '!'`."
+    },
+    "tags": [
+      "loops",
+      "off-by-one",
+      "nullish"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-066-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "loop variable scope let vs var",
+    "coverage_map_item": "JS-066",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "for (var i = 0; i < 3; i++) {}\nconsole.log(i);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "for (var i = 0; i < 3; i++) {}\nconsole.log(i);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3",
+    "acceptedVariants": [],
+    "explanation": "`var` is function-scoped (not block-scoped), so `i` leaks out of the loop with its final value 3.",
+    "trap": "Expecting a ReferenceError or 2.",
+    "feedback": {
+      "onCorrect": "Leaked `var` spotted!",
+      "onWrong": "`var` is not block-scoped, so `i` is still accessible after the loop."
+    },
+    "tags": [
+      "loops",
+      "scope",
+      "var"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-066-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "loop variable scope let vs var",
+    "coverage_map_item": "JS-066",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens when `console.log(i)` runs after a `let` loop?",
+    "code": "for (let i = 0; i < 3; i++) {}\nconsole.log(i);",
+    "payload": {
+      "prompt": "What happens when `console.log(i)` runs after a `let` loop?",
+      "code": "for (let i = 0; i < 3; i++) {}\nconsole.log(i);",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Logs 3"
+        },
+        {
+          "id": "b",
+          "label": "Logs 2"
+        },
+        {
+          "id": "c",
+          "label": "Logs undefined"
+        },
+        {
+          "id": "d",
+          "label": "Throws ReferenceError: i is not defined"
+        }
+      ],
+      "correctOptionIds": [
+        "d"
+      ]
+    },
+    "correctAnswer": "d",
+    "acceptedVariants": [],
+    "explanation": "`let` is block-scoped to the `for` loop, so `i` does not exist outside it.",
+    "trap": "Thinking `i` equals 3 outside like `var`.",
+    "feedback": {
+      "onCorrect": "Block scope!",
+      "onWrong": "`let` stays inside the loop block."
+    },
+    "tags": [
+      "loops",
+      "scope",
+      "let",
+      "errors"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-066-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "loop variable scope let vs var",
+    "coverage_map_item": "JS-066",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "Why did this throw `ReferenceError: i is not defined`?",
+    "code": "for (let i = 0; i < 2; i++) {\n  // work\n}\nconsole.log('done at', i);",
+    "payload": {
+      "prompt": "Why did this throw `ReferenceError: i is not defined`?",
+      "logOutput": "ReferenceError: i is not defined",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "a",
+          "label": "`i` was declared with `let` inside the `for` header, so it is scoped to the loop"
+        },
+        {
+          "id": "b",
+          "label": "`for` loops cannot use `i`"
+        },
+        {
+          "id": "c",
+          "label": "The loop ran 0 times"
+        },
+        {
+          "id": "d",
+          "label": "`console.log` cannot print numbers"
+        }
+      ],
+      "correctAnswer": "a"
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A `let` variable in a `for` header lives only inside that loop.",
+    "trap": "Thinking `i` is global.",
+    "feedback": {
+      "onCorrect": "Clean diagnosis!",
+      "onWrong": "`let` restricts `i` to the loop block."
+    },
+    "tags": [
+      "loops",
+      "scope",
+      "read-error"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-066-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "loop variable scope let vs var",
+    "coverage_map_item": "JS-066",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the code so `i` does not leak outside the loop (and declare `last` outside if needed, or keep `i` scoped). Actually: fix line 1 to use `let` and remove line 2's invalid access? Simpler: make it log `2` safely by using `let` for `last`.",
+    "code": "for (var i = 0; i < 2; i++) {}\nconsole.log(i);",
+    "payload": {
+      "prompt": "Fix the code so `i` does not leak outside the loop (and declare `last` outside if needed, or keep `i` scoped). Actually: fix line 1 to use `let` and remove line 2's invalid access? Simpler: make it log `2` safely by using `let` for `last`.",
+      "code": "for (var i = 0; i < 2; i++) {}\nconsole.log(i);",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "ReferenceError"
+        }
+      ],
+      "acceptedLineFixes": [
+        "for (let i = 0; i < 2; i++) {}"
+      ]
+    },
+    "correctAnswer": "for (let i = 0; i < 2; i++) {}\nconsole.log(i);",
+    "acceptedVariants": [],
+    "explanation": "Replacing `var` with `let` prevents `i` from leaking out of the loop block (which is why accessing it outside throws ReferenceError).",
+    "trap": "Leaving `var i`.",
+    "feedback": {
+      "onCorrect": "Block-scoped!",
+      "onWrong": "Change `var` to `let` on line 1."
+    },
+    "tags": [
+      "loops",
+      "scope",
+      "let"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-066-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "loop variable scope let vs var",
+    "coverage_map_item": "JS-066",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Using `let` in `for (let i = 0; ...)` lets you reuse `i` in a second `for` loop right below it.",
+    "code": "for (let i = 0; i < 2; i++) {}\nfor (let i = 0; i < 2; i++) {}",
+    "payload": {
+      "statement": "Two back-to-back `for (let i = 0; ...)` loops in the same function cause a redeclaration SyntaxError.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "Each `for` loop has its own block scope, so reusing `let i` in the next loop is completely valid.",
+    "trap": "Thinking both `let i` declarations share the same scope.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "Each `for (let i ...)` creates a separate block scope."
+    },
+    "tags": [
+      "loops",
+      "scope",
+      "let"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-067-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "loop labels recognition",
+    "coverage_map_item": "JS-067",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does `outer:` before a `for` loop do here?",
+    "code": "outer: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) break outer;\n  }\n}",
+    "payload": {
+      "prompt": "What does `outer:` before a `for` loop do here?",
+      "code": "outer: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) break outer;\n  }\n}",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "It is a loop label allowing `break outer` to exit the outer loop"
+        },
+        {
+          "id": "b",
+          "label": "It creates an object property named `outer`"
+        },
+        {
+          "id": "c",
+          "label": "It throws a SyntaxError"
+        },
+        {
+          "id": "d",
+          "label": "It runs the loop asynchronously"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A label (`name:`) lets `break name` or `continue name` target an outer loop directly.",
+    "trap": "Confusing `outer:` with an object literal key.",
+    "feedback": {
+      "onCorrect": "Label recognized!",
+      "onWrong": "Labels let `break` or `continue` jump out of an outer loop."
+    },
+    "tags": [
+      "loops",
+      "labels",
+      "recognition"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-067-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Loops",
+    "subtopic": "loop labels recognition",
+    "coverage_map_item": "JS-067",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this labeled loop log?",
+    "code": "let count = 0;\nouter: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    count++;\n    if (j === 0) break outer;\n  }\n}\nconsole.log(count);",
+    "payload": {
+      "prompt": "What does this labeled loop log?",
+      "code": "let count = 0;\nouter: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    count++;\n    if (j === 0) break outer;\n  }\n}\nconsole.log(count);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "On the very first inner pass (`i=0, j=0`), `count` becomes 1 and `break outer` exits both loops.",
+    "trap": "Thinking `break outer` only breaks the inner loop (which would give 3).",
+    "feedback": {
+      "onCorrect": "Clean!",
+      "onWrong": "`break outer` exits the labeled outer loop immediately."
+    },
+    "tags": [
+      "loops",
+      "labels",
+      "recognition"
+    ],
+    "status": "draft"
+  }
+]

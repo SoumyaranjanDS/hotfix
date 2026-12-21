@@ -1,0 +1,1678 @@
+[
+  {
+    "id": "lrn-html-001-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "arrange-code",
+    "difficulty": 1,
+    "prompt": "Arrange the outer skeleton of an HTML5 document.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the outer skeleton of an HTML5 document.",
+      "language": "html",
+      "lines": [
+        { "id": "l3", "text": "  <head><title>App</title></head>" },
+        { "id": "l1", "text": "<!DOCTYPE html>" },
+        { "id": "l5", "text": "</html>" },
+        { "id": "l2", "text": "<html>" },
+        { "id": "l4", "text": "  <body><h1>Hi</h1></body>" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"],
+      "equivalentOrders": []
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "An HTML5 page starts with <!DOCTYPE html>, then <html> wrapping <head> followed by <body>.",
+    "trap": "Putting <head> after <body> or omitting <!DOCTYPE html>.",
+    "feedback": {
+      "onCorrect": "Clean HTML5 skeleton!",
+      "onWrong": "Start with <!DOCTYPE html>, then <html>, <head>, <body>, </html>."
+    },
+    "tags": ["html5", "doctype"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-02",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the HTML5 doctype declaration.",
+    "code": "<!{{0}} html>",
+    "payload": {
+      "prompt": "Complete the HTML5 doctype declaration.",
+      "template": "<!{{0}} html>",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["DOCTYPE", "doctype"], "caseSensitive": false }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["DOCTYPE"],
+    "acceptedVariants": [["doctype"]],
+    "explanation": "<!DOCTYPE html> tells the browser to render the page in modern HTML5 standards mode.",
+    "trap": "Writing <!HTML> or forgetting the !.",
+    "feedback": {
+      "onCorrect": "<!DOCTYPE html> locked in!",
+      "onWrong": "It's <!DOCTYPE html>."
+    },
+    "tags": ["doctype", "html5"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each head/document tag to its job.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each head/document tag to its job.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "<head>" },
+        { "id": "L2", "label": "<body>" },
+        { "id": "L3", "label": "<title>" },
+        { "id": "L4", "label": "<meta charset=\"UTF-8\">" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Sets browser tab text" },
+        { "id": "R2", "label": "Supports emojis & global characters" },
+        { "id": "R3", "label": "Visible page content" },
+        { "id": "R4", "label": "Page metadata & linked assets" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R4" },
+        { "from": "L2", "to": "R3" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R4", "L2->R3", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "<head> holds metadata like <title> and <meta charset>, while <body> holds everything visible on the page.",
+    "trap": "Putting visible headings inside <head> or <title> inside <body>.",
+    "feedback": {
+      "onCorrect": "All 4 document tags matched!",
+      "onWrong": "<head> = metadata, <body> = visible UI, <title> = tab name."
+    },
+    "tags": ["head", "body", "meta"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why do mobile-friendly sites include `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`?",
+    "code": null,
+    "payload": {
+      "prompt": "Why do mobile-friendly sites include `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "So the page matches the phone's screen width instead of zooming out like a desktop page" },
+        { "id": "b", "label": "To enable JavaScript loops" },
+        { "id": "c", "label": "To connect to MongoDB" },
+        { "id": "d", "label": "To hide scrollbars" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Without the viewport meta tag, mobile browsers render pages at a ~980px virtual width and shrink them down.",
+    "trap": "Skipping viewport meta and wondering why CSS media queries don't trigger on phones.",
+    "feedback": {
+      "onCorrect": "Mobile-first starts with the viewport meta tag!",
+      "onWrong": "The viewport meta tag tells mobile browsers to match the device width."
+    },
+    "tags": ["viewport", "responsive"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-05",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the misplaced tag in this HTML document.",
+    "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <h1>Welcome</h1>\n  </head>\n  <body></body>\n</html>",
+    "payload": {
+      "prompt": "Tap the misplaced tag in this HTML document.",
+      "language": "html",
+      "lines": [
+        "<!DOCTYPE html>",
+        "<html>",
+        "  <head>",
+        "    <h1>Welcome</h1>",
+        "  </head>",
+        "  <body></body>",
+        "</html>"
+      ],
+      "buggyLineIndices": [3]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "Visible UI elements like `<h1>` belong inside `<body>`, not `<head>`.",
+    "trap": "Putting visible page headings inside `<head>`.",
+    "feedback": {
+      "onCorrect": "<h1> belongs in <body>!",
+      "onWrong": "Line 4 puts a visible `<h1>` inside `<head>`."
+    },
+    "tags": ["head", "body", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-06",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so the document declares English as its language for screen readers.",
+    "code": "<!DOCTYPE html>\n<html>\n  <head><title>App</title></head>\n</html>",
+    "payload": {
+      "prompt": "Fix line 2 so the document declares English as its language for screen readers.",
+      "code": "<!DOCTYPE html>\n<html>\n  <head><title>App</title></head>\n</html>",
+      "language": "html",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["<html lang=\"en\">", "<html lang='en'>"]
+    },
+    "correctAnswer": "<html lang=\"en\">",
+    "acceptedVariants": ["<html lang='en'>"],
+    "explanation": "Adding `lang=\"en\"` on `<html>` helps screen readers pronounce text accurately.",
+    "trap": "Omitting the `lang` attribute on `<html>`.",
+    "feedback": {
+      "onCorrect": "Accessible from the root tag up!",
+      "onWrong": "Add `lang=\"en\"` to `<html>`: `<html lang=\"en\">`."
+    },
+    "tags": ["accessibility", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-07",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `<title>`.",
+    "code": null,
+    "payload": {
+      "statement": "The `<title>` tag displays a large heading at the top of the webpage body.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "`<title>` sets the browser tab / bookmark title, not a heading inside the page body (that's `<h1>`).",
+    "trap": "Confusing `<title>` in `<head>` with `<h1>` in `<body>`.",
+    "feedback": {
+      "onCorrect": "Myth busted! <title> is for the browser tab.",
+      "onWrong": "<title> sets the browser tab title; <h1> draws the page heading."
+    },
+    "tags": ["title", "h1"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-08",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Set UTF-8 character encoding inside `<head>`.",
+    "code": "<head>\n  <meta {{0}}=\"UTF-8\">\n</head>",
+    "payload": {
+      "prompt": "Set UTF-8 character encoding inside `<head>`.",
+      "template": "<head>\n  <meta {{0}}=\"UTF-8\">\n</head>",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["charset"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["charset"],
+    "acceptedVariants": [],
+    "explanation": "`<meta charset=\"UTF-8\">` ensures all Unicode characters and emojis render cleanly.",
+    "trap": "Typing encoding or type instead of charset.",
+    "feedback": {
+      "onCorrect": "charset=\"UTF-8\"!",
+      "onWrong": "The attribute name is `charset`."
+    },
+    "tags": ["meta", "charset"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-09",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What happens if you omit `<!DOCTYPE html>` at the top of an HTML file?",
+    "code": null,
+    "payload": {
+      "prompt": "What happens if you omit `<!DOCTYPE html>` at the top of an HTML file?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "The browser may enter Quirks Mode with legacy layout bugs" },
+        { "id": "b", "label": "The page turns blank" },
+        { "id": "c", "label": "JavaScript stops running" },
+        { "id": "d", "label": "CSS files fail to download" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Without `<!DOCTYPE html>`, browsers fall back to Quirks Mode to mimic 1990s browser layout quirks.",
+    "trap": "Thinking DOCTYPE is optional decoration.",
+    "feedback": {
+      "onCorrect": "Stay out of Quirks Mode — always include <!DOCTYPE html>!",
+      "onWrong": "Missing DOCTYPE triggers browser Quirks Mode."
+    },
+    "tags": ["doctype", "quirks-mode"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-001-10",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Document Structure",
+    "coverage_map_item": "HTML-001",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Where in an HTML document do `<meta>`, `<title>`, and `<link>` tags belong?",
+    "code": null,
+    "payload": {
+      "prompt": "Where in an HTML document do `<meta>`, `<title>`, and `<link>` tags belong?",
+      "code": null,
+      "maxLength": 30,
+      "requiredKeywordGroups": [
+        ["head", "<head>"]
+      ],
+      "forbiddenKeywords": ["body"],
+      "rubricHint": "Inside the <head> element."
+    },
+    "correctAnswer": "<head>",
+    "acceptedVariants": ["head", "inside head"],
+    "explanation": "Document metadata, page title, and stylesheet links belong inside `<head>`.",
+    "trap": "Placing `<meta>` or `<title>` in `<body>`.",
+    "feedback": {
+      "onCorrect": "<head>!",
+      "onWrong": "Metadata tags live inside `<head>`."
+    },
+    "tags": ["head", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-002-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Comments & Whitespace",
+    "coverage_map_item": "HTML-002",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Write an HTML comment around `TODO`.",
+    "code": "{{0}} TODO {{1}}",
+    "payload": {
+      "prompt": "Write an HTML comment around `TODO`.",
+      "template": "{{0}} TODO {{1}}",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["<!--"], "caseSensitive": true },
+        { "index": 1, "acceptedAnswers": ["-->"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["<!--", "-->"],
+    "acceptedVariants": [],
+    "explanation": "HTML comments start with `<!--` and end with `-->`.",
+    "trap": "Using `//` or `/* */` inside HTML.",
+    "feedback": {
+      "onCorrect": "<!-- TODO --> nailed!",
+      "onWrong": "HTML comments use `<!-- ... -->`."
+    },
+    "tags": ["comments", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-002-02",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Comments & Whitespace",
+    "coverage_map_item": "HTML-002",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "How many spaces appear between `Hello` and `World` on the rendered page?",
+    "code": "<p>Hello     \n   World</p>",
+    "payload": {
+      "prompt": "How many spaces appear between `Hello` and `World` on the rendered page?",
+      "code": "<p>Hello     \n   World</p>",
+      "language": "html",
+      "acceptedAnswers": ["1", "one"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": ["one"],
+    "explanation": "HTML collapses runs of spaces, tabs, and newlines into a single space.",
+    "trap": "Expecting extra spaces or newlines in HTML source to show up visually.",
+    "feedback": {
+      "onCorrect": "Just 1 space! HTML collapses extra whitespace.",
+      "onWrong": "HTML collapses multiple spaces and newlines into a single space (1)."
+    },
+    "tags": ["whitespace", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-002-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Comments & Whitespace",
+    "coverage_map_item": "HTML-002",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line with an invalid HTML comment.",
+    "code": "<main>\n  // Main hero section\n  <h1>Hotfix</h1>\n</main>",
+    "payload": {
+      "prompt": "Tap the line with an invalid HTML comment.",
+      "language": "html",
+      "lines": [
+        "<main>",
+        "  // Main hero section",
+        "  <h1>Hotfix</h1>",
+        "</main>"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`//` is a JS comment; in HTML it renders as literal text on screen.",
+    "trap": "Using JS comment `//` inside HTML.",
+    "feedback": {
+      "onCorrect": "Good eye — `//` renders as visible text in HTML!",
+      "onWrong": "Line 2 uses `//` instead of `<!-- ... -->`."
+    },
+    "tags": ["comments", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-002-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Comments & Whitespace",
+    "coverage_map_item": "HTML-002",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so this comment hides `Hero` from the page.",
+    "code": "// Hero\n<h1>Welcome</h1>",
+    "payload": {
+      "prompt": "Fix line 1 so this comment hides `Hero` from the page.",
+      "code": "// Hero\n<h1>Welcome</h1>",
+      "language": "html",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["<!-- Hero -->"]
+    },
+    "correctAnswer": "<!-- Hero -->",
+    "acceptedVariants": [],
+    "explanation": "Wrap HTML comments in `<!--` and `-->`.",
+    "trap": "Leaving `//` in HTML.",
+    "feedback": {
+      "onCorrect": "Clean HTML comment!",
+      "onWrong": "Replace `// Hero` with `<!-- Hero -->`."
+    },
+    "tags": ["comments", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-002-05",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Comments & Whitespace",
+    "coverage_map_item": "HTML-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which HTML tag preserves spaces and line breaks exactly as written?",
+    "code": null,
+    "payload": {
+      "prompt": "Which HTML tag preserves spaces and line breaks exactly as written?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "<p>" },
+        { "id": "b", "label": "<pre>" },
+        { "id": "c", "label": "<span>" },
+        { "id": "d", "label": "<div>" }
+      ],
+      "correctOptionIds": ["b"]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "`<pre>` (preformatted text) preserves exact whitespace and newlines, making it ideal for code blocks.",
+    "trap": "Expecting `<p>` or `<div>` to preserve indentation.",
+    "feedback": {
+      "onCorrect": "<pre> preserves preformatted whitespace!",
+      "onWrong": "Use `<pre>` to preserve exact spaces and line breaks."
+    },
+    "tags": ["pre", "whitespace"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each HTML text tag to its purpose.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each HTML text tag to its purpose.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "<h1>" },
+        { "id": "L2", "label": "<p>" },
+        { "id": "L3", "label": "<code>" },
+        { "id": "L4", "label": "<hr>" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Inline code snippet" },
+        { "id": "R2", "label": "Horizontal thematic divider" },
+        { "id": "R3", "label": "Top-level page heading" },
+        { "id": "R4", "label": "Paragraph of text" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "<h1> is the primary heading, <p> is a paragraph, <code> marks inline code, and <hr> is a thematic break.",
+    "trap": "Using <h6> just to get small text or <hr> for spacing.",
+    "feedback": {
+      "onCorrect": "All 4 text tags matched!",
+      "onWrong": "<h1> = main heading, <p> = paragraph, <code> = code, <hr> = divider."
+    },
+    "tags": ["tags", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-02",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which heading tag represents the highest/most important level?",
+    "code": null,
+    "payload": {
+      "prompt": "Which heading tag represents the highest/most important level?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "<h1>" },
+        { "id": "b", "label": "<h6>" },
+        { "id": "c", "label": "<h0>" },
+        { "id": "d", "label": "<head>" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Headings run from `<h1>` (most important) down to `<h6>` (least important).",
+    "trap": "Thinking `<h6>` is bigger because 6 > 1.",
+    "feedback": {
+      "onCorrect": "<h1> is #1!",
+      "onWrong": "Headings go <h1> (largest/top) down to <h6>."
+    },
+    "tags": ["headings", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "You want to emphasize an important warning word semantically (for screen readers too). Which is better?",
+    "code": "// A: <p><b>Warning:</b> saves now.</p>\n// B: <p><strong>Warning:</strong> saves now.</p>",
+    "payload": {
+      "prompt": "You want to emphasize an important warning word semantically (for screen readers too). Which is better?",
+      "language": "html",
+      "versionA": "<p><b>Warning:</b> saves now.</p>",
+      "versionB": "<p><strong>Warning:</strong> saves now.</p>",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`<strong>` conveys strong semantic importance, whereas `<b>` is purely visual bold styling.",
+    "trap": "Using `<b>`/`<i>` instead of `<strong>`/`<em>` for meaningful emphasis.",
+    "feedback": {
+      "onCorrect": "Semantic <strong> wins!",
+      "onWrong": "Use `<strong>` for real importance and `<em>` for stress emphasis."
+    },
+    "tags": ["strong", "semantics"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Use `<span>` to highlight one inline word inside `<p>` without breaking the line.",
+    "code": "<p>Status: <{{0}} class=\"ok\">Live</{{0}}></p>",
+    "payload": {
+      "prompt": "Use `<span>` to highlight one inline word inside `<p>` without breaking the line.",
+      "template": "<p>Status: <{{0}} class=\"ok\">Live</{{0}}></p>",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["span"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["span"],
+    "acceptedVariants": [],
+    "explanation": "`<span>` is an inline generic container, so it styles text mid-sentence without starting a new line.",
+    "trap": "Using `<div>` mid-sentence (which forces a line break).",
+    "feedback": {
+      "onCorrect": "<span> stays inline cleanly!",
+      "onWrong": "Use `span` for inline styling inside a paragraph."
+    },
+    "tags": ["span", "inline"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-05",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which tag is best for wrapping a multi-line quote from another source?",
+    "code": null,
+    "payload": {
+      "prompt": "Which tag is best for wrapping a multi-line quote from another source?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "<blockquote>" },
+        { "id": "b", "label": "<quote>" },
+        { "id": "c", "label": "<pre>" },
+        { "id": "d", "label": "<hr>" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`<blockquote>` semantically marks a section quoted from another source.",
+    "trap": "Guessing `<quote>` (which isn't a valid HTML tag).",
+    "feedback": {
+      "onCorrect": "<blockquote>!",
+      "onWrong": "The standard HTML tag for block quotes is `<blockquote>`."
+    },
+    "tags": ["blockquote", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-06",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Insert a single line break inside an address `<p>`.",
+    "code": "<p>221B Baker St<{{0}}>London</p>",
+    "payload": {
+      "prompt": "Insert a single line break inside an address `<p>`.",
+      "template": "<p>221B Baker St<{{0}}>London</p>",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["br", "br/", "br /"], "caseSensitive": false }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["br"],
+    "acceptedVariants": [["br/"], ["br /"]],
+    "explanation": "`<br>` inserts a single line break within text content.",
+    "trap": "Using `</br>` or `<lb>`.",
+    "feedback": {
+      "onCorrect": "<br> breaks the line!",
+      "onWrong": "Use `<br>` for a single line break."
+    },
+    "tags": ["br", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-07",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `<div>` and `<span>`.",
+    "code": null,
+    "payload": {
+      "statement": "`<div>` is a block-level container by default, while `<span>` is an inline container by default.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "A `<div>` starts on a new line and spans full width; a `<span>` sits inline with surrounding text.",
+    "trap": "Using `<div>` and `<span>` interchangeably.",
+    "feedback": {
+      "onCorrect": "True! Block vs inline containers.",
+      "onWrong": "Actually true — `<div>` is block, `<span>` is inline."
+    },
+    "tags": ["div", "span"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-08",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so `<div>` closes properly.",
+    "code": "<div>Card content<div>",
+    "payload": {
+      "prompt": "Fix line 1 so `<div>` closes properly.",
+      "code": "<div>Card content<div>",
+      "language": "html",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["<div>Card content</div>"]
+    },
+    "correctAnswer": "<div>Card content</div>",
+    "acceptedVariants": [],
+    "explanation": "Closing tags always need a forward slash (`</div>`).",
+    "trap": "Typing another opening `<div>` instead of `</div>`.",
+    "feedback": {
+      "onCorrect": "Closed cleanly with </div>!",
+      "onWrong": "Add `/` to the closing tag: `</div>`."
+    },
+    "tags": ["closing-tag", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-09",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "How do you show a multi-line code snippet cleanly in HTML?",
+    "code": null,
+    "payload": {
+      "prompt": "How do you show a multi-line code snippet cleanly in HTML?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Wrap `<code>...</code>` inside `<pre>...</pre>`" },
+        { "id": "b", "label": "Use `<p>` with 20 `<br>` tags" },
+        { "id": "c", "label": "Put it inside `<title>`" },
+        { "id": "d", "label": "Use `<em>`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`<pre><code>...</code></pre>` preserves indentation/line breaks while semantically marking it as code.",
+    "trap": "Using `<code>` alone for multi-line snippets (which collapses newlines).",
+    "feedback": {
+      "onCorrect": "<pre><code>...</code></pre> is the standard combo!",
+      "onWrong": "Combine `<pre>` (keeps whitespace) and `<code>` (marks code)."
+    },
+    "tags": ["pre", "code"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-003-10",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Text & Content Tags",
+    "coverage_map_item": "HTML-003",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Which HTML tag (`<em>` or `<i>`) adds semantic stress emphasis for screen readers?",
+    "code": null,
+    "payload": {
+      "prompt": "Which HTML tag (`<em>` or `<i>`) adds semantic stress emphasis for screen readers?",
+      "code": null,
+      "maxLength": 20,
+      "requiredKeywordGroups": [
+        ["em", "<em>"]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "<em>"
+    },
+    "correctAnswer": "<em>",
+    "acceptedVariants": ["em"],
+    "explanation": "`<em>` signals semantic stress emphasis, whereas `<i>` is purely stylistic.",
+    "trap": "Choosing `<i>` for emphasis.",
+    "feedback": {
+      "onCorrect": "<em> for semantic emphasis!",
+      "onWrong": "`<em>` adds semantic stress emphasis."
+    },
+    "tags": ["em", "semantics"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-004-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Block/Inline, Nesting, Void Tags & Entities",
+    "coverage_map_item": "HTML-004",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each HTML entity to the character it renders.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each HTML entity to the character it renders.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "&lt;" },
+        { "id": "L2", "label": "&gt;" },
+        { "id": "L3", "label": "&amp;" },
+        { "id": "L4", "label": "&nbsp;" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "& (ampersand)" },
+        { "id": "R2", "label": "Non-breaking space" },
+        { "id": "R3", "label": "< (less than)" },
+        { "id": "R4", "label": "> (greater than)" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "HTML entities let you display reserved characters like `<`, `>`, `&`, and non-breaking spaces safely.",
+    "trap": "Typing raw `<` inside `<p>` when trying to show `<div>` as text.",
+    "feedback": {
+      "onCorrect": "All 4 HTML entities matched!",
+      "onWrong": "&lt; = <, &gt; = >, &amp; = &, &nbsp; = non-breaking space."
+    },
+    "tags": ["entities", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-004-02",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Block/Inline, Nesting, Void Tags & Entities",
+    "coverage_map_item": "HTML-004",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which group contains ONLY void (self-closing) HTML elements that never wrap children or have a closing tag?",
+    "code": null,
+    "payload": {
+      "prompt": "Which group contains ONLY void (self-closing) HTML elements that never wrap children or have a closing tag?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "<img>, <br>, <hr>, <input>" },
+        { "id": "b", "label": "<p>, <div>, <span>" },
+        { "id": "c", "label": "<a>, <button>, <ul>" },
+        { "id": "d", "label": "<h1>, <form>, <label>" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Void elements like `<img>`, `<br>`, `<hr>`, `<input>`, and `<meta>` cannot have children or closing tags.",
+    "trap": "Writing `</img>` or `<br></br>`.",
+    "feedback": {
+      "onCorrect": "Void elements never have closing tags!",
+      "onWrong": "<img>, <br>, <hr>, and <input> are all void elements."
+    },
+    "tags": ["void-elements", "html"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-004-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Block/Inline, Nesting, Void Tags & Entities",
+    "coverage_map_item": "HTML-004",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line with invalid HTML nesting (putting a block `<p>` inside `<p>` or overlapping tags).",
+    "code": "<section>\n  <p>Hello <strong>world</p></strong>\n</section>",
+    "payload": {
+      "prompt": "Tap the line with invalid HTML nesting (putting a block `<p>` inside `<p>` or overlapping tags).",
+      "language": "html",
+      "lines": [
+        "<section>",
+        "  <p>Hello <strong>world</p></strong>",
+        "</section>"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Tags must close in Last-In-First-Out order (`<strong>world</strong></p>`), never overlapping.",
+    "trap": "Closing an outer tag before its inner child tag.",
+    "feedback": {
+      "onCorrect": "Close inner tags first: </strong></p>!",
+      "onWrong": "Line 2 closes `</p>` before `</strong>`."
+    },
+    "tags": ["nesting", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-004-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Block/Inline, Nesting, Void Tags & Entities",
+    "coverage_map_item": "HTML-004",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so the text `5 < 10` is valid HTML without looking like an unclosed tag.",
+    "code": "<p>5 < 10</p>",
+    "payload": {
+      "prompt": "Fix line 1 so the text `5 < 10` is valid HTML without looking like an unclosed tag.",
+      "code": "<p>5 < 10</p>",
+      "language": "html",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["<p>5 &lt; 10</p>"]
+    },
+    "correctAnswer": "<p>5 &lt; 10</p>",
+    "acceptedVariants": [],
+    "explanation": "Escape literal `<` as `&lt;` so the HTML parser does not mistake it for a tag.",
+    "trap": "Leaving raw `<` in HTML text.",
+    "feedback": {
+      "onCorrect": "&lt; keeps HTML parsing clean!",
+      "onWrong": "Replace `<` inside text with `&lt;`."
+    },
+    "tags": ["entities", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-004-05",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Block/Inline, Nesting, Void Tags & Entities",
+    "coverage_map_item": "HTML-004",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about HTML nesting.",
+    "code": null,
+    "payload": {
+      "statement": "Putting a `<div>` inside a `<p>` tag is invalid HTML — the browser automatically closes the `<p>` early.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "A `<p>` element can only contain inline phrasing content; a `<div>` inside it forces `<p>` to auto-close.",
+    "trap": "Wrapping block elements like `<div>` or `<ul>` inside `<p>`.",
+    "feedback": {
+      "onCorrect": "True! Keep blocks out of <p>.",
+      "onWrong": "Actually true — `<p>` cannot wrap block elements like `<div>`."
+    },
+    "tags": ["nesting", "block-inline"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-005-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Lists",
+    "coverage_map_item": "HTML-005",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which tag creates a numbered (ordered) list?",
+    "code": null,
+    "payload": {
+      "prompt": "Which tag creates a numbered (ordered) list?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "<ol>" },
+        { "id": "b", "label": "<ul>" },
+        { "id": "c", "label": "<li>" },
+        { "id": "d", "label": "<dl>" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`<ol>` creates an ordered (numbered) list, while `<ul>` creates an unordered (bulleted) list.",
+    "trap": "Confusing `<ul>` and `<ol>`.",
+    "feedback": {
+      "onCorrect": "<ol> = Ordered List!",
+      "onWrong": "Ordered (numbered) = `<ol>`; Unordered (bullets) = `<ul>`."
+    },
+    "tags": ["lists", "ol"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-005-02",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Lists",
+    "coverage_map_item": "HTML-005",
+    "style": "arrange-code",
+    "difficulty": 1,
+    "prompt": "Arrange the tags into a valid bulleted list.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the tags into a valid bulleted list.",
+      "language": "html",
+      "lines": [
+        { "id": "l3", "text": "  <li>CSS</li>" },
+        { "id": "l1", "text": "<ul>" },
+        { "id": "l4", "text": "</ul>" },
+        { "id": "l2", "text": "  <li>HTML</li>" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"],
+      "equivalentOrders": ["l1", "l3", "l2", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [["l1", "l3", "l2", "l4"]],
+    "explanation": "Wrap `<li>` list items inside `<ul>...</ul>`.",
+    "trap": "Putting `<li>` outside `<ul>` or `</ul>` at the top.",
+    "feedback": {
+      "onCorrect": "Clean list structure!",
+      "onWrong": "Open `<ul>`, place `<li>` items inside, then close `</ul>`."
+    },
+    "tags": ["ul", "li"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-005-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Lists",
+    "coverage_map_item": "HTML-005",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the invalid direct child inside `<ul>`.",
+    "code": "<ul>\n  <p>Groceries:</p>\n  <li>Apples</li>\n  <li>Bread</li>\n</ul>",
+    "payload": {
+      "prompt": "Tap the invalid direct child inside `<ul>`.",
+      "language": "html",
+      "lines": [
+        "<ul>",
+        "  <p>Groceries:</p>",
+        "  <li>Apples</li>",
+        "  <li>Bread</li>",
+        "</ul>"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Only `<li>` (or `<script>`/`<template>`) elements may be direct children of `<ul>` or `<ol>`.",
+    "trap": "Putting `<p>` or `<h2>` directly inside `<ul>`.",
+    "feedback": {
+      "onCorrect": "Only <li> belongs directly inside <ul>!",
+      "onWrong": "Line 2 puts a `<p>` directly inside `<ul>`."
+    },
+    "tags": ["ul", "nesting"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-005-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Lists",
+    "coverage_map_item": "HTML-005",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 3 so the nested `<ul>` sits validly inside the parent `<li>`.",
+    "code": "<ul>\n  <li>Docs\n  <ul><li>API</li></ul>\n</ul>",
+    "payload": {
+      "prompt": "Fix line 3 so the nested `<ul>` sits validly inside the parent `<li>`.",
+      "code": "<ul>\n  <li>Docs\n  <ul><li>API</li></ul>\n</ul>",
+      "language": "html",
+      "editableLineIndices": [2],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["<ul><li>API</li></ul></li>"]
+    },
+    "correctAnswer": "<ul><li>API</li></ul></li>",
+    "acceptedVariants": [],
+    "explanation": "A nested list must sit inside its parent `<li>` before `</li>` closes.",
+    "trap": "Putting a nested `<ul>` as a direct sibling of `<li>`.",
+    "feedback": {
+      "onCorrect": "Nested list closed cleanly inside </li>!",
+      "onWrong": "Close `</li>` after the nested `<ul>...</ul>`."
+    },
+    "tags": ["nested-lists", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-005-05",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Lists",
+    "coverage_map_item": "HTML-005",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What are `<dl>`, `<dt>`, and `<dd>` used for in HTML?",
+    "code": null,
+    "payload": {
+      "prompt": "What are `<dl>`, `<dt>`, and `<dd>` used for in HTML?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "A description list of terms (`<dt>`) and definitions (`<dd>`)" },
+        { "id": "b", "label": "A download button" },
+        { "id": "c", "label": "A database table" },
+        { "id": "d", "label": "A dropdown select box" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`<dl>` is a description list pairing `<dt>` (term) with `<dd>` (description/details).",
+    "trap": "Confusing `<dl>` with a dropdown or download element.",
+    "feedback": {
+      "onCorrect": "Description list: <dl> -> <dt> + <dd>!",
+      "onWrong": "<dl> stands for Description List (<dt> term, <dd> description)."
+    },
+    "tags": ["dl", "lists"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Add the link destination attribute to `<a>`.",
+    "code": "<a {{0}}=\"https://hotfix.dev\">Start</a>",
+    "payload": {
+      "prompt": "Add the link destination attribute to `<a>`.",
+      "template": "<a {{0}}=\"https://hotfix.dev\">Start</a>",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["href"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["href"],
+    "acceptedVariants": [],
+    "explanation": "Anchor tags use `href` (hypertext reference) to specify the link URL.",
+    "trap": "Writing `src=` on an `<a>` tag instead of `href=`.",
+    "feedback": {
+      "onCorrect": "<a href=\"...\">!",
+      "onWrong": "Links use `href`, while images/scripts use `src`."
+    },
+    "tags": ["links", "href"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-02",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Fill in the two required attributes for an accessible `<img>`.",
+    "code": "<img {{0}}=\"logo.png\" {{1}}=\"Hotfix logo\">",
+    "payload": {
+      "prompt": "Fill in the two required attributes for an accessible `<img>`.",
+      "template": "<img {{0}}=\"logo.png\" {{1}}=\"Hotfix logo\">",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["src"], "caseSensitive": true },
+        { "index": 1, "acceptedAnswers": ["alt"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["src", "alt"],
+    "acceptedVariants": [],
+    "explanation": "`src` provides the image path and `alt` provides fallback text for screen readers or failed loads.",
+    "trap": "Using `href` on `<img>` or omitting `alt`.",
+    "feedback": {
+      "onCorrect": "src + alt — accessible image!",
+      "onWrong": "Images take `src` (source) and `alt` (alternative text)."
+    },
+    "tags": ["img", "alt", "src"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "When opening an external link in a new tab with `target=\"_blank\"`, why add `rel=\"noopener noreferrer\"`?",
+    "code": null,
+    "payload": {
+      "prompt": "When opening an external link in a new tab with `target=\"_blank\"`, why add `rel=\"noopener noreferrer\"`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Security & privacy: stops the new tab from accessing `window.opener`" },
+        { "id": "b", "label": "Makes the link blue" },
+        { "id": "c", "label": "Forces the image to preload" },
+        { "id": "d", "label": "Required for CSS Grid" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`rel=\"noopener noreferrer\"` prevents the opened external tab from reading/manipulating your tab via `window.opener` or seeing referrer details.",
+    "trap": "Using `target=\"_blank\"` on external links without `rel=\"noopener\"`.",
+    "feedback": {
+      "onCorrect": "Safe new-tab links!",
+      "onWrong": "`rel=\"noopener noreferrer\"` protects against `window.opener` abuse."
+    },
+    "tags": ["target-blank", "security"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each `href` value to what kind of link it is.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each `href` value to what kind of link it is.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "https://docs.dev/guide" },
+        { "id": "L2", "label": "./about.html" },
+        { "id": "L3", "label": "#pricing" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "In-page anchor jump" },
+        { "id": "R2", "label": "Absolute URL" },
+        { "id": "R3", "label": "Relative URL" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R2" },
+        { "from": "L2", "to": "R3" },
+        { "from": "L3", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R2", "L2->R3", "L3->R1"],
+    "acceptedVariants": [],
+    "explanation": "Full `https://...` links are absolute, `./about.html` is relative to the current site/folder, and `#pricing` jumps to `id=\"pricing\"` on the page.",
+    "trap": "Confusing relative paths with `#id` anchors.",
+    "feedback": {
+      "onCorrect": "All 3 URL types matched!",
+      "onWrong": "https:// = absolute, ./ = relative, # = in-page anchor."
+    },
+    "tags": ["urls", "anchors"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-05",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Clicking this link does nothing because of the wrong attribute! Tap the buggy line.",
+    "code": "<nav>\n  <a src=\"/feed\">Feed</a>\n  <a href=\"/profile\">Profile</a>\n</nav>",
+    "payload": {
+      "prompt": "Clicking this link does nothing because of the wrong attribute! Tap the buggy line.",
+      "language": "html",
+      "lines": [
+        "<nav>",
+        "  <a src=\"/feed\">Feed</a>",
+        "  <a href=\"/profile\">Profile</a>",
+        "</nav>"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`<a>` uses `href=\"/feed\"`, not `src=\"/feed\"`.",
+    "trap": "Writing `src` on `<a>`.",
+    "feedback": {
+      "onCorrect": "<a> takes href, not src!",
+      "onWrong": "Line 2 uses `src` instead of `href`."
+    },
+    "tags": ["href", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-06",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so this link jumps to `<section id=\"faq\">` on the same page.",
+    "code": "<a href=\"faq\">FAQ</a>",
+    "payload": {
+      "prompt": "Fix line 1 so this link jumps to `<section id=\"faq\">` on the same page.",
+      "code": "<a href=\"faq\">FAQ</a>",
+      "language": "html",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["<a href=\"#faq\">FAQ</a>", "<a href='#faq'>FAQ</a>"]
+    },
+    "correctAnswer": "<a href=\"#faq\">FAQ</a>",
+    "acceptedVariants": ["<a href='#faq'>FAQ</a>"],
+    "explanation": "In-page section jumps need `#` before the target element's `id` (`href=\"#faq\"`).",
+    "trap": "Forgetting `#` on anchor links (which makes it navigate to `/faq` instead).",
+    "feedback": {
+      "onCorrect": "#faq jumps straight to the section!",
+      "onWrong": "Add `#` before `faq`: `<a href=\"#faq\">FAQ</a>`."
+    },
+    "tags": ["anchors", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-07",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which HTML5 tags embed native sound and video players?",
+    "code": null,
+    "payload": {
+      "prompt": "Which HTML5 tags embed native sound and video players?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "<audio> and <video>" },
+        { "id": "b", "label": "<sound> and <movie>" },
+        { "id": "c", "label": "<mp3> and <mp4>" },
+        { "id": "d", "label": "<media> and <clip>" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "HTML5 provides `<audio>` and `<video>` (often with the `controls` attribute).",
+    "trap": "Guessing `<sound>` or `<movie>`.",
+    "feedback": {
+      "onCorrect": "<audio> and <video>!",
+      "onWrong": "HTML5 uses `<audio>` and `<video>`."
+    },
+    "tags": ["audio", "video"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-08",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `<img>` `width` and `height` attributes.",
+    "code": null,
+    "payload": {
+      "statement": "Setting `width` and `height` on `<img>` helps the browser reserve space before the image loads, preventing layout jump.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Giving `width` and `height` lets the browser calculate aspect ratio early so the page doesn't jump as images load.",
+    "trap": "Omitting image dimensions and causing layout shift.",
+    "feedback": {
+      "onCorrect": "True! Zero layout shift.",
+      "onWrong": "Actually true — width and height let browsers reserve space early."
+    },
+    "tags": ["img", "layout-shift"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-09",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Open this link in a new browser tab.",
+    "code": "<a href=\"https://mdn.io\" {{0}}=\"_blank\" rel=\"noopener\">MDN</a>",
+    "payload": {
+      "prompt": "Open this link in a new browser tab.",
+      "template": "<a href=\"https://mdn.io\" {{0}}=\"_blank\" rel=\"noopener\">MDN</a>",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["target"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["target"],
+    "acceptedVariants": [],
+    "explanation": "`target=\"_blank\"` tells the browser to open the link in a new tab or window.",
+    "trap": "Writing `open=\"_blank\"` or `tab=\"new\"`.",
+    "feedback": {
+      "onCorrect": "target=\"_blank\"!",
+      "onWrong": "Use `target=\"_blank\"`."
+    },
+    "tags": ["target-blank", "links"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-006-10",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Links & Media",
+    "coverage_map_item": "HTML-006",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "When should an `<img>` have an empty `alt=\"\"` attribute?",
+    "code": null,
+    "payload": {
+      "prompt": "When should an `<img>` have an empty `alt=\"\"` attribute?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "When the image is purely decorative so screen readers skip it" },
+        { "id": "b", "label": "For every photo on the site" },
+        { "id": "c", "label": "Only when the image fails to load" },
+        { "id": "d", "label": "To hide the image visually" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "An explicit empty `alt=\"\"` tells assistive tech the image is purely decorative (unlike omitting `alt`, which makes screen readers read the filename).",
+    "trap": "Omitting `alt` entirely on decorative icons.",
+    "feedback": {
+      "onCorrect": "Explicit alt=\"\" keeps decorative images quiet for screen readers!",
+      "onWrong": "Use `alt=\"\"` for purely decorative images so screen readers skip them."
+    },
+    "tags": ["accessibility", "alt"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-007-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Tables",
+    "coverage_map_item": "HTML-007",
+    "style": "arrange-code",
+    "difficulty": 1,
+    "prompt": "Arrange the tags for a simple HTML table header row.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the tags for a simple HTML table header row.",
+      "language": "html",
+      "lines": [
+        { "id": "l3", "text": "    <tr><th>Name</th></tr>" },
+        { "id": "l1", "text": "<table>" },
+        { "id": "l5", "text": "</table>" },
+        { "id": "l2", "text": "  <thead>" },
+        { "id": "l4", "text": "  </thead>" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"],
+      "equivalentOrders": []
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "A table wraps `<thead>` (and `<tbody>`), which wraps `<tr>` rows, which hold `<th>` header cells.",
+    "trap": "Putting `<th>` directly inside `<table>` without `<tr>`.",
+    "feedback": {
+      "onCorrect": "Clean semantic table!",
+      "onWrong": "Structure: `<table>` -> `<thead>` -> `<tr>` -> `<th>`."
+    },
+    "tags": ["table", "thead"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-007-02",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Tables",
+    "coverage_map_item": "HTML-007",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "What is the difference between `<th>` and `<td>` inside a table row `<tr>`?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the difference between `<th>` and `<td>` inside a table row `<tr>`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`<th>` is a header cell (bold/centered, semantic); `<td>` is a regular data cell" },
+        { "id": "b", "label": "`<th>` creates a new row; `<td>` creates a new table" },
+        { "id": "c", "label": "`<td>` is only for numbers" },
+        { "id": "d", "label": "They are identical" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`<th>` stands for table header cell, while `<td>` stands for table data cell.",
+    "trap": "Using `<td><strong>...</strong></td>` instead of `<th>`.",
+    "feedback": {
+      "onCorrect": "<th> = header cell, <td> = data cell!",
+      "onWrong": "`<th>` is for header cells; `<td>` is for data cells."
+    },
+    "tags": ["th", "td", "table"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-007-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Tables",
+    "coverage_map_item": "HTML-007",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Make this header cell stretch across 2 columns.",
+    "code": "<tr>\n  <th {{0}}=\"2\">Summary</th>\n</tr>",
+    "payload": {
+      "prompt": "Make this header cell stretch across 2 columns.",
+      "template": "<tr>\n  <th {{0}}=\"2\">Summary</th>\n</tr>",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["colspan"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["colspan"],
+    "acceptedVariants": [],
+    "explanation": "`colspan=\"2\"` merges a cell horizontally across 2 columns (`rowspan` merges vertically across rows).",
+    "trap": "Writing `cols=` or `span=` instead of `colspan=`.",
+    "feedback": {
+      "onCorrect": "colspan=\"2\"!",
+      "onWrong": "Use `colspan` to span across multiple columns."
+    },
+    "tags": ["colspan", "table"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-007-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Tables",
+    "coverage_map_item": "HTML-007",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line missing a `<tr>` row wrapper.",
+    "code": "<table>\n  <tbody>\n    <td>Asha</td><td>99</td>\n  </tbody>\n</table>",
+    "payload": {
+      "prompt": "Tap the line missing a `<tr>` row wrapper.",
+      "language": "html",
+      "lines": [
+        "<table>",
+        "  <tbody>",
+        "    <td>Asha</td><td>99</td>",
+        "  </tbody>",
+        "</table>"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Table cells (`<td>` or `<th>`) must always be wrapped inside a `<tr>` (table row).",
+    "trap": "Putting `<td>` directly inside `<tbody>` without `<tr>`.",
+    "feedback": {
+      "onCorrect": "Wrap those cells in <tr>...</tr>!",
+      "onWrong": "Line 3 has `<td>` cells without a `<tr>` row wrapper."
+    },
+    "tags": ["tr", "table"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-007-05",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Tables",
+    "coverage_map_item": "HTML-007",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which attribute makes a table cell span vertically across 3 rows?",
+    "code": null,
+    "payload": {
+      "prompt": "Which attribute makes a table cell span vertically across 3 rows?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "rowspan=\"3\"" },
+        { "id": "b", "label": "colspan=\"3\"" },
+        { "id": "c", "label": "rows=\"3\"" },
+        { "id": "d", "label": "height=\"3\"" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`rowspan=\"3\"` stretches a cell down across 3 rows.",
+    "trap": "Confusing `rowspan` with `colspan`.",
+    "feedback": {
+      "onCorrect": "rowspan=\"3\"!",
+      "onWrong": "Vertical = `rowspan`; horizontal = `colspan`."
+    },
+    "tags": ["rowspan", "table"],
+    "status": "draft"
+  }
+]

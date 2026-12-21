@@ -1,0 +1,4454 @@
+[
+  {
+    "id": "lrn-js-001-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log('Hotfix');",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log('Hotfix');",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "Hotfix"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hotfix",
+    "acceptedVariants": [],
+    "explanation": "console.log('Hotfix') prints the string content without surrounding quotes.",
+    "trap": "Including quotes in the predicted console output.",
+    "feedback": {
+      "onCorrect": "Hotfix — clean first log!",
+      "onWrong": "console.log prints the text inside the quotes: Hotfix."
+    },
+    "tags": [
+      "console-log",
+      "output"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `console.log` print with multiple comma-separated arguments?",
+    "code": "console.log('Score:', 10, true);",
+    "payload": {
+      "prompt": "What does `console.log` print with multiple comma-separated arguments?",
+      "code": "console.log('Score:', 10, true);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "Score: 10 true"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Score: 10 true",
+    "acceptedVariants": [],
+    "explanation": "console.log joins multiple arguments with a single space between each value.",
+    "trap": "Thinking commas print literal commas or mash values together with no space.",
+    "feedback": {
+      "onCorrect": "Score: 10 true — spaces added automatically!",
+      "onWrong": "Comma-separated arguments in console.log are joined by spaces."
+    },
+    "tags": [
+      "console-log",
+      "multiple-args"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Print `'Ready'` to the console.",
+    "code": "console.{{0}}('Ready');",
+    "payload": {
+      "prompt": "Print `'Ready'` to the console.",
+      "template": "console.{{0}}('Ready');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "log"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "log"
+    ],
+    "acceptedVariants": [],
+    "explanation": "console.log() is the standard method for printing values to the console.",
+    "trap": "Writing console.print() or print().",
+    "feedback": {
+      "onCorrect": "console.log('Ready')!",
+      "onWrong": "JavaScript uses `console.log`, not `print`."
+    },
+    "tags": [
+      "console-log"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line with a syntax mistake.",
+    "code": "console.log('Start');\nconsole.log('Step 1';\nconsole.log('Done');",
+    "payload": {
+      "prompt": "Tap the line with a syntax mistake.",
+      "language": "javascript",
+      "lines": [
+        "console.log('Start');",
+        "console.log('Step 1';",
+        "console.log('Done');"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Line 2 is missing the closing parenthesis `)` before `;`.",
+    "trap": "Missing a closing parenthesis in a function call.",
+    "feedback": {
+      "onCorrect": "Missing `)` spotted!",
+      "onWrong": "Look at line 2 — `'Step 1'` has no closing `)`."
+    },
+    "tags": [
+      "syntax",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so `'Hello'` prints without a ReferenceError.",
+    "code": "console.log(Hello);",
+    "payload": {
+      "prompt": "Fix line 1 so `'Hello'` prints without a ReferenceError.",
+      "code": "console.log(Hello);",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "console.log('Hello');",
+        "console.log(\"Hello\");",
+        "console.log(`Hello`);"
+      ]
+    },
+    "correctAnswer": "console.log('Hello');",
+    "acceptedVariants": [
+      "console.log(\"Hello\");",
+      "console.log(`Hello`);"
+    ],
+    "explanation": "Plain words without quotes are treated as variable names; wrap text in quotes to make a string.",
+    "trap": "Forgetting quotes around string literals.",
+    "feedback": {
+      "onCorrect": "Quoted string fixed!",
+      "onWrong": "Wrap `Hello` in quotes: `console.log('Hello');`."
+    },
+    "tags": [
+      "strings",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does `console.log()` return when used inside an expression?",
+    "code": "const x = console.log('hi');",
+    "payload": {
+      "prompt": "What does `console.log()` return when used inside an expression?",
+      "code": "const x = console.log('hi');",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "undefined"
+        },
+        {
+          "id": "b",
+          "label": "'hi'"
+        },
+        {
+          "id": "c",
+          "label": "true"
+        },
+        {
+          "id": "d",
+          "label": "0"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "console.log prints to stdout as a side effect and returns `undefined`.",
+    "trap": "Thinking `console.log('hi')` returns `'hi'`.",
+    "feedback": {
+      "onCorrect": "undefined! Printing != returning.",
+      "onWrong": "console.log prints to the console and always returns `undefined`."
+    },
+    "tags": [
+      "console-log",
+      "return-value"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "console.log('A');\nconsole.log('B', 'C');",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "console.log('A');\nconsole.log('B', 'C');",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "A\nB C"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "A\nB C",
+    "acceptedVariants": [],
+    "explanation": "Each console.log call prints on its own line; multiple arguments on one call are separated by a space.",
+    "trap": "Assuming two console.log calls print on the same line.",
+    "feedback": {
+      "onCorrect": "A on line 1, B C on line 2!",
+      "onWrong": "Each console.log prints a new line: A then B C."
+    },
+    "tags": [
+      "console-log",
+      "newlines"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why does wrapping a variable in `{ count }` inside `console.log({ count })` help when debugging?",
+    "code": "const count = 3;\nconsole.log({ count });",
+    "payload": {
+      "prompt": "Why does wrapping a variable in `{ count }` inside `console.log({ count })` help when debugging?",
+      "code": "const count = 3;\nconsole.log({ count });",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "It prints both the variable name and its value: { count: 3 }"
+        },
+        {
+          "id": "b",
+          "label": "It converts `count` into a string"
+        },
+        {
+          "id": "c",
+          "label": "It freezes `count`"
+        },
+        {
+          "id": "d",
+          "label": "It stops errors"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Object shorthand `{ count }` logs `{ count: 3 }`, making it obvious which variable a value belongs to.",
+    "trap": "Logging 5 unlabeled numbers and forgetting which is which.",
+    "feedback": {
+      "onCorrect": "Pro debugging trick: console.log({ count })!",
+      "onWrong": "`{ count }` logs `{ count: 3 }` with the label included."
+    },
+    "tags": [
+      "debugging",
+      "console-log"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "console.log(typeof console.log);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log(typeof console.log);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "function"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "function",
+    "acceptedVariants": [],
+    "explanation": "console.log is a method (function) attached to the `console` object, so `typeof console.log` is `'function'`.",
+    "trap": "Thinking `console.log` is a keyword like `if` or `return`.",
+    "feedback": {
+      "onCorrect": "function! console.log is just a method on console.",
+      "onWrong": "`console.log` is a function on the `console` object -> `'function'`."
+    },
+    "tags": [
+      "console-log",
+      "typeof"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-001-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.log()",
+    "coverage_map_item": "JS-001",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "Fix line 1 so `console.log` prints `1` and `2` separated by a space.",
+    "code": "console.log(1 2);",
+    "payload": {
+      "prompt": "Fix line 1 so `console.log` prints `1` and `2` separated by a space.",
+      "code": "console.log(1 2);",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "console.log(1, 2);",
+        "console.log(1,2);"
+      ]
+    },
+    "correctAnswer": "console.log(1, 2);",
+    "acceptedVariants": [
+      "console.log(1,2);"
+    ],
+    "explanation": "Multiple arguments in a function call must be separated by commas (`,`).",
+    "trap": "Separating arguments with spaces instead of commas.",
+    "feedback": {
+      "onCorrect": "Comma added: console.log(1, 2)!",
+      "onWrong": "Separate arguments with a comma: `console.log(1, 2);`."
+    },
+    "tags": [
+      "syntax",
+      "console-log"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-002-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.info / warn / error",
+    "coverage_map_item": "JS-002",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each `console` method to its intent.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each `console` method to its intent.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "console.log"
+        },
+        {
+          "id": "L2",
+          "label": "console.info"
+        },
+        {
+          "id": "L3",
+          "label": "console.warn"
+        },
+        {
+          "id": "L4",
+          "label": "console.error"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Highlight a non-fatal warning"
+        },
+        {
+          "id": "R2",
+          "label": "General debug output"
+        },
+        {
+          "id": "R3",
+          "label": "Report an error/failure"
+        },
+        {
+          "id": "R4",
+          "label": "Informational status message"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R2"
+        },
+        {
+          "from": "L2",
+          "to": "R4"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        },
+        {
+          "from": "L4",
+          "to": "R3"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R2",
+      "L2->R4",
+      "L3->R1",
+      "L4->R3"
+    ],
+    "acceptedVariants": [],
+    "explanation": "log, info, warn, and error let DevTools filter messages by severity.",
+    "trap": "Using `console.log` for failures instead of `console.error`.",
+    "feedback": {
+      "onCorrect": "All 4 console severities matched!",
+      "onWrong": "log = debug, info = status, warn = warning, error = failure."
+    },
+    "tags": [
+      "console",
+      "debugging"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-002-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.info / warn / error",
+    "coverage_map_item": "JS-002",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `console.error()`.",
+    "code": null,
+    "payload": {
+      "statement": "Calling `console.error('Oops')` immediately crashes and stops your JavaScript program.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "console.error only logs a message styled as an error (and to stderr in Node); it does NOT throw or stop execution.",
+    "trap": "Confusing `console.error(...)` with `throw new Error(...)`.",
+    "feedback": {
+      "onCorrect": "Myth busted! Logging an error != throwing an error.",
+      "onWrong": "console.error only prints — it doesn't crash or throw."
+    },
+    "tags": [
+      "console-error",
+      "errors"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-002-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.info / warn / error",
+    "coverage_map_item": "JS-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which `console` method highlights a message in yellow with a warning icon in browser DevTools?",
+    "code": null,
+    "payload": {
+      "prompt": "Which `console` method highlights a message in yellow with a warning icon in browser DevTools?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "console.warn()"
+        },
+        {
+          "id": "b",
+          "label": "console.log()"
+        },
+        {
+          "id": "c",
+          "label": "console.info()"
+        },
+        {
+          "id": "d",
+          "label": "console.debug()"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "console.warn() styles warnings in yellow so they can be filtered easily in DevTools.",
+    "trap": "Assuming `console.info` shows a warning.",
+    "feedback": {
+      "onCorrect": "console.warn()!",
+      "onWrong": "Warnings use `console.warn()`."
+    },
+    "tags": [
+      "console-warn",
+      "devtools"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-002-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.info / warn / error",
+    "coverage_map_item": "JS-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "In Node.js, where do `console.log` and `console.error` write by default?",
+    "code": null,
+    "payload": {
+      "prompt": "In Node.js, where do `console.log` and `console.error` write by default?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`console.log` -> stdout; `console.error` -> stderr"
+        },
+        {
+          "id": "b",
+          "label": "Both write into MongoDB"
+        },
+        {
+          "id": "c",
+          "label": "`console.error` writes to CSS"
+        },
+        {
+          "id": "d",
+          "label": "Neither prints in Node"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Node sends `console.log`/`info` to standard output (stdout) and `console.warn`/`error` to standard error (stderr).",
+    "trap": "Thinking `console.error` doesn't show up in a Node terminal.",
+    "feedback": {
+      "onCorrect": "stdout vs stderr!",
+      "onWrong": "`console.log` writes to stdout; `console.error` writes to stderr."
+    },
+    "tags": [
+      "stdout",
+      "stderr",
+      "node"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-002-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "console.info / warn / error",
+    "coverage_map_item": "JS-002",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about `console.warn` and `console.error`.",
+    "code": null,
+    "payload": {
+      "statement": "Just like `console.log`, both `console.warn` and `console.error` accept multiple comma-separated arguments.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "All standard `console` logging methods accept any number of comma-separated values.",
+    "trap": "Concatenating everything manually with `+` inside `console.error`.",
+    "feedback": {
+      "onCorrect": "True! Pass multiple args to warn/error too.",
+      "onWrong": "Actually true — `console.error('Failed:', err)` works cleanly."
+    },
+    "tags": [
+      "console",
+      "multiple-args"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log(4 + 5 * 2);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log(4 + 5 * 2);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "14"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "14",
+    "acceptedVariants": [],
+    "explanation": "Multiplication runs before addition: `5 * 2 = 10`, then `4 + 10 = 14`.",
+    "trap": "Evaluating left-to-right (`(4 + 5) * 2 = 18`).",
+    "feedback": {
+      "onCorrect": "14! Multiplication beats addition.",
+      "onWrong": "Do `5 * 2` first (10), then `+ 4` -> 14."
+    },
+    "tags": [
+      "expressions",
+      "precedence"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log('4 + 5');",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log('4 + 5');",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "4 + 5"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "4 + 5",
+    "acceptedVariants": [],
+    "explanation": "Because `'4 + 5'` is wrapped in quotes, it is a string literal and is not evaluated as math.",
+    "trap": "Evaluating math inside string quotes.",
+    "feedback": {
+      "onCorrect": "4 + 5 literally! Quotes turn it into plain text.",
+      "onWrong": "Quotes mean it's a string literal, so it prints `4 + 5`."
+    },
+    "tags": [
+      "strings",
+      "expressions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Make `console.log` print `20` using the variable `x`.",
+    "code": "const x = 5;\nconsole.log({{0}});",
+    "payload": {
+      "prompt": "Make `console.log` print `20` using the variable `x`.",
+      "template": "const x = 5;\nconsole.log({{0}});",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "x * 4",
+            "4 * x",
+            "x + 15"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "x * 4"
+    ],
+    "acceptedVariants": [
+      [
+        "4 * x"
+      ],
+      [
+        "x + 15"
+      ]
+    ],
+    "explanation": "Any valid JS expression like `x * 4` is evaluated first before `console.log` prints the result.",
+    "trap": "Wrapping `x * 4` in quotes.",
+    "feedback": {
+      "onCorrect": "20 printed!",
+      "onWrong": "Write an expression like `x * 4` without quotes."
+    },
+    "tags": [
+      "expressions",
+      "console-log"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "console.log(10 > 3, 2 === 5);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log(10 > 3, 2 === 5);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "true false"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true false",
+    "acceptedVariants": [],
+    "explanation": "`10 > 3` evaluates to `true` and `2 === 5` evaluates to `false`.",
+    "trap": "Printing the comparison text instead of boolean results.",
+    "feedback": {
+      "onCorrect": "true false!",
+      "onWrong": "10 > 3 is true; 2 === 5 is false -> `true false`."
+    },
+    "tags": [
+      "booleans",
+      "expressions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "In `console.log(add(2, 3))`, what happens first?",
+    "code": null,
+    "payload": {
+      "prompt": "In `console.log(add(2, 3))`, what happens first?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`add(2, 3)` runs first, and its return value is passed to `console.log`"
+        },
+        {
+          "id": "b",
+          "label": "`console.log` prints `'add(2, 3)'`"
+        },
+        {
+          "id": "c",
+          "label": "`console.log` runs before `add`"
+        },
+        {
+          "id": "d",
+          "label": "SyntaxError"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "JS always evaluates inner argument expressions (`add(2, 3)`) before calling the outer function (`console.log`).",
+    "trap": "Thinking outer functions run before their argument expressions.",
+    "feedback": {
+      "onCorrect": "Inside-out evaluation!",
+      "onWrong": "Arguments evaluate first, so `add(2, 3)` runs before `console.log`."
+    },
+    "tags": [
+      "evaluation-order",
+      "expressions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes a SyntaxError because `if` is a statement, not an expression.",
+    "code": "const ok = true;\nconsole.log(ok ? 'Yes' : 'No');\nconsole.log(if (ok) 'Yes');",
+    "payload": {
+      "prompt": "Tap the line that causes a SyntaxError because `if` is a statement, not an expression.",
+      "language": "javascript",
+      "lines": [
+        "const ok = true;",
+        "console.log(ok ? 'Yes' : 'No');",
+        "console.log(if (ok) 'Yes');"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "You can pass a ternary expression into `console.log(...)`, but never an `if` statement.",
+    "trap": "Passing an `if` statement as a function argument.",
+    "feedback": {
+      "onCorrect": "Expressions only inside function arguments!",
+      "onWrong": "Line 3 puts an `if` statement inside `console.log(...)`."
+    },
+    "tags": [
+      "expressions-vs-statements",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so it logs the math result `12` instead of the string `'6 * 2'`.",
+    "code": "const n = 6;\nconsole.log('n * 2');",
+    "payload": {
+      "prompt": "Fix line 2 so it logs the math result `12` instead of the string `'6 * 2'`.",
+      "code": "const n = 6;\nconsole.log('n * 2');",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "console.log(n * 2);",
+        "console.log(2 * n);"
+      ]
+    },
+    "correctAnswer": "console.log(n * 2);",
+    "acceptedVariants": [
+      "console.log(2 * n);"
+    ],
+    "explanation": "Remove the quotes so JavaScript evaluates `n * 2` as an expression.",
+    "trap": "Wrapping expressions in quotes.",
+    "feedback": {
+      "onCorrect": "12 logged!",
+      "onWrong": "Remove the quotes around `n * 2`."
+    },
+    "tags": [
+      "expressions",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "const a = 3;\nconst b = 4;\nconsole.log('Sum:', a + b);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const a = 3;\nconst b = 4;\nconsole.log('Sum:', a + b);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "Sum: 7"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Sum: 7",
+    "acceptedVariants": [],
+    "explanation": "`a + b` evaluates to `7`, and `console.log` prints `'Sum:'` and `7` separated by a space.",
+    "trap": "Concatenating `'Sum:' + a + b` (which would give `'Sum:34'`).",
+    "feedback": {
+      "onCorrect": "Sum: 7! Comma avoids string concatenation.",
+      "onWrong": "`a + b` is `7`, so it prints `Sum: 7`."
+    },
+    "tags": [
+      "expressions",
+      "console-log"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print? (Watch the `+` vs comma!)",
+    "code": "console.log('Sum: ' + 3 + 4);",
+    "payload": {
+      "prompt": "What does this print? (Watch the `+` vs comma!)",
+      "code": "console.log('Sum: ' + 3 + 4);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "Sum: 34"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Sum: 34",
+    "acceptedVariants": [],
+    "explanation": "`+` runs left-to-right: `'Sum: ' + 3` becomes `'Sum: 3'`, then `'Sum: 3' + 4` becomes `'Sum: 34'`.",
+    "trap": "Expecting `'Sum: 7'` without parentheses around `(3 + 4)`.",
+    "feedback": {
+      "onCorrect": "Sum: 34! Left-to-right string coercion caught.",
+      "onWrong": "Left-to-right: `'Sum: ' + 3` is `'Sum: 3'`, then `+ 4` gives `'Sum: 34'`."
+    },
+    "tags": [
+      "concatenation",
+      "coercion"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-003-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Expressions in Output",
+    "coverage_map_item": "JS-003",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about `console.log`.",
+    "code": null,
+    "payload": {
+      "statement": "Writing `console.log(1 + 2)` and `const r = 1 + 2; console.log(r);` produce the exact same console output.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Both evaluate `1 + 2` to `3` and print `3`.",
+    "trap": "Thinking variables behave differently inside `console.log`.",
+    "feedback": {
+      "onCorrect": "True! Expressions and variables holding the same value print identically.",
+      "onWrong": "Actually true — both print `3`."
+    },
+    "tags": [
+      "expressions",
+      "console-log"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-004-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Comments",
+    "coverage_map_item": "JS-004",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which syntax writes a single-line comment in JavaScript?",
+    "code": null,
+    "payload": {
+      "prompt": "Which syntax writes a single-line comment in JavaScript?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "// comment"
+        },
+        {
+          "id": "b",
+          "label": "# comment"
+        },
+        {
+          "id": "c",
+          "label": "<!-- comment -->"
+        },
+        {
+          "id": "d",
+          "label": "-- comment"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Single-line comments in JavaScript start with `//`.",
+    "trap": "Using Python `#` or HTML `<!-- -->` comments in JS.",
+    "feedback": {
+      "onCorrect": "// single-line!",
+      "onWrong": "JavaScript single-line comments use `//`."
+    },
+    "tags": [
+      "comments",
+      "syntax"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-004-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Comments",
+    "coverage_map_item": "JS-004",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line with an unclosed multi-line comment.",
+    "code": "/* Start\nconst x = 1;\nconsole.log(x);",
+    "payload": {
+      "prompt": "Tap the line with an unclosed multi-line comment.",
+      "language": "javascript",
+      "lines": [
+        "/* Start",
+        "const x = 1;",
+        "console.log(x);"
+      ],
+      "buggyLineIndices": [
+        0
+      ]
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [],
+    "explanation": "`/*` opens a multi-line comment that swallows the rest of the file unless closed with `*/`.",
+    "trap": "Forgetting `*/` on a multi-line comment.",
+    "feedback": {
+      "onCorrect": "Close /* with */!",
+      "onWrong": "Line 1 opens `/*` without a matching `*/`."
+    },
+    "tags": [
+      "comments",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-004-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Comments",
+    "coverage_map_item": "JS-004",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 to be a valid JS comment.",
+    "code": "# Calculate tax\nconst tax = 0.1;",
+    "payload": {
+      "prompt": "Fix line 1 to be a valid JS comment.",
+      "code": "# Calculate tax\nconst tax = 0.1;",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "// Calculate tax",
+        "/* Calculate tax */"
+      ]
+    },
+    "correctAnswer": "// Calculate tax",
+    "acceptedVariants": [
+      "/* Calculate tax */"
+    ],
+    "explanation": "Replace `#` with `//` (or `/* ... */`) for JS comments.",
+    "trap": "Using `#` from Python/shell scripts.",
+    "feedback": {
+      "onCorrect": "// Calculate tax!",
+      "onWrong": "Replace `#` with `//`."
+    },
+    "tags": [
+      "comments",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-004-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Comments",
+    "coverage_map_item": "JS-004",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about JS comments.",
+    "code": null,
+    "payload": {
+      "statement": "JavaScript executes code written inside `// ...` or `/* ... */` only if it contains `console.log`.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Comments are completely ignored by the JavaScript engine — nothing inside them ever runs.",
+    "trap": "Thinking commented-out code still runs.",
+    "feedback": {
+      "onCorrect": "Myth busted! Comments are totally skipped.",
+      "onWrong": "Comments are completely ignored by JS."
+    },
+    "tags": [
+      "comments"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-004-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Comments",
+    "coverage_map_item": "JS-004",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let x = 10;\n// x = 20;\n/* x = 30; */\nconsole.log(x);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let x = 10;\n// x = 20;\n/* x = 30; */\nconsole.log(x);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "10",
+    "acceptedVariants": [],
+    "explanation": "Both reassignments are inside comments, so `x` remains `10`.",
+    "trap": "Tracing commented lines as active code.",
+    "feedback": {
+      "onCorrect": "10 — comments skipped!",
+      "onWrong": "Lines 2 and 3 are comments, so `x` stays `10`."
+    },
+    "tags": [
+      "comments",
+      "predict-output"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-005-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Semicolons & ASI",
+    "coverage_map_item": "JS-005",
+    "style": "true-or-myth",
+    "difficulty": 1,
+    "prompt": "Judge this claim about semicolons in JS.",
+    "code": null,
+    "payload": {
+      "statement": "JavaScript automatically inserts semicolons at most line breaks (ASI), so omitting `;` at the end of normal statements usually works.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Automatic Semicolon Insertion (ASI) handles most line endings, though a few cases (like a newline right after `return`) still bite you.",
+    "trap": "Thinking every line without `;` is a SyntaxError in JS.",
+    "feedback": {
+      "onCorrect": "True! ASI handles most lines, with a few famous traps.",
+      "onWrong": "Actually true — ASI inserts semicolons automatically at most line breaks."
+    },
+    "tags": [
+      "asi",
+      "semicolons"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-005-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Semicolons & ASI",
+    "coverage_map_item": "JS-005",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `getNum()` log because of ASI?",
+    "code": "function getNum() {\n  return\n  42;\n}\nconsole.log(getNum());",
+    "payload": {
+      "prompt": "What does `getNum()` log because of ASI?",
+      "code": "function getNum() {\n  return\n  42;\n}\nconsole.log(getNum());",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "JS inserts a semicolon right after `return` on line 2 (`return;`), so `42;` is never reached and `undefined` is returned.",
+    "trap": "Putting a newline between `return` and the returned value.",
+    "feedback": {
+      "onCorrect": "undefined! Never leave `return` alone on a line.",
+      "onWrong": "ASI turns line 2 into `return;`, returning `undefined`."
+    },
+    "tags": [
+      "asi",
+      "return"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-005-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Semicolons & ASI",
+    "coverage_map_item": "JS-005",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line where ASI silently breaks this function.",
+    "code": "function makeObj() {\n  return\n  { ok: true };\n}",
+    "payload": {
+      "prompt": "Tap the line where ASI silently breaks this function.",
+      "language": "javascript",
+      "lines": [
+        "function makeObj() {",
+        "  return",
+        "  { ok: true };",
+        "}"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Put `{` on the same line as `return` (`return { ok: true };`) so ASI does not insert `;` right after `return`.",
+    "trap": "Putting `{` on the next line after `return`.",
+    "feedback": {
+      "onCorrect": "Keep `{` on the same line as `return`!",
+      "onWrong": "Line 2 (`return` alone) triggers ASI and returns `undefined`."
+    },
+    "tags": [
+      "asi",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-005-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Semicolons & ASI",
+    "coverage_map_item": "JS-005",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Can you put two short statements on the SAME line if you separate them with `;`?",
+    "code": "const a = 1; const b = 2;",
+    "payload": {
+      "prompt": "Can you put two short statements on the SAME line if you separate them with `;`?",
+      "code": "const a = 1; const b = 2;",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Yes, `;` separates statements on the same line"
+        },
+        {
+          "id": "b",
+          "label": "No, only one statement per line is allowed"
+        },
+        {
+          "id": "c",
+          "label": "Only with `var`"
+        },
+        {
+          "id": "d",
+          "label": "Only inside JSON"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Semicolons explicitly terminate statements, so multiple statements can share a line when separated by `;`.",
+    "trap": "Forgetting `;` when placing two statements on one line.",
+    "feedback": {
+      "onCorrect": "Yes — `;` separates statements on one line!",
+      "onWrong": "Semicolons let multiple statements share a single line."
+    },
+    "tags": [
+      "semicolons",
+      "syntax"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-006-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Case Sensitivity",
+    "coverage_map_item": "JS-006",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "const name = 'Asha';\nconst Name = 'Dev';\nconsole.log(name, Name);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const name = 'Asha';\nconst Name = 'Dev';\nconsole.log(name, Name);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "Asha Dev"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Asha Dev",
+    "acceptedVariants": [],
+    "explanation": "JavaScript is case-sensitive, so `name` and `Name` are two completely separate variables.",
+    "trap": "Thinking `Name` overwrites `name`.",
+    "feedback": {
+      "onCorrect": "Asha Dev — case-sensitive variables!",
+      "onWrong": "`name` and `Name` are distinct identifiers -> `Asha Dev`."
+    },
+    "tags": [
+      "case-sensitivity"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-006-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Case Sensitivity",
+    "coverage_map_item": "JS-006",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line that throws `ReferenceError: Console is not defined`.",
+    "code": "const score = 10;\nConsole.log(score);",
+    "payload": {
+      "prompt": "Tap the line that throws `ReferenceError: Console is not defined`.",
+      "language": "javascript",
+      "lines": [
+        "const score = 10;",
+        "Console.log(score);"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`console` must be lowercase (`console.log`); `Console` is undefined.",
+    "trap": "Capitalizing `console` or `let`/`const`.",
+    "feedback": {
+      "onCorrect": "Lowercase `console.log`!",
+      "onWrong": "Line 2 capitalizes `Console` instead of `console`."
+    },
+    "tags": [
+      "case-sensitivity",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-006-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Case Sensitivity",
+    "coverage_map_item": "JS-006",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so it logs `userAge` cleanly.",
+    "code": "const userAge = 20;\nconsole.log(userage);",
+    "payload": {
+      "prompt": "Fix line 2 so it logs `userAge` cleanly.",
+      "code": "const userAge = 20;\nconsole.log(userage);",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "console.log(userAge);"
+      ]
+    },
+    "correctAnswer": "console.log(userAge);",
+    "acceptedVariants": [],
+    "explanation": "Match exact casing: `userAge`, not `userage`.",
+    "trap": "Mismatching camelCase letter casing.",
+    "feedback": {
+      "onCorrect": "Exact casing matched: userAge!",
+      "onWrong": "Change `userage` to `userAge`."
+    },
+    "tags": [
+      "case-sensitivity",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-006-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Case Sensitivity",
+    "coverage_map_item": "JS-006",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about JS keywords.",
+    "code": null,
+    "payload": {
+      "statement": "Writing `TRUE` or `True` works the same as `true` in JavaScript.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "JavaScript keywords and boolean literals (`true`, `false`, `null`, `let`, `const`) must be lowercase.",
+    "trap": "Writing Python's `True`/`False` in JS.",
+    "feedback": {
+      "onCorrect": "Myth busted! Always lowercase `true` and `false` in JS.",
+      "onWrong": "JS is case-sensitive — `True` causes a ReferenceError."
+    },
+    "tags": [
+      "case-sensitivity",
+      "booleans"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-007-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Reserved Words",
+    "coverage_map_item": "JS-007",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which variable declaration is INVALID because it uses a reserved JS keyword?",
+    "code": null,
+    "payload": {
+      "prompt": "Which variable declaration is INVALID because it uses a reserved JS keyword?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "const return = 5;"
+        },
+        {
+          "id": "b",
+          "label": "const total = 5;"
+        },
+        {
+          "id": "c",
+          "label": "const userName = 'A';"
+        },
+        {
+          "id": "d",
+          "label": "const _id = 1;"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`return` is a reserved keyword in JavaScript and cannot be used as a variable name.",
+    "trap": "Naming variables `class`, `return`, `for`, `let`, or `function`.",
+    "feedback": {
+      "onCorrect": "`return` is reserved!",
+      "onWrong": "You cannot name a variable `return` (it's a JS keyword)."
+    },
+    "tags": [
+      "reserved-words",
+      "syntax"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-007-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Reserved Words",
+    "coverage_map_item": "JS-007",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line that throws a SyntaxError for using a reserved keyword as a variable name.",
+    "code": "const title = 'Intro';\nconst class = 'A';\nconsole.log(title);",
+    "payload": {
+      "prompt": "Tap the line that throws a SyntaxError for using a reserved keyword as a variable name.",
+      "language": "javascript",
+      "lines": [
+        "const title = 'Intro';",
+        "const class = 'A';",
+        "console.log(title);"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`class` is a reserved keyword in JS — rename it to something like `className` or `group`.",
+    "trap": "Using `class` as a JS variable name.",
+    "feedback": {
+      "onCorrect": "Good catch — `class` is reserved!",
+      "onWrong": "Line 2 uses reserved keyword `class` as a variable name."
+    },
+    "tags": [
+      "reserved-words",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-008-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Identifier Naming & camelCase",
+    "coverage_map_item": "JS-008",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which variable name is INVALID in JavaScript?",
+    "code": null,
+    "payload": {
+      "prompt": "Which variable name is INVALID in JavaScript?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "2fast"
+        },
+        {
+          "id": "b",
+          "label": "$price"
+        },
+        {
+          "id": "c",
+          "label": "_count"
+        },
+        {
+          "id": "d",
+          "label": "user2"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Identifiers can contain digits (`user2`), `$`, and `_`, but can NEVER start with a digit (`2fast`).",
+    "trap": "Starting a variable name with a number.",
+    "feedback": {
+      "onCorrect": "Digits are fine after the 1st character, never first!",
+      "onWrong": "`2fast` is invalid because identifiers cannot start with a digit."
+    },
+    "tags": [
+      "identifiers",
+      "naming"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-008-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Identifier Naming & camelCase",
+    "coverage_map_item": "JS-008",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line with an illegal hyphen (`-`) inside a variable name.",
+    "code": "const first_name = 'A';\nconst last-name = 'B';\nconst $id = 3;",
+    "payload": {
+      "prompt": "Tap the line with an illegal hyphen (`-`) inside a variable name.",
+      "language": "javascript",
+      "lines": [
+        "const first_name = 'A';",
+        "const last-name = 'B';",
+        "const $id = 3;"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Hyphens (`-`) are subtraction operators in JS, not valid in variable names; use `lastName` (camelCase).",
+    "trap": "Using kebab-case (`last-name`) in JavaScript variables.",
+    "feedback": {
+      "onCorrect": "No hyphens in JS variable names!",
+      "onWrong": "Line 2 uses `last-name` with a hyphen — use `lastName`."
+    },
+    "tags": [
+      "identifiers",
+      "camelCase"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-008-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Identifier Naming & camelCase",
+    "coverage_map_item": "JS-008",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 using valid JS `camelCase`.",
+    "code": "const user-score = 50;",
+    "payload": {
+      "prompt": "Fix line 1 using valid JS `camelCase`.",
+      "code": "const user-score = 50;",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "const userScore = 50;"
+      ]
+    },
+    "correctAnswer": "const userScore = 50;",
+    "acceptedVariants": [],
+    "explanation": "JavaScript variables follow `camelCase` (`userScore`), starting lowercase and capitalizing subsequent words.",
+    "trap": "Using hyphens in JS identifiers.",
+    "feedback": {
+      "onCorrect": "camelCase userScore!",
+      "onWrong": "Rewrite `user-score` as `userScore`."
+    },
+    "tags": [
+      "camelCase",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-008-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Identifier Naming & camelCase",
+    "coverage_map_item": "JS-008",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each naming style to where it is standard in JS/MERN.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each naming style to where it is standard in JS/MERN.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "userScore (camelCase)"
+        },
+        {
+          "id": "L2",
+          "label": "UserCard (PascalCase)"
+        },
+        {
+          "id": "L3",
+          "label": "MAX_RETRIES (UPPER_SNAKE)"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "React components & classes"
+        },
+        {
+          "id": "R2",
+          "label": "Fixed constant config values"
+        },
+        {
+          "id": "R3",
+          "label": "Regular variables & functions"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R3"
+        },
+        {
+          "from": "L2",
+          "to": "R1"
+        },
+        {
+          "from": "L3",
+          "to": "R2"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R3",
+      "L2->R1",
+      "L3->R2"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Variables/functions use camelCase, React components/classes use PascalCase, and fixed constants use UPPER_SNAKE_CASE.",
+    "trap": "Using PascalCase for ordinary variables.",
+    "feedback": {
+      "onCorrect": "Naming conventions mastered!",
+      "onWrong": "camelCase = vars/fns, PascalCase = Components/Classes, UPPER_SNAKE = fixed constants."
+    },
+    "tags": [
+      "naming",
+      "conventions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-008-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Identifier Naming & camelCase",
+    "coverage_map_item": "JS-008",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which two symbols are allowed in JS variable names besides letters and digits?",
+    "code": null,
+    "payload": {
+      "prompt": "Which two symbols are allowed in JS variable names besides letters and digits?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "$ and _"
+        },
+        {
+          "id": "b",
+          "label": "- and @"
+        },
+        {
+          "id": "c",
+          "label": "# and %"
+        },
+        {
+          "id": "d",
+          "label": "! and ?"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Only letters, digits (not at start), `$`, and `_` are valid in JavaScript identifiers.",
+    "trap": "Using `@` or `-` in variable names.",
+    "feedback": {
+      "onCorrect": "$ and _!",
+      "onWrong": "Only `$` and `_` are valid identifier symbols."
+    },
+    "tags": [
+      "identifiers",
+      "syntax"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let score = 10;\nscore = 25;\nconsole.log(score);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let score = 10;\nscore = 25;\nconsole.log(score);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "25"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "25",
+    "acceptedVariants": [],
+    "explanation": "Variables declared with `let` can be reassigned to a new value (`25`).",
+    "trap": "Thinking `let` cannot be updated.",
+    "feedback": {
+      "onCorrect": "25!",
+      "onWrong": "`score` was reassigned from 10 to 25."
+    },
+    "tags": [
+      "let",
+      "reassignment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Declare a variable `lives` that will be decremented later.",
+    "code": "{{0}} lives = 3;\nlives = 2;",
+    "payload": {
+      "prompt": "Declare a variable `lives` that will be decremented later.",
+      "template": "{{0}} lives = 3;\nlives = 2;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "let"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "let"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Use `let` when a variable's value will be reassigned later (and `const` when it won't).",
+    "trap": "Using `const` for a variable that gets reassigned.",
+    "feedback": {
+      "onCorrect": "let lives = 3!",
+      "onWrong": "Use `let` since `lives` gets reassigned."
+    },
+    "tags": [
+      "let",
+      "variables"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that throws `SyntaxError: Identifier 'x' has already been declared`.",
+    "code": "let x = 1;\nlet x = 2;\nconsole.log(x);",
+    "payload": {
+      "prompt": "Tap the line that throws `SyntaxError: Identifier 'x' has already been declared`.",
+      "language": "javascript",
+      "lines": [
+        "let x = 1;",
+        "let x = 2;",
+        "console.log(x);"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "To reassign a `let` variable, omit `let` (`x = 2;`) — writing `let x = 2` tries to redeclare it in the same scope.",
+    "trap": "Repeating `let` when reassigning a variable.",
+    "feedback": {
+      "onCorrect": "Omit `let` on reassignment!",
+      "onWrong": "Line 2 repeats `let x` instead of just `x = 2;`."
+    },
+    "tags": [
+      "let",
+      "redeclaration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `count` is updated to `5` without redeclaring it.",
+    "code": "let count = 1;\nlet count = 5;",
+    "payload": {
+      "prompt": "Fix line 2 so `count` is updated to `5` without redeclaring it.",
+      "code": "let count = 1;\nlet count = 5;",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "count = 5;"
+      ]
+    },
+    "correctAnswer": "count = 5;",
+    "acceptedVariants": [],
+    "explanation": "Drop `let` on line 2 (`count = 5;`) to reassign the existing variable.",
+    "trap": "Using `let` twice for the same variable in one block.",
+    "feedback": {
+      "onCorrect": "Clean reassignment: count = 5;!",
+      "onWrong": "Remove `let` on line 2: `count = 5;`."
+    },
+    "tags": [
+      "let",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange the lines to swap the values of `a` and `b` using a temporary variable.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the lines to swap the values of `a` and `b` using a temporary variable.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l2",
+          "text": "a = b;"
+        },
+        {
+          "id": "l1",
+          "text": "let temp = a;"
+        },
+        {
+          "id": "l3",
+          "text": "b = temp;"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Save `a` in `temp`, overwrite `a` with `b`, then set `b` to `temp`.",
+    "trap": "Overwriting `a = b` before saving `a`.",
+    "feedback": {
+      "onCorrect": "Classic temp-variable swap!",
+      "onWrong": "Save `a` in `temp` first, then `a = b;`, then `b = temp;`."
+    },
+    "tags": [
+      "variables",
+      "swap"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let a = 4;\nlet b = a;\na = 9;\nconsole.log(a, b);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let a = 4;\nlet b = a;\na = 9;\nconsole.log(a, b);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "9 4"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "9 4",
+    "acceptedVariants": [],
+    "explanation": "`b` copied the primitive value `4` at the time of assignment; changing `a` later does not change `b`.",
+    "trap": "Thinking `b` stays linked to `a` like a spreadsheet formula.",
+    "feedback": {
+      "onCorrect": "9 4! Primitives copy by value.",
+      "onWrong": "`b` got a copy of `4` before `a` became `9`, so it prints `9 4`."
+    },
+    "tags": [
+      "primitives",
+      "reassignment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let msg = 'Hi';\nmsg = msg + '!';\nconsole.log(msg);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let msg = 'Hi';\nmsg = msg + '!';\nconsole.log(msg);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "Hi!"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hi!",
+    "acceptedVariants": [],
+    "explanation": "The right-hand side (`'Hi' + '!'`) evaluates first, then assigns `'Hi!'` back to `msg`.",
+    "trap": "Thinking `msg = msg + '!'` is circular.",
+    "feedback": {
+      "onCorrect": "Hi!",
+      "onWrong": "Right side evaluates first: `'Hi' + '!'` -> `'Hi!'`."
+    },
+    "tags": [
+      "reassignment",
+      "let"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Can a `let` variable change its value type when reassigned (e.g., from number `5` to string `'five'`)?",
+    "code": "let x = 5;\nx = 'five';",
+    "payload": {
+      "prompt": "Can a `let` variable change its value type when reassigned (e.g., from number `5` to string `'five'`)?",
+      "code": "let x = 5;\nx = 'five';",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Yes, JavaScript is dynamically typed"
+        },
+        {
+          "id": "b",
+          "label": "No, `x` is locked to numbers forever"
+        },
+        {
+          "id": "c",
+          "label": "Only in Node.js, not browsers"
+        },
+        {
+          "id": "d",
+          "label": "Throws TypeError"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Values have types in JavaScript, not variables — `let` variables can be reassigned to any type.",
+    "trap": "Assuming JS variables have static types like Java/C++.",
+    "feedback": {
+      "onCorrect": "Dynamic typing — values have types, variables don't!",
+      "onWrong": "JS is dynamically typed, so `let` can be reassigned to another type."
+    },
+    "tags": [
+      "dynamic-typing",
+      "let"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let x = 1;\nx = x + 2;\nx = x * 3;\nconsole.log(x);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let x = 1;\nx = x + 2;\nx = x * 3;\nconsole.log(x);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "9",
+    "acceptedVariants": [],
+    "explanation": "`1 + 2 = 3`, then `3 * 3 = 9`.",
+    "trap": "Computing `1 + 2 * 3 = 7` instead of sequential assignment.",
+    "feedback": {
+      "onCorrect": "9!",
+      "onWrong": "Step by step: x = 1 -> 3 -> 9."
+    },
+    "tags": [
+      "reassignment",
+      "trace"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-009-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "let Declaration & Reassignment",
+    "coverage_map_item": "JS-009",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Declare `status` with no initial value, then assign `'ok'` on the next line.",
+    "code": "{{0}} status;\nstatus = 'ok';",
+    "payload": {
+      "prompt": "Declare `status` with no initial value, then assign `'ok'` on the next line.",
+      "template": "{{0}} status;\nstatus = 'ok';",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "let"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "let"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`let` can be declared without an initial value (unlike `const`, which requires `= ...` immediately).",
+    "trap": "Writing `const status;` without `=` (SyntaxError).",
+    "feedback": {
+      "onCorrect": "let status; works cleanly!",
+      "onWrong": "`const` must be initialized immediately, so use `let`."
+    },
+    "tags": [
+      "let",
+      "declaration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "read-error",
+    "difficulty": 1,
+    "prompt": "Running `const pi = 3.14; pi = 3.1415;` throws this error. Why?",
+    "code": "TypeError: Assignment to constant variable.",
+    "payload": {
+      "prompt": "Running `const pi = 3.14; pi = 3.1415;` throws this error. Why?",
+      "logOutput": "TypeError: Assignment to constant variable.",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "c1",
+          "label": "Variables declared with `const` cannot be reassigned"
+        },
+        {
+          "id": "c2",
+          "label": "Numbers cannot have decimals in JS"
+        },
+        {
+          "id": "c3",
+          "label": "`pi` is a reserved keyword"
+        }
+      ],
+      "correctAnswer": "c1"
+    },
+    "correctAnswer": "c1",
+    "acceptedVariants": [],
+    "explanation": "`const` creates a constant binding that cannot be reassigned with `=`.",
+    "trap": "Trying to reassign a `const` variable.",
+    "feedback": {
+      "onCorrect": "Spot on — const forbids reassignment!",
+      "onWrong": "`const` variables cannot be reassigned with `=`."
+    },
+    "tags": [
+      "const",
+      "typeerror"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line that throws a SyntaxError because `const` needs an initial value.",
+    "code": "const tax;\ntax = 0.08;\nconsole.log(tax);",
+    "payload": {
+      "prompt": "Tap the line that throws a SyntaxError because `const` needs an initial value.",
+      "language": "javascript",
+      "lines": [
+        "const tax;",
+        "tax = 0.08;",
+        "console.log(tax);"
+      ],
+      "buggyLineIndices": [
+        0
+      ]
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [],
+    "explanation": "`const` declarations must be initialized on the same line (`const tax = 0.08;`).",
+    "trap": "Writing `const x;` without `=`.",
+    "feedback": {
+      "onCorrect": "const must be initialized right away!",
+      "onWrong": "Line 1 declares `const tax;` with no initial value."
+    },
+    "tags": [
+      "const",
+      "syntaxerror"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so `total` can be incremented on line 2.",
+    "code": "const total = 0;\ntotal += 10;",
+    "payload": {
+      "prompt": "Fix line 1 so `total` can be incremented on line 2.",
+      "code": "const total = 0;\ntotal += 10;",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "let total = 0;"
+      ]
+    },
+    "correctAnswer": "let total = 0;",
+    "acceptedVariants": [],
+    "explanation": "`total += 10` reassigns `total`, so it must be declared with `let`, not `const`.",
+    "trap": "Using `const` for counters or accumulators.",
+    "feedback": {
+      "onCorrect": "let total = 0;!",
+      "onWrong": "Change `const` to `let` on line 1."
+    },
+    "tags": [
+      "const",
+      "let",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which rule of thumb is best in modern JavaScript?",
+    "code": null,
+    "payload": {
+      "prompt": "Which rule of thumb is best in modern JavaScript?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Use `const` by default; switch to `let` only when reassignment is needed"
+        },
+        {
+          "id": "b",
+          "label": "Always use `var` everywhere"
+        },
+        {
+          "id": "c",
+          "label": "Always use `let` everywhere"
+        },
+        {
+          "id": "d",
+          "label": "Never declare variables"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Defaulting to `const` prevents accidental reassignments and signals intent clearly.",
+    "trap": "Using `var` or `let` even for values that never get reassigned.",
+    "feedback": {
+      "onCorrect": "const by default, let when needed!",
+      "onWrong": "Modern JS prefers `const` by default and `let` only for reassignments."
+    },
+    "tags": [
+      "const",
+      "best-practice"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this code do?",
+    "code": "const tax = 5;\ntax++;\nconsole.log(tax);",
+    "payload": {
+      "prompt": "What does this code do?",
+      "code": "const tax = 5;\ntax++;\nconsole.log(tax);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "TypeError"
+      ],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "TypeError",
+    "acceptedVariants": [],
+    "explanation": "`tax++` is a reassignment (`tax = tax + 1`), so on a `const` variable it throws `TypeError`.",
+    "trap": "Thinking `++` works on `const`.",
+    "feedback": {
+      "onCorrect": "TypeError! `++` is a reassignment.",
+      "onWrong": "`tax++` tries to reassign a `const`, throwing `TypeError`."
+    },
+    "tags": [
+      "const",
+      "increment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const a = 10;\nconst b = a + 5;\nconsole.log(b);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const a = 10;\nconst b = a + 5;\nconsole.log(b);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "15",
+    "acceptedVariants": [],
+    "explanation": "Reading `a` to compute a new `const b` does not reassign `a`, so it cleanly logs `15`.",
+    "trap": "Thinking `const` variables can't be used in math expressions.",
+    "feedback": {
+      "onCorrect": "15!",
+      "onWrong": "`a + 5` reads `a` (10) and assigns `15` to `b`."
+    },
+    "tags": [
+      "const",
+      "expressions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that crashes at runtime.",
+    "code": "const port = 5000;\nconst url = 'localhost:' + port;\nport = 3000;\nconsole.log(url);",
+    "payload": {
+      "prompt": "Tap the line that crashes at runtime.",
+      "language": "javascript",
+      "lines": [
+        "const port = 5000;",
+        "const url = 'localhost:' + port;",
+        "port = 3000;",
+        "console.log(url);"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Line 3 reassigns `const port`, throwing `TypeError: Assignment to constant variable`.",
+    "trap": "Overlooking reassignment on a later line.",
+    "feedback": {
+      "onCorrect": "Line 3 reassigns `const port`!",
+      "onWrong": "Line 3 tries to reassign `const port = 3000`."
+    },
+    "tags": [
+      "const",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "In `for (const item of items)`, why does `const` work on every loop iteration without throwing?",
+    "code": "for (const item of ['a', 'b']) {\n  console.log(item);\n}",
+    "payload": {
+      "prompt": "In `for (const item of items)`, why does `const` work on every loop iteration without throwing?",
+      "code": "for (const item of ['a', 'b']) {\n  console.log(item);\n}",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Each iteration creates a fresh `const item` binding in a new block scope"
+        },
+        {
+          "id": "b",
+          "label": "`for...of` ignores `const`"
+        },
+        {
+          "id": "c",
+          "label": "It actually throws on the 2nd item"
+        },
+        {
+          "id": "d",
+          "label": "`const` turns into `var` inside loops"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "In `for...of`, each iteration creates a brand-new `item` binding, so `const` is completely valid (unlike `for (const i = 0; i < 3; i++)`, which crashes on `i++`).",
+    "trap": "Avoiding `const` in `for...of` loops, or trying `const` in a counting `for (const i = 0; ...)` loop.",
+    "feedback": {
+      "onCorrect": "Fresh binding per iteration in for...of!",
+      "onWrong": "Each `for...of` step gets a fresh block binding, so `const` works cleanly."
+    },
+    "tags": [
+      "const",
+      "for-of"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Tap the line that throws `TypeError` on the first `i++`.",
+    "code": "let sum = 0;\nfor (const i = 0; i < 3; i++) {\n  sum += i;\n}",
+    "payload": {
+      "prompt": "Tap the line that throws `TypeError` on the first `i++`.",
+      "language": "javascript",
+      "lines": [
+        "let sum = 0;",
+        "for (const i = 0; i < 3; i++) {",
+        "  sum += i;",
+        "}"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "A classic `for` loop mutates its counter (`i++`), so `i` must be declared with `let`, not `const`.",
+    "trap": "Writing `for (const i = 0; i < 3; i++)`.",
+    "feedback": {
+      "onCorrect": "Classic! Use `let i = 0` in counting `for` loops.",
+      "onWrong": "Line 2 uses `const i = 0` and then tries `i++`."
+    },
+    "tags": [
+      "const",
+      "for-loop"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-010-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const & Reassignment Error",
+    "coverage_map_item": "JS-010",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about `const`.",
+    "code": null,
+    "payload": {
+      "statement": "Declaring `const x = 1;` inside an `if` block and `const x = 2;` inside the `else` block is valid because each block has its own scope.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Each `{ ... }` block creates its own scope, so `const x` in `if` and `const x` in `else` do not collide.",
+    "trap": "Thinking two `const` variables with the same name in separate blocks conflict.",
+    "feedback": {
+      "onCorrect": "True! Separate block scopes don't collide.",
+      "onWrong": "Actually true — `if` and `else` have separate block scopes."
+    },
+    "tags": [
+      "const",
+      "block-scope"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "const tags = ['js'];\ntags.push('react');\nconsole.log(tags.length);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const tags = ['js'];\ntags.push('react');\nconsole.log(tags.length);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2",
+    "acceptedVariants": [],
+    "explanation": "`const` locks the variable binding, not the array contents — `.push()` mutates the array cleanly, making length `2`.",
+    "trap": "Expecting `tags.push(...)` on a `const` array to throw `TypeError`.",
+    "feedback": {
+      "onCorrect": "2! const allows mutating contents, just not reassigning `tags = ...`.",
+      "onWrong": "`tags.push('react')` is allowed on a `const` array -> length is `2`."
+    },
+    "tags": [
+      "const",
+      "arrays",
+      "mutation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "true-or-myth",
+    "difficulty": 1,
+    "prompt": "Judge this claim about `const` objects.",
+    "code": null,
+    "payload": {
+      "statement": "If you declare `const user = { name: 'Asha' };`, changing `user.name = 'Dev';` throws a TypeError.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Mutating a property (`user.name = 'Dev'`) is allowed; only reassigning `user = { ... }` throws a TypeError.",
+    "trap": "Thinking `const` freezes objects deeply.",
+    "feedback": {
+      "onCorrect": "Myth busted! Property updates work on `const` objects.",
+      "onWrong": "`user.name = 'Dev'` works fine — only `user = ...` fails."
+    },
+    "tags": [
+      "const",
+      "objects",
+      "mutation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that throws `TypeError`.",
+    "code": "const user = { role: 'user' };\nuser.role = 'admin';\nuser = { role: 'guest' };",
+    "payload": {
+      "prompt": "Tap the line that throws `TypeError`.",
+      "language": "javascript",
+      "lines": [
+        "const user = { role: 'user' };",
+        "user.role = 'admin';",
+        "user = { role: 'guest' };"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Line 2 mutates a property (valid), while line 3 reassigns `user` to a new object (TypeError).",
+    "trap": "Thinking line 2 crashes instead of line 3.",
+    "feedback": {
+      "onCorrect": "Line 3 reassigns `const user`!",
+      "onWrong": "Line 2 (`user.role = ...`) is fine; line 3 (`user = ...`) crashes."
+    },
+    "tags": [
+      "const",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `items` clears its contents without reassigning the `const` variable.",
+    "code": "const items = [1, 2, 3];\nitems = [];",
+    "payload": {
+      "prompt": "Fix line 2 so `items` clears its contents without reassigning the `const` variable.",
+      "code": "const items = [1, 2, 3];\nitems = [];",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "items.length = 0;",
+        "items.splice(0, items.length);"
+      ]
+    },
+    "correctAnswer": "items.length = 0;",
+    "acceptedVariants": [
+      "items.splice(0, items.length);"
+    ],
+    "explanation": "Setting `items.length = 0` empties the existing `const` array in place without reassigning `items`.",
+    "trap": "Writing `items = []` on a `const` array.",
+    "feedback": {
+      "onCorrect": "items.length = 0; empties it in place!",
+      "onWrong": "Mutate in place with `items.length = 0;` instead of `items = []`."
+    },
+    "tags": [
+      "const",
+      "arrays",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const scores = [10, 20];\nscores[0] = 99;\nconsole.log(scores[0]);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const scores = [10, 20];\nscores[0] = 99;\nconsole.log(scores[0]);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "99"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "99",
+    "acceptedVariants": [],
+    "explanation": "Updating an array element by index (`scores[0] = 99`) mutates the array and is valid with `const`.",
+    "trap": "Thinking `scores[0] = 99` fails on `const`.",
+    "feedback": {
+      "onCorrect": "99!",
+      "onWrong": "Element mutation (`scores[0] = 99`) works on `const` arrays."
+    },
+    "tags": [
+      "const",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which operation is ALLOWED on `const cfg = { port: 5000 };`?",
+    "code": null,
+    "payload": {
+      "prompt": "Which operation is ALLOWED on `const cfg = { port: 5000 };`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "cfg.port = 8080;"
+        },
+        {
+          "id": "b",
+          "label": "cfg = { port: 8080 };"
+        },
+        {
+          "id": "c",
+          "label": "const cfg = {};"
+        },
+        {
+          "id": "d",
+          "label": "cfg = null;"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`cfg.port = 8080` mutates a property on the existing object; all other options reassign or redeclare `cfg`.",
+    "trap": "Confusing property assignment with variable reassignment.",
+    "feedback": {
+      "onCorrect": "cfg.port = 8080 is valid!",
+      "onWrong": "Only `cfg.port = 8080;` mutates without reassigning `cfg`."
+    },
+    "tags": [
+      "const",
+      "objects"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const obj = { a: 1 };\nobj.b = 2;\ndelete obj.a;\nconsole.log(obj.a, obj.b);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const obj = { a: 1 };\nobj.b = 2;\ndelete obj.a;\nconsole.log(obj.a, obj.b);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined 2"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined 2",
+    "acceptedVariants": [],
+    "explanation": "Adding (`obj.b = 2`) and deleting (`delete obj.a`) properties are mutations, which `const` permits.",
+    "trap": "Thinking `const` prevents adding or deleting object keys.",
+    "feedback": {
+      "onCorrect": "undefined 2!",
+      "onWrong": "`obj.a` was deleted (`undefined`), and `obj.b` is `2`."
+    },
+    "tags": [
+      "const",
+      "delete",
+      "objects"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "If you actually want to prevent properties on a `const` object from being modified, what can you use?",
+    "code": null,
+    "payload": {
+      "prompt": "If you actually want to prevent properties on a `const` object from being modified, what can you use?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Object.freeze(obj)"
+        },
+        {
+          "id": "b",
+          "label": "const const obj = {}"
+        },
+        {
+          "id": "c",
+          "label": "Array.lock(obj)"
+        },
+        {
+          "id": "d",
+          "label": "JSON.lock(obj)"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`Object.freeze(obj)` makes an object's top-level properties read-only (shallow freeze).",
+    "trap": "Assuming `const` already freezes objects.",
+    "feedback": {
+      "onCorrect": "Object.freeze(obj)!",
+      "onWrong": "Use `Object.freeze(obj)` to freeze top-level properties."
+    },
+    "tags": [
+      "object-freeze",
+      "const"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "In one short sentence, what does `const` prevent: reassignment or mutation?",
+    "code": null,
+    "payload": {
+      "prompt": "In one short sentence, what does `const` prevent: reassignment or mutation?",
+      "code": null,
+      "maxLength": 80,
+      "requiredKeywordGroups": [
+        [
+          "reassignment",
+          "reassign",
+          "reassigning"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "const prevents reassignment of the variable binding (not mutation of object/array contents)."
+    },
+    "correctAnswer": "const prevents reassignment, not mutation of object/array contents.",
+    "acceptedVariants": [
+      "reassignment"
+    ],
+    "explanation": "`const` only prevents reassigning the variable identifier to a new value.",
+    "trap": "Saying `const` prevents mutation.",
+    "feedback": {
+      "onCorrect": "Reassignment, not mutation — crystal clear!",
+      "onWrong": "`const` prevents reassignment of the variable."
+    },
+    "tags": [
+      "const",
+      "reassignment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-011-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "const with Objects & Arrays",
+    "coverage_map_item": "JS-011",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "const list = [1, 2];\nlist.pop();\nlist.push(3, 4);\nconsole.log(list.join('-'));",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const list = [1, 2];\nlist.pop();\nlist.push(3, 4);\nconsole.log(list.join('-'));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "1-3-4"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1-3-4",
+    "acceptedVariants": [],
+    "explanation": "`[1, 2]` -> pop removes `2` (`[1]`) -> push adds `3, 4` (`[1, 3, 4]`) -> `'1-3-4'`.",
+    "trap": "Thinking `const` blocks `.pop()` or `.push()`.",
+    "feedback": {
+      "onCorrect": "1-3-4!",
+      "onWrong": "`[1, 2]` -> `[1]` -> `[1, 3, 4]` -> `'1-3-4'`."
+    },
+    "tags": [
+      "const",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-012-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "var Recognition",
+    "coverage_map_item": "JS-012",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Why do modern ES2022+ codebases avoid `var` in favor of `let` and `const`?",
+    "code": null,
+    "payload": {
+      "prompt": "Why do modern ES2022+ codebases avoid `var` in favor of `let` and `const`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`var` ignores `{ }` block scope, allows silent redeclaration, and hoists as `undefined`"
+        },
+        {
+          "id": "b",
+          "label": "`var` only holds numbers"
+        },
+        {
+          "id": "c",
+          "label": "`var` was removed from JavaScript"
+        },
+        {
+          "id": "d",
+          "label": "`var` cannot be used in browsers"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`var` is function-scoped (leaking out of `if`/`for` blocks) and can be redeclared accidentally, causing subtle bugs.",
+    "trap": "Thinking `var` was deleted from JS (it still works for legacy compatibility).",
+    "feedback": {
+      "onCorrect": "Legacy `var` leaks out of blocks — stick to `const`/`let`!",
+      "onWrong": "`var` ignores block scope and allows accidental redeclaration."
+    },
+    "tags": [
+      "var",
+      "es6"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-012-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "var Recognition",
+    "coverage_map_item": "JS-012",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which variable declaration style is cleaner for modern JS?",
+    "code": "// A: var port = 5000; var count = 0;\n// B: const port = 5000; let count = 0;",
+    "payload": {
+      "prompt": "Which variable declaration style is cleaner for modern JS?",
+      "language": "javascript",
+      "versionA": "var port = 5000; var count = 0;",
+      "versionB": "const port = 5000; let count = 0;",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Use `const` for fixed values like `port` and `let` for changing values like `count`.",
+    "trap": "Using legacy `var` in new ES2022+ code.",
+    "feedback": {
+      "onCorrect": "Version B — modern and clear!",
+      "onWrong": "Modern JS uses `const` and `let`, never `var`."
+    },
+    "tags": [
+      "var",
+      "refactor-pick"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-013-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Declaration vs Initialization vs Assignment",
+    "coverage_map_item": "JS-013",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each step to its terminology.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each step to its terminology.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "let score;"
+        },
+        {
+          "id": "L2",
+          "label": "let score = 0;"
+        },
+        {
+          "id": "L3",
+          "label": "score = 10;"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Reassignment (updating existing)"
+        },
+        {
+          "id": "R2",
+          "label": "Declaration only"
+        },
+        {
+          "id": "R3",
+          "label": "Declaration + Initialization"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R2"
+        },
+        {
+          "from": "L2",
+          "to": "R3"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R2",
+      "L2->R3",
+      "L3->R1"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`let score;` declares the variable, `let score = 0;` declares and initializes it, and `score = 10;` reassigns it.",
+    "trap": "Confusing initialization with reassignment.",
+    "feedback": {
+      "onCorrect": "Exact terminology matched!",
+      "onWrong": "`let x;` = declare, `let x = 0;` = declare + initialize, `x = 10;` = reassign."
+    },
+    "tags": [
+      "declaration",
+      "initialization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-013-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Declaration vs Initialization vs Assignment",
+    "coverage_map_item": "JS-013",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange: declare `title`, initialize/assign `'Hotfix'`, then log it.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange: declare `title`, initialize/assign `'Hotfix'`, then log it.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l3",
+          "text": "console.log(title);"
+        },
+        {
+          "id": "l1",
+          "text": "let title;"
+        },
+        {
+          "id": "l2",
+          "text": "title = 'Hotfix';"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Declare `let title;` before assigning `'Hotfix'` and logging it.",
+    "trap": "Logging before assigning.",
+    "feedback": {
+      "onCorrect": "Declare -> assign -> log!",
+      "onWrong": "Order: `let title;` -> `title = 'Hotfix';` -> `console.log(title);`."
+    },
+    "tags": [
+      "declaration",
+      "arrange-code"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-013-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Declaration vs Initialization vs Assignment",
+    "coverage_map_item": "JS-013",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let role;\nrole = 'dev';\nconsole.log(role);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let role;\nrole = 'dev';\nconsole.log(role);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "dev"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "dev",
+    "acceptedVariants": [],
+    "explanation": "`role` is declared on line 1, assigned `'dev'` on line 2, and logged on line 3.",
+    "trap": "Thinking `let role;` locks `role` to `undefined`.",
+    "feedback": {
+      "onCorrect": "dev!",
+      "onWrong": "Line 2 assigns `'dev'` to `role`, so line 3 prints `dev`."
+    },
+    "tags": [
+      "declaration",
+      "assignment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-013-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Declaration vs Initialization vs Assignment",
+    "coverage_map_item": "JS-013",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "In `const x = 5;`, what is the `=` sign called in JavaScript?",
+    "code": null,
+    "payload": {
+      "prompt": "In `const x = 5;`, what is the `=` sign called in JavaScript?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "The assignment operator"
+        },
+        {
+          "id": "b",
+          "label": "The equality comparison operator"
+        },
+        {
+          "id": "c",
+          "label": "The strict match operator"
+        },
+        {
+          "id": "d",
+          "label": "The modulo operator"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Single `=` is always assignment in JS; comparisons use `===` (or `==`).",
+    "trap": "Confusing `=` (assign) with `===` (compare).",
+    "feedback": {
+      "onCorrect": "= assigns; === compares!",
+      "onWrong": "Single `=` is the assignment operator."
+    },
+    "tags": [
+      "assignment",
+      "operators"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-013-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Declaration vs Initialization vs Assignment",
+    "coverage_map_item": "JS-013",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What happens if you assign `score = 10;` WITHOUT ever declaring `score` with `let`, `const`, or `var` (in strict mode / ES modules)?",
+    "code": null,
+    "payload": {
+      "prompt": "What happens if you assign `score = 10;` WITHOUT ever declaring `score` with `let`, `const`, or `var` (in strict mode / ES modules)?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Throws ReferenceError: score is not defined"
+        },
+        {
+          "id": "b",
+          "label": "Creates a `const` variable"
+        },
+        {
+          "id": "c",
+          "label": "Prints 10 automatically"
+        },
+        {
+          "id": "d",
+          "label": "Creates a CSS variable"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Strict mode and ES modules forbid accidental global variables and throw a `ReferenceError`.",
+    "trap": "Forgetting `let`/`const` before a variable name.",
+    "feedback": {
+      "onCorrect": "Always declare with const or let!",
+      "onWrong": "In modern strict JS/ESM, undeclared assignment throws `ReferenceError`."
+    },
+    "tags": [
+      "strict-mode",
+      "declaration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-014-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Uninitialized let Default",
+    "coverage_map_item": "JS-014",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let level;\nconsole.log(level);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let level;\nconsole.log(level);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "An uninitialized `let` variable automatically holds `undefined` until assigned.",
+    "trap": "Expecting `null` or `0` or a ReferenceError.",
+    "feedback": {
+      "onCorrect": "undefined!",
+      "onWrong": "Declared with `let` and no `=` -> `undefined`."
+    },
+    "tags": [
+      "undefined",
+      "let"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-014-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Uninitialized let Default",
+    "coverage_map_item": "JS-014",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let x;\nconsole.log(typeof x);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let x;\nconsole.log(typeof x);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "`x` holds `undefined`, and `typeof undefined` is `'undefined'`.",
+    "trap": "Guessing `'null'` or `'object'`.",
+    "feedback": {
+      "onCorrect": "undefined!",
+      "onWrong": "`typeof undefined` returns `'undefined'`."
+    },
+    "tags": [
+      "undefined",
+      "typeof"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-014-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Uninitialized let Default",
+    "coverage_map_item": "JS-014",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What is the difference between `let a;` (`undefined`) and `let b = null;`?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the difference between `let a;` (`undefined`) and `let b = null;`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`undefined` means not yet assigned; `null` is an intentional empty value set by the programmer"
+        },
+        {
+          "id": "b",
+          "label": "`null` is a SyntaxError"
+        },
+        {
+          "id": "c",
+          "label": "`undefined` equals `0`"
+        },
+        {
+          "id": "d",
+          "label": "They are strictly equal (`===`)"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "JS sets uninitialized variables to `undefined`; developers explicitly assign `null` to represent 'intentionally empty'.",
+    "trap": "Thinking `undefined === null` (they are `==` true, but `===` false).",
+    "feedback": {
+      "onCorrect": "JS defaults to undefined; devs set null!",
+      "onWrong": "`undefined` = not assigned yet; `null` = intentionally empty."
+    },
+    "tags": [
+      "undefined",
+      "null"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-014-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Uninitialized let Default",
+    "coverage_map_item": "JS-014",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Check if `token` is strictly `undefined`.",
+    "code": "let token;\nif (token === {{0}}) console.log('No token');",
+    "payload": {
+      "prompt": "Check if `token` is strictly `undefined`.",
+      "template": "let token;\nif (token === {{0}}) console.log('No token');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "undefined"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "undefined"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Compare directly against `undefined` (not `'undefined'` in quotes, unless using `typeof`).",
+    "trap": "Comparing `token === 'undefined'` as a string.",
+    "feedback": {
+      "onCorrect": "token === undefined!",
+      "onWrong": "Compare against the value `undefined` (without quotes)."
+    },
+    "tags": [
+      "undefined",
+      "equality"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-014-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Uninitialized let Default",
+    "coverage_map_item": "JS-014",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let a;\nconsole.log(a + 1);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let a;\nconsole.log(a + 1);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "NaN"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "NaN",
+    "acceptedVariants": [],
+    "explanation": "`undefined + 1` converts `undefined` to `NaN`, and `NaN + 1` is `NaN`.",
+    "trap": "Expecting `undefined + 1` to equal `1`.",
+    "feedback": {
+      "onCorrect": "NaN! Remember `undefined + 1` is NOT `1`.",
+      "onWrong": "`undefined` converts to `NaN` in math, so `undefined + 1` is `NaN`."
+    },
+    "tags": [
+      "undefined",
+      "nan"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-015-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Redeclaration Rules",
+    "coverage_map_item": "JS-015",
+    "style": "true-or-myth",
+    "difficulty": 1,
+    "prompt": "Judge this claim about `let` and `const`.",
+    "code": null,
+    "payload": {
+      "statement": "You can declare `let name = 'A';` and then `let name = 'B';` in the exact same block without any error.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Redeclaring a `let` or `const` variable in the same scope throws a `SyntaxError`.",
+    "trap": "Assuming `let` allows redeclaration like `var`.",
+    "feedback": {
+      "onCorrect": "Myth busted! Same-scope redeclaration throws SyntaxError.",
+      "onWrong": "`let` and `const` forbid redeclaring the same name in the same scope."
+    },
+    "tags": [
+      "redeclaration",
+      "let"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-015-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Redeclaration Rules",
+    "coverage_map_item": "JS-015",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does legacy `var` print here?",
+    "code": "var n = 1;\nvar n = 2;\nconsole.log(n);",
+    "payload": {
+      "prompt": "What does legacy `var` print here?",
+      "code": "var n = 1;\nvar n = 2;\nconsole.log(n);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2",
+    "acceptedVariants": [],
+    "explanation": "Unlike `let`/`const`, `var` silently allows redeclaration in the same scope, overwriting `n` to `2`.",
+    "trap": "Expecting `var` to throw a SyntaxError like `let`.",
+    "feedback": {
+      "onCorrect": "2 — one more reason to avoid `var`!",
+      "onWrong": "Legacy `var` allows redeclaration, so it prints `2`."
+    },
+    "tags": [
+      "var",
+      "redeclaration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-015-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Redeclaration Rules",
+    "coverage_map_item": "JS-015",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "You see this error when running your file. What caused it?",
+    "code": "SyntaxError: Identifier 'user' has already been declared",
+    "payload": {
+      "prompt": "You see this error when running your file. What caused it?",
+      "logOutput": "SyntaxError: Identifier 'user' has already been declared",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "c1",
+          "label": "`let user` or `const user` was declared twice in the same scope"
+        },
+        {
+          "id": "c2",
+          "label": "`user` was never declared"
+        },
+        {
+          "id": "c3",
+          "label": "`user` was reassigned with `user = 'B'`"
+        }
+      ],
+      "correctAnswer": "c1"
+    },
+    "correctAnswer": "c1",
+    "acceptedVariants": [],
+    "explanation": "Declaring the same `let` or `const` name twice in the same scope causes this `SyntaxError` before any code even runs.",
+    "trap": "Confusing 'already been declared' with 'Assignment to constant variable'.",
+    "feedback": {
+      "onCorrect": "Duplicate `let`/`const` declaration spotted!",
+      "onWrong": "That SyntaxError means `user` was declared twice in the same scope."
+    },
+    "tags": [
+      "read-error",
+      "redeclaration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-015-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Redeclaration Rules",
+    "coverage_map_item": "JS-015",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes a redeclaration SyntaxError.",
+    "code": "const mode = 'dark';\nlet theme = mode;\nconst theme = 'light';",
+    "payload": {
+      "prompt": "Tap the line that causes a redeclaration SyntaxError.",
+      "language": "javascript",
+      "lines": [
+        "const mode = 'dark';",
+        "let theme = mode;",
+        "const theme = 'light';"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`theme` was already declared on line 2 with `let`, so `const theme` on line 3 is a duplicate declaration.",
+    "trap": "Thinking `const` and `let` can share the same variable name in one scope.",
+    "feedback": {
+      "onCorrect": "Line 3 redeclares `theme`!",
+      "onWrong": "`theme` is already declared on line 2."
+    },
+    "tags": [
+      "redeclaration",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-015-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Redeclaration Rules",
+    "coverage_map_item": "JS-015",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print? (Two different blocks!)",
+    "code": "const x = 10;\nif (true) {\n  const x = 20;\n  console.log(x);\n}",
+    "payload": {
+      "prompt": "What does this print? (Two different blocks!)",
+      "code": "const x = 10;\nif (true) {\n  const x = 20;\n  console.log(x);\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "20",
+    "acceptedVariants": [],
+    "explanation": "Declaring `const x = 20` inside the inner `{ }` block shadows the outer `x` without any redeclaration error.",
+    "trap": "Expecting a redeclaration SyntaxError across nested blocks.",
+    "feedback": {
+      "onCorrect": "20! Inner block scope shadows the outer `x`.",
+      "onWrong": "Different scopes allow shadowing: the inner `x` is `20`."
+    },
+    "tags": [
+      "shadowing",
+      "block-scope"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What happens when this runs?",
+    "code": "if (true) {\n  const msg = 'Hi';\n}\nconsole.log(msg);",
+    "payload": {
+      "prompt": "What happens when this runs?",
+      "code": "if (true) {\n  const msg = 'Hi';\n}\nconsole.log(msg);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "ReferenceError"
+      ],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "ReferenceError",
+    "acceptedVariants": [],
+    "explanation": "`const` (and `let`) are block-scoped, so `msg` does not exist outside the `if { ... }` block.",
+    "trap": "Trying to read a block-scoped variable outside its `{ }`.",
+    "feedback": {
+      "onCorrect": "ReferenceError! `msg` stays inside the `{ }` block.",
+      "onWrong": "`msg` is block-scoped to the `if` block, so accessing it outside throws `ReferenceError`."
+    },
+    "tags": [
+      "block-scope",
+      "referenceerror"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line that throws `ReferenceError: label is not defined`.",
+    "code": "const ok = true;\nif (ok) {\n  let label = 'Pass';\n}\nconsole.log(label);",
+    "payload": {
+      "prompt": "Tap the line that throws `ReferenceError: label is not defined`.",
+      "language": "javascript",
+      "lines": [
+        "const ok = true;",
+        "if (ok) {",
+        "  let label = 'Pass';",
+        "}",
+        "console.log(label);"
+      ],
+      "buggyLineIndices": [
+        4
+      ]
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": "`label` was declared inside the `if` block, so line 5 cannot see it.",
+    "trap": "Declaring `let` inside an `if` and logging it outside.",
+    "feedback": {
+      "onCorrect": "Declare `let label;` before the `if` if you need it outside!",
+      "onWrong": "Line 5 tries to read `label` outside its `if` block."
+    },
+    "tags": [
+      "block-scope",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 (`var` -> `let`) or keep `result` accessible on line 5 by declaring `let result;` on line 1.",
+    "code": "// declare result before if\nif (true) {\n  let result = 'OK';\n}\nconsole.log(result);",
+    "payload": {
+      "prompt": "Fix line 1 by declaring `let result;` so line 5 logs without crashing.",
+      "code": "// declare result before if\nif (true) {\n  result = 'OK';\n}\nconsole.log(result);",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "let result;",
+        "let result = '';"
+      ]
+    },
+    "correctAnswer": "let result;",
+    "acceptedVariants": [
+      "let result = '';"
+    ],
+    "explanation": "Declaring `let result;` in the outer scope makes it accessible both inside the `if` block and after it.",
+    "trap": "Declaring inside `if` when you need the variable outside.",
+    "feedback": {
+      "onCorrect": "Outer scope declaration fixed it!",
+      "onWrong": "Declare `let result;` on line 1 before the `if` block."
+    },
+    "tags": [
+      "block-scope",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does legacy `var` print here?",
+    "code": "if (true) {\n  var leaked = 'oops';\n}\nconsole.log(leaked);",
+    "payload": {
+      "prompt": "What does legacy `var` print here?",
+      "code": "if (true) {\n  var leaked = 'oops';\n}\nconsole.log(leaked);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "oops"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "oops",
+    "acceptedVariants": [],
+    "explanation": "`var` is function-scoped (not block-scoped), so it leaks out of `if` and `for` blocks.",
+    "trap": "Expecting `var` to be block-scoped like `let`.",
+    "feedback": {
+      "onCorrect": "oops — `var` leaked right out of the `if` block!",
+      "onWrong": "`var` ignores `{ }` blocks, so `leaked` is `'oops'` outside."
+    },
+    "tags": [
+      "var",
+      "function-scope"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "If `var secret = 1;` is declared inside `function test() { ... }`, can code outside `test()` read `secret`?",
+    "code": null,
+    "payload": {
+      "prompt": "If `var secret = 1;` is declared inside `function test() { ... }`, can code outside `test()` read `secret`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "No — `var` is function-scoped so it cannot escape a function"
+        },
+        {
+          "id": "b",
+          "label": "Yes — `var` is always global"
+        },
+        {
+          "id": "c",
+          "label": "Only if `test()` runs twice"
+        },
+        {
+          "id": "d",
+          "label": "Only in strict mode"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`var` leaks out of `if`/`for` blocks, but it stays scoped inside functions.",
+    "trap": "Thinking `var` escapes functions too.",
+    "feedback": {
+      "onCorrect": "Functions contain `var`; blocks don't!",
+      "onWrong": "`var` is function-scoped, so it stays inside `test()`."
+    },
+    "tags": [
+      "function-scope",
+      "var"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let x = 'outer';\nif (true) {\n  let x = 'inner';\n}\nconsole.log(x);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let x = 'outer';\nif (true) {\n  let x = 'inner';\n}\nconsole.log(x);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "outer"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "outer",
+    "acceptedVariants": [],
+    "explanation": "The inner `let x` is a separate variable inside the `if` block and does not touch the outer `x`.",
+    "trap": "Confusing `let x = 'inner'` with `x = 'inner'`.",
+    "feedback": {
+      "onCorrect": "outer!",
+      "onWrong": "Inner `let x` creates a separate block variable, leaving outer `x` as `'outer'`."
+    },
+    "tags": [
+      "block-scope",
+      "shadowing"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about inner blocks.",
+    "code": null,
+    "payload": {
+      "statement": "Code inside an `if` block or function CAN read variables declared in its outer/parent scope.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Scope lookup goes outward: inner blocks can read outer variables, while outer code cannot see inner block variables.",
+    "trap": "Thinking `if` blocks can't read variables declared above them.",
+    "feedback": {
+      "onCorrect": "True! Inner scopes can look outward.",
+      "onWrong": "Actually true — inner scopes can always read outer variables."
+    },
+    "tags": [
+      "scope",
+      "lexical-scope"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let n = 5;\nif (true) {\n  n = 12;\n}\nconsole.log(n);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let n = 5;\nif (true) {\n  n = 12;\n}\nconsole.log(n);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "12",
+    "acceptedVariants": [],
+    "explanation": "Line 3 has no `let`/`const`, so `n = 12` updates the outer `n` to `12`.",
+    "trap": "Thinking `n = 12` creates a local variable.",
+    "feedback": {
+      "onCorrect": "12!",
+      "onWrong": "Without `let`, `n = 12` reassigns the outer `n`."
+    },
+    "tags": [
+      "scope",
+      "reassignment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "for (let i = 0; i < 2; i++) {}\nconsole.log(typeof i);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "for (let i = 0; i < 2; i++) {}\nconsole.log(typeof i);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "`let i` is scoped to the `for` loop; outside the loop `i` is undeclared, and `typeof` on an undeclared name safely returns `'undefined'`.",
+    "trap": "Expecting `typeof i` to throw `ReferenceError` or return `'number'`.",
+    "feedback": {
+      "onCorrect": "undefined! typeof is safe on undeclared names.",
+      "onWrong": "`i` doesn't exist outside the `for` loop, and `typeof` returns `'undefined'`."
+    },
+    "tags": [
+      "block-scope",
+      "typeof"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-016-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Block Scope vs Function Scope",
+    "coverage_map_item": "JS-016",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does a standalone `{ const temp = 1; }` block without `if` or `for` still hide `temp` from outside?",
+    "code": null,
+    "payload": {
+      "prompt": "Why does a standalone `{ const temp = 1; }` block without `if` or `for` still hide `temp` from outside?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Any pair of `{ ... }` curly braces creates a block scope for `let` and `const`"
+        },
+        {
+          "id": "b",
+          "label": "It creates an object literal"
+        },
+        {
+          "id": "c",
+          "label": "It throws a SyntaxError"
+        },
+        {
+          "id": "d",
+          "label": "Only `if` creates block scope"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Any `{ ... }` statement block creates a lexical scope for `let` and `const`.",
+    "trap": "Thinking only `if`/`for` create block scope.",
+    "feedback": {
+      "onCorrect": "Every `{ }` block scopes `let` and `const`!",
+      "onWrong": "Any `{ ... }` block creates block scope for `let` and `const`."
+    },
+    "tags": [
+      "block-scope",
+      "syntax"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-017-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Hoisting Basics",
+    "coverage_map_item": "JS-017",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does legacy `var` print before its assignment line?",
+    "code": "console.log(x);\nvar x = 5;",
+    "payload": {
+      "prompt": "What does legacy `var` print before its assignment line?",
+      "code": "console.log(x);\nvar x = 5;",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "`var` declarations are hoisted to the top of their function/global scope initialized as `undefined`, while `= 5` stays on line 2.",
+    "trap": "Expecting `5` or a `ReferenceError`.",
+    "feedback": {
+      "onCorrect": "undefined! `var` hoists the declaration, not the `= 5`.",
+      "onWrong": "`var x` is hoisted as `undefined` before `= 5` runs."
+    },
+    "tags": [
+      "hoisting",
+      "var"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-017-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Hoisting Basics",
+    "coverage_map_item": "JS-017",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about function declarations.",
+    "code": null,
+    "payload": {
+      "statement": "A standard `function greet() { ... }` declaration can be called above the line where it is defined because function declarations are hoisted.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Function declarations are hoisted completely (name + body), whereas `const greet = () => {}` arrow expressions are not.",
+    "trap": "Assuming `const fn = () => {}` can also be called before its line.",
+    "feedback": {
+      "onCorrect": "True! Function declarations hoist completely.",
+      "onWrong": "Actually true — `function greet()` hoists name and body."
+    },
+    "tags": [
+      "hoisting",
+      "functions"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-018-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Temporal Dead Zone (TDZ) Intro",
+    "coverage_map_item": "JS-018",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "Running `console.log(score); let score = 10;` throws this error. Why?",
+    "code": "ReferenceError: Cannot access 'score' before initialization",
+    "payload": {
+      "prompt": "Running `console.log(score); let score = 10;` throws this error. Why?",
+      "logOutput": "ReferenceError: Cannot access 'score' before initialization",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "c1",
+          "label": "`score` is in the Temporal Dead Zone (TDZ) before `let score = 10` runs"
+        },
+        {
+          "id": "c2",
+          "label": "`score` is a `const` being reassigned"
+        },
+        {
+          "id": "c3",
+          "label": "Missing semicolon on `console.log`"
+        }
+      ],
+      "correctAnswer": "c1"
+    },
+    "correctAnswer": "c1",
+    "acceptedVariants": [],
+    "explanation": "Unlike `var` (which becomes `undefined`), accessing `let`/`const` before their declaration line hits the TDZ and throws `ReferenceError`.",
+    "trap": "Expecting `let` to print `undefined` before its declaration.",
+    "feedback": {
+      "onCorrect": "TDZ caught! Declare `let`/`const` at the top before using them.",
+      "onWrong": "`let` and `const` throw ReferenceError if accessed before their declaration line (TDZ)."
+    },
+    "tags": [
+      "tdz",
+      "read-error"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-018-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Variables & Scope Basics",
+    "subtopic": "Temporal Dead Zone (TDZ) Intro",
+    "coverage_map_item": "JS-018",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does `console.log(a); const a = 5;` do?",
+    "code": null,
+    "payload": {
+      "prompt": "What does `console.log(a); const a = 5;` do?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Throws ReferenceError (TDZ)"
+        },
+        {
+          "id": "b",
+          "label": "Prints undefined"
+        },
+        {
+          "id": "c",
+          "label": "Prints 5"
+        },
+        {
+          "id": "d",
+          "label": "Prints null"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Both `let` and `const` sit in the Temporal Dead Zone until their declaration line executes.",
+    "trap": "Expecting `undefined` like `var`.",
+    "feedback": {
+      "onCorrect": "ReferenceError (TDZ)!",
+      "onWrong": "`const` cannot be accessed before its declaration line -> `ReferenceError`."
+    },
+    "tags": [
+      "tdz",
+      "const"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-005-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Semicolons and ASI",
+    "coverage_map_item": "JS-005",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so two statements on one line are valid JavaScript.",
+    "code": "const a = 1 const b = 2;\nconsole.log(a + b);",
+    "payload": {
+      "prompt": "Fix line 1 so two statements on one line are valid JavaScript.",
+      "code": "const a = 1 const b = 2;\nconsole.log(a + b);",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "3"
+        }
+      ],
+      "acceptedLineFixes": [
+        "const a = 1; const b = 2;"
+      ]
+    },
+    "correctAnswer": "const a = 1; const b = 2;\nconsole.log(a + b);",
+    "acceptedVariants": [],
+    "explanation": "ASI only inserts semicolons at line breaks, so two statements on the same line must be separated by `;`.",
+    "trap": "Assuming semicolons are never needed anywhere.",
+    "feedback": {
+      "onCorrect": "Semicolon separates same-line statements!",
+      "onWrong": "Put `;` between `const a = 1` and `const b = 2`."
+    },
+    "tags": [
+      "syntax",
+      "semicolons",
+      "asi"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-006-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Running Code, Output & Syntax Basics",
+    "subtopic": "Case sensitivity",
+    "coverage_map_item": "JS-006",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Are `let score = 5;` and `let Score = 10;` the same variable in JavaScript?",
+    "code": null,
+    "payload": {
+      "prompt": "Are `let score = 5;` and `let Score = 10;` the same variable in JavaScript?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "No, JavaScript is case-sensitive so they are two distinct variables"
+        },
+        {
+          "id": "b",
+          "label": "Yes, variable names ignore case"
+        },
+        {
+          "id": "c",
+          "label": "Yes, it throws a redeclaration SyntaxError"
+        },
+        {
+          "id": "d",
+          "label": "Only `const` is case-sensitive"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "JavaScript identifiers and keywords are strictly case-sensitive: `score` and `Score` are completely separate.",
+    "trap": "Assuming case doesn't matter like in HTML tag names.",
+    "feedback": {
+      "onCorrect": "Case-sensitive!",
+      "onWrong": "`score` and `Score` are different variables in JS."
+    },
+    "tags": [
+      "syntax",
+      "case-sensitivity"
+    ],
+    "status": "draft"
+  }
+]

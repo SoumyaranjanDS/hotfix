@@ -1,0 +1,2694 @@
+[
+  {
+    "id": "lrn-js-036-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which three quote styles can create a string in JavaScript?",
+    "code": null,
+    "payload": {
+      "prompt": "Which three quote styles can create a string in JavaScript?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Single `'...'`, double `\"...\"`, and backticks `` `...` ``" },
+        { "id": "b", "label": "Single `'...'`, square `[...]`, and angle `<...>`" },
+        { "id": "c", "label": "Only double `\"...\"`" },
+        { "id": "d", "label": "Only single `'...'` and `//...//`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "JS supports single quotes, double quotes, and template literal backticks.",
+    "trap": "Thinking single vs double quotes behave differently in JS.",
+    "feedback": {
+      "onCorrect": "Single, double, or backticks!",
+      "onWrong": "JS allows `'...'`, `\"...\"`, and `` `...` ``."
+    },
+    "tags": ["strings", "quotes"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line with an unescaped quote breaking the string.",
+    "code": "const a = \"It's fine\";\nconst b = 'It's broken';\nconst c = `Also fine`;",
+    "payload": {
+      "prompt": "Tap the line with an unescaped quote breaking the string.",
+      "language": "javascript",
+      "lines": [
+        "const a = \"It's fine\";",
+        "const b = 'It's broken';",
+        "const c = `Also fine`;"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "The apostrophe in `'It's'` closes the single-quoted string early unless escaped (`'It\\'s'`) or wrapped in double quotes/backticks.",
+    "trap": "Using an unescaped apostrophe inside single quotes.",
+    "feedback": {
+      "onCorrect": "Escape it `\\'` or use double quotes!",
+      "onWrong": "Line 2 closes the string early at `It'`."
+    },
+    "tags": ["quotes", "escape"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Insert a newline escape character between `Line 1` and `Line 2`.",
+    "code": "console.log('Line 1{{0}}Line 2');",
+    "payload": {
+      "prompt": "Insert a newline escape character between `Line 1` and `Line 2`.",
+      "template": "console.log('Line 1{{0}}Line 2');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["\\n"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["\\n"],
+    "acceptedVariants": [],
+    "explanation": "`\\n` represents a newline character inside a string.",
+    "trap": "Writing `/n` (forward slash) instead of `\\n` (backslash).",
+    "feedback": {
+      "onCorrect": "\\n puts Line 2 on a new line!",
+      "onWrong": "Escape sequences use backslash: `\\n`."
+    },
+    "tags": ["escape", "newlines"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so the apostrophe inside single quotes does not cause a SyntaxError.",
+    "code": "const msg = 'Don't stop';",
+    "payload": {
+      "prompt": "Fix line 1 so the apostrophe inside single quotes does not cause a SyntaxError.",
+      "code": "const msg = 'Don't stop';",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "const msg = 'Don\\'t stop';",
+        "const msg = \"Don't stop\";",
+        "const msg = `Don't stop`;"
+      ]
+    },
+    "correctAnswer": "const msg = \"Don't stop\";",
+    "acceptedVariants": ["const msg = 'Don\\'t stop';", "const msg = `Don't stop`;"],
+    "explanation": "Either escape the apostrophe (`\\'`), use double quotes, or use backticks.",
+    "trap": "Leaving `'Don't'` unescaped.",
+    "feedback": {
+      "onCorrect": "Cleanly escaped/quoted!",
+      "onWrong": "Escape with `\\'` or switch to double quotes/backticks."
+    },
+    "tags": ["quotes", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What is `'a\\nb'.length`?",
+    "code": "console.log('a\\nb'.length);",
+    "payload": {
+      "prompt": "What is `'a\\nb'.length`?",
+      "code": "console.log('a\\nb'.length);",
+      "language": "javascript",
+      "acceptedAnswers": ["3"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3",
+    "acceptedVariants": [],
+    "explanation": "`\\n` counts as ONE character (the newline), so `'a'`, `'\\n'`, `'b'` has length `3`.",
+    "trap": "Counting `\\` and `n` as 2 separate characters (length `4`).",
+    "feedback": {
+      "onCorrect": "3! An escape sequence is just 1 character.",
+      "onWrong": "`\\n` is 1 single newline character, so total length is `3`."
+    },
+    "tags": ["escape", "length"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `console.log('C:\\\\apps')` print?",
+    "code": "console.log('C:\\\\apps');",
+    "payload": {
+      "prompt": "What does `console.log('C:\\\\apps')` print?",
+      "code": "console.log('C:\\\\apps');",
+      "language": "javascript",
+      "acceptedAnswers": ["C:\\apps"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "C:\\apps",
+    "acceptedVariants": [],
+    "explanation": "`\\\\` escapes the backslash itself so a single literal `\\` prints.",
+    "trap": "Printing two backslashes (`C:\\\\apps`).",
+    "feedback": {
+      "onCorrect": "C:\\apps!",
+      "onWrong": "`\\\\` produces one literal `\\` -> `C:\\apps`."
+    },
+    "tags": ["escape", "backslash"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each escape sequence to what it produces.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each escape sequence to what it produces.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "\\n" },
+        { "id": "L2", "label": "\\t" },
+        { "id": "L3", "label": "\\\\" },
+        { "id": "L4", "label": "\\'" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Tab space" },
+        { "id": "R2", "label": "Literal single quote" },
+        { "id": "R3", "label": "New line" },
+        { "id": "R4", "label": "Literal backslash" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R1" },
+        { "from": "L3", "to": "R4" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R1", "L3->R4", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "\\n = newline, \\t = tab, \\\\ = literal backslash, \\' = literal single quote.",
+    "trap": "Confusing `\\t` and `\\n`.",
+    "feedback": {
+      "onCorrect": "All 4 escapes matched!",
+      "onWrong": "n = newline, t = tab, \\\\ = backslash, \\' = quote."
+    },
+    "tags": ["escape", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about single vs. double quotes in JS.",
+    "code": null,
+    "payload": {
+      "statement": "In JavaScript, `'abc'` and `\"abc\"` create the exact same string (`'abc' === \"abc\"` is `true`).",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Single and double quotes behave identically in JS; pick one style consistently.",
+    "trap": "Thinking double quotes support `${...}` interpolation like backticks.",
+    "feedback": {
+      "onCorrect": "True! Only backticks (`) do interpolation.",
+      "onWrong": "Actually true — `'abc' === \"abc\"` is `true`."
+    },
+    "tags": ["quotes", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `''.length` print?",
+    "code": "console.log(''.length);",
+    "payload": {
+      "prompt": "What does `''.length` print?",
+      "code": "console.log(''.length);",
+      "language": "javascript",
+      "acceptedAnswers": ["0"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0",
+    "acceptedVariants": [],
+    "explanation": "An empty string `''` has `0` characters.",
+    "trap": "Thinking `' '` (a space) and `''` (empty) have the same length.",
+    "feedback": {
+      "onCorrect": "0!",
+      "onWrong": "An empty string `''` has length `0`."
+    },
+    "tags": ["empty-string", "length"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-036-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Quotes & Escape Characters",
+    "coverage_map_item": "JS-036",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `' '.length` (one space inside quotes) print?",
+    "code": "console.log(' '.length);",
+    "payload": {
+      "prompt": "What does `' '.length` (one space inside quotes) print?",
+      "code": "console.log(' '.length);",
+      "language": "javascript",
+      "acceptedAnswers": ["1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "A space is a real character, so `' '` has length `1` (and is truthy!).",
+    "trap": "Assuming `' '` is empty like `''`.",
+    "feedback": {
+      "onCorrect": "1! Spaces count as characters.",
+      "onWrong": "A space is 1 character -> `' '.length === 1`."
+    },
+    "tags": ["whitespace", "length"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "const user = 'Dev';\nconsole.log(`Hi ${user}!`);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const user = 'Dev';\nconsole.log(`Hi ${user}!`);",
+      "language": "javascript",
+      "acceptedAnswers": ["Hi Dev!"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hi Dev!",
+    "acceptedVariants": [],
+    "explanation": "Backtick template literals substitute `${user}` with `'Dev'`.",
+    "trap": "Using single quotes `'Hi ${user}!'` where `${user}` prints literally.",
+    "feedback": {
+      "onCorrect": "Hi Dev!",
+      "onWrong": "Backticks interpolate `${user}` -> `Hi Dev!`."
+    },
+    "tags": ["template-literals"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "This logs literal `${name}` instead of `'Asha'`! Tap the buggy line.",
+    "code": "const name = 'Asha';\nconst msg = 'Hello ${name}';\nconsole.log(msg);",
+    "payload": {
+      "prompt": "This logs literal `${name}` instead of `'Asha'`! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const name = 'Asha';",
+        "const msg = 'Hello ${name}';",
+        "console.log(msg);"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Single quotes (`'...'`) do NOT interpolate `${...}`; you must use backticks (`` `...` ``).",
+    "trap": "Using `'...'` or `\"...\"` with `${...}`.",
+    "feedback": {
+      "onCorrect": "Use backticks `...` for ${...}!",
+      "onWrong": "Line 2 uses `'...'` instead of backticks `` `...` ``."
+    },
+    "tags": ["template-literals", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Interpolate `xp` inside the backtick string.",
+    "code": "const xp = 50;\nconst badge = `XP: {{0}}`;",
+    "payload": {
+      "prompt": "Interpolate `xp` inside the backtick string.",
+      "template": "const xp = 50;\nconst badge = `XP: {{0}}`;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["${xp}"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["${xp}"],
+    "acceptedVariants": [],
+    "explanation": "`${expression}` inserts any variable or expression into a template literal.",
+    "trap": "Writing `{xp}` (JSX syntax) instead of `${xp}`.",
+    "feedback": {
+      "onCorrect": "${xp}!",
+      "onWrong": "JS template literals require `$` before `{xp}`: `${xp}`."
+    },
+    "tags": ["template-literals"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which version builds the greeting more cleanly?",
+    "code": "// A: 'Hi ' + first + ' (' + role + ')'\n// B: `Hi ${first} (${role})`",
+    "payload": {
+      "prompt": "Which version builds the greeting more cleanly?",
+      "language": "javascript",
+      "versionA": "'Hi ' + first + ' (' + role + ')'",
+      "versionB": "`Hi ${first} (${role})`",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Template literals eliminate noisy `+` signs and spacing mistakes.",
+    "trap": "Forgetting spaces around `+` in string concatenation.",
+    "feedback": {
+      "onCorrect": "Template literals are way cleaner!",
+      "onWrong": "Version B uses template literals without `+` clutter."
+    },
+    "tags": ["template-literals", "refactor-pick"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `total` prints as `Total: 15`.",
+    "code": "const total = 15;\nconsole.log(\"Total: ${total}\");",
+    "payload": {
+      "prompt": "Fix line 2 so `total` prints as `Total: 15`.",
+      "code": "const total = 15;\nconsole.log(\"Total: ${total}\");",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["console.log(`Total: ${total}`);"]
+    },
+    "correctAnswer": "console.log(`Total: ${total}`);",
+    "acceptedVariants": [],
+    "explanation": "Replace double quotes with backticks `` `Total: ${total}` `` so `${total}` interpolates.",
+    "trap": "Using double quotes with `${...}`.",
+    "feedback": {
+      "onCorrect": "Backticks to the rescue!",
+      "onWrong": "Change `\"...\"` to backticks `` `Total: ${total}` ``."
+    },
+    "tags": ["template-literals", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const a = 3;\nconst b = 4;\nconsole.log(`${a} + ${b} = ${a + b}`);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const a = 3;\nconst b = 4;\nconsole.log(`${a} + ${b} = ${a + b}`);",
+      "language": "javascript",
+      "acceptedAnswers": ["3 + 4 = 7"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3 + 4 = 7",
+    "acceptedVariants": [],
+    "explanation": "Any JS expression (`a + b`) works inside `${...}`, producing `3 + 4 = 7`.",
+    "trap": "Assuming only variable names work inside `${...}`.",
+    "feedback": {
+      "onCorrect": "3 + 4 = 7!",
+      "onWrong": "`${a + b}` evaluates to `7` -> `3 + 4 = 7`."
+    },
+    "tags": ["template-literals", "expressions"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about multi-line strings.",
+    "code": null,
+    "payload": {
+      "statement": "Backtick template literals can span multiple lines directly in source code without needing `\\n`.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Actual newlines inside `` `...` `` become real newlines in the resulting string (whereas `'...'` throws a SyntaxError on raw line breaks).",
+    "trap": "Trying to hit Enter inside normal `'...'` quotes.",
+    "feedback": {
+      "onCorrect": "True! Backticks handle multi-line strings naturally.",
+      "onWrong": "Actually true — backticks allow raw multi-line strings."
+    },
+    "tags": ["multi-line", "template-literals"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "const ok = true;\nconsole.log(`Status: ${ok ? 'ON' : 'OFF'}`);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const ok = true;\nconsole.log(`Status: ${ok ? 'ON' : 'OFF'}`);",
+      "language": "javascript",
+      "acceptedAnswers": ["Status: ON"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Status: ON",
+    "acceptedVariants": [],
+    "explanation": "Ternary expressions evaluate inside `${...}`, returning `'ON'` when `ok` is `true`.",
+    "trap": "Getting tripped up by single quotes nested inside backticks.",
+    "feedback": {
+      "onCorrect": "Status: ON!",
+      "onWrong": "`ok` is `true`, so the ternary returns `'ON'` -> `Status: ON`."
+    },
+    "tags": ["template-literals", "ternary"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What happens if you write `'Hello\nWorld'` across two lines using single quotes `'...'`?",
+    "code": null,
+    "payload": {
+      "prompt": "What happens if you write `'Hello\nWorld'` across two lines using single quotes `'...'`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "SyntaxError (unterminated string literal)" },
+        { "id": "b", "label": "Prints Hello then World" },
+        { "id": "c", "label": "Joins them into HelloWorld" },
+        { "id": "d", "label": "Returns undefined" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Single and double quotes cannot contain unescaped line breaks — use `\\n` or backticks `` `...` ``.",
+    "trap": "Pressing Enter inside `'...'` or `\"...\"`.",
+    "feedback": {
+      "onCorrect": "SyntaxError! Use backticks or \\n for multi-line text.",
+      "onWrong": "Raw newlines inside `'...'` throw a SyntaxError."
+    },
+    "tags": ["multi-line", "syntaxerror"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-037-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Template Literals & Interpolation",
+    "coverage_map_item": "JS-037",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `` `${1 + 1}` === '2' `` print?",
+    "code": "console.log(`${1 + 1}` === '2');",
+    "payload": {
+      "prompt": "What does `` `${1 + 1}` === '2' `` print?",
+      "code": "console.log(`${1 + 1}` === '2');",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "Template literals always produce a string, so `` `${1 + 1}` `` is `'2'`, which `=== '2'` (`true`).",
+    "trap": "Thinking `` `${1 + 1}` `` returns a number `2`.",
+    "feedback": {
+      "onCorrect": "true! Template literals always return strings.",
+      "onWrong": "`` `${1 + 1}` `` produces `'2'` (string), so `'2' === '2'` is `true`."
+    },
+    "tags": ["template-literals", "types"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'5' + 3` print?",
+    "code": "console.log('5' + 3);",
+    "payload": {
+      "prompt": "What does `'5' + 3` print?",
+      "code": "console.log('5' + 3);",
+      "language": "javascript",
+      "acceptedAnswers": ["53"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "53",
+    "acceptedVariants": [],
+    "explanation": "When either side of `+` is a string, JS converts the other side to a string and concatenates: `'5' + '3' = '53'`.",
+    "trap": "Expecting numeric `8`.",
+    "feedback": {
+      "onCorrect": "53! String + anything = string concatenation.",
+      "onWrong": "`+` with a string concatenates, giving `'53'`."
+    },
+    "tags": ["concatenation", "coercion"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'5' - 3` print? (Notice `-` instead of `+`!)",
+    "code": "console.log('5' - 3);",
+    "payload": {
+      "prompt": "What does `'5' - 3` print? (Notice `-` instead of `+`!)",
+      "code": "console.log('5' - 3);",
+      "language": "javascript",
+      "acceptedAnswers": ["2"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2",
+    "acceptedVariants": [],
+    "explanation": "`-`, `*`, and `/` only work on numbers, so JS converts `'5'` to `5` and computes `5 - 3 = 2`.",
+    "trap": "Thinking `'5' - 3` gives `NaN` or `'5-3'`.",
+    "feedback": {
+      "onCorrect": "2! Only `+` concatenates strings; `- * /` convert to numbers.",
+      "onWrong": "`-` forces numeric math, so `'5' - 3` becomes `5 - 3 = 2`."
+    },
+    "tags": ["coercion", "subtraction"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `1 + 2 + '3'` print?",
+    "code": "console.log(1 + 2 + '3');",
+    "payload": {
+      "prompt": "What does `1 + 2 + '3'` print?",
+      "code": "console.log(1 + 2 + '3');",
+      "language": "javascript",
+      "acceptedAnswers": ["33"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "33",
+    "acceptedVariants": [],
+    "explanation": "Left-to-right: `1 + 2` is `3` (number), then `3 + '3'` becomes `'33'` (string).",
+    "trap": "Answering `'123'`.",
+    "feedback": {
+      "onCorrect": "33! Left-to-right math first, then string concat.",
+      "onWrong": "Go left-to-right: `1 + 2 = 3`, then `3 + '3' = '33'`."
+    },
+    "tags": ["coercion", "left-to-right"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Now flip the order: what does `'1' + 2 + 3` print?",
+    "code": "console.log('1' + 2 + 3);",
+    "payload": {
+      "prompt": "Now flip the order: what does `'1' + 2 + 3` print?",
+      "code": "console.log('1' + 2 + 3);",
+      "language": "javascript",
+      "acceptedAnswers": ["123"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "123",
+    "acceptedVariants": [],
+    "explanation": "`'1' + 2` becomes `'12'` (string), and `'12' + 3` becomes `'123'`.",
+    "trap": "Answering `'15'`.",
+    "feedback": {
+      "onCorrect": "123!",
+      "onWrong": "Once `'1' + 2` turns into `'12'`, `+ 3` also concatenates -> `'123'`."
+    },
+    "tags": ["coercion", "concatenation"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This total prints `'105'` instead of `15`! Tap the buggy line.",
+    "code": "const price = '10';\nconst tax = 5;\nconst total = price + tax;\nconsole.log(total);",
+    "payload": {
+      "prompt": "This total prints `'105'` instead of `15`! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const price = '10';",
+        "const tax = 5;",
+        "const total = price + tax;",
+        "console.log(total);"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`price` is a string (`'10'`), so `price + tax` concatenates instead of adding; convert with `Number(price) + tax`.",
+    "trap": "Adding form/API string values with `+` before calling `Number()`.",
+    "feedback": {
+      "onCorrect": "Convert Number(price) before adding!",
+      "onWrong": "Line 3 adds a string `'10'` and number `5` with `+`."
+    },
+    "tags": ["coercion", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Convert `qty` to a number so `total` equals `12`.",
+    "code": "const qty = '4';\nconst total = {{0}}(qty) * 3;",
+    "payload": {
+      "prompt": "Convert `qty` to a number so `total` equals `12`.",
+      "template": "const qty = '4';\nconst total = {{0}}(qty) * 3;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["Number"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["Number"],
+    "acceptedVariants": [],
+    "explanation": "`Number('4')` explicitly turns `'4'` into the number `4` before multiplying.",
+    "trap": "Relying on implicit coercion everywhere (which breaks when `+` is used).",
+    "feedback": {
+      "onCorrect": "Explicit Number(qty) is always safer!",
+      "onWrong": "Use `Number(qty)`."
+    },
+    "tags": ["number-conversion"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `'5' * '2'`.",
+    "code": null,
+    "payload": {
+      "statement": "`'5' * '2'` evaluates to `10` (a number), not `'52'`.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Multiplication (`*`) converts both string operands to numbers, yielding `10`.",
+    "trap": "Thinking `*` behaves like `+` on strings.",
+    "feedback": {
+      "onCorrect": "True! Only `+` does string concatenation.",
+      "onWrong": "Actually true — `*` converts `'5'` and `'2'` to numbers -> `10`."
+    },
+    "tags": ["coercion", "multiplication"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What does `'hi' - 1` evaluate to?",
+    "code": "console.log('hi' - 1);",
+    "payload": {
+      "prompt": "What does `'hi' - 1` evaluate to?",
+      "code": "console.log('hi' - 1);",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "NaN" },
+        { "id": "b", "label": "'hi1'" },
+        { "id": "c", "label": "'h'" },
+        { "id": "d", "label": "-1" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`-` tries to convert `'hi'` to a number, gets `NaN`, and `NaN - 1` is `NaN`.",
+    "trap": "Thinking `'hi' - 1` removes the last character.",
+    "feedback": {
+      "onCorrect": "NaN!",
+      "onWrong": "`'hi'` can't become a number, so `'hi' - 1` is `NaN`."
+    },
+    "tags": ["nan", "coercion"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `true + 1` print?",
+    "code": "console.log(true + 1);",
+    "payload": {
+      "prompt": "What does `true + 1` print?",
+      "code": "console.log(true + 1);",
+      "language": "javascript",
+      "acceptedAnswers": ["2"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2",
+    "acceptedVariants": [],
+    "explanation": "Neither side is a string, so `true` coerces to `1` and `1 + 1 = 2`.",
+    "trap": "Expecting `'true1'` or `NaN`.",
+    "feedback": {
+      "onCorrect": "2! Booleans coerce to 1/0 in numeric addition.",
+      "onWrong": "Without strings, `true` becomes `1`, so `1 + 1 = 2`."
+    },
+    "tags": ["coercion", "booleans"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-038-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Concatenation vs Addition",
+    "coverage_map_item": "JS-038",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `'' + 42` print, and what type is it?",
+    "code": "console.log(typeof ('' + 42));",
+    "payload": {
+      "prompt": "What does `'' + 42` print, and what type is it?",
+      "code": "console.log(typeof ('' + 42));",
+      "language": "javascript",
+      "acceptedAnswers": ["string"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "string",
+    "acceptedVariants": [],
+    "explanation": "Adding an empty string `''` to `42` coerces `42` to `'42'`, whose `typeof` is `'string'`.",
+    "trap": "Thinking `'' + 42` stays a number.",
+    "feedback": {
+      "onCorrect": "string!",
+      "onWrong": "`'' + 42` is `'42'`, so `typeof` is `'string'`."
+    },
+    "tags": ["coercion", "typeof"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "const s = 'React';\nconsole.log(s[0], s.length);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const s = 'React';\nconsole.log(s[0], s.length);",
+      "language": "javascript",
+      "acceptedAnswers": ["R 5"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "R 5",
+    "acceptedVariants": [],
+    "explanation": "String indices start at `0` (`s[0] === 'R'`), and `'React'` has 5 characters (`s.length === 5`).",
+    "trap": "Using 1-based indexing (`s[1]` expecting `'R'`).",
+    "feedback": {
+      "onCorrect": "R 5!",
+      "onWrong": "Index 0 is `'R'`, and `'React'` has length `5`."
+    },
+    "tags": ["indexing", "length"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Get the LAST character of `word` dynamically.",
+    "code": "const last = word[word.length {{0}}];",
+    "payload": {
+      "prompt": "Get the LAST character of `word` dynamically.",
+      "template": "const last = word[word.length {{0}}];",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["- 1", "-1"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["- 1"],
+    "acceptedVariants": ["-1"],
+    "explanation": "Because indexing starts at `0`, the last character is always at `word.length - 1`.",
+    "trap": "Using `word[word.length]` (which is `undefined`).",
+    "feedback": {
+      "onCorrect": "word.length - 1!",
+      "onWrong": "The last valid index is `word.length - 1`."
+    },
+    "tags": ["indexing", "off-by-one"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "How do `s[99]` and `s.charAt(99)` differ when out of bounds?",
+    "code": "const s = 'hi';\nconsole.log(s[99], s.charAt(99) === '');",
+    "payload": {
+      "prompt": "How do `s[99]` and `s.charAt(99)` differ when out of bounds?",
+      "code": "const s = 'hi';\nconsole.log(s[99], s.charAt(99) === '');",
+      "language": "javascript",
+      "acceptedAnswers": ["undefined true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined true",
+    "acceptedVariants": [],
+    "explanation": "Out-of-bounds bracket access returns `undefined`, whereas `.charAt(99)` returns an empty string `''`.",
+    "trap": "Expecting `s[99]` to throw an IndexError.",
+    "feedback": {
+      "onCorrect": "undefined true!",
+      "onWrong": "`s[99]` is `undefined`; `s.charAt(99)` is `''` (`true`)."
+    },
+    "tags": ["charAt", "out-of-bounds"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This tries to grab the last letter of `'dev'` and logs `undefined`! Tap the buggy line.",
+    "code": "const role = 'dev';\nconst last = role[role.length];\nconsole.log(last);",
+    "payload": {
+      "prompt": "This tries to grab the last letter of `'dev'` and logs `undefined`! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const role = 'dev';",
+        "const last = role[role.length];",
+        "console.log(last);"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`role.length` is `3`, and valid indices are `0, 1, 2` — `role[3]` is `undefined`.",
+    "trap": "Off-by-one `str[str.length]`.",
+    "feedback": {
+      "onCorrect": "Subtract 1: role[role.length - 1]!",
+      "onWrong": "Line 2 reads `role[3]`, which is past the end (`0..2`)."
+    },
+    "tags": ["off-by-one", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `last` is `'v'` instead of `undefined`.",
+    "code": "const role = 'dev';\nconst last = role[role.length];",
+    "payload": {
+      "prompt": "Fix line 2 so `last` is `'v'` instead of `undefined`.",
+      "code": "const role = 'dev';\nconst last = role[role.length];",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "const last = role[role.length - 1];",
+        "const last = role.at(-1);"
+      ]
+    },
+    "correctAnswer": "const last = role[role.length - 1];",
+    "acceptedVariants": ["const last = role.at(-1);"],
+    "explanation": "Use `role.length - 1` (or modern `.at(-1)`) to get the last character.",
+    "trap": "Forgetting `- 1`.",
+    "feedback": {
+      "onCorrect": "'v' grabbed cleanly!",
+      "onWrong": "Use `role[role.length - 1]` (or `role.at(-1)`)."
+    },
+    "tags": ["indexing", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `'abc'.at(-1)` print in ES2022+?",
+    "code": "console.log('abc'.at(-1));",
+    "payload": {
+      "prompt": "What does `'abc'.at(-1)` print in ES2022+?",
+      "code": "console.log('abc'.at(-1));",
+      "language": "javascript",
+      "acceptedAnswers": ["c"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "c",
+    "acceptedVariants": [],
+    "explanation": "`.at(-1)` counts backwards from the end of the string, returning `'c'` (note: `s[-1]` does NOT work — it returns `undefined`).",
+    "trap": "Trying `s[-1]` instead of `s.at(-1)`.",
+    "feedback": {
+      "onCorrect": "c! Modern .at(-1) beats s[s.length - 1].",
+      "onWrong": "`.at(-1)` returns the last character: `'c'`."
+    },
+    "tags": ["es2022", "at"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "What single string input makes `firstChar(s)` return `undefined`?",
+    "code": "function firstChar(s) {\n  return s[0];\n}",
+    "payload": {
+      "prompt": "What single string input makes `firstChar(s)` return `undefined`?",
+      "code": "function firstChar(s) {\n  return s[0];\n}",
+      "language": "javascript",
+      "evalRule": "matches-predicate",
+      "exampleBreakingInputs": ["\"\"", "''"]
+    },
+    "correctAnswer": "\"\"",
+    "acceptedVariants": ["''"],
+    "explanation": "On an empty string `\"\"`, `s[0]` is `undefined`.",
+    "trap": "Assuming `s[0]` is always a 1-character string.",
+    "feedback": {
+      "onCorrect": "Empty string \"\" returns undefined at [0]!",
+      "onWrong": "Try the empty string `\"\"`."
+    },
+    "tags": ["empty-string", "edge-case"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about `.length` on strings.",
+    "code": null,
+    "payload": {
+      "statement": "`.length` is a property (`str.length`), NOT a method (`str.length()`).",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Calling `str.length()` throws `TypeError: str.length is not a function`; always read `str.length` without `()`.",
+    "trap": "Writing `str.length()` with parentheses.",
+    "feedback": {
+      "onCorrect": "True! Property, not method.",
+      "onWrong": "Actually true — `str.length` has no parentheses."
+    },
+    "tags": ["length", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `'abc'[-1]` print?",
+    "code": "console.log('abc'[-1]);",
+    "payload": {
+      "prompt": "What does `'abc'[-1]` print?",
+      "code": "console.log('abc'[-1]);",
+      "language": "javascript",
+      "acceptedAnswers": ["undefined"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "Bracket notation does NOT support negative indices in JS (`'abc'[-1]` looks for property `'-1'`, returning `undefined`); use `.at(-1)` instead.",
+    "trap": "Expecting Python-style negative indexing `'abc'[-1] === 'c'`.",
+    "feedback": {
+      "onCorrect": "undefined! Use .at(-1) for negative indexing in JS.",
+      "onWrong": "JS `s[-1]` returns `undefined` (use `s.at(-1)` instead)."
+    },
+    "tags": ["indexing", "negative"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-039-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "length, Indexing & charAt",
+    "coverage_map_item": "JS-039",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What happens if you run `'hello'.length()`?",
+    "code": null,
+    "payload": {
+      "prompt": "What happens if you run `'hello'.length()`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Throws TypeError: 'hello'.length is not a function" },
+        { "id": "b", "label": "Returns 5" },
+        { "id": "c", "label": "Returns undefined" },
+        { "id": "d", "label": "Returns '5'" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`.length` is a number property (`5`), so trying to call `5()` throws a `TypeError`.",
+    "trap": "Adding `()` to `.length`.",
+    "feedback": {
+      "onCorrect": "TypeError — drop the () on .length!",
+      "onWrong": "`.length` is a number property, so calling it with `()` throws `TypeError`."
+    },
+    "tags": ["length", "typeerror"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'hotfix'.slice(0, 3)` print?",
+    "code": "console.log('hotfix'.slice(0, 3));",
+    "payload": {
+      "prompt": "What does `'hotfix'.slice(0, 3)` print?",
+      "code": "console.log('hotfix'.slice(0, 3));",
+      "language": "javascript",
+      "acceptedAnswers": ["hot"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hot",
+    "acceptedVariants": [],
+    "explanation": "`slice(start, end)` includes `start` (0) and stops BEFORE `end` (3), taking indices 0, 1, 2 -> `'hot'`.",
+    "trap": "Including index 3 (`'hotf'`).",
+    "feedback": {
+      "onCorrect": "hot! End index is exclusive.",
+      "onWrong": "`slice(0, 3)` takes indices 0, 1, 2 (stopping before 3) -> `hot`."
+    },
+    "tags": ["slice", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `'hotfix'.slice(-3)` print?",
+    "code": "console.log('hotfix'.slice(-3));",
+    "payload": {
+      "prompt": "What does `'hotfix'.slice(-3)` print?",
+      "code": "console.log('hotfix'.slice(-3));",
+      "language": "javascript",
+      "acceptedAnswers": ["fix"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "fix",
+    "acceptedVariants": [],
+    "explanation": "A negative start in `.slice(-3)` counts 3 characters from the end, returning `'fix'`.",
+    "trap": "Thinking `slice(-3)` reverses the string.",
+    "feedback": {
+      "onCorrect": "fix! Negative slice counts from the end.",
+      "onWrong": "`slice(-3)` grabs the last 3 characters: `'fix'`."
+    },
+    "tags": ["slice", "negative"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Extract `'fix'` from `'hotfix'` starting at index `3` to the end.",
+    "code": "const part = 'hotfix'.{{0}}(3);",
+    "payload": {
+      "prompt": "Extract `'fix'` from `'hotfix'` starting at index `3` to the end.",
+      "template": "const part = 'hotfix'.{{0}}(3);",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["slice", "substring"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["slice"],
+    "acceptedVariants": [["substring"]],
+    "explanation": "Calling `.slice(3)` (or `.substring(3)`) with one argument slices from index 3 through the end.",
+    "trap": "Thinking a 2nd argument is required.",
+    "feedback": {
+      "onCorrect": "slice(3) -> 'fix'!",
+      "onWrong": "Use `slice` (or `substring`)."
+    },
+    "tags": ["slice", "substring"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What is the main difference between `.slice()` and `.substring()` on negative numbers?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the main difference between `.slice()` and `.substring()` on negative numbers?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`.slice(-2)` counts from the end; `.substring(-2)` treats `-2` as `0`" },
+        { "id": "b", "label": "`.substring()` mutates the original string" },
+        { "id": "c", "label": "`.slice()` only works on arrays" },
+        { "id": "d", "label": "They are 100% identical" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`.slice()` supports negative indices from the end; `.substring()` clamps negative numbers to `0` (and swaps `start > end`).",
+    "trap": "Passing `-1` to `.substring(-1)` expecting the last character.",
+    "feedback": {
+      "onCorrect": "Prefer .slice() — it handles negative indices cleanly!",
+      "onWrong": "`.slice()` supports negative indices; `.substring()` treats negatives as `0`."
+    },
+    "tags": ["slice", "substring"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `'abcdef'.slice(1, -1)` print?",
+    "code": "console.log('abcdef'.slice(1, -1));",
+    "payload": {
+      "prompt": "What does `'abcdef'.slice(1, -1)` print?",
+      "code": "console.log('abcdef'.slice(1, -1));",
+      "language": "javascript",
+      "acceptedAnswers": ["bcde"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "bcde",
+    "acceptedVariants": [],
+    "explanation": "`slice(1, -1)` trims the first character (`a`) and the last character (`f`), leaving `'bcde'`.",
+    "trap": "Including `'f'`.",
+    "feedback": {
+      "onCorrect": "bcde! Handy trick to strip first & last chars.",
+      "onWrong": "Index `1` is `'b'` and `-1` stops before `'f'` -> `'bcde'`."
+    },
+    "tags": ["slice", "negative"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 to extract the last 4 characters of `cardNum` (`'9012'`).",
+    "code": "const last4 = '411111119012'.substring(-4);",
+    "payload": {
+      "prompt": "Fix line 1 to extract the last 4 characters of `cardNum` (`'9012'`).",
+      "code": "const last4 = '411111119012'.substring(-4);",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["const last4 = '411111119012'.slice(-4);"]
+    },
+    "correctAnswer": "const last4 = '411111119012'.slice(-4);",
+    "acceptedVariants": [],
+    "explanation": "`.substring(-4)` turns `-4` into `0` and returns the whole string; `.slice(-4)` returns `'9012'`.",
+    "trap": "Using `.substring()` with a negative index.",
+    "feedback": {
+      "onCorrect": "slice(-4) -> '9012'!",
+      "onWrong": "Replace `substring` with `slice`."
+    },
+    "tags": ["slice", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each `'JavaScript'.slice(...)` call to its output.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each `'JavaScript'.slice(...)` call to its output.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": ".slice(0, 4)" },
+        { "id": "L2", "label": ".slice(4)" },
+        { "id": "L3", "label": ".slice(4, 4)" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "'Script'" },
+        { "id": "R2", "label": "'' (empty string)" },
+        { "id": "R3", "label": "'Java'" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R1" },
+        { "from": "L3", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R1", "L3->R2"],
+    "acceptedVariants": [],
+    "explanation": "slice(0, 4) -> 'Java', slice(4) -> 'Script', and slice(4, 4) -> '' (empty).",
+    "trap": "Expecting slice(4, 4) to return 1 character.",
+    "feedback": {
+      "onCorrect": "All 3 slices matched!",
+      "onWrong": "slice(4, 4) has zero width -> ''."
+    },
+    "tags": ["slice", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `'abc'.slice(2, 1)` print?",
+    "code": "console.log('abc'.slice(2, 1) === '');",
+    "payload": {
+      "prompt": "What does `'abc'.slice(2, 1)` print?",
+      "code": "console.log('abc'.slice(2, 1) === '');",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "In `.slice(start, end)`, when `start >= end`, it returns an empty string `''` (whereas `.substring(2, 1)` swaps them to `(1, 2)`).",
+    "trap": "Expecting `.slice(2, 1)` to swap arguments like `.substring`.",
+    "feedback": {
+      "onCorrect": "true! .slice(2, 1) returns '' without swapping.",
+      "onWrong": "`.slice(2, 1)` returns `''` (`true`)."
+    },
+    "tags": ["slice", "substring"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "Does `.slice()` modify the original string `s`?",
+    "code": "const s = 'hello';\ns.slice(0, 2);\nconsole.log(s);",
+    "payload": {
+      "prompt": "Does `.slice()` modify the original string `s`?",
+      "code": "const s = 'hello';\ns.slice(0, 2);\nconsole.log(s);",
+      "language": "javascript",
+      "acceptedAnswers": ["hello"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hello",
+    "acceptedVariants": [],
+    "explanation": "Strings are immutable; `.slice()` returns a new string and leaves `s` unchanged (`'hello'`).",
+    "trap": "Forgetting to store the return value of `s.slice(...)`.",
+    "feedback": {
+      "onCorrect": "hello! String methods always return a new string.",
+      "onWrong": "Strings never mutate — `s` stays `'hello'`."
+    },
+    "tags": ["immutability", "slice"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-040-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "slice & substring",
+    "coverage_map_item": "JS-040",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which expression capitalizes ONLY the first letter of `'react'` -> `'React'`?",
+    "code": null,
+    "payload": {
+      "prompt": "Which expression capitalizes ONLY the first letter of `'react'` -> `'React'`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "w[0].toUpperCase() + w.slice(1)" },
+        { "id": "b", "label": "w.toUpperCase()" },
+        { "id": "c", "label": "w[0].toUpperCase() + w.slice(0)" },
+        { "id": "d", "label": "w.capitalize()" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Uppercase `w[0]` (`'R'`) and concatenate `w.slice(1)` (`'eact'`) -> `'React'`.",
+    "trap": "Using `w.slice(0)` (which duplicates the first letter -> `'Rreact'`) or non-existent `.capitalize()`.",
+    "feedback": {
+      "onCorrect": "Classic capitalize one-liner!",
+      "onWrong": "Uppercase `w[0]` + `w.slice(1)` (not `slice(0)`)."
+    },
+    "tags": ["slice", "capitalize"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each string search call on `'hotfix.js'` to its result.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each string search call on `'hotfix.js'` to its result.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": ".includes('fix')" },
+        { "id": "L2", "label": ".startsWith('hot')" },
+        { "id": "L3", "label": ".endsWith('.js')" },
+        { "id": "L4", "label": ".indexOf('fix')" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "3" },
+        { "id": "R2", "label": "true (all 3 boolean checks)" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R2" },
+        { "from": "L2", "to": "R2" },
+        { "from": "L3", "to": "R2" },
+        { "from": "L4", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R2", "L2->R2", "L3->R2", "L4->R1"],
+    "acceptedVariants": [],
+    "explanation": "includes, startsWith, and endsWith return booleans (`true`), while indexOf returns the starting index (`3`).",
+    "trap": "Expecting `.includes()` to return an index.",
+    "feedback": {
+      "onCorrect": "Booleans vs index nailed!",
+      "onWrong": "`includes`/`startsWith`/`endsWith` return booleans; `indexOf` returns a number."
+    },
+    "tags": ["includes", "indexOf", "startsWith"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'hello'.indexOf('z')` print when `'z'` is NOT found?",
+    "code": "console.log('hello'.indexOf('z'));",
+    "payload": {
+      "prompt": "What does `'hello'.indexOf('z')` print when `'z'` is NOT found?",
+      "code": "console.log('hello'.indexOf('z'));",
+      "language": "javascript",
+      "acceptedAnswers": ["-1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "-1",
+    "acceptedVariants": [],
+    "explanation": "`indexOf` returns `-1` when the substring is not found (note: `-1` is truthy in JS!).",
+    "trap": "Expecting `false`, `null`, or `0`.",
+    "feedback": {
+      "onCorrect": "-1! Always check !== -1 (or just use .includes()).",
+      "onWrong": "`indexOf` returns `-1` when nothing is found."
+    },
+    "tags": ["indexOf", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Check if `url` begins with `'https://'`. ",
+    "code": "const isSecure = url.{{0}}('https://');",
+    "payload": {
+      "prompt": "Check if `url` begins with `'https://'`. ",
+      "template": "const isSecure = url.{{0}}('https://');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["startsWith"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["startsWith"],
+    "acceptedVariants": [],
+    "explanation": "`str.startsWith(prefix)` checks whether a string starts with the given prefix.",
+    "trap": "Using `.includes('https://')` (which would match `'http://x?r=https://'`).",
+    "feedback": {
+      "onCorrect": "startsWith('https://')!",
+      "onWrong": "Use `startsWith` to check the beginning of a string."
+    },
+    "tags": ["startsWith", "security"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This logs `'Found!'` even when `'a'` is at index `0`? Wait — for `'apple'`, `indexOf('a')` is `0` (falsy!), so `'Found!'` is SKIPPED! Tap the buggy line.",
+    "code": "const fruit = 'apple';\nif (fruit.indexOf('a')) {\n  console.log('Found!');\n}",
+    "payload": {
+      "prompt": "For `'apple'`, `indexOf('a')` is `0` (falsy!), so `'Found!'` is SKIPPED! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const fruit = 'apple';",
+        "if (fruit.indexOf('a')) {",
+        "  console.log('Found!');",
+        "}"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`indexOf('a')` returns `0` (falsy) when found at the start, and `-1` (truthy!) when missing! Always use `!== -1` or `.includes('a')`.",
+    "trap": "Putting `str.indexOf(...)` directly inside `if (...)`.",
+    "feedback": {
+      "onCorrect": "Classic indexOf(0) falsy trap caught!",
+      "onWrong": "Line 2 treats `indexOf('a')` as a boolean, failing at index 0!"
+    },
+    "tags": ["indexOf", "falsy", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 using `.includes()` so it reliably detects `'a'` at any position.",
+    "code": "const word = 'apple';\nif (word.indexOf('a')) console.log('Has a');",
+    "payload": {
+      "prompt": "Fix line 2 using `.includes()` so it reliably detects `'a'` at any position.",
+      "code": "const word = 'apple';\nif (word.indexOf('a')) console.log('Has a');",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "if (word.includes('a')) console.log('Has a');",
+        "if (word.indexOf('a') !== -1) console.log('Has a');"
+      ]
+    },
+    "correctAnswer": "if (word.includes('a')) console.log('Has a');",
+    "acceptedVariants": ["if (word.indexOf('a') !== -1) console.log('Has a');"],
+    "explanation": "`.includes('a')` returns a clean boolean (`true`/`false`), avoiding the index-0 falsy bug.",
+    "trap": "Checking `if (word.indexOf('a'))`.",
+    "feedback": {
+      "onCorrect": "word.includes('a') — clean and bug-free!",
+      "onWrong": "Use `word.includes('a')` (or `!== -1`)."
+    },
+    "tags": ["includes", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Are string searches case-sensitive? What does this print?",
+    "code": "console.log('Hotfix'.includes('hot'));",
+    "payload": {
+      "prompt": "Are string searches case-sensitive? What does this print?",
+      "code": "console.log('Hotfix'.includes('hot'));",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "`.includes()`, `.startsWith()`, `.endsWith()`, and `.indexOf()` are all case-sensitive (`'H'` !== `'h'`).",
+    "trap": "Assuming `.includes()` ignores letter case.",
+    "feedback": {
+      "onCorrect": "false! Lowercase both sides first for case-insensitive search.",
+      "onWrong": "String methods are case-sensitive, so `'Hotfix'.includes('hot')` is `false`."
+    },
+    "tags": ["includes", "case-sensitivity"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which check tests if `file` has a `.png` extension?",
+    "code": null,
+    "payload": {
+      "prompt": "Which check tests if `file` has a `.png` extension?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "file.endsWith('.png')" },
+        { "id": "b", "label": "file.startsWith('.png')" },
+        { "id": "c", "label": "file.last('.png')" },
+        { "id": "d", "label": "file.slice('.png')" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`endsWith('.png')` checks the end of the string cleanly.",
+    "trap": "Using `.includes('.png')` (which matches `'photo.png.exe'`).",
+    "feedback": {
+      "onCorrect": "file.endsWith('.png')!",
+      "onWrong": "Check the end of a filename with `endsWith('.png')`."
+    },
+    "tags": ["endsWith", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `'banana'.indexOf('a')` print?",
+    "code": "console.log('banana'.indexOf('a'));",
+    "payload": {
+      "prompt": "What does `'banana'.indexOf('a')` print?",
+      "code": "console.log('banana'.indexOf('a'));",
+      "language": "javascript",
+      "acceptedAnswers": ["1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "`indexOf` returns the FIRST matching index (`1` for the first `'a'` in `'banana'`).",
+    "trap": "Returning the last index (`5`) or an array of all indices.",
+    "feedback": {
+      "onCorrect": "1! indexOf stops at the first match.",
+      "onWrong": "`indexOf` returns the first occurrence index -> `1`."
+    },
+    "tags": ["indexOf"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Perform a case-insensitive check for `'react'` inside `bio`.",
+    "code": "const hasReact = bio.{{0}}().includes('react');",
+    "payload": {
+      "prompt": "Perform a case-insensitive check for `'react'` inside `bio`.",
+      "template": "const hasReact = bio.{{0}}().includes('react');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["toLowerCase"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["toLowerCase"],
+    "acceptedVariants": [],
+    "explanation": "Normalizing `bio.toLowerCase()` before `.includes('react')` makes the search case-insensitive.",
+    "trap": "Forgetting `toLowerCase()` on user text.",
+    "feedback": {
+      "onCorrect": "Case-insensitive search nailed!",
+      "onWrong": "Call `toLowerCase()` before `.includes('react')`."
+    },
+    "tags": ["toLowerCase", "includes"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-041-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "indexOf / includes / startsWith / endsWith",
+    "coverage_map_item": "JS-041",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about `.includes('')` (empty string).",
+    "code": null,
+    "payload": {
+      "statement": "`'hello'.includes('')` returns `true` in JavaScript.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Every string contains the empty string `''`, which is why validating non-empty search queries matters before filtering!",
+    "trap": "Assuming `.includes('')` is `false`.",
+    "feedback": {
+      "onCorrect": "True! Every string includes ''.",
+      "onWrong": "Actually true — `'hello'.includes('')` is `true`."
+    },
+    "tags": ["includes", "edge-case"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-042-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "toUpperCase / toLowerCase / trim",
+    "coverage_map_item": "JS-042",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log('  hi  '.trim().toUpperCase());",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log('  hi  '.trim().toUpperCase());",
+      "language": "javascript",
+      "acceptedAnswers": ["HI"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "HI",
+    "acceptedVariants": [],
+    "explanation": "`.trim()` removes leading/trailing spaces (`'hi'`), then `.toUpperCase()` converts it to `'HI'`.",
+    "trap": "Thinking `.trim()` removes spaces in the middle of a string too.",
+    "feedback": {
+      "onCorrect": "HI!",
+      "onWrong": "`.trim()` removes outer spaces and `.toUpperCase()` makes `'HI'`."
+    },
+    "tags": ["trim", "toUpperCase"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-042-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "toUpperCase / toLowerCase / trim",
+    "coverage_map_item": "JS-042",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Strip accidental leading and trailing spaces from `emailInput`.",
+    "code": "const cleanEmail = emailInput.{{0}}().toLowerCase();",
+    "payload": {
+      "prompt": "Strip accidental leading and trailing spaces from `emailInput`.",
+      "template": "const cleanEmail = emailInput.{{0}}().toLowerCase();",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["trim"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["trim"],
+    "acceptedVariants": [],
+    "explanation": "`str.trim().toLowerCase()` is the standard cleanup for login emails and usernames.",
+    "trap": "Typing `strip()` (Python) instead of `trim()` (JS).",
+    "feedback": {
+      "onCorrect": "trim().toLowerCase() — clean email normalization!",
+      "onWrong": "JS uses `.trim()`, not `.strip()`."
+    },
+    "tags": ["trim", "toLowerCase"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-042-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "toUpperCase / toLowerCase / trim",
+    "coverage_map_item": "JS-042",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `' a b '.trim().length` print?",
+    "code": "console.log(' a b '.trim().length);",
+    "payload": {
+      "prompt": "What does `' a b '.trim().length` print?",
+      "code": "console.log(' a b '.trim().length);",
+      "language": "javascript",
+      "acceptedAnswers": ["3"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3",
+    "acceptedVariants": [],
+    "explanation": "`.trim()` removes only the outer spaces, leaving `'a b'` which has length `3`.",
+    "trap": "Thinking `.trim()` removes the middle space (`'ab'`, length `2`).",
+    "feedback": {
+      "onCorrect": "3! Inner spaces stay untouched.",
+      "onWrong": "`.trim()` leaves the middle space intact: `'a b'` has length `3`."
+    },
+    "tags": ["trim", "length"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-042-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "toUpperCase / toLowerCase / trim",
+    "coverage_map_item": "JS-042",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `s` actually becomes uppercase (remember string methods return a NEW string!).",
+    "code": "let s = 'dev';\ns.toUpperCase();\nconsole.log(s);",
+    "payload": {
+      "prompt": "Fix line 2 so `s` actually becomes uppercase (remember string methods return a NEW string!).",
+      "code": "let s = 'dev';\ns.toUpperCase();\nconsole.log(s);",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["s = s.toUpperCase();"]
+    },
+    "correctAnswer": "s = s.toUpperCase();",
+    "acceptedVariants": [],
+    "explanation": "Strings are immutable; calling `s.toUpperCase()` without assigning `s = ...` throws away the uppercase result.",
+    "trap": "Calling `s.toUpperCase()` or `s.trim()` without saving the return value.",
+    "feedback": {
+      "onCorrect": "Save the return value: s = s.toUpperCase();!",
+      "onWrong": "Assign it back: `s = s.toUpperCase();`."
+    },
+    "tags": ["immutability", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-042-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "toUpperCase / toLowerCase / trim",
+    "coverage_map_item": "JS-042",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each string cleanup method to what it removes or changes.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each string cleanup method to what it removes or changes.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": ".trim()" },
+        { "id": "L2", "label": ".trimStart()" },
+        { "id": "L3", "label": ".toLowerCase()" },
+        { "id": "L4", "label": ".toUpperCase()" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Converts all letters to capitals" },
+        { "id": "R2", "label": "Removes whitespace from BOTH ends" },
+        { "id": "R3", "label": "Removes whitespace from the left/start only" },
+        { "id": "R4", "label": "Converts all letters to lowercase" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R2" },
+        { "from": "L2", "to": "R3" },
+        { "from": "L3", "to": "R4" },
+        { "from": "L4", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R2", "L2->R3", "L3->R4", "L4->R1"],
+    "acceptedVariants": [],
+    "explanation": "trim removes whitespace on both ends, trimStart only on the start, and toLowerCase/toUpperCase normalize casing.",
+    "trap": "Thinking `trimStart` removes characters instead of whitespace.",
+    "feedback": {
+      "onCorrect": "All 4 cleanup methods matched!",
+      "onWrong": "trim = both ends, trimStart = left end, toLowerCase/toUpperCase = case."
+    },
+    "tags": ["trim", "case"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-043-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "replace / replaceAll / split / repeat / pad",
+    "coverage_map_item": "JS-043",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'a-b-c'.replace('-', '_')` print? (Notice `.replace()`, not `.replaceAll()`!)",
+    "code": "console.log('a-b-c'.replace('-', '_'));",
+    "payload": {
+      "prompt": "What does `'a-b-c'.replace('-', '_')` print? (Notice `.replace()`, not `.replaceAll()`!)",
+      "code": "console.log('a-b-c'.replace('-', '_'));",
+      "language": "javascript",
+      "acceptedAnswers": ["a_b-c"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "a_b-c",
+    "acceptedVariants": [],
+    "explanation": "With a string search, `.replace()` only replaces the FIRST occurrence (`a_b-c`); use `.replaceAll()` for every match.",
+    "trap": "Expecting `'a_b_c'` from `.replace('-', '_')`.",
+    "feedback": {
+      "onCorrect": "a_b-c! Use replaceAll() to replace every match.",
+      "onWrong": "`.replace('-', '_')` replaces only the first `-` -> `a_b-c`."
+    },
+    "tags": ["replace", "replaceAll"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-043-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "replace / replaceAll / split / repeat / pad",
+    "coverage_map_item": "JS-043",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Split `'js,react,node'` into an array of 3 strings `['js', 'react', 'node']`.",
+    "code": "const tags = 'js,react,node'.{{0}}(',');",
+    "payload": {
+      "prompt": "Split `'js,react,node'` into an array of 3 strings `['js', 'react', 'node']`.",
+      "template": "const tags = 'js,react,node'.{{0}}(',');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["split"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["split"],
+    "acceptedVariants": [],
+    "explanation": "`.split(',')` breaks a string into an array at every comma separator.",
+    "trap": "Confusing `.split()` (string -> array) with `.join()` (array -> string).",
+    "feedback": {
+      "onCorrect": "split(',') -> array!",
+      "onWrong": "String -> Array uses `.split(',')`."
+    },
+    "tags": ["split", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-043-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "replace / replaceAll / split / repeat / pad",
+    "coverage_map_item": "JS-043",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each string method call to its output.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each string method call to its output.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "'ha'.repeat(3)" },
+        { "id": "L2", "label": "'5'.padStart(3, '0')" },
+        { "id": "L3", "label": "'a-b-c'.replaceAll('-', '')" },
+        { "id": "L4", "label": "'5'.padEnd(3, '0')" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "'005'" },
+        { "id": "R2", "label": "'abc'" },
+        { "id": "R3", "label": "'500'" },
+        { "id": "R4", "label": "'hahaha'" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R4" },
+        { "from": "L2", "to": "R1" },
+        { "from": "L3", "to": "R2" },
+        { "from": "L4", "to": "R3" }
+      ]
+    },
+    "correctAnswer": ["L1->R4", "L2->R1", "L3->R2", "L4->R3"],
+    "acceptedVariants": [],
+    "explanation": "repeat repeats N times, padStart/padEnd pad up to target total length (3), and replaceAll replaces all occurrences.",
+    "trap": "Thinking `padStart(3, '0')` adds 3 zeros (`'0005'`) instead of padding TO length 3 (`'005'`).",
+    "feedback": {
+      "onCorrect": "All 4 string helpers matched!",
+      "onWrong": "`padStart(3, '0')` pads UP TO total length 3 -> `'005'`."
+    },
+    "tags": ["repeat", "padStart", "replaceAll"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-043-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "replace / replaceAll / split / repeat / pad",
+    "coverage_map_item": "JS-043",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `'7'.padStart(2, '0')` print?",
+    "code": "console.log('7'.padStart(2, '0'));",
+    "payload": {
+      "prompt": "What does `'7'.padStart(2, '0')` print?",
+      "code": "console.log('7'.padStart(2, '0'));",
+      "language": "javascript",
+      "acceptedAnswers": ["07"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "07",
+    "acceptedVariants": [],
+    "explanation": "`padStart(2, '0')` pads the start with `'0'` until total length is `2` -> `'07'` (great for clock formatting!).",
+    "trap": "Answering `'007'`.",
+    "feedback": {
+      "onCorrect": "07!",
+      "onWrong": "`padStart(2, '0')` reaches length 2 -> `'07'`."
+    },
+    "tags": ["padStart"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-043-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "replace / replaceAll / split / repeat / pad",
+    "coverage_map_item": "JS-043",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What does `'one two'.split('')` (empty string separator `''`) return?",
+    "code": null,
+    "payload": {
+      "prompt": "What does `'one two'.split('')` (empty string separator `''`) return?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "['o', 'n', 'e', ' ', 't', 'w', 'o'] (array of single characters)" },
+        { "id": "b", "label": "['one', 'two']" },
+        { "id": "c", "label": "['one two']" },
+        { "id": "d", "label": "[]" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`.split('')` splits between every character (including spaces), whereas `.split(' ')` splits on spaces into words.",
+    "trap": "Confusing `.split('')` with `.split(' ')`.",
+    "feedback": {
+      "onCorrect": "split('') = characters; split(' ') = words!",
+      "onWrong": "Empty separator `''` splits into individual characters."
+    },
+    "tags": ["split", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let s = 'cat';\ns[0] = 'b';\nconsole.log(s);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let s = 'cat';\ns[0] = 'b';\nconsole.log(s);",
+      "language": "javascript",
+      "acceptedAnswers": ["cat"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "cat",
+    "acceptedVariants": [],
+    "explanation": "Strings are immutable in JS, so `s[0] = 'b'` fails silently (or throws in strict mode) and `s` remains `'cat'`.",
+    "trap": "Expecting `'bat'` as if strings were mutable arrays.",
+    "feedback": {
+      "onCorrect": "cat! Strings can't be mutated character-by-character.",
+      "onWrong": "Strings are immutable — `s[0] = 'b'` does not change `'cat'`."
+    },
+    "tags": ["immutability", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "true-or-myth",
+    "difficulty": 1,
+    "prompt": "Judge this claim about JavaScript strings.",
+    "code": null,
+    "payload": {
+      "statement": "Every string method like `.trim()`, `.replace()`, and `.toLowerCase()` returns a NEW string and leaves the original string unchanged.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Because strings are immutable primitives, methods never modify a string in place.",
+    "trap": "Calling `name.trim();` without assigning the result.",
+    "feedback": {
+      "onCorrect": "True! Always capture the returned new string.",
+      "onWrong": "Actually true — string methods always return a new string."
+    },
+    "tags": ["immutability", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This still logs `'  dev  '` with spaces! Tap the buggy line.",
+    "code": "let name = '  dev  ';\nname.trim();\nconsole.log(name);",
+    "payload": {
+      "prompt": "This still logs `'  dev  '` with spaces! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "let name = '  dev  ';",
+        "name.trim();",
+        "console.log(name);"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`name.trim()` returns the trimmed string without modifying `name`; assign `name = name.trim();`.",
+    "trap": "Calling `.trim()` or `.replace()` without storing the return value.",
+    "feedback": {
+      "onCorrect": "Save it: name = name.trim();!",
+      "onWrong": "Line 2 calls `name.trim()` and discards the result."
+    },
+    "tags": ["immutability", "trim", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `text` actually becomes `'hi'`.",
+    "code": "let text = 'HI';\ntext.toLowerCase();",
+    "payload": {
+      "prompt": "Fix line 2 so `text` actually becomes `'hi'`.",
+      "code": "let text = 'HI';\ntext.toLowerCase();",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["text = text.toLowerCase();"]
+    },
+    "correctAnswer": "text = text.toLowerCase();",
+    "acceptedVariants": [],
+    "explanation": "Reassign `text = text.toLowerCase();` to keep the new lowercase string.",
+    "trap": "Forgetting `text =`.",
+    "feedback": {
+      "onCorrect": "text = text.toLowerCase();!",
+      "onWrong": "Assign the returned string back to `text`."
+    },
+    "tags": ["immutability", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const raw = 'a-b';\nraw.replace('-', '_');\nconsole.log(raw);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const raw = 'a-b';\nraw.replace('-', '_');\nconsole.log(raw);",
+      "language": "javascript",
+      "acceptedAnswers": ["a-b"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "a-b",
+    "acceptedVariants": [],
+    "explanation": "`raw.replace('-', '_')` returns a new string `'a_b'` which is ignored, so `raw` stays `'a-b'`.",
+    "trap": "Thinking `replace` mutates `raw`.",
+    "feedback": {
+      "onCorrect": "a-b!",
+      "onWrong": "`replace` doesn't mutate `raw` -> `'a-b'`."
+    },
+    "tags": ["immutability", "replace"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "In one short phrase, why doesn't `word[0] = 'X'` change a string in JavaScript?",
+    "code": null,
+    "payload": {
+      "prompt": "In one short phrase, why doesn't `word[0] = 'X'` change a string in JavaScript?",
+      "code": null,
+      "maxLength": 80,
+      "requiredKeywordGroups": [
+        ["immutable", "immutability", "cannot be changed", "read-only", "readonly"]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "Strings are immutable."
+    },
+    "correctAnswer": "Strings are immutable in JavaScript.",
+    "acceptedVariants": ["immutable"],
+    "explanation": "JavaScript strings are immutable primitives — once created, their characters cannot be edited in place.",
+    "trap": "Thinking strings behave like mutable character arrays.",
+    "feedback": {
+      "onCorrect": "Strings are immutable!",
+      "onWrong": "Key word: strings are immutable in JS."
+    },
+    "tags": ["immutability", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "How do you produce `'bat'` from `const s = 'cat';`?",
+    "code": null,
+    "payload": {
+      "prompt": "How do you produce `'bat'` from `const s = 'cat';`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "const next = 'b' + s.slice(1);" },
+        { "id": "b", "label": "s[0] = 'b';" },
+        { "id": "c", "label": "s.splice(0, 1, 'b');" },
+        { "id": "d", "label": "s.push('b');" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Because strings are immutable, build a new string with `'b' + s.slice(1)`.",
+    "trap": "Trying array methods (`splice`, `push`) or index assignment on a string.",
+    "feedback": {
+      "onCorrect": "Build a new string: 'b' + s.slice(1)!",
+      "onWrong": "Strings are immutable and don't have `.splice()` — use `'b' + s.slice(1)`."
+    },
+    "tags": ["immutability", "slice"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about strict mode (`'use strict'`, ES modules) and `s[0] = 'b'`.",
+    "code": null,
+    "payload": {
+      "statement": "In strict mode (and ES modules), trying `s[0] = 'b'` on a string throws a `TypeError` instead of failing silently.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Strict mode turns silent immutability assignment failures into explicit `TypeError`s.",
+    "trap": "Assuming `s[0] = 'b'` always fails silently everywhere.",
+    "feedback": {
+      "onCorrect": "True! Strict mode throws TypeError right away.",
+      "onWrong": "Actually true — strict mode throws a `TypeError` on `s[0] = 'b'`."
+    },
+    "tags": ["strict-mode", "immutability"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let a = 'hi';\nlet b = a;\na = 'bye';\nconsole.log(b);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "let a = 'hi';\nlet b = a;\na = 'bye';\nconsole.log(b);",
+      "language": "javascript",
+      "acceptedAnswers": ["hi"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hi",
+    "acceptedVariants": [],
+    "explanation": "Strings are immutable primitives copied by value; reassigning `a = 'bye'` leaves `b` as `'hi'`.",
+    "trap": "Thinking `b` updates when `a` is reassigned.",
+    "feedback": {
+      "onCorrect": "hi!",
+      "onWrong": "`b` kept `'hi'` when `a` was reassigned to `'bye'`."
+    },
+    "tags": ["immutability", "primitives"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-044-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "String Immutability",
+    "coverage_map_item": "JS-044",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does `let s = 'hi'; s = s + '!';` work if strings are immutable?",
+    "code": null,
+    "payload": {
+      "prompt": "Why does `let s = 'hi'; s = s + '!';` work if strings are immutable?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "It creates a brand-new string `'hi!'` and reassigns `s` to point to it" },
+        { "id": "b", "label": "It mutates `'hi'` in place" },
+        { "id": "c", "label": "`+` bypasses immutability" },
+        { "id": "d", "label": "It only works with `const`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Immutability means `'hi'` itself wasn't edited — a new string `'hi!'` was created and `s` was reassigned to it.",
+    "trap": "Confusing variable reassignment with value mutation.",
+    "feedback": {
+      "onCorrect": "New string created + variable reassigned!",
+      "onWrong": "`s + '!'` creates a brand-new string `'hi!'` and reassigns `s`."
+    },
+    "tags": ["immutability", "reassignment"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-045-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Comparing Strings",
+    "coverage_map_item": "JS-045",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'apple' < 'banana'` print?",
+    "code": "console.log('apple' < 'banana');",
+    "payload": {
+      "prompt": "What does `'apple' < 'banana'` print?",
+      "code": "console.log('apple' < 'banana');",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "Strings compare character-by-character lexicographically (`'a'` comes before `'b'`).",
+    "trap": "Thinking `<` doesn't work on strings.",
+    "feedback": {
+      "onCorrect": "true!",
+      "onWrong": "`'a'` precedes `'b'` alphabetically -> `true`."
+    },
+    "tags": ["comparison", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-045-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Comparing Strings",
+    "coverage_map_item": "JS-045",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `'10' < '2'` print? (Both are STRINGS!)",
+    "code": "console.log('10' < '2');",
+    "payload": {
+      "prompt": "What does `'10' < '2'` print? (Both are STRINGS!)",
+      "code": "console.log('10' < '2');",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "Both operands are strings, so JS compares character `'1'` vs `'2'` alphabetically: `'1' < '2'` is `true`!",
+    "trap": "Comparing `'10'` and `'2'` numerically as `10 < 2` (`false`).",
+    "feedback": {
+      "onCorrect": "true! Always convert strings to Number() before < or >.",
+      "onWrong": "Both are strings, so `'1'` comes before `'2'` -> `true`!"
+    },
+    "tags": ["comparison", "lexicographical"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-045-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Comparing Strings",
+    "coverage_map_item": "JS-045",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about string comparison.",
+    "code": null,
+    "payload": {
+      "statement": "In JavaScript Unicode order, `'Z' < 'a'` is `true` because all uppercase ASCII letters come before lowercase letters.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "`'Z'` is code point 90 while `'a'` is 97, so `'Z' < 'a'` is `true` (use `.localeCompare()` for human alphabetical sorting).",
+    "trap": "Expecting `'a'` to come before `'Z'` in raw `<` comparison.",
+    "feedback": {
+      "onCorrect": "True! Uppercase ASCII comes before lowercase.",
+      "onWrong": "Actually true — `'Z'` (90) < `'a'` (97) in Unicode!"
+    },
+    "tags": ["unicode", "comparison"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-045-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Comparing Strings",
+    "coverage_map_item": "JS-045",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "How should you compare two user-typed names `'Asha'` and `'asha'` ignoring case?",
+    "code": null,
+    "payload": {
+      "prompt": "How should you compare two user-typed names `'Asha'` and `'asha'` ignoring case?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "a.toLowerCase() === b.toLowerCase()" },
+        { "id": "b", "label": "a == b" },
+        { "id": "c", "label": "a === b" },
+        { "id": "d", "label": "a.trim() === b.trim()" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Convert both strings with `.toLowerCase()` before comparing with `===`.",
+    "trap": "Thinking `==` ignores case.",
+    "feedback": {
+      "onCorrect": "Normalize both sides with .toLowerCase()!",
+      "onWrong": "`==` is still case-sensitive; lowercase both sides first."
+    },
+    "tags": ["case-insensitive", "comparison"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-045-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Strings",
+    "subtopic": "Comparing Strings",
+    "coverage_map_item": "JS-045",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `'abc' === 'abc '` (trailing space) print?",
+    "code": "console.log('abc' === 'abc ');",
+    "payload": {
+      "prompt": "What does `'abc' === 'abc '` (trailing space) print?",
+      "code": "console.log('abc' === 'abc ');",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "Trailing whitespace makes `'abc '` length 4, so it is not equal to `'abc'` (use `.trim()` on user input!).",
+    "trap": "Missing trailing spaces in string comparisons.",
+    "feedback": {
+      "onCorrect": "false! Trailing spaces matter.",
+      "onWrong": "`'abc '` has an extra space -> `false`."
+    },
+    "tags": ["whitespace", "comparison"],
+    "status": "draft"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "lrn-boss-001",
+    "level": "learner",
+    "category": "js",
+    "topic": "Level-Up Gate",
+    "subtopic": "Trace and fix a 10-line script",
+    "coverage_map_item": "JS-059",
+    "style": "boss-post",
+    "isBoss": true,
+    "difficulty": 3,
+    "prompt": "BOSS GATE: Triage this 8-line cart total script — spot the bug, trace the fixed output, and ship the patch.",
+    "code": "const prices = [10, 20, 5];\nlet total = 0;\nfor (let i = 0; i <= prices.length; i++) {\n  if (prices[i] > 5) {\n    total += prices[i];\n  }\n}\nconsole.log(total);",
+    "payload": {
+      "prompt": "BOSS GATE: Triage this 8-line cart total script — spot the bug, trace the fixed output, and ship the patch.",
+      "passRule": "all-steps",
+      "minScore": 1.0,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "styleId": "spot-line",
+          "payload": {
+            "prompt": "Step 1/3: Tap the line with the off-by-one bug.",
+            "language": "javascript",
+            "lines": [
+              "const prices = [10, 20, 5];",
+              "let total = 0;",
+              "for (let i = 0; i <= prices.length; i++) {",
+              "  if (prices[i] > 5) {",
+              "    total += prices[i];",
+              "  }",
+              "}",
+              "console.log(total);"
+            ],
+            "buggyLineIndices": [2]
+          }
+        },
+        {
+          "stepNumber": 2,
+          "styleId": "fix-bug",
+          "payload": {
+            "prompt": "Step 2/3: Fix line 3 so the loop visits only valid indices.",
+            "code": "for (let i = 0; i <= prices.length; i++) {",
+            "language": "javascript",
+            "editableLineIndices": [0],
+            "validationMode": "normalized-line",
+            "testCases": [],
+            "acceptedLineFixes": [
+              "for (let i = 0; i < prices.length; i++) {"
+            ]
+          }
+        },
+        {
+          "stepNumber": 3,
+          "styleId": "predict-output",
+          "payload": {
+            "prompt": "Step 3/3: Once fixed, what does `console.log(total)` print?",
+            "code": "const prices = [10, 20, 5];\nlet total = 0;\nfor (let i = 0; i < prices.length; i++) {\n  if (prices[i] > 5) total += prices[i];\n}\nconsole.log(total);",
+            "language": "javascript",
+            "acceptedAnswers": ["30"],
+            "caseSensitive": true,
+            "ignoreWhitespace": false
+          }
+        }
+      ]
+    },
+    "correctAnswer": {
+      "1": 2,
+      "2": "for (let i = 0; i < prices.length; i++) {",
+      "3": "30"
+    },
+    "acceptedVariants": [],
+    "explanation": "Changing `<=` to `<` stops at index 2 (`prices.length - 1`), and summing prices strictly `> 5` (10 + 20) logs `30`.",
+    "trap": "Using `<= prices.length` (visits `undefined` at index 3) or including `5` when the condition is `> 5`.",
+    "feedback": {
+      "onCorrect": "BOSS CLEARED! You spotted, patched, and traced the script cleanly.",
+      "onWrong": "Not quite — check the loop bound (`<` vs `<=`) and the `> 5` filter."
+    },
+    "tags": ["boss-post", "loops", "off-by-one", "conditionals"],
+    "status": "draft"
+  }
+]

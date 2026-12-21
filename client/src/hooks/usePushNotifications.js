@@ -1,0 +1,124 @@
+import { useCallback, useEffect, useState } from 'react';
+import { apiFetch } from '../api/client';
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64);
+  const output = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) {
+    output[i] = raw.charCodeAt(i);
+  }
+  return output;
+}
+
+export function usePushNotifications() {
+  const supported = typeof window !== 'undefined' && 'Notification' in window;
+  const [permission, setPermission] = useState(() =>
+    supported ? Notification.permission : 'denied'
+  );
+  const [subscribed, setSubscribed] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!supported) return;
+    apiFetch('/api/push/status')
+      .then((res) => {
+        setSubscribed(Boolean(res.subscribed) && Notification.permission === 'granted');
+      })
+      .catch(() => {});
+  }, [supported]);
+
+  const togglePush = useCallback(
+    async (nextOn) => {
+      if (!supported) {
+        setStatusMessage('Notifications are not supported in this browser.');
+        return;
+      }
+      setBusy(true);
+      setStatusMessage('');
+
+      try {
+        if (!nextOn) {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            const sub = await reg?.pushManager?.getSubscription();
+            if (sub) {
+              await apiFetch('/api/push/unsubscribe', {
+                method: 'POST',
+                data: { endpoint: sub.endpoint },
+              });
+              await sub.unsubscribe();
+            } else {
+              await apiFetch('/api/push/unsubscribe', { method: 'POST', data: {} });
+            }
+          } else {
+            await apiFetch('/api/push/unsubscribe', { method: 'POST', data: {} });
+          }
+          setSubscribed(false);
+          return;
+        }
+
+        // Request browser permission if needed
+        let currentPerm = Notification.permission;
+        if (currentPerm === 'default') {
+          currentPerm = await Notification.requestPermission();
+        }
+        setPermission(currentPerm);
+
+        if (currentPerm !== 'granted') {
+          setSubscribed(false);
+          setStatusMessage(
+            currentPerm === 'denied'
+              ? 'Blocked in browser settings. Allow notifications to enable.'
+              : 'Notification permission dismissed.'
+          );
+          return;
+        }
+
+        // Subscribe via Service Worker + VAPID when available
+        const vapid = await apiFetch('/api/push/vapid-public-key');
+        let subscriptionPayload = { endpoint: `browser-permission://${location.origin}`, keys: {} };
+
+        if (vapid.enabled && vapid.publicKey && 'serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg?.pushManager) {
+            let sub = await reg.pushManager.getSubscription();
+            if (!sub) {
+              sub = await reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(vapid.publicKey),
+              });
+            }
+            const json = sub.toJSON();
+            subscriptionPayload = {
+              endpoint: json.endpoint,
+              keys: json.keys || {},
+            };
+          }
+        }
+
+        await apiFetch('/api/push/subscribe', {
+          method: 'POST',
+          data: subscriptionPayload,
+        });
+        setSubscribed(true);
+      } catch {
+        setStatusMessage('Could not update notification settings.');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [supported]
+  );
+
+  return {
+    supported,
+    permission,
+    subscribed,
+    busy,
+    statusMessage,
+    togglePush,
+  };
+}

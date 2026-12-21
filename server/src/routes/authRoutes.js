@@ -1,0 +1,242 @@
+import crypto from 'node:crypto';
+import { Router } from 'express';
+import { z } from 'zod';
+import { env } from '../config/env.js';
+import { requireAuth } from '../middleware/auth.js';
+import { AppError } from '../middleware/errorHandler.js';
+import { authRateLimiter } from '../middleware/rateLimiter.js';
+import { validateBody } from '../middleware/validate.js';
+import { Category } from '../models/Category.js';
+import { User } from '../models/User.js';
+import { UserLevelProgress } from '../models/UserLevelProgress.js';
+import {
+  findOrCreateGoogleUser,
+  loginUser,
+  registerUser,
+  sanitizeUser,
+} from '../services/authService.js';
+import { loginSchema, registerSchema } from '../validators/authValidator.js';
+
+export const authRouter = Router();
+
+const PERSISTENT_COOKIE_MS = 400 * 24 * 60 * 60 * 1000;
+
+function cookieOptions() {
+  const isProd = env.NODE_ENV === 'production';
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+    path: '/',
+  };
+}
+
+function setAuthCookie(res, token) {
+  res.cookie('token', token, {
+    ...cookieOptions(),
+    maxAge: PERSISTENT_COOKIE_MS,
+  });
+}
+
+function clearAuthCookie(res) {
+  res.clearCookie('token', cookieOptions());
+}
+
+authRouter.get('/providers', (_req, res) => {
+  res.json({
+    google: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+  });
+});
+
+authRouter.post('/register', authRateLimiter, validateBody(registerSchema), async (req, res, next) => {
+  try {
+    const { user, token } = await registerUser(req.body);
+    setAuthCookie(res, token);
+    res.status(201).json({ user });
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.post('/login', authRateLimiter, validateBody(loginSchema), async (req, res, next) => {
+  try {
+    const { user, token } = await loginUser(req.body);
+    setAuthCookie(res, token);
+    res.json({ user });
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.post('/logout', (_req, res) => {
+  clearAuthCookie(res);
+  res.json({ ok: true });
+});
+
+authRouter.get('/me', requireAuth, async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user?.sub);
+    if (!user) {
+      throw new AppError('User not found', 404, 'USER_NOT_FOUND');
+    }
+    res.json({ user: sanitizeUser(user) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const updateProfileSchema = z.object({
+  avatarUrl: z.string().min(1).max(2_000_000).optional(),
+  fullName: z.string().trim().max(60).optional(),
+  username: z
+    .string()
+    .trim()
+    .min(3)
+    .max(24)
+    .regex(/^[a-zA-Z0-9_]+$/)
+    .optional(),
+  startingLevel: z
+    .enum(['learner', 'intern', 'junior', 'sde1', 'sde2', 'senior', 'staff'])
+    .optional(),
+  onboardingCompleted: z.boolean().optional(),
+});
+
+authRouter.get('/cloudinary-signature', requireAuth, (_req, res) => {
+  if (!env.CLOUDINARY_CLOUD_NAME || !env.CLOUDINARY_API_KEY || !env.CLOUDINARY_API_SECRET) {
+    res.json({ enabled: false });
+    return;
+  }
+
+  const timestamp = Math.round(Date.now() / 1000);
+  const folder = 'hotfix/avatars';
+  const paramsToSign = `folder=${folder}&timestamp=${timestamp}${env.CLOUDINARY_API_SECRET}`;
+  const signature = crypto.createHash('sha1').update(paramsToSign).digest('hex');
+
+  res.json({
+    enabled: true,
+    cloudName: env.CLOUDINARY_CLOUD_NAME,
+    apiKey: env.CLOUDINARY_API_KEY,
+    timestamp,
+    folder,
+    signature,
+  });
+});
+
+authRouter.patch('/profile', requireAuth, validateBody(updateProfileSchema), async (req, res, next) => {
+  try {
+    const updates = {};
+    if (req.body.avatarUrl !== undefined) updates.avatarUrl = req.body.avatarUrl;
+    if (req.body.fullName !== undefined) updates.fullName = req.body.fullName;
+    if (req.body.username !== undefined) updates.username = req.body.username;
+    if (req.body.onboardingCompleted !== undefined) {
+      updates['preferences.onboardingCompleted'] = req.body.onboardingCompleted;
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user.sub,
+      { $set: updates },
+      { new: true, runValidators: true }
+    );
+    if (!user) {
+      throw new AppError('User not found', 404, 'USER_NOT_FOUND');
+    }
+
+    if (req.body.startingLevel) {
+      const categories = await Category.find({ isActive: true }).lean();
+      await Promise.all(
+        categories.map((cat) =>
+          UserLevelProgress.updateOne(
+            { userId: req.user.sub, categoryId: cat._id },
+            {
+              $set: {
+                currentLevelKey: req.body.startingLevel,
+                recentWindow: [],
+                inPracticeMode: false,
+              },
+            },
+            { upsert: true }
+          )
+        )
+      );
+    }
+
+    res.json({ user: sanitizeUser(user) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// --- Google OAuth ---
+authRouter.get('/oauth/google', (_req, res, next) => {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    next(new AppError('Google OAuth is not configured', 501, 'OAUTH_NOT_CONFIGURED'));
+    return;
+  }
+  const state = crypto.randomBytes(16).toString('hex');
+  res.cookie('oauth_state', state, {
+    ...cookieOptions(),
+    maxAge: 10 * 60 * 1000,
+  });
+
+  const params = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    redirect_uri: `${env.OAUTH_CALLBACK_BASE_URL}/google/callback`,
+    response_type: 'code',
+    scope: 'openid email profile',
+    state,
+  });
+  res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+});
+
+authRouter.get('/oauth/google/callback', async (req, res) => {
+  try {
+    const { code, state } = req.query;
+    const expectedState = req.cookies?.oauth_state;
+    res.clearCookie('oauth_state', cookieOptions());
+
+    if (!code || !state || state !== expectedState) {
+      res.redirect(`${env.CLIENT_URL}/auth?error=oauth_state_mismatch`);
+      return;
+    }
+
+    const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code: String(code),
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${env.OAUTH_CALLBACK_BASE_URL}/google/callback`,
+        grant_type: 'authorization_code',
+      }),
+    });
+    const tokenData = await tokenRes.json();
+    if (!tokenData.access_token) {
+      res.redirect(`${env.CLIENT_URL}/auth?error=oauth_token_failed`);
+      return;
+    }
+
+    const profileRes = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+      headers: { Authorization: `Bearer ${tokenData.access_token}` },
+    });
+    const profile = await profileRes.json();
+
+    if (!profile.id || !profile.email) {
+      res.redirect(`${env.CLIENT_URL}/auth?error=oauth_profile_incomplete`);
+      return;
+    }
+
+    const { user, token } = await findOrCreateGoogleUser({
+      googleId: profile.id,
+      email: profile.email,
+      fullName: profile.name || '',
+      suggestedUsername: profile.name || profile.email.split('@')[0],
+      avatarUrl: profile.picture,
+    });
+
+    setAuthCookie(res, token);
+    res.redirect(user.preferences?.onboardingCompleted ? `${env.CLIENT_URL}/` : `${env.CLIENT_URL}/onboarding`);
+  } catch {
+    res.redirect(`${env.CLIENT_URL}/auth?error=oauth_failed`);
+  }
+});

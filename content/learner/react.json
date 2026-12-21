@@ -1,0 +1,1931 @@
+[
+  {
+    "id": "lrn-react-001-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Components & Naming",
+    "coverage_map_item": "REACT-001",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "What is a React component?",
+    "code": null,
+    "payload": {
+      "prompt": "What is a React component?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "A reusable JS function that returns UI (JSX)" },
+        { "id": "b", "label": "A MongoDB collection" },
+        { "id": "c", "label": "A CSS reset file" },
+        { "id": "d", "label": "An Express port number" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A React function component is a JavaScript function that takes props and returns JSX describing what should render.",
+    "trap": "Thinking components are HTML files.",
+    "feedback": {
+      "onCorrect": "Reusable UI functions — that's React!",
+      "onWrong": "In modern React, components are JS functions returning JSX."
+    },
+    "tags": ["component", "react"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-001-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Components & Naming",
+    "coverage_map_item": "REACT-001",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "React treats `<badge />` as an HTML tag instead of your component! Tap the buggy line.",
+    "code": "function badge() {\n  return <span>New</span>;\n}\nexport default badge;",
+    "payload": {
+      "prompt": "React treats `<badge />` as an HTML tag instead of your component! Tap the buggy line.",
+      "language": "jsx",
+      "lines": [
+        "function badge() {",
+        "  return <span>New</span>;",
+        "}",
+        "export default badge;"
+      ],
+      "buggyLineIndices": [0]
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [],
+    "explanation": "React component names must start with a Capital letter (`Badge`), otherwise JSX treats lowercase tags as built-in HTML.",
+    "trap": "Naming a React component in lowercase (`badge`).",
+    "feedback": {
+      "onCorrect": "Capitalize it: Badge!",
+      "onWrong": "Look at line 1: React components must start with an uppercase letter."
+    },
+    "tags": ["naming", "component"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-001-03",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Components & Naming",
+    "coverage_map_item": "REACT-001",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so React recognizes this as a component.",
+    "code": "function userCard() {\n  return <div>Profile</div>;\n}",
+    "payload": {
+      "prompt": "Fix line 1 so React recognizes this as a component.",
+      "code": "function userCard() {\n  return <div>Profile</div>;\n}",
+      "language": "jsx",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["function UserCard() {"]
+    },
+    "correctAnswer": "function UserCard() {",
+    "acceptedVariants": [],
+    "explanation": "Component names must use PascalCase (`UserCard`) so `<UserCard />` renders the component.",
+    "trap": "Using camelCase (`userCard`) for a React component.",
+    "feedback": {
+      "onCorrect": "PascalCase UserCard — fixed!",
+      "onWrong": "Capitalize the first letter: function UserCard() {"
+    },
+    "tags": ["pascalCase", "component"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-001-04",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Components & Naming",
+    "coverage_map_item": "REACT-001",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about React components.",
+    "code": null,
+    "payload": {
+      "statement": "You can render the same `<Button />` component multiple times on one page with different props.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Reusability is the core idea of React components: define once, render as many times as needed.",
+    "trap": "Thinking a component can only appear once per page.",
+    "feedback": {
+      "onCorrect": "True! Build once, reuse everywhere.",
+      "onWrong": "Actually true — components are built to be reused."
+    },
+    "tags": ["reusability", "component"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-001-05",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Components & Naming",
+    "coverage_map_item": "REACT-001",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which of these is a valid React component name?",
+    "code": null,
+    "payload": {
+      "prompt": "Which of these is a valid React component name?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "navBar" },
+        { "id": "b", "label": "NavBar" },
+        { "id": "c", "label": "nav-bar" },
+        { "id": "d", "label": "1Nav" }
+      ],
+      "correctOptionIds": ["b"]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "React components must be valid JS identifiers starting with an uppercase letter (`NavBar`).",
+    "trap": "Using kebab-case (`nav-bar`) or camelCase (`navBar`).",
+    "feedback": {
+      "onCorrect": "NavBar in PascalCase!",
+      "onWrong": "Pick the valid PascalCase identifier: NavBar."
+    },
+    "tags": ["naming", "component"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line that breaks JSX because it returns two sibling elements without a single root.",
+    "code": "function Header() {\n  return (\n    <h1>Hotfix</h1>\n    <p>Learn</p>\n  );\n}",
+    "payload": {
+      "prompt": "Tap the line that breaks JSX because it returns two sibling elements without a single root.",
+      "language": "jsx",
+      "lines": [
+        "function Header() {",
+        "  return (",
+        "    <h1>Hotfix</h1>",
+        "    <p>Learn</p>",
+        "  );",
+        "}"
+      ],
+      "buggyLineIndices": [3]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "JSX expressions must have one root parent element (wrap siblings in `<div>...</div>` or a Fragment `<>...</>`).",
+    "trap": "Returning two adjacent sibling tags directly in JSX.",
+    "feedback": {
+      "onCorrect": "Wrap them in <>...</>!",
+      "onWrong": "Line 4 starts a second root tag <p> without a wrapper."
+    },
+    "tags": ["jsx", "fragment"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "fix-bug",
+    "difficulty": 1,
+    "prompt": "Fix the HTML attribute on line 2 to valid JSX.",
+    "code": "function Box() {\n  return <div class=\"card\">Hi</div>;\n}",
+    "payload": {
+      "prompt": "Fix the HTML attribute on line 2 to valid JSX.",
+      "code": "function Box() {\n  return <div class=\"card\">Hi</div>;\n}",
+      "language": "jsx",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "return <div className=\"card\">Hi</div>;",
+        "return <div className='card'>Hi</div>;"
+      ]
+    },
+    "correctAnswer": "return <div className=\"card\">Hi</div>;",
+    "acceptedVariants": ["return <div className='card'>Hi</div>;"],
+    "explanation": "Because `class` is a reserved keyword in JavaScript, JSX uses `className`.",
+    "trap": "Writing `class=` instead of `className=` in JSX.",
+    "feedback": {
+      "onCorrect": "className fixed!",
+      "onWrong": "Change `class` to `className`."
+    },
+    "tags": ["jsx", "className"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-03",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so this void tag is valid in JSX.",
+    "code": "function Avatar() {\n  return <img src=\"a.png\" alt=\"me\">\n}",
+    "payload": {
+      "prompt": "Fix line 2 so this void tag is valid in JSX.",
+      "code": "function Avatar() {\n  return <img src=\"a.png\" alt=\"me\">\n}",
+      "language": "jsx",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "return <img src=\"a.png\" alt=\"me\" />;",
+        "return <img src=\"a.png\" alt=\"me\" />"
+      ]
+    },
+    "correctAnswer": "return <img src=\"a.png\" alt=\"me\" />;",
+    "acceptedVariants": ["return <img src=\"a.png\" alt=\"me\" />"],
+    "explanation": "Every tag in JSX must be explicitly closed — self-closing tags like `<img />` and `<br />` require `/>`.",
+    "trap": "Leaving `<img>` or `<input>` unclosed like in HTML.",
+    "feedback": {
+      "onCorrect": "Self-closed with />!",
+      "onWrong": "JSX requires `/>` at the end of `<img>`."
+    },
+    "tags": ["jsx", "self-closing"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-04",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each HTML attribute/syntax to its JSX equivalent.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each HTML attribute/syntax to its JSX equivalent.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "class=\"box\"" },
+        { "id": "L2", "label": "for=\"email\"" },
+        { "id": "L3", "label": "onclick=\"fn()\"" },
+        { "id": "L4", "label": "<!-- note -->" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "onClick={fn}" },
+        { "id": "R2", "label": "{/* note */}" },
+        { "id": "R3", "label": "className=\"box\"" },
+        { "id": "R4", "label": "htmlFor=\"email\"" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "JSX uses className, htmlFor, camelCase event handlers like onClick={fn}, and {/* ... */} comments.",
+    "trap": "Using HTML attributes or <!-- --> comments inside JSX.",
+    "feedback": {
+      "onCorrect": "All 4 HTML -> JSX translations nailed!",
+      "onWrong": "class->className, for->htmlFor, onclick->onClick, <!-- --> -> {/* */}."
+    },
+    "tags": ["jsx", "html-vs-jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-05",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Embed the JavaScript variable `name` inside JSX.",
+    "code": "const name = 'Asha';\nconst el = <h1>Hello, {{0}}!</h1>;",
+    "payload": {
+      "prompt": "Embed the JavaScript variable `name` inside JSX.",
+      "template": "const name = 'Asha';\nconst el = <h1>Hello, {{0}}!</h1>;",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["{name}"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["{name}"],
+    "acceptedVariants": [],
+    "explanation": "Curly braces `{...}` let you embed any JavaScript expression inside JSX.",
+    "trap": "Writing `${name}` (template literal syntax) instead of `{name}` inside JSX.",
+    "feedback": {
+      "onCorrect": "{name} — curly braces open JS mode in JSX!",
+      "onWrong": "JSX uses `{name}`, not `${name}`."
+    },
+    "tags": ["jsx", "expressions"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-06",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What is `<> ... </>` in React JSX?",
+    "code": null,
+    "payload": {
+      "prompt": "What is `<> ... </>` in React JSX?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "A Fragment that groups siblings without adding an extra DOM node" },
+        { "id": "b", "label": "A comment that hides UI" },
+        { "id": "c", "label": "An empty array" },
+        { "id": "d", "label": "A CSS reset" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A React Fragment (`<>...</>`) groups multiple elements under one root without inserting an extra `<div>` in the DOM.",
+    "trap": "Thinking `<>...</>` renders an empty tag in HTML.",
+    "feedback": {
+      "onCorrect": "Clean DOM with Fragments!",
+      "onWrong": "<>...</> is a Fragment — groups elements with zero extra DOM wrapper."
+    },
+    "tags": ["fragment", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-07",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line with a syntax error inside JSX.",
+    "code": "function Card() {\n  return (\n    <div>\n      <!-- User card -->\n      <p>Dev</p>\n    </div>\n  );\n}",
+    "payload": {
+      "prompt": "Tap the line with a syntax error inside JSX.",
+      "language": "jsx",
+      "lines": [
+        "function Card() {",
+        "  return (",
+        "    <div>",
+        "      <!-- User card -->",
+        "      <p>Dev</p>",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "buggyLineIndices": [3]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "HTML comments (`<!-- ... -->`) are invalid in JSX; use `{/* User card */}` instead.",
+    "trap": "Using HTML comment syntax inside JSX.",
+    "feedback": {
+      "onCorrect": "Good eye! JSX comments use {/* ... */}.",
+      "onWrong": "Line 4 uses an HTML comment instead of {/* User card */}."
+    },
+    "tags": ["jsx", "comments"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-08",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about JSX.",
+    "code": null,
+    "payload": {
+      "statement": "Browsers understand JSX directly without any build step or compiler like Vite/Babel.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Browsers only run standard JavaScript; build tools like Vite compile JSX into JavaScript function calls.",
+    "trap": "Thinking JSX is native browser syntax.",
+    "feedback": {
+      "onCorrect": "Myth busted! Vite/Babel compiles JSX into JS.",
+      "onWrong": "Browsers can't run raw JSX — it gets compiled to JS first."
+    },
+    "tags": ["jsx", "vite"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-09",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Tap the line with invalid inline `style` syntax in JSX.",
+    "code": "function Tag() {\n  return (\n    <span style=\"color: red\">\n      Alert\n    </span>\n  );\n}",
+    "payload": {
+      "prompt": "Tap the line with invalid inline `style` syntax in JSX.",
+      "language": "jsx",
+      "lines": [
+        "function Tag() {",
+        "  return (",
+        "    <span style=\"color: red\">",
+        "      Alert",
+        "    </span>",
+        "  );",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "In JSX, `style` expects a JavaScript object (`style={{ color: 'red' }}`), not a CSS string.",
+    "trap": "Passing a string to `style=` in JSX like in HTML.",
+    "feedback": {
+      "onCorrect": "Double curlies for JSX style: style={{ color: 'red' }}!",
+      "onWrong": "Line 3 passes a string to style instead of an object {{ color: 'red' }}."
+    },
+    "tags": ["jsx", "style"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-002-10",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "JSX Syntax Rules",
+    "coverage_map_item": "REACT-002",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why can you put `2 + 2` inside `{2 + 2}` in JSX, but NOT an `if (x) { ... }` statement?",
+    "code": null,
+    "payload": {
+      "prompt": "Why can you put `2 + 2` inside `{2 + 2}` in JSX, but NOT an `if (x) { ... }` statement?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "JSX `{}` only accepts expressions that produce a value, not statements" },
+        { "id": "b", "label": "React forbids all logic inside components" },
+        { "id": "c", "label": "if statements only work in Node.js" },
+        { "id": "d", "label": "Math is allowed only inside <h1>" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "JSX curly braces evaluate JavaScript expressions (like `2 + 2` or ternaries), whereas `if` is a statement.",
+    "trap": "Trying to write `if (...)` directly inside `{ ... }` in JSX.",
+    "feedback": {
+      "onCorrect": "Expressions in `{}`, statements outside!",
+      "onWrong": "JSX `{}` only accepts expressions (like ternaries), not `if` statements."
+    },
+    "tags": ["jsx", "expressions"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What text renders inside the `<h1>`?",
+    "code": "function Title() {\n  const app = 'Hotfix';\n  return <h1>{app} App</h1>;\n}",
+    "payload": {
+      "prompt": "What text renders inside the `<h1>`?",
+      "code": "function Title() {\n  const app = 'Hotfix';\n  return <h1>{app} App</h1>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["Hotfix App"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hotfix App",
+    "acceptedVariants": [],
+    "explanation": "{app} evaluates to 'Hotfix', followed by ' App', rendering 'Hotfix App'.",
+    "trap": "Rendering literal '{app} App'.",
+    "feedback": {
+      "onCorrect": "Hotfix App!",
+      "onWrong": "{app} evaluates to Hotfix, so it renders 'Hotfix App'."
+    },
+    "tags": ["jsx", "predict-output"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What text renders inside `<p>`?",
+    "code": "function Price() {\n  const cost = 10;\n  return <p>Total: {cost * 2}</p>;\n}",
+    "payload": {
+      "prompt": "What text renders inside `<p>`?",
+      "code": "function Price() {\n  const cost = 10;\n  return <p>Total: {cost * 2}</p>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["Total: 20"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Total: 20",
+    "acceptedVariants": [],
+    "explanation": "{cost * 2} evaluates to 20 inside JSX, producing 'Total: 20'.",
+    "trap": "Forgetting to evaluate the multiplication inside `{}`.",
+    "feedback": {
+      "onCorrect": "Total: 20!",
+      "onWrong": "10 * 2 = 20, so it renders 'Total: 20'."
+    },
+    "tags": ["jsx", "expressions"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-03",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This component renders nothing! Tap the buggy line.",
+    "code": "function Hello() {\n  const msg = 'Welcome';\n  <p>{msg}</p>;\n}",
+    "payload": {
+      "prompt": "This component renders nothing! Tap the buggy line.",
+      "language": "jsx",
+      "lines": [
+        "function Hello() {",
+        "  const msg = 'Welcome';",
+        "  <p>{msg}</p>;",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Line 3 creates JSX without `return`, so the function returns `undefined`.",
+    "trap": "Forgetting `return` in a function component.",
+    "feedback": {
+      "onCorrect": "Missing `return` caught!",
+      "onWrong": "Line 3 has `<p>{msg}</p>;` with no `return` keyword."
+    },
+    "tags": ["return", "component"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-04",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so this component returns its JSX.",
+    "code": "function Tag() {\n  <span>JS</span>;\n}",
+    "payload": {
+      "prompt": "Fix line 2 so this component returns its JSX.",
+      "code": "function Tag() {\n  <span>JS</span>;\n}",
+      "language": "jsx",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["return <span>JS</span>;", "return <span>JS</span>"]
+    },
+    "correctAnswer": "return <span>JS</span>;",
+    "acceptedVariants": ["return <span>JS</span>"],
+    "explanation": "A function component must return its JSX so React knows what to render.",
+    "trap": "Omitting return in a block-body component.",
+    "feedback": {
+      "onCorrect": "return added — renders cleanly!",
+      "onWrong": "Add `return` before `<span>JS</span>;`."
+    },
+    "tags": ["return", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-05",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Render the uppercase version of `role` inside `<span>`.",
+    "code": "function Badge() {\n  const role = 'admin';\n  return <span>{{{0}}}</span>;\n}",
+    "payload": {
+      "prompt": "Render the uppercase version of `role` inside `<span>`.",
+      "template": "function Badge() {\n  const role = 'admin';\n  return <span>{{{0}}}</span>;\n}",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["role.toUpperCase()"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["role.toUpperCase()"],
+    "acceptedVariants": [],
+    "explanation": "Calling role.toUpperCase() inside `{...}` renders 'ADMIN'.",
+    "trap": "Forgetting the `()` on `.toUpperCase()`.",
+    "feedback": {
+      "onCorrect": "ADMIN rendered!",
+      "onWrong": "Call role.toUpperCase() inside the braces."
+    },
+    "tags": ["jsx", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-06",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What text renders inside `<p>`?",
+    "code": "function Bio() {\n  const name = 'Dev';\n  return <p>{`@${name}`}</p>;\n}",
+    "payload": {
+      "prompt": "What text renders inside `<p>`?",
+      "code": "function Bio() {\n  const name = 'Dev';\n  return <p>{`@${name}`}</p>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["@Dev"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "@Dev",
+    "acceptedVariants": [],
+    "explanation": "A template literal inside JSX `{}` evaluates normally, rendering '@Dev'.",
+    "trap": "Getting confused by `${}` nested inside `{}`.",
+    "feedback": {
+      "onCorrect": "@Dev!",
+      "onWrong": "`@${name}` becomes '@Dev'."
+    },
+    "tags": ["jsx", "template-literals"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-07",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens if a component returns `null`?",
+    "code": "function Banner() {\n  return null;\n}",
+    "payload": {
+      "prompt": "What happens if a component returns `null`?",
+      "code": "function Banner() {\n  return null;\n}",
+      "language": "jsx",
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "React renders nothing (empty) without crashing" },
+        { "id": "b", "label": "React renders the word 'null' on screen" },
+        { "id": "c", "label": "React throws a SyntaxError" },
+        { "id": "d", "label": "The page reloads" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Returning `null` (or `false`) from a component tells React to render nothing.",
+    "trap": "Expecting the word 'null' to appear on screen.",
+    "feedback": {
+      "onCorrect": "Clean hide! Returning null renders nothing.",
+      "onWrong": "React ignores null/booleans and renders nothing."
+    },
+    "tags": ["return-null", "react"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-08",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Due to Automatic Semicolon Insertion, this returns `undefined`! Tap the buggy line.",
+    "code": "function Box() {\n  return\n    <div>Hi</div>;\n}",
+    "payload": {
+      "prompt": "Due to Automatic Semicolon Insertion, this returns `undefined`! Tap the buggy line.",
+      "language": "jsx",
+      "lines": [
+        "function Box() {",
+        "  return",
+        "    <div>Hi</div>;",
+        "}"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Putting a newline directly after `return` without `(` makes JS insert a semicolon (`return;`), ignoring the JSX below.",
+    "trap": "Multi-line JSX return without parentheses `( ... )`.",
+    "feedback": {
+      "onCorrect": "ASI trap caught! Always wrap multi-line JSX in return ( ... ).",
+      "onWrong": "Line 2 (`return` alone) ends the statement before line 3 runs."
+    },
+    "tags": ["asi", "return", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-09",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What text renders inside `<div>`?",
+    "code": "function Box() {\n  return (\n    <div>\n      <span>A</span>\n      <span>B</span>\n    </div>\n  );\n}",
+    "payload": {
+      "prompt": "What text renders inside `<div>`?",
+      "code": "function Box() {\n  return (\n    <div>\n      <span>A</span>\n      <span>B</span>\n    </div>\n  );\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["AB", "A B"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "AB",
+    "acceptedVariants": ["A B"],
+    "explanation": "Both child `<span>` elements render inside the `<div>`, showing `AB`.",
+    "trap": "Thinking React only renders the last child.",
+    "feedback": {
+      "onCorrect": "AB!",
+      "onWrong": "Both child spans render in order: AB."
+    },
+    "tags": ["children", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-003-10",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Reading Components & Predicting Output",
+    "coverage_map_item": "REACT-003",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What does React render for `{true}` or `{false}` inside JSX?",
+    "code": "<p>{true}{false}Done</p>",
+    "payload": {
+      "prompt": "What does React render for `{true}` or `{false}` inside JSX?",
+      "code": "<p>{true}{false}Done</p>",
+      "language": "jsx",
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Done (booleans render nothing)" },
+        { "id": "b", "label": "truefalseDone" },
+        { "id": "c", "label": "10Done" },
+        { "id": "d", "label": "SyntaxError" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Booleans, null, and undefined do not produce visible text in JSX.",
+    "trap": "Expecting booleans to print 'true' or 'false' in JSX.",
+    "feedback": {
+      "onCorrect": "Booleans stay invisible in JSX!",
+      "onWrong": "React ignores booleans in JSX, so only 'Done' renders."
+    },
+    "tags": ["booleans", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "When `<Greet name=\"Sam\" />` is rendered, what text appears?",
+    "code": "function Greet(props) {\n  return <p>Hi {props.name}</p>;\n}",
+    "payload": {
+      "prompt": "When `<Greet name=\"Sam\" />` is rendered, what text appears?",
+      "code": "function Greet(props) {\n  return <p>Hi {props.name}</p>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["Hi Sam"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hi Sam",
+    "acceptedVariants": [],
+    "explanation": "Props are passed as an object (`{ name: 'Sam' }`), so `props.name` evaluates to `'Sam'`.",
+    "trap": "Writing `name` without `props.` when destructuring isn't used.",
+    "feedback": {
+      "onCorrect": "Hi Sam!",
+      "onWrong": "props.name is 'Sam', so it renders 'Hi Sam'."
+    },
+    "tags": ["props", "predict-output"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Pass the `label` prop with value `\"Save\"` to `<Button />`.",
+    "code": "<Button {{0}}=\"Save\" />",
+    "payload": {
+      "prompt": "Pass the `label` prop with value `\"Save\"` to `<Button />`.",
+      "template": "<Button {{0}}=\"Save\" />",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["label"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["label"],
+    "acceptedVariants": [],
+    "explanation": "Props are passed on JSX tags just like HTML attributes: `<Button label=\"Save\" />`.",
+    "trap": "Trying to pass props inside `Button('Save')` syntax.",
+    "feedback": {
+      "onCorrect": "Prop passed cleanly!",
+      "onWrong": "Write the prop name `label` on the JSX tag."
+    },
+    "tags": ["props", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-03",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about React props.",
+    "code": null,
+    "payload": {
+      "statement": "A child component should directly mutate `props.count = props.count + 1` to update its parent's value.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Props are read-only inputs flowing from parent to child; never mutate props directly.",
+    "trap": "Treating `props` like mutable local variables.",
+    "feedback": {
+      "onCorrect": "Myth busted! Props are strictly read-only.",
+      "onWrong": "Never mutate props — they are read-only inputs."
+    },
+    "tags": ["props", "immutability"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-04",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Destructure `title` directly in the component parameter.",
+    "code": "function Card({{0}}) {\n  return <h2>{title}</h2>;\n}",
+    "payload": {
+      "prompt": "Destructure `title` directly in the component parameter.",
+      "template": "function Card({{0}}) {\n  return <h2>{title}</h2>;\n}",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["{ title }", "{title}"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["{ title }"],
+    "acceptedVariants": ["{title}"],
+    "explanation": "Object destructuring `{ title }` in the parameter lets you use `title` directly instead of `props.title`.",
+    "trap": "Writing `function Card(title)` (which receives the whole `props` object as `title`).",
+    "feedback": {
+      "onCorrect": "Destructured `{ title }` — clean React!",
+      "onWrong": "Wrap `title` in curly braces: `{ title }`."
+    },
+    "tags": ["props", "destructuring"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-05",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so `count` receives the number `5` instead of the string `\"5\"`.",
+    "code": "<Counter count=\"5\" />",
+    "payload": {
+      "prompt": "Fix line 1 so `count` receives the number `5` instead of the string `\"5\"`.",
+      "code": "<Counter count=\"5\" />",
+      "language": "jsx",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["<Counter count={5} />"]
+    },
+    "correctAnswer": "<Counter count={5} />",
+    "acceptedVariants": [],
+    "explanation": "Quotes pass a string prop; curly braces `{5}` pass a JavaScript number.",
+    "trap": "Passing numbers or booleans in quotes (`count=\"5\"`).",
+    "feedback": {
+      "onCorrect": "{5} passes an actual number!",
+      "onWrong": "Replace quotes with curly braces: count={5}."
+    },
+    "tags": ["props", "types"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-06",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "`<User name=\"Mia\" />` renders nothing for the name! Tap the buggy line.",
+    "code": "function User(name) {\n  return <p>{name}</p>;\n}",
+    "payload": {
+      "prompt": "`<User name=\"Mia\" />` renders nothing for the name! Tap the buggy line.",
+      "language": "jsx",
+      "lines": [
+        "function User(name) {",
+        "  return <p>{name}</p>;",
+        "}"
+      ],
+      "buggyLineIndices": [0]
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [],
+    "explanation": "React passes a single `props` object, so `function User(name)` receives the whole object `{ name: 'Mia' }` instead of `'Mia'`; it needs `{ name }`.",
+    "trap": "Forgetting `{}` when destructuring props in the parameter list.",
+    "feedback": {
+      "onCorrect": "Missing `{}` around `name` caught!",
+      "onWrong": "Line 1 needs `{ name }` destructuring, otherwise `name` is the whole props object."
+    },
+    "tags": ["props", "destructuring"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-07",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What text renders when `<Tag />` is called with NO props?",
+    "code": "function Tag({ label = 'General' }) {\n  return <span>{label}</span>;\n}",
+    "payload": {
+      "prompt": "What text renders when `<Tag />` is called with NO props?",
+      "code": "function Tag({ label = 'General' }) {\n  return <span>{label}</span>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["General"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "General",
+    "acceptedVariants": [],
+    "explanation": "Default parameter syntax `label = 'General'` provides a fallback when the `label` prop is omitted.",
+    "trap": "Assuming missing props always crash.",
+    "feedback": {
+      "onCorrect": "General! Default props keep components resilient.",
+      "onWrong": "Since no label prop was passed, the default 'General' is used."
+    },
+    "tags": ["props", "default-params"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-08",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What does `<Pill active />` (with no `=...`) pass as `props.active`?",
+    "code": null,
+    "payload": {
+      "prompt": "What does `<Pill active />` (with no `=...`) pass as `props.active`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "true" },
+        { "id": "b", "label": "undefined" },
+        { "id": "c", "label": "\"active\"" },
+        { "id": "d", "label": "false" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "In JSX, passing a prop name with no value defaults it to boolean `true`.",
+    "trap": "Assuming a bare prop without `=` is `undefined` or a string.",
+    "feedback": {
+      "onCorrect": "Shorthand boolean prop = true!",
+      "onWrong": "A bare prop like `<Pill active />` passes `active={true}`."
+    },
+    "tags": ["props", "boolean"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-09",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What renders inside `<Card><b>Hi</b></Card>`?",
+    "code": "function Card({ children }) {\n  return <div className=\"box\">{children}</div>;\n}",
+    "payload": {
+      "prompt": "What renders inside `<Card><b>Hi</b></Card>`?",
+      "code": "function Card({ children }) {\n  return <div className=\"box\">{children}</div>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["Hi"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hi",
+    "acceptedVariants": [],
+    "explanation": "Anything nested between `<Card>` and `</Card>` is automatically passed as `props.children`, rendering bold `Hi`.",
+    "trap": "Not recognizing the special `children` prop.",
+    "feedback": {
+      "onCorrect": "Hi — nested JSX flows through `children`!",
+      "onWrong": "`children` receives `<b>Hi</b>`, rendering `Hi` inside the div."
+    },
+    "tags": ["children", "props"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-004-10",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Props",
+    "coverage_map_item": "REACT-004",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which direction do props flow in React?",
+    "code": null,
+    "payload": {
+      "prompt": "Which direction do props flow in React?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Top-down, from parent component to child component" },
+        { "id": "b", "label": "Bottom-up, from child component to parent automatically" },
+        { "id": "c", "label": "Directly from MongoDB to CSS" },
+        { "id": "d", "label": "Only between sibling components" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "React uses one-way data flow: parents pass props down to children.",
+    "trap": "Expecting props to flow backwards from child to parent.",
+    "feedback": {
+      "onCorrect": "One-way data flow: parent -> child!",
+      "onWrong": "Props flow top-down from parent to child."
+    },
+    "tags": ["data-flow", "props"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What text renders when `isOnline` is `false`?",
+    "code": "function Status({ isOnline }) {\n  return <p>{isOnline ? 'Online' : 'Offline'}</p>;\n}",
+    "payload": {
+      "prompt": "What text renders when `isOnline` is `false`?",
+      "code": "function Status({ isOnline }) {\n  return <p>{isOnline ? 'Online' : 'Offline'}</p>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["Offline"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Offline",
+    "acceptedVariants": [],
+    "explanation": "When `isOnline` is false, the ternary evaluates to its second branch: `'Offline'`.",
+    "trap": "Mixing up the true and false branches of `? :`.",
+    "feedback": {
+      "onCorrect": "Offline!",
+      "onWrong": "false picks the branch after `:` -> 'Offline'."
+    },
+    "tags": ["ternary", "conditional-rendering"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Render the `<Badge />` only when `isAdmin` is true.",
+    "code": "<div>\n  {isAdmin {{0}} <Badge />}\n</div>",
+    "payload": {
+      "prompt": "Render the `<Badge />` only when `isAdmin` is true.",
+      "template": "<div>\n  {isAdmin {{0}} <Badge />}\n</div>",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["&&"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["&&"],
+    "acceptedVariants": [],
+    "explanation": "In JSX, `{cond && <Comp />}` renders `<Comp />` when `cond` is truthy.",
+    "trap": "Using `||` instead of `&&`.",
+    "feedback": {
+      "onCorrect": "&& short-circuit conditional!",
+      "onWrong": "Use `&&` to render something only when a condition is true."
+    },
+    "tags": ["logical-and", "conditional-rendering"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-03",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What renders on screen when `count` is `0`? (Watch out for the `0 &&` trap!)",
+    "code": "function Alerts({ count }) {\n  return <div>{count && <span>New!</span>}</div>;\n}",
+    "payload": {
+      "prompt": "What renders on screen when `count` is `0`? (Watch out for the `0 &&` trap!)",
+      "code": "function Alerts({ count }) {\n  return <div>{count && <span>New!</span>}</div>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["0"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0",
+    "acceptedVariants": [],
+    "explanation": "`0 && <span />` evaluates to the number `0`, and React renders `0` as visible text (unlike `false` or `null`).",
+    "trap": "Expecting `0 && <Comp />` to render nothing.",
+    "feedback": {
+      "onCorrect": "Classic React 0 && trap caught! Always use `count > 0 && ...`.",
+      "onWrong": "JS returns `0` from `0 && ...`, and React actually prints `0` on screen!"
+    },
+    "tags": ["zero-trap", "conditional-rendering"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-04",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `0` is never rendered when `items.length` is 0.",
+    "code": "function List({ items }) {\n  return <div>{items.length && <p>Has items</p>}</div>;\n}",
+    "payload": {
+      "prompt": "Fix line 2 so `0` is never rendered when `items.length` is 0.",
+      "code": "function List({ items }) {\n  return <div>{items.length && <p>Has items</p>}</div>;\n}",
+      "language": "jsx",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "return <div>{items.length > 0 && <p>Has items</p>}</div>;",
+        "return <div>{Boolean(items.length) && <p>Has items</p>}</div>;",
+        "return <div>{!!items.length && <p>Has items</p>}</div>;"
+      ]
+    },
+    "correctAnswer": "return <div>{items.length > 0 && <p>Has items</p>}</div>;",
+    "acceptedVariants": [
+      "return <div>{Boolean(items.length) && <p>Has items</p>}</div>;",
+      "return <div>{!!items.length && <p>Has items</p>}</div>;"
+    ],
+    "explanation": "Turning `items.length` into a boolean (`items.length > 0`) guarantees `false` renders nothing when empty.",
+    "trap": "Using `arr.length && ...` directly in JSX.",
+    "feedback": {
+      "onCorrect": "No stray 0 on screen!",
+      "onWrong": "Compare `items.length > 0` so it evaluates to a boolean."
+    },
+    "tags": ["zero-trap", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-05",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes a syntax error in JSX.",
+    "code": "function Gate({ ok }) {\n  return (\n    <div>\n      {if (ok) <span>Yes</span>}\n    </div>\n  );\n}",
+    "payload": {
+      "prompt": "Tap the line that causes a syntax error in JSX.",
+      "language": "jsx",
+      "lines": [
+        "function Gate({ ok }) {",
+        "  return (",
+        "    <div>",
+        "      {if (ok) <span>Yes</span>}",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "buggyLineIndices": [3]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "An `if` statement cannot be placed inside JSX `{}`; use `{ok && <span>Yes</span>}` or a ternary instead.",
+    "trap": "Putting `if (...)` inside JSX curly braces.",
+    "feedback": {
+      "onCorrect": "Use `&&` or `? :` inside JSX!",
+      "onWrong": "Line 4 puts an `if` statement inside `{}`."
+    },
+    "tags": ["if-in-jsx", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-06",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "When should you use a ternary (`? :`) instead of `&&` in JSX?",
+    "code": null,
+    "payload": {
+      "prompt": "When should you use a ternary (`? :`) instead of `&&` in JSX?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "When you have two alternatives (an if-else UI)" },
+        { "id": "b", "label": "Only when rendering numbers" },
+        { "id": "c", "label": "Only inside Express routes" },
+        { "id": "d", "label": "Never — `&&` always handles else branches" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Use `cond ? <A /> : <B />` for either/or UI, and `cond && <A />` for show/hide UI.",
+    "trap": "Chaining two `&&` expressions when one ternary is cleaner.",
+    "feedback": {
+      "onCorrect": "Either/or -> ternary; show/hide -> &&!",
+      "onWrong": "Ternaries handle if/else UI cleanly."
+    },
+    "tags": ["ternary", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-07",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What text renders when `user` is `null`?",
+    "code": "function Nav({ user }) {\n  return <span>{user ? user.name : 'Guest'}</span>;\n}",
+    "payload": {
+      "prompt": "What text renders when `user` is `null`?",
+      "code": "function Nav({ user }) {\n  return <span>{user ? user.name : 'Guest'}</span>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["Guest"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Guest",
+    "acceptedVariants": [],
+    "explanation": "Because `user` is null (falsy), `user.name` is never evaluated and `'Guest'` renders safely.",
+    "trap": "Thinking `user.name` is evaluated even when `user` is null.",
+    "feedback": {
+      "onCorrect": "Guest! Ternary short-circuits safely.",
+      "onWrong": "Since `user` is null, only the `'Guest'` branch runs."
+    },
+    "tags": ["ternary", "null-guard"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-08",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Which version avoids rendering a stray `0` when `errors` is empty (`[]`)?",
+    "code": "// A: {errors.length && <Alert />}\n// B: {errors.length > 0 && <Alert />}",
+    "payload": {
+      "prompt": "Which version avoids rendering a stray `0` when `errors` is empty (`[]`)?",
+      "language": "jsx",
+      "versionA": "{errors.length && <Alert />}",
+      "versionB": "{errors.length > 0 && <Alert />}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`errors.length > 0` evaluates to `false` when empty, whereas `errors.length` evaluates to `0` and prints `0`.",
+    "trap": "Using `.length &&` directly in JSX.",
+    "feedback": {
+      "onCorrect": "Version B keeps your UI clean!",
+      "onWrong": "Version A renders `0` when `errors` is empty; Version B fixes it."
+    },
+    "tags": ["zero-trap", "refactor-pick"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-09",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Show `'Loading...'` when `loading` is true, otherwise show `'Ready'`.",
+    "code": "<p>{loading {{0}} 'Loading...' {{1}} 'Ready'}</p>",
+    "payload": {
+      "prompt": "Show `'Loading...'` when `loading` is true, otherwise show `'Ready'`.",
+      "template": "<p>{loading {{0}} 'Loading...' {{1}} 'Ready'}</p>",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["?"], "caseSensitive": true },
+        { "index": 1, "acceptedAnswers": [":"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["?", ":"],
+    "acceptedVariants": [],
+    "explanation": "A ternary expression uses `?` for the truthy branch and `:` for the falsy branch.",
+    "trap": "Swapping `?` and `:`.",
+    "feedback": {
+      "onCorrect": "Clean ternary loading state!",
+      "onWrong": "Ternary syntax is `condition ? ifTrue : ifFalse`."
+    },
+    "tags": ["ternary", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-005-10",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Conditional Rendering (? : and &&)",
+    "coverage_map_item": "REACT-005",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about early returns in React components.",
+    "code": null,
+    "payload": {
+      "statement": "You can use an `if` statement BEFORE the JSX `return` inside a component to return early (e.g., `if (!user) return <Login />;`).",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Normal JS `if` statements work freely in the component function body before `return (...)`, just not inside `{}` in JSX.",
+    "trap": "Thinking `if` is banned everywhere in React components.",
+    "feedback": {
+      "onCorrect": "True! Guard clauses before `return` are super clean.",
+      "onWrong": "Actually true — `if` works normally outside JSX `{}`."
+    },
+    "tags": ["guard-clause", "react"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-006-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Rendering Lists & key",
+    "coverage_map_item": "REACT-006",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Render each tag in `tags` as an `<li>` using `.map()`.",
+    "code": "<ul>\n  {tags.{{0}}((t) => <li key={t}>{t}</li>)}\n</ul>",
+    "payload": {
+      "prompt": "Render each tag in `tags` as an `<li>` using `.map()`.",
+      "template": "<ul>\n  {tags.{{0}}((t) => <li key={t}>{t}</li>)}\n</ul>",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["map"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["map"],
+    "acceptedVariants": [],
+    "explanation": "Array.map() transforms each data item into a JSX element and returns the new array for React to render.",
+    "trap": "Using `forEach` (which returns `undefined` instead of a JSX array).",
+    "feedback": {
+      "onCorrect": ".map() returns the array of elements!",
+      "onWrong": "Use `.map()`, because `.forEach()` returns `undefined`."
+    },
+    "tags": ["lists", "map"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-006-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Rendering Lists & key",
+    "coverage_map_item": "REACT-006",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "React warns: `Each child in a list should have a unique \"key\" prop`. Tap the line to fix.",
+    "code": "<ul>\n  {users.map((u) => (\n    <li>{u.name}</li>\n  ))}\n</ul>",
+    "payload": {
+      "prompt": "React warns: `Each child in a list should have a unique \"key\" prop`. Tap the line to fix.",
+      "language": "jsx",
+      "lines": [
+        "<ul>",
+        "  {users.map((u) => (",
+        "    <li>{u.name}</li>",
+        "  ))}",
+        "</ul>"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "The outermost element returned inside `.map()` (`<li>`) needs a unique `key={u.id}` prop.",
+    "trap": "Omitting `key` on mapped list elements.",
+    "feedback": {
+      "onCorrect": "Add key={u.id} on line 3!",
+      "onWrong": "Line 3 returns `<li>` without a `key` prop."
+    },
+    "tags": ["key", "lists"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-006-03",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Rendering Lists & key",
+    "coverage_map_item": "REACT-006",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `.map()` returns the `<li>` elements instead of `undefined`.",
+    "code": "<ul>\n  {items.forEach((x) => <li key={x}>{x}</li>)}\n</ul>",
+    "payload": {
+      "prompt": "Fix line 2 so `.map()` returns the `<li>` elements instead of `undefined`.",
+      "code": "<ul>\n  {items.forEach((x) => <li key={x}>{x}</li>)}\n</ul>",
+      "language": "jsx",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["{items.map((x) => <li key={x}>{x}</li>)}"]
+    },
+    "correctAnswer": "{items.map((x) => <li key={x}>{x}</li>)}",
+    "acceptedVariants": [],
+    "explanation": "forEach returns undefined, so nothing renders; map returns the array of `<li>` elements.",
+    "trap": "Using `.forEach()` inside JSX to render a list.",
+    "feedback": {
+      "onCorrect": "Switched forEach -> map!",
+      "onWrong": "Change `forEach` to `map`."
+    },
+    "tags": ["map", "forEach", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-006-04",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Rendering Lists & key",
+    "coverage_map_item": "REACT-006",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why does React ask for a unique `key` prop on items rendered with `.map()`?",
+    "code": null,
+    "payload": {
+      "prompt": "Why does React ask for a unique `key` prop on items rendered with `.map()`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "So React can track which items were added, changed, or removed" },
+        { "id": "b", "label": "To encrypt data in MongoDB" },
+        { "id": "c", "label": "To style items with CSS" },
+        { "id": "d", "label": "To sort the array alphabetically" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Keys give each list element a stable identity across renders so React updates the DOM accurately.",
+    "trap": "Thinking `key` is a CSS or security prop.",
+    "feedback": {
+      "onCorrect": "Stable identity for fast, bug-free list updates!",
+      "onWrong": "React uses `key` to track each item across re-renders."
+    },
+    "tags": ["key", "reconciliation"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-006-05",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Rendering Lists & key",
+    "coverage_map_item": "REACT-006",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which value makes the BEST `key` when rendering a list of user objects `{ id, name }` that can be reordered or deleted?",
+    "code": null,
+    "payload": {
+      "prompt": "Which value makes the BEST `key` when rendering a list of user objects `{ id, name }` that can be reordered or deleted?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "user.id (unique, stable ID)" },
+        { "id": "b", "label": "Math.random()" },
+        { "id": "c", "label": "Array index when items reorder" },
+        { "id": "d", "label": "The constant string 'item'" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Use a stable, unique ID like `user.id` (never `Math.random()`, which remounts everything every render).",
+    "trap": "Using `Math.random()` or a constant string as a React key.",
+    "feedback": {
+      "onCorrect": "Stable unique IDs (`user.id`) for the win!",
+      "onWrong": "Always pick a stable, unique ID like `user.id`."
+    },
+    "tags": ["key", "best-practice"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-007-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Events (onClick)",
+    "coverage_map_item": "REACT-007",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "This button fires `save()` immediately on render instead of waiting for a click! Tap the buggy line.",
+    "code": "function SaveBtn() {\n  const save = () => console.log('Saved');\n  return <button onClick={save()}>Save</button>;\n}",
+    "payload": {
+      "prompt": "This button fires `save()` immediately on render instead of waiting for a click! Tap the buggy line.",
+      "language": "jsx",
+      "lines": [
+        "function SaveBtn() {",
+        "  const save = () => console.log('Saved');",
+        "  return <button onClick={save()}>Save</button>;",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Writing `onClick={save()}` calls `save` immediately during render instead of passing the function `onClick={save}`.",
+    "trap": "Putting `()` on the handler function inside `onClick={...}`.",
+    "feedback": {
+      "onCorrect": "Pass `save`, don't call `save()`!",
+      "onWrong": "Look at line 3: `save()` runs during render instead of on click."
+    },
+    "tags": ["onClick", "callbacks"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-007-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Events (onClick)",
+    "coverage_map_item": "REACT-007",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so clicking the button calls `handleTap` with argument `5` (not on render).",
+    "code": "function Card({ handleTap }) {\n  return <button onClick={handleTap(5)}>Go</button>;\n}",
+    "payload": {
+      "prompt": "Fix line 2 so clicking the button calls `handleTap` with argument `5` (not on render).",
+      "code": "function Card({ handleTap }) {\n  return <button onClick={handleTap(5)}>Go</button>;\n}",
+      "language": "jsx",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["return <button onClick={() => handleTap(5)}>Go</button>;"]
+    },
+    "correctAnswer": "return <button onClick={() => handleTap(5)}>Go</button>;",
+    "acceptedVariants": [],
+    "explanation": "Wrap parameterized calls in an arrow function `() => handleTap(5)` so it only runs when clicked.",
+    "trap": "Calling `handleTap(5)` directly inside `onClick={...}`.",
+    "feedback": {
+      "onCorrect": "Arrow wrapper `() => handleTap(5)` nailed!",
+      "onWrong": "Wrap it in an arrow function: `onClick={() => handleTap(5)}`."
+    },
+    "tags": ["onClick", "arrow-function"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-007-03",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Events (onClick)",
+    "coverage_map_item": "REACT-007",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "How is a click handler written in React JSX?",
+    "code": null,
+    "payload": {
+      "prompt": "How is a click handler written in React JSX?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "onClick={handleClick}" },
+        { "id": "b", "label": "onclick=\"handleClick()\"" },
+        { "id": "c", "label": "on-click={handleClick}" },
+        { "id": "d", "label": "click={handleClick}" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "React events use camelCase (`onClick`) and take a function inside `{...}`.",
+    "trap": "Using lowercase `onclick=\"...\"` from HTML.",
+    "feedback": {
+      "onCorrect": "camelCase `onClick={...}`!",
+      "onWrong": "React uses camelCase `onClick={handleClick}`."
+    },
+    "tags": ["onClick", "jsx"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-007-04",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Events (onClick)",
+    "coverage_map_item": "REACT-007",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What logs when this component renders (BEFORE anyone clicks the button)?",
+    "code": "function App() {\n  const ping = () => console.log('PING');\n  return <button onClick={ping()}>Tap</button>;\n}",
+    "payload": {
+      "prompt": "What logs when this component renders (BEFORE anyone clicks the button)?",
+      "code": "function App() {\n  const ping = () => console.log('PING');\n  return <button onClick={ping()}>Tap</button>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["PING"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "PING",
+    "acceptedVariants": [],
+    "explanation": "Because `ping()` has parentheses, it executes immediately during render and logs `'PING'` right away.",
+    "trap": "Assuming nothing logs before a click.",
+    "feedback": {
+      "onCorrect": "PING fires on render because of `()`!",
+      "onWrong": "`ping()` runs immediately during render and logs `PING`."
+    },
+    "tags": ["onClick", "predict-output"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-007-05",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Events (onClick)",
+    "coverage_map_item": "REACT-007",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about React event attributes.",
+    "code": null,
+    "payload": {
+      "statement": "React uses camelCase event props like `onClick`, `onChange`, and `onSubmit` instead of lowercase HTML attributes.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "All React DOM event props follow camelCase naming (`onClick`, `onChange`, `onSubmit`).",
+    "trap": "Writing `onchange` or `onsubmit` in JSX.",
+    "feedback": {
+      "onCorrect": "True! Always camelCase in React.",
+      "onWrong": "Actually true — React event props are camelCase."
+    },
+    "tags": ["events", "camelCase"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-008-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "State Vocabulary & useState Shape",
+    "coverage_map_item": "REACT-008",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "In `const [count, setCount] = useState(0);`, what are `count` and `setCount`?",
+    "code": null,
+    "payload": {
+      "prompt": "In `const [count, setCount] = useState(0);`, what are `count` and `setCount`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Current state value (`0`) and the setter function to update it" },
+        { "id": "b", "label": "An Express route and MongoDB collection" },
+        { "id": "c", "label": "Two CSS class names" },
+        { "id": "d", "label": "Two props from the child" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "useState(initialValue) returns a pair: the current state value and the setter function that triggers a re-render when called.",
+    "trap": "Confusing state (component's own memory) with props (inputs from parent).",
+    "feedback": {
+      "onCorrect": "[value, setValue] — React's memory pair!",
+      "onWrong": "useState returns [currentValue, setterFunction]."
+    },
+    "tags": ["useState", "state"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-008-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "State Vocabulary & useState Shape",
+    "coverage_map_item": "REACT-008",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Initialize React state `score` starting at `0`.",
+    "code": "const [score, setScore] = {{0}}(0);",
+    "payload": {
+      "prompt": "Initialize React state `score` starting at `0`.",
+      "template": "const [score, setScore] = {{0}}(0);",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["useState"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["useState"],
+    "acceptedVariants": [],
+    "explanation": "useState(0) creates a state variable initialized to 0.",
+    "trap": "Typing createState or state.",
+    "feedback": {
+      "onCorrect": "useState(0)!",
+      "onWrong": "React's state hook is named `useState`."
+    },
+    "tags": ["useState", "react"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-009-01",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Vite React Project Structure",
+    "coverage_map_item": "REACT-009",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each file in a Vite + React project to its role.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each file in a Vite + React project to its role.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "index.html" },
+        { "id": "L2", "label": "src/main.jsx" },
+        { "id": "L3", "label": "src/App.jsx" },
+        { "id": "L4", "label": "package.json" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Mounts React into #root" },
+        { "id": "R2", "label": "Root React UI component" },
+        { "id": "R3", "label": "HTML shell with <div id=\"root\">" },
+        { "id": "R4", "label": "Dependencies and Vite scripts" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R1" },
+        { "from": "L3", "to": "R2" },
+        { "from": "L4", "to": "R4" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R1", "L3->R2", "L4->R4"],
+    "acceptedVariants": [],
+    "explanation": "index.html provides #root, main.jsx mounts <App /> into #root, App.jsx is your root component, and package.json holds deps/scripts.",
+    "trap": "Confusing main.jsx (mounting entry) with App.jsx (root UI).",
+    "feedback": {
+      "onCorrect": "Vite React layout mastered!",
+      "onWrong": "index.html -> #root -> main.jsx mounts App.jsx."
+    },
+    "tags": ["vite", "project-structure"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-react-009-02",
+    "level": "learner",
+    "category": "react",
+    "topic": "React Foundations",
+    "subtopic": "Vite React Project Structure",
+    "coverage_map_item": "REACT-009",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "In a standard Vite React app, where does React mount your entire component tree?",
+    "code": null,
+    "payload": {
+      "prompt": "In a standard Vite React app, where does React mount your entire component tree?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Inside `<div id=\"root\"></div>` in index.html" },
+        { "id": "b", "label": "Inside package.json" },
+        { "id": "c", "label": "Inside node_modules" },
+        { "id": "d", "label": "Inside style.css" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "main.jsx finds `#root` in index.html and mounts the React app inside it.",
+    "trap": "Thinking index.html is unused in React.",
+    "feedback": {
+      "onCorrect": "<div id=\"root\"> is the anchor!",
+      "onWrong": "React mounts into `<div id=\"root\">` inside index.html."
+    },
+    "tags": ["vite", "root"],
+    "status": "draft"
+  }
+]

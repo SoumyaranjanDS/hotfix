@@ -1,0 +1,1838 @@
+[
+  {
+    "id": "lrn-css-001-01",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each part of `p { color: red; }` to its CSS term.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each part of `p { color: red; }` to its CSS term.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "p" },
+        { "id": "L2", "label": "color" },
+        { "id": "L3", "label": "red" },
+        { "id": "L4", "label": "color: red;" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Value" },
+        { "id": "R2", "label": "Declaration" },
+        { "id": "R3", "label": "Selector" },
+        { "id": "R4", "label": "Property" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "A CSS rule pairs a selector (`p`) with declarations (`color: red;`), each made of a property and a value.",
+    "trap": "Confusing property and value.",
+    "feedback": {
+      "onCorrect": "CSS anatomy nailed!",
+      "onWrong": "p = selector, color = property, red = value, color: red; = declaration."
+    },
+    "tags": ["syntax", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-02",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Write a CSS comment around `Header styles`.",
+    "code": "{{0}} Header styles {{1}}",
+    "payload": {
+      "prompt": "Write a CSS comment around `Header styles`.",
+      "template": "{{0}} Header styles {{1}}",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["/*"], "caseSensitive": true },
+        { "index": 1, "acceptedAnswers": ["*/"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["/*", "*/"],
+    "acceptedVariants": [],
+    "explanation": "CSS only supports `/* ... */` comments (not `//`).",
+    "trap": "Writing `//` or `<!-- -->` inside CSS.",
+    "feedback": {
+      "onCorrect": "/* Header styles */!",
+      "onWrong": "CSS comments use `/* ... */` only."
+    },
+    "tags": ["comments", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-03",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "The second declaration is ignored! Tap the buggy line.",
+    "code": ".btn {\n  background: blue\n  color: white;\n}",
+    "payload": {
+      "prompt": "The second declaration is ignored! Tap the buggy line.",
+      "language": "css",
+      "lines": [
+        ".btn {",
+        "  background: blue",
+        "  color: white;",
+        "}"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Line 2 is missing a semicolon (`;`), causing the CSS parser to break on `color: white;`.",
+    "trap": "Forgetting the semicolon at the end of a CSS declaration.",
+    "feedback": {
+      "onCorrect": "Missing semicolon caught!",
+      "onWrong": "Line 2 (`background: blue`) is missing `;`."
+    },
+    "tags": ["semicolon", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so this CSS rule uses valid property-value syntax.",
+    "code": "h1 {\n  color = navy;\n}",
+    "payload": {
+      "prompt": "Fix line 2 so this CSS rule uses valid property-value syntax.",
+      "code": "h1 {\n  color = navy;\n}",
+      "language": "css",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["color: navy;"]
+    },
+    "correctAnswer": "color: navy;",
+    "acceptedVariants": [],
+    "explanation": "CSS declarations separate property and value with a colon (`:`), not `=`.",
+    "trap": "Writing `=` instead of `:` in CSS.",
+    "feedback": {
+      "onCorrect": "Colon `:` fixed!",
+      "onWrong": "CSS uses `color: navy;` (colon, not equals)."
+    },
+    "tags": ["syntax", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-05",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What are the 3 ways CSS can be added to an HTML page?",
+    "code": null,
+    "payload": {
+      "prompt": "What are the 3 ways CSS can be added to an HTML page?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Inline (`style=\"\"`), internal (`<style>`), and external (`<link rel=\"stylesheet\">`)" },
+        { "id": "b", "label": "Only inside `<script>` tags" },
+        { "id": "c", "label": "Inline, MongoDB, and Express" },
+        { "id": "d", "label": "Only via `index.json`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "CSS can be inline on an element, internal inside `<style>` in `<head>`, or external via `<link>` (preferred for real projects).",
+    "trap": "Confusing `<style>` with `<link>`.",
+    "feedback": {
+      "onCorrect": "External <link> is cleanest, internal <style> & inline also exist!",
+      "onWrong": "The 3 ways are inline `style=\"\"`, internal `<style>`, and external `<link>`."
+    },
+    "tags": ["css", "linking"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-06",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line using invalid `//` comment syntax in CSS.",
+    "code": "/* Card */\n.card {\n  // rounded corners\n  border-radius: 12px;\n}",
+    "payload": {
+      "prompt": "Tap the line using invalid `//` comment syntax in CSS.",
+      "language": "css",
+      "lines": [
+        "/* Card */",
+        ".card {",
+        "  // rounded corners",
+        "  border-radius: 12px;",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Standard CSS does not support `//` comments; it can break the next declaration.",
+    "trap": "Using `//` comments from JS inside a `.css` file.",
+    "feedback": {
+      "onCorrect": "Good eye — use /* ... */ in CSS!",
+      "onWrong": "Line 3 uses `//` instead of `/* ... */`."
+    },
+    "tags": ["comments", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-07",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about CSS cascade order.",
+    "code": null,
+    "payload": {
+      "statement": "When two rules have the exact same selector and specificity, the rule that appears LATER in the CSS wins.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "In the CSS cascade, equal-specificity rules resolve by source order: the last one wins.",
+    "trap": "Thinking the first rule wins.",
+    "feedback": {
+      "onCorrect": "True! Last rule wins on a tie.",
+      "onWrong": "Actually true — CSS cascades top-to-bottom, so later rules override earlier ties."
+    },
+    "tags": ["cascade", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-08",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What color is the `<p>` text?",
+    "code": "p { color: blue; }\np { color: green; }",
+    "payload": {
+      "prompt": "What color is the `<p>` text?",
+      "code": "p { color: blue; }\np { color: green; }",
+      "language": "css",
+      "acceptedAnswers": ["green"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "green",
+    "acceptedVariants": [],
+    "explanation": "Both rules have identical specificity (`p`), so the later rule (`green`) overrides `blue`.",
+    "trap": "Thinking `blue` wins because it came first.",
+    "feedback": {
+      "onCorrect": "green! Later rule overrides on equal specificity.",
+      "onWrong": "Both target `p`, so the second one (`green`) wins."
+    },
+    "tags": ["cascade", "predict-output"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-09",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "Fix line 2 so the CSS rule wraps declarations in valid braces.",
+    "code": ".pill (\n  padding: 4px;\n)",
+    "payload": {
+      "prompt": "Fix line 2 so the CSS rule wraps declarations in valid braces.",
+      "code": ".pill (\n  padding: 4px;\n)",
+      "language": "css",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [".pill {"]
+    },
+    "correctAnswer": ".pill {",
+    "acceptedVariants": [],
+    "explanation": "CSS rule blocks use curly braces `{ ... }`, never parentheses `( ... )`.",
+    "trap": "Typing parentheses instead of curly braces.",
+    "feedback": {
+      "onCorrect": "Curly braces `{ ... }`!",
+      "onWrong": "Replace `(` with `{`."
+    },
+    "tags": ["syntax", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-001-10",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Syntax & Where CSS Lives",
+    "coverage_map_item": "CSS-001",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why is an external `.css` file preferred over inline `style=\"...\"` for almost all styling?",
+    "code": null,
+    "payload": {
+      "prompt": "Why is an external `.css` file preferred over inline `style=\"...\"` for almost all styling?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Reusable across pages, cacheable, and supports `:hover` & `@media` queries" },
+        { "id": "b", "label": "Inline styles cannot set `color`" },
+        { "id": "c", "label": "External CSS disables JavaScript" },
+        { "id": "d", "label": "Inline styles only work in Safari" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "External stylesheets are reusable, browser-cached, and support pseudo-classes (`:hover`) and media queries.",
+    "trap": "Writing inline styles on every HTML tag.",
+    "feedback": {
+      "onCorrect": "Clean, cacheable, and supports :hover + @media!",
+      "onWrong": "External CSS is reusable, cached, and supports `:hover` and `@media`."
+    },
+    "tags": ["external-css", "architecture"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-01",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each CSS selector to what it targets.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each CSS selector to what it targets.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "p" },
+        { "id": "L2", "label": ".btn" },
+        { "id": "L3", "label": "#hero" },
+        { "id": "L4", "label": "*" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Element with id=\"hero\"" },
+        { "id": "R2", "label": "Every element on the page" },
+        { "id": "R3", "label": "All <p> elements" },
+        { "id": "R4", "label": "Elements with class=\"btn\"" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "Element names select tags, `.` selects classes, `#` selects ids, and `*` is the universal selector.",
+    "trap": "Swapping `.` and `#`.",
+    "feedback": {
+      "onCorrect": "Core selectors mastered!",
+      "onWrong": "tag = element, . = class, # = id, * = everything."
+    },
+    "tags": ["selectors", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-02",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Style `<button>` only when the user hovers a pointer over it.",
+    "code": "button{{0}} {\n  opacity: 0.9;\n}",
+    "payload": {
+      "prompt": "Style `<button>` only when the user hovers a pointer over it.",
+      "template": "button{{0}} {\n  opacity: 0.9;\n}",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": [":hover"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [":hover"],
+    "acceptedVariants": [],
+    "explanation": "The `:hover` pseudo-class applies styles while the pointer is over the element.",
+    "trap": "Putting a space (`button :hover`) or forgetting the colon.",
+    "feedback": {
+      "onCorrect": "button:hover nailed!",
+      "onWrong": "Attach `:hover` with no space: `button:hover`."
+    },
+    "tags": ["hover", "pseudo-class"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-03",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What is the difference between `.nav a` and `.nav > a`?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the difference between `.nav a` and `.nav > a`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`.nav a` matches any descendant `<a>`; `.nav > a` matches ONLY direct children `<a>` of `.nav`" },
+        { "id": "b", "label": "`.nav > a` matches `<a>` outside `.nav`" },
+        { "id": "c", "label": "`.nav a` is invalid CSS" },
+        { "id": "d", "label": "They are identical" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A space is the descendant combinator (any depth), while `>` is the child combinator (direct child only).",
+    "trap": "Thinking `>` means 'greater than' or matches grandchildren.",
+    "feedback": {
+      "onCorrect": "Space = any descendant; > = direct child only!",
+      "onWrong": "`.` + space matches any depth; `>` matches direct children only."
+    },
+    "tags": ["combinators", "selectors"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each combinator or pseudo-selector to its meaning.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each combinator or pseudo-selector to its meaning.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "h1, h2" },
+        { "id": "L2", "label": "h1 + p" },
+        { "id": "L3", "label": ":focus" },
+        { "id": "L4", "label": "::before" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Virtual element inserted before content" },
+        { "id": "R2", "label": "Grouping: both h1 and h2" },
+        { "id": "R3", "label": "Active keyboard/tap focus state" },
+        { "id": "R4", "label": "<p> immediately after <h1>" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R2" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R3" },
+        { "from": "L4", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R2", "L2->R4", "L3->R3", "L4->R1"],
+    "acceptedVariants": [],
+    "explanation": "`,` groups selectors, `+` selects the immediate next sibling, `:focus` styles focused inputs/buttons, and `::before` creates a pseudo-element.",
+    "trap": "Confusing `:` (pseudo-class) with `::` (pseudo-element) or `+` with `~`.",
+    "feedback": {
+      "onCorrect": "All 4 advanced selectors matched!",
+      "onWrong": ", = group, + = adjacent sibling, :focus = state, ::before = pseudo-element."
+    },
+    "tags": ["combinators", "pseudo-elements"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-05",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This rule tries to target elements having BOTH `btn` and `primary` classes, but matches descendants instead! Tap the line.",
+    "code": ".btn .primary {\n  background: blue;\n}",
+    "payload": {
+      "prompt": "This rule tries to target elements having BOTH `btn` and `primary` classes, but matches descendants instead! Tap the line.",
+      "language": "css",
+      "lines": [
+        ".btn .primary {",
+        "  background: blue;",
+        "}"
+      ],
+      "buggyLineIndices": [0]
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [],
+    "explanation": "A space (`.btn .primary`) means `.primary` INSIDE `.btn`; write `.btn.primary` with NO space to match both classes on one element.",
+    "trap": "Putting a space between chained class selectors.",
+    "feedback": {
+      "onCorrect": "No space for same-element classes: .btn.primary!",
+      "onWrong": "Line 1 has a space between `.btn` and `.primary`."
+    },
+    "tags": ["selectors", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-06",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Select only `<input>` elements whose `type` attribute is `\"email\"`.",
+    "code": "input{{0}} {\n  border-color: skyblue;\n}",
+    "payload": {
+      "prompt": "Select only `<input>` elements whose `type` attribute is `\"email\"`.",
+      "template": "input{{0}} {\n  border-color: skyblue;\n}",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["[type=\"email\"]", "[type='email']", "[type=email]"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["[type=\"email\"]"],
+    "acceptedVariants": [["[type='email']"], ["[type=email]"]],
+    "explanation": "Attribute selectors use square brackets: `input[type=\"email\"]`.",
+    "trap": "Writing `input.email` instead of `[type=\"email\"]`.",
+    "feedback": {
+      "onCorrect": "Attribute selector `[type=\"email\"]` nailed!",
+      "onWrong": "Use square brackets: `[type=\"email\"]`."
+    },
+    "tags": ["attribute-selector", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-07",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which pseudo-class matches the 2nd child element inside a list (`<li>`)?",
+    "code": null,
+    "payload": {
+      "prompt": "Which pseudo-class matches the 2nd child element inside a list (`<li>`)?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "li:nth-child(2)" },
+        { "id": "b", "label": "li:nth-child(1)" },
+        { "id": "c", "label": "li:second" },
+        { "id": "d", "label": "li:child(2)" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "CSS `:nth-child()` is 1-based (not 0-based like JS arrays), so `2` selects the second child.",
+    "trap": "Using `nth-child(1)` expecting it to be 0-indexed.",
+    "feedback": {
+      "onCorrect": "1-based :nth-child(2)!",
+      "onWrong": "CSS `:nth-child` starts at 1, so the 2nd child is `:nth-child(2)`."
+    },
+    "tags": ["nth-child", "pseudo-class"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-08",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "Given `<div><p>A</p><section><p>B</p></section></div>`, which letters turn red with `div > p { color: red; }`?",
+    "code": null,
+    "payload": {
+      "prompt": "Given `<div><p>A</p><section><p>B</p></section></div>`, which letters turn red with `div > p { color: red; }`?",
+      "code": null,
+      "language": "css",
+      "acceptedAnswers": ["A", "only A"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "A",
+    "acceptedVariants": ["only A"],
+    "explanation": "`div > p` selects only direct `<p>` children of `<div>` (`A`), skipping `B` nested inside `<section>`.",
+    "trap": "Expecting `>` to style nested grandchildren too.",
+    "feedback": {
+      "onCorrect": "Only A! Direct child combinator `>` stops at depth 1.",
+      "onWrong": "Only `A` is a direct child of `<div>`; `B` is inside `<section>`."
+    },
+    "tags": ["child-combinator", "predict-output"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-09",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which property MUST be set on `::before` or `::after` for the pseudo-element to render at all?",
+    "code": null,
+    "payload": {
+      "prompt": "Which property MUST be set on `::before` or `::after` for the pseudo-element to render at all?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "content (even if content: '')" },
+        { "id": "b", "label": "z-index" },
+        { "id": "c", "label": "font-weight" },
+        { "id": "d", "label": "margin" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Without `content: ''` (or a text string), `::before` and `::after` are not generated by the browser.",
+    "trap": "Forgetting `content: ''` on decorative `::before`/`::after` badges.",
+    "feedback": {
+      "onCorrect": "No `content`, no pseudo-element!",
+      "onWrong": "Always include `content: '';` on `::before` and `::after`."
+    },
+    "tags": ["pseudo-elements", "content"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-002-10",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Selectors & Pseudo-classes",
+    "coverage_map_item": "CSS-002",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What is the difference between `h1 + p` and `h1 ~ p`?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the difference between `h1 + p` and `h1 ~ p`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`+` matches only the very next `<p>` sibling; `~` matches ALL following `<p>` siblings" },
+        { "id": "b", "label": "`~` matches parent elements" },
+        { "id": "c", "label": "`+` matches elements before `<h1>`" },
+        { "id": "d", "label": "There is no difference" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`+` is the adjacent sibling combinator (next sibling only), while `~` is the general sibling combinator (all following siblings).",
+    "trap": "Thinking `+` selects all siblings.",
+    "feedback": {
+      "onCorrect": "+ = next one; ~ = all following siblings!",
+      "onWrong": "`+` targets the immediate next sibling; `~` targets all later siblings."
+    },
+    "tags": ["sibling-combinators", "selectors"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-01",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which selector has the HIGHEST specificity among `#title`, `.title`, and `h1`?",
+    "code": null,
+    "payload": {
+      "prompt": "Which selector has the HIGHEST specificity among `#title`, `.title`, and `h1`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "#title (ID selector)" },
+        { "id": "b", "label": ".title (class selector)" },
+        { "id": "c", "label": "h1 (element selector)" },
+        { "id": "d", "label": "All have equal specificity" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Specificity order from strongest to weakest: Inline style > ID (`#`) > Class/Pseudo-class (`.`) > Element (`h1`).",
+    "trap": "Thinking a later `.title` rule overrides an earlier `#title` rule.",
+    "feedback": {
+      "onCorrect": "ID > Class > Element!",
+      "onWrong": "ID selectors (`#title`) beat classes and elements."
+    },
+    "tags": ["specificity", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-02",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "Given `<p id=\"note\" class=\"muted\">Hi</p>`, what color is the text?",
+    "code": "#note { color: teal; }\n.muted { color: gray; }\np { color: black; }",
+    "payload": {
+      "prompt": "Given `<p id=\"note\" class=\"muted\">Hi</p>`, what color is the text?",
+      "code": "#note { color: teal; }\n.muted { color: gray; }\np { color: black; }",
+      "language": "css",
+      "acceptedAnswers": ["teal"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "teal",
+    "acceptedVariants": [],
+    "explanation": "`#note` has ID specificity `(1, 0, 0)`, which beats `.muted` and `p` even though they appear later.",
+    "trap": "Thinking `black` wins because `p` is at the bottom of the file.",
+    "feedback": {
+      "onCorrect": "teal! Specificity beats source order.",
+      "onWrong": "Source order only breaks ties — `#note` (ID) wins with `teal`."
+    },
+    "tags": ["specificity", "predict-output"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-03",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Given `<div class=\"card\"><p>Hi</p></div>`, what color is `<p>` if `color` is set ONLY on `.card`?",
+    "code": ".card { color: white; border: 1px solid red; }",
+    "payload": {
+      "prompt": "Given `<div class=\"card\"><p>Hi</p></div>`, what color is `<p>` if `color` is set ONLY on `.card`?",
+      "code": ".card { color: white; border: 1px solid red; }",
+      "language": "css",
+      "acceptedAnswers": ["white"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "white",
+    "acceptedVariants": [],
+    "explanation": "Text properties like `color` and `font-family` are inherited by child elements, whereas `border` and `padding` are not.",
+    "trap": "Thinking `color` isn't inherited or thinking `border` IS inherited.",
+    "feedback": {
+      "onCorrect": "white — text styles inherit down!",
+      "onWrong": "`color` inherits from parent `.card` to child `<p>`, so it's `white`."
+    },
+    "tags": ["inheritance", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about CSS inheritance.",
+    "code": null,
+    "payload": {
+      "statement": "Layout properties like `border`, `margin`, and `padding` are automatically inherited by child elements just like `color`.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Box-model properties (`border`, `margin`, `padding`) do NOT inherit; otherwise every `<p>` inside a bordered `<div>` would get its own border!",
+    "trap": "Assuming all CSS properties inherit.",
+    "feedback": {
+      "onCorrect": "Myth busted! Typography inherits, box-model doesn't.",
+      "onWrong": "Only text/typography properties inherit by default, not borders or margins."
+    },
+    "tags": ["inheritance", "box-model"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-05",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Given `<p class=\"a b\">Hi</p>`, what color is `<p>`?",
+    "code": ".b { color: orange; }\n.a { color: cyan; }",
+    "payload": {
+      "prompt": "Given `<p class=\"a b\">Hi</p>`, what color is `<p>`?",
+      "code": ".b { color: orange; }\n.a { color: cyan; }",
+      "language": "css",
+      "acceptedAnswers": ["cyan"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "cyan",
+    "acceptedVariants": [],
+    "explanation": "The order of classes in HTML (`class=\"a b\"`) does NOT matter — CSS source order breaks the tie, so `.a` (`cyan`) wins.",
+    "trap": "Thinking `class=\"a b\"` makes `.b` win because `b` is listed second in HTML.",
+    "feedback": {
+      "onCorrect": "cyan! CSS file order decides ties, not HTML class order.",
+      "onWrong": "HTML class order doesn't matter; `.a` comes later in CSS so `cyan` wins."
+    },
+    "tags": ["cascade", "specificity"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-06",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why should `!important` be used sparingly?",
+    "code": null,
+    "payload": {
+      "prompt": "Why should `!important` be used sparingly?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "It breaks normal cascade/specificity and forces later overrides into an `!important` arms race" },
+        { "id": "b", "label": "It makes CSS files fail to load" },
+        { "id": "c", "label": "It deletes other styles" },
+        { "id": "d", "label": "It only works in Safari" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`!important` overrides normal specificity, making future styling hard to maintain without adding even more `!important` rules.",
+    "trap": "Slapping `!important` on everything instead of fixing selector specificity.",
+    "feedback": {
+      "onCorrect": "Avoid the !important arms race!",
+      "onWrong": "`!important` breaks the natural cascade and makes future overrides painful."
+    },
+    "tags": ["important", "specificity"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-07",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line where `!important` has a syntax typo.",
+    "code": ".alert {\n  color: red important!;\n  font-weight: bold;\n}",
+    "payload": {
+      "prompt": "Tap the line where `!important` has a syntax typo.",
+      "language": "css",
+      "lines": [
+        ".alert {",
+        "  color: red important!;",
+        "  font-weight: bold;",
+        "}"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "The exclamation mark must come BEFORE `important` (`!important`), not after (`important!`).",
+    "trap": "Putting `!` after `important`.",
+    "feedback": {
+      "onCorrect": "Good eye!",
+      "onWrong": "Check line 2."
+    },
+    "tags": ["important", "syntax"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-08",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "Given `<p class=\"lead\" style=\"color: gold;\">Hi</p>`, what color is `<p>`?",
+    "code": "#p1.lead { color: navy; }\np { color: red; }",
+    "payload": {
+      "prompt": "Given `<p class=\"lead\" style=\"color: gold;\">Hi</p>`, what color is `<p>`?",
+      "code": "#p1.lead { color: navy; }\np { color: red; }",
+      "language": "css",
+      "acceptedAnswers": ["gold"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "gold",
+    "acceptedVariants": [],
+    "explanation": "Inline `style=\"...\"` beats ID, class, and element selectors (unless overridden by `!important`).",
+    "trap": "Thinking class/element selectors override inline styles.",
+    "feedback": {
+      "onCorrect": "gold! Inline style beats normal selectors.",
+      "onWrong": "Inline `style=\"color: gold;\"` has higher specificity than normal CSS rules."
+    },
+    "tags": ["inline-style", "specificity"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-09",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which selector has higher specificity: `.nav .item` (2 classes) or `header ul li a` (4 elements)?",
+    "code": null,
+    "payload": {
+      "prompt": "Which selector has higher specificity: `.nav .item` (2 classes) or `header ul li a` (4 elements)?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`.nav .item` — even 1 class beats any number of element selectors" },
+        { "id": "b", "label": "`header ul li a` — 4 beats 2" },
+        { "id": "c", "label": "They tie" },
+        { "id": "d", "label": "Neither has specificity" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Specificity columns `(ID, Class, Element)` don't carry over: `(0, 2, 0)` always beats `(0, 0, 4)`.",
+    "trap": "Counting total selectors (4 > 2) instead of comparing specificity tiers.",
+    "feedback": {
+      "onCorrect": "(0,2,0) beats (0,0,4) every time!",
+      "onWrong": "1 class beats 100 elements — `.nav .item` wins."
+    },
+    "tags": ["specificity", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-003-10",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Specificity, Cascade & Inheritance",
+    "coverage_map_item": "CSS-003",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "In CSS specificity, which selector tier beats classes and elements (excluding inline styles and `!important`)?",
+    "code": null,
+    "payload": {
+      "prompt": "In CSS specificity, which selector tier beats classes and elements (excluding inline styles and `!important`)?",
+      "code": null,
+      "maxLength": 30,
+      "requiredKeywordGroups": [
+        ["id", "#id", "ids"]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "ID selector (#id)."
+    },
+    "correctAnswer": "ID selector",
+    "acceptedVariants": ["id", "#id"],
+    "explanation": "ID selectors (`#id`) outrank class selectors (`.class`) and element selectors (`div`).",
+    "trap": "Guessing universal `*` or pseudo-class.",
+    "feedback": {
+      "onCorrect": "ID selector!",
+      "onWrong": "The ID selector (`#id`) beats classes and elements."
+    },
+    "tags": ["specificity", "id"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-01",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each CSS unit to what it is relative to.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each CSS unit to what it is relative to.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "px" },
+        { "id": "L2", "label": "rem" },
+        { "id": "L3", "label": "em" },
+        { "id": "L4", "label": "vw" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "1% of the viewport width" },
+        { "id": "R2", "label": "Root `<html>` font size" },
+        { "id": "R3", "label": "Fixed CSS pixel" },
+        { "id": "R4", "label": "Current/parent element's font size" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R2" },
+        { "from": "L3", "to": "R4" },
+        { "from": "L4", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R2", "L3->R4", "L4->R1"],
+    "acceptedVariants": [],
+    "explanation": "px is fixed, rem scales from `<html>`, em scales from current/parent font-size, and vw scales from viewport width.",
+    "trap": "Confusing `em` and `rem`.",
+    "feedback": {
+      "onCorrect": "All 4 CSS units matched!",
+      "onWrong": "rem = root em (`<html>`); em = local font-size; vw = viewport width."
+    },
+    "tags": ["units", "rem", "em"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-02",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "If `html { font-size: 16px; }`, how many pixels is `1.5rem`?",
+    "code": null,
+    "payload": {
+      "prompt": "If `html { font-size: 16px; }`, how many pixels is `1.5rem`?",
+      "code": null,
+      "language": "css",
+      "acceptedAnswers": ["24px", "24"],
+      "caseSensitive": false,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "24px",
+    "acceptedVariants": ["24"],
+    "explanation": "`1.5 × 16px = 24px`.",
+    "trap": "Adding 1.5 + 16 instead of multiplying.",
+    "feedback": {
+      "onCorrect": "24px!",
+      "onWrong": "Multiply 1.5 × 16px = 24px."
+    },
+    "tags": ["rem", "units"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-03",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Use the CSS custom property `--brand` defined on `:root`.",
+    "code": ":root { --brand: #38bdf8; }\n.btn { background: {{0}}; }",
+    "payload": {
+      "prompt": "Use the CSS custom property `--brand` defined on `:root`.",
+      "template": ":root { --brand: #38bdf8; }\n.btn { background: {{0}}; }",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["var(--brand)"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["var(--brand)"],
+    "acceptedVariants": [],
+    "explanation": "CSS variables are read using `var(--variable-name)`.",
+    "trap": "Writing `--brand` directly without `var(...)`.",
+    "feedback": {
+      "onCorrect": "var(--brand) applied!",
+      "onWrong": "Wrap the variable name in `var(...)`: `var(--brand)`."
+    },
+    "tags": ["css-variables", "var"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so the CSS variable `--accent` has the required `--` prefix.",
+    "code": ":root {\n  accent: #22c55e;\n}",
+    "payload": {
+      "prompt": "Fix line 2 so the CSS variable `--accent` has the required `--` prefix.",
+      "code": ":root {\n  accent: #22c55e;\n}",
+      "language": "css",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["--accent: #22c55e;"]
+    },
+    "correctAnswer": "--accent: #22c55e;",
+    "acceptedVariants": [],
+    "explanation": "Custom properties in CSS must always start with two dashes (`--`).",
+    "trap": "Forgetting `--` when defining a CSS variable.",
+    "feedback": {
+      "onCorrect": "--accent defined cleanly!",
+      "onWrong": "Prefix custom properties with `--`: `--accent: #22c55e;`."
+    },
+    "tags": ["css-variables", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-05",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "In `rgba(0, 0, 0, 0.5)`, what does the `0.5` control?",
+    "code": null,
+    "payload": {
+      "prompt": "In `rgba(0, 0, 0, 0.5)`, what does the `0.5` control?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Alpha transparency (50% opaque)" },
+        { "id": "b", "label": "Border width" },
+        { "id": "c", "label": "Blue channel intensity" },
+        { "id": "d", "label": "Blur radius" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "The 4th value in `rgba(r, g, b, a)` is the alpha channel from `0` (invisible) to `1` (solid).",
+    "trap": "Confusing `rgba` alpha with `255` scale.",
+    "feedback": {
+      "onCorrect": "Alpha 0.5 = 50% see-through!",
+      "onWrong": "The `a` in `rgba` is alpha transparency (0 to 1)."
+    },
+    "tags": ["colors", "rgba"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-06",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What color is `#ffffff` in hex?",
+    "code": null,
+    "payload": {
+      "prompt": "What color is `#ffffff` in hex?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "White" },
+        { "id": "b", "label": "Black" },
+        { "id": "c", "label": "Red" },
+        { "id": "d", "label": "Transparent" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Maximum red (`ff`), green (`ff`), and blue (`ff`) light combine to produce pure white (`#ffffff`), while `#000000` is black.",
+    "trap": "Swapping `#ffffff` (white) and `#000000` (black).",
+    "feedback": {
+      "onCorrect": "#ffffff = white, #000000 = black!",
+      "onWrong": "Full RGB (`#ffffff`) is white."
+    },
+    "tags": ["hex", "colors"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-07",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `margin: 0 auto;`.",
+    "code": null,
+    "payload": {
+      "statement": "Setting `margin: 0 auto;` on a block element with a fixed `width` centers it horizontally inside its parent.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "`auto` splits remaining horizontal space equally between left and right margins.",
+    "trap": "Expecting `margin: auto` to work without a constrained width.",
+    "feedback": {
+      "onCorrect": "True! Classic horizontal block centering.",
+      "onWrong": "Actually true — `auto` horizontal margins center fixed-width blocks."
+    },
+    "tags": ["auto", "centering"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-08",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "How does `rgba(0, 0, 0, 0.5)` on `background` differ from `opacity: 0.5` on a card?",
+    "code": null,
+    "payload": {
+      "prompt": "How does `rgba(0, 0, 0, 0.5)` on `background` differ from `opacity: 0.5` on a card?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`rgba` fades only the background; `opacity: 0.5` fades the card AND all its text/children" },
+        { "id": "b", "label": "`opacity: 0.5` only affects borders" },
+        { "id": "c", "label": "`rgba` makes text invisible" },
+        { "id": "d", "label": "They are identical" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`opacity` applies to the entire element subtree including text/icons, whereas `rgba()` alpha only affects that color property.",
+    "trap": "Using `opacity: 0.5` on a modal backdrop container and accidentally fading its text.",
+    "feedback": {
+      "onCorrect": "Sharp visual distinction — rgba for background-only fade!",
+      "onWrong": "`opacity` fades the whole element and children; `rgba` fades just that color."
+    },
+    "tags": ["opacity", "rgba"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-09",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Provide a fallback color `#ffffff` if `--text` is undefined.",
+    "code": "p {\n  color: var(--text, {{0}});\n}",
+    "payload": {
+      "prompt": "Provide a fallback color `#ffffff` if `--text` is undefined.",
+      "template": "p {\n  color: var(--text, {{0}});\n}",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["#ffffff", "#fff"], "caseSensitive": false }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["#ffffff"],
+    "acceptedVariants": [["#fff"]],
+    "explanation": "The second argument to `var(--name, fallback)` acts as a default when the variable isn't set.",
+    "trap": "Using `||` inside `var()`.",
+    "feedback": {
+      "onCorrect": "Clean CSS var fallback!",
+      "onWrong": "Pass the fallback as the second argument: `var(--text, #ffffff)`."
+    },
+    "tags": ["css-variables", "fallback"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-004-10",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Units, Colors & CSS Variables",
+    "coverage_map_item": "CSS-004",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why do many mobile apps use `100dvh` instead of `100vh` for full-screen views?",
+    "code": null,
+    "payload": {
+      "prompt": "Why do many mobile apps use `100dvh` instead of `100vh` for full-screen views?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`dvh` (dynamic viewport height) adjusts when mobile browser address bars show or hide" },
+        { "id": "b", "label": "`100vh` only works on desktops" },
+        { "id": "c", "label": "`dvh` sets horizontal width" },
+        { "id": "d", "label": "`100vh` is deprecated in CSS" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`dvh` dynamically tracks the visible viewport height as mobile URL bars expand/collapse.",
+    "trap": "Having bottom nav bars clipped behind mobile Safari/Chrome address bars with `100vh`.",
+    "feedback": {
+      "onCorrect": "100dvh saves mobile PWAs from clipped bottoms!",
+      "onWrong": "`dvh` adapts to mobile browser address bars."
+    },
+    "tags": ["vh", "dvh", "mobile"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-005-01",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Text & Fonts",
+    "coverage_map_item": "CSS-005",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each text property to what it controls.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each text property to what it controls.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "color" },
+        { "id": "L2", "label": "font-weight" },
+        { "id": "L3", "label": "line-height" },
+        { "id": "L4", "label": "text-decoration" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Vertical space between lines" },
+        { "id": "R2", "label": "Underlines or strikethrough" },
+        { "id": "R3", "label": "Text foreground color" },
+        { "id": "R4", "label": "Boldness of characters" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "color sets text color, font-weight sets boldness, line-height sets line spacing, and text-decoration controls underlines.",
+    "trap": "Writing `font-color:` (which does not exist in CSS — it's just `color:`).",
+    "feedback": {
+      "onCorrect": "All 4 text properties matched!",
+      "onWrong": "Remember: text color is just `color`, not `font-color`."
+    },
+    "tags": ["typography", "css"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-005-02",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Text & Fonts",
+    "coverage_map_item": "CSS-005",
+    "style": "fix-bug",
+    "difficulty": 1,
+    "prompt": "Fix line 2 so the link's default underline is removed.",
+    "code": "a {\n  underline: none;\n}",
+    "payload": {
+      "prompt": "Fix line 2 so the link's default underline is removed.",
+      "code": "a {\n  underline: none;\n}",
+      "language": "css",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["text-decoration: none;"]
+    },
+    "correctAnswer": "text-decoration: none;",
+    "acceptedVariants": [],
+    "explanation": "Use `text-decoration: none;` to remove the underline from `<a>` links.",
+    "trap": "Guessing `underline: none;`.",
+    "feedback": {
+      "onCorrect": "text-decoration: none;!",
+      "onWrong": "Use `text-decoration: none;`."
+    },
+    "tags": ["text-decoration", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-005-03",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Text & Fonts",
+    "coverage_map_item": "CSS-005",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Center the text horizontally inside `<h1 class=\"hero\">`.",
+    "code": ".hero {\n  {{0}}: center;\n}",
+    "payload": {
+      "prompt": "Center the text horizontally inside `<h1 class=\"hero\">`.",
+      "template": ".hero {\n  {{0}}: center;\n}",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["text-align"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["text-align"],
+    "acceptedVariants": [],
+    "explanation": "`text-align: center;` centers inline text inside its block container.",
+    "trap": "Writing `align: center;` or `font-align: center;`.",
+    "feedback": {
+      "onCorrect": "text-align: center;!",
+      "onWrong": "The property is `text-align`."
+    },
+    "tags": ["text-align", "typography"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-005-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Text & Fonts",
+    "coverage_map_item": "CSS-005",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why does `font-family: 'Inter', system-ui, sans-serif;` list multiple fonts?",
+    "code": null,
+    "payload": {
+      "prompt": "Why does `font-family: 'Inter', system-ui, sans-serif;` list multiple fonts?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "It's a fallback stack: if the first font isn't available, the browser tries the next" },
+        { "id": "b", "label": "It mixes all three fonts together in one word" },
+        { "id": "c", "label": "One font is for bold, one for italic" },
+        { "id": "d", "label": "CSS requires at least 3 fonts" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A font stack falls back left-to-right until a matching font is found, ending with a generic family like `sans-serif`.",
+    "trap": "Specifying only one custom font with no generic fallback.",
+    "feedback": {
+      "onCorrect": "Fallback font stack — smart typography!",
+      "onWrong": "Browsers walk the list left-to-right until one font is available."
+    },
+    "tags": ["font-family", "typography"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-005-05",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Text & Fonts",
+    "coverage_map_item": "CSS-005",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which property transforms text visually to ALL CAPS without changing the underlying HTML text?",
+    "code": null,
+    "payload": {
+      "prompt": "Which property transforms text visually to ALL CAPS without changing the underlying HTML text?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "text-transform: uppercase;" },
+        { "id": "b", "label": "font-caps: all;" },
+        { "id": "c", "label": "text-case: upper;" },
+        { "id": "d", "label": "letter-spacing: 2px;" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`text-transform: uppercase;` renders text in uppercase via CSS while keeping normal casing for screen readers and copy-paste.",
+    "trap": "Writing `text-case: uppercase`.",
+    "feedback": {
+      "onCorrect": "text-transform: uppercase;!",
+      "onWrong": "Use `text-transform: uppercase;`."
+    },
+    "tags": ["text-transform", "typography"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-01",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each box-model layer from inside out.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each box-model layer from inside out.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "Padding" },
+        { "id": "L2", "label": "Border" },
+        { "id": "L3", "label": "Margin" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Outer space pushing away other elements" },
+        { "id": "R2", "label": "Inner space between content and border" },
+        { "id": "R3", "label": "Line wrapping padding and content" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R2" },
+        { "from": "L2", "to": "R3" },
+        { "from": "L3", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R2", "L2->R3", "L3->R1"],
+    "acceptedVariants": [],
+    "explanation": "From inside out: Content -> Padding -> Border -> Margin.",
+    "trap": "Confusing padding (inside border) and margin (outside border).",
+    "feedback": {
+      "onCorrect": "Box model inside-out mastered!",
+      "onWrong": "Padding is inside the border; margin is outside."
+    },
+    "tags": ["box-model", "padding", "margin"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-02",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "With default `box-sizing: content-box`, what is the total rendered width of `.box`?",
+    "code": ".box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}",
+    "payload": {
+      "prompt": "With default `box-sizing: content-box`, what is the total rendered width of `.box`?",
+      "code": ".box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}",
+      "language": "css",
+      "acceptedAnswers": ["250px", "250"],
+      "caseSensitive": false,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "250px",
+    "acceptedVariants": ["250"],
+    "explanation": "In `content-box`, width + left/right padding + left/right border = 200 + 40 + 10 = 250px.",
+    "trap": "Forgetting to add BOTH left and right padding/border (200 + 20 + 5 = 225).",
+    "feedback": {
+      "onCorrect": "250px! Both left AND right sides add up.",
+      "onWrong": "Add both sides: 200 + (20×2) + (5×2) = 250px."
+    },
+    "tags": ["box-model", "content-box"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-03",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Now with `box-sizing: border-box`, what is the total rendered width of `.box`?",
+    "code": ".box {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}",
+    "payload": {
+      "prompt": "Now with `box-sizing: border-box`, what is the total rendered width of `.box`?",
+      "code": ".box {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}",
+      "language": "css",
+      "acceptedAnswers": ["200px", "200"],
+      "caseSensitive": false,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "200px",
+    "acceptedVariants": ["200"],
+    "explanation": "`border-box` includes padding and border INSIDE the declared `width`, so total width stays exactly `200px`.",
+    "trap": "Adding padding and border on top of `width` even when `border-box` is set.",
+    "feedback": {
+      "onCorrect": "200px! That's why everyone resets to border-box.",
+      "onWrong": "With `box-sizing: border-box`, padding & border fit inside `200px`."
+    },
+    "tags": ["border-box", "box-model"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Apply the standard global `box-sizing` reset so widths include padding and borders.",
+    "code": "*, *::before, *::after {\n  box-sizing: {{0}};\n}",
+    "payload": {
+      "prompt": "Apply the standard global `box-sizing` reset so widths include padding and borders.",
+      "template": "*, *::before, *::after {\n  box-sizing: {{0}};\n}",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["border-box"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["border-box"],
+    "acceptedVariants": [],
+    "explanation": "`box-sizing: border-box;` makes sizing predictable across every element.",
+    "trap": "Writing `content-box`.",
+    "feedback": {
+      "onCorrect": "Every CSS reset's favorite line!",
+      "onWrong": "Use `border-box`."
+    },
+    "tags": ["border-box", "reset"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-05",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "In `padding: 10px 24px;`, what is the LEFT padding?",
+    "code": null,
+    "payload": {
+      "prompt": "In `padding: 10px 24px;`, what is the LEFT padding?",
+      "code": null,
+      "language": "css",
+      "acceptedAnswers": ["24px", "24"],
+      "caseSensitive": false,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "24px",
+    "acceptedVariants": ["24"],
+    "explanation": "With 2 values (`top/bottom` `left/right`), the first is vertical (`10px`) and the second is horizontal (`24px`).",
+    "trap": "Reading 2-value shorthand as left-then-right.",
+    "feedback": {
+      "onCorrect": "24px! Vertical first, horizontal second.",
+      "onWrong": "2 values = `vertical horizontal`, so left/right is `24px`."
+    },
+    "tags": ["shorthand", "padding"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-06",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about vertical margin collapse.",
+    "code": null,
+    "payload": {
+      "statement": "If a `<p>` has `margin-bottom: 20px;` and the next `<p>` has `margin-top: 30px;`, their vertical margins collapse to `30px` (the larger one), not `50px`.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Adjacent vertical margins in normal block flow collapse into the larger single margin (`30px`).",
+    "trap": "Expecting adjacent vertical margins to always add together.",
+    "feedback": {
+      "onCorrect": "True! Vertical margins collapse to max(20, 30) = 30px.",
+      "onWrong": "Actually true — vertical block margins collapse into the larger one."
+    },
+    "tags": ["margin-collapse", "box-model"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-07",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which `overflow` value hides content that spills outside a fixed-height card?",
+    "code": null,
+    "payload": {
+      "prompt": "Which `overflow` value hides content that spills outside a fixed-height card?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "overflow: hidden;" },
+        { "id": "b", "label": "overflow: visible;" },
+        { "id": "c", "label": "overflow: block;" },
+        { "id": "d", "label": "overflow: none;" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`overflow: hidden;` clips any child content extending past the container's padding box (while `auto` adds scrollbars when needed).",
+    "trap": "Writing `overflow: none;` (invalid value).",
+    "feedback": {
+      "onCorrect": "overflow: hidden; clips it cleanly!",
+      "onWrong": "Use `overflow: hidden;` (or `auto` for scrollbars)."
+    },
+    "tags": ["overflow", "box-model"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-08",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "This card overflows mobile screens at 500px! Fix line 2 so it stays 500px on desktop but shrinks to fit narrower screens.",
+    "code": ".card {\n  width: 500px;\n}",
+    "payload": {
+      "prompt": "This card overflows mobile screens at 500px! Fix line 2 so it stays 500px on desktop but shrinks to fit narrower screens.",
+      "code": ".card {\n  width: 500px;\n}",
+      "language": "css",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["max-width: 500px;", "max-width: 500px; width: 100%;"]
+    },
+    "correctAnswer": "max-width: 500px;",
+    "acceptedVariants": ["max-width: 500px; width: 100%;"],
+    "explanation": "`max-width: 500px;` caps the card at 500px on wide screens while letting it shrink on 375px phones.",
+    "trap": "Using rigid `width: 500px;` on mobile-first containers.",
+    "feedback": {
+      "onCorrect": "Responsive max-width!",
+      "onWrong": "Use `max-width: 500px;` instead of fixed `width: 500px;`."
+    },
+    "tags": ["max-width", "responsive"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-09",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "In 4-value shorthand `margin: 1px 2px 3px 4px;`, what is the order of sides?",
+    "code": null,
+    "payload": {
+      "prompt": "In 4-value shorthand `margin: 1px 2px 3px 4px;`, what is the order of sides?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Top, Right, Bottom, Left (clockwise)" },
+        { "id": "b", "label": "Left, Right, Top, Bottom" },
+        { "id": "c", "label": "Top, Left, Bottom, Right" },
+        { "id": "d", "label": "Bottom, Top, Left, Right" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "4-value CSS box shorthand always goes clockwise starting at the top: Top -> Right -> Bottom -> Left (TRouBLe).",
+    "trap": "Reading 4-value shorthand as Top-Bottom-Left-Right.",
+    "feedback": {
+      "onCorrect": "Clockwise: Top, Right, Bottom, Left!",
+      "onWrong": "Think of a clock starting at 12: Top -> Right -> Bottom -> Left."
+    },
+    "tags": ["shorthand", "margin"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-006-10",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "The Box Model",
+    "coverage_map_item": "CSS-006",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about background color and padding vs. margin.",
+    "code": null,
+    "payload": {
+      "statement": "An element's `background-color` fills its content and `padding`, but NOT its `margin`.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Background paints up to the border/padding box; margin is always transparent spacing outside the border.",
+    "trap": "Expecting `margin` to have the card's background color.",
+    "feedback": {
+      "onCorrect": "True! Padding gets background, margin is transparent.",
+      "onWrong": "Actually true — margin is always transparent outside the box."
+    },
+    "tags": ["padding", "margin", "background"],
+    "status": "draft"
+  }
+]

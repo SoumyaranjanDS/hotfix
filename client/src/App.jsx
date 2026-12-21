@@ -1,0 +1,153 @@
+import { useEffect, useRef } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BottomNav } from './components/common/BottomNav';
+import { LiquidBackdrop } from './components/common/LiquidBackdrop';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { BackdropProvider, useBackdrop } from './context/BackdropContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { AuthPage } from './pages/AuthPage';
+import { FeedPage } from './pages/FeedPage';
+import { HomePage } from './pages/HomePage';
+import { HomePlaceholder } from './pages/HomePlaceholder';
+import { OnboardingPage } from './pages/OnboardingPage';
+import { PlacementPage } from './pages/PlacementPage';
+import { StashPage } from './pages/StashPage';
+
+const TAB_ORDER = ['/', '/feed', '/stash', '/profile'];
+
+function getTabIndex(path) {
+  if (path === '/') return 0;
+  const idx = TAB_ORDER.findIndex((t, i) => i > 0 && path.startsWith(t));
+  return idx === -1 ? 0 : idx;
+}
+
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-dvh flex items-center justify-center bg-[#07080D] text-[#F5F0DE]/60 text-sm">
+        Loading hotfix...
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/auth" replace />;
+  return <>{children}</>;
+}
+
+function AdminRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  if (!user) return <Navigate to="/auth" replace />;
+  if (user.role !== 'admin') return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  const { washState, setWashState } = useBackdrop();
+  const prevIndexRef = useRef(getTabIndex(location.pathname));
+  const currentIndex = getTabIndex(location.pathname);
+
+  const slideClass =
+    currentIndex > prevIndexRef.current
+      ? 'animate-slide-right'
+      : currentIndex < prevIndexRef.current
+        ? 'animate-slide-left'
+        : '';
+
+  useEffect(() => {
+    prevIndexRef.current = currentIndex;
+    setWashState('idle');
+  }, [currentIndex, setWashState]);
+
+  const showBottomNav = TAB_ORDER.some((t) =>
+    t === '/' ? location.pathname === '/' : location.pathname.startsWith(t)
+  );
+
+  return (
+    <div className="min-h-dvh w-full bg-[#06090F] text-[#f4f4f5] relative overflow-x-hidden">
+      <LiquidBackdrop state={washState} />
+      <div key={location.pathname} className={`relative z-10 ${slideClass}`}>
+        <Routes location={location}>
+          <Route path="/auth" element={<AuthPage />} />
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <HomePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/feed"
+            element={
+              <ProtectedRoute>
+                <FeedPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/onboarding"
+            element={
+              <ProtectedRoute>
+                <OnboardingPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/placement"
+            element={
+              <ProtectedRoute>
+                <PlacementPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/stash"
+            element={
+              <ProtectedRoute>
+                <StashPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <HomePlaceholder />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <div className="min-h-dvh flex items-center justify-center bg-[#07080D] text-[#F5F0DE] p-6">
+                  Admin Panel — coming in Phase (e)
+                </div>
+              </AdminRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+      {showBottomNav && <BottomNav />}
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <BackdropProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <AnimatedRoutes />
+          </BrowserRouter>
+        </AuthProvider>
+      </BackdropProvider>
+    </ThemeProvider>
+  );
+}
+
+export default App;

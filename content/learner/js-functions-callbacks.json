@@ -1,0 +1,3242 @@
+[
+  {
+    "id": "lrn-js-068-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this log?",
+    "code": "console.log(greet());\nfunction greet() {\n  return 'hi';\n}",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "console.log(greet());\nfunction greet() {\n  return 'hi';\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "hi"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hi",
+    "acceptedVariants": [],
+    "explanation": "Function declarations are hoisted, so you can call `greet()` above where it is defined.",
+    "trap": "Expecting a ReferenceError because `greet()` is called before its definition.",
+    "feedback": {
+      "onCorrect": "Hoisted cleanly!",
+      "onWrong": "Function declarations are hoisted to the top of their scope."
+    },
+    "tags": [
+      "functions",
+      "declaration",
+      "hoisting"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens when you call a `const` function expression before its line?",
+    "code": "sayHi();\nconst sayHi = function() {\n  return 'hey';\n};",
+    "payload": {
+      "prompt": "What happens when you call a `const` function expression before its line?",
+      "code": "sayHi();\nconst sayHi = function() {\n  return 'hey';\n};",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Logs 'hey'"
+        },
+        {
+          "id": "b",
+          "label": "Logs undefined"
+        },
+        {
+          "id": "c",
+          "label": "Throws ReferenceError (TDZ)"
+        },
+        {
+          "id": "d",
+          "label": "Throws SyntaxError"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ]
+    },
+    "correctAnswer": "c",
+    "acceptedVariants": [],
+    "explanation": "`const sayHi = ...` is a function expression bound to a `const`, so accessing it before initialization throws a ReferenceError.",
+    "trap": "Thinking all functions hoist like function declarations.",
+    "feedback": {
+      "onCorrect": "Good catch!",
+      "onWrong": "Function expressions follow `const`/`let` TDZ rules."
+    },
+    "tags": [
+      "functions",
+      "expression",
+      "tdz"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Write a function declaration named `double` that returns `n * 2`.",
+    "code": "___ double(n) {\n  return n * 2;\n}",
+    "payload": {
+      "prompt": "Write a function declaration named `double` that returns `n * 2`.",
+      "template": "{{0}} double(n) {\n  return n * 2;\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "function"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "function",
+        "def",
+        "fn",
+        "const"
+      ]
+    },
+    "correctAnswer": [
+      "function"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Function declarations start with the `function` keyword followed by the name.",
+    "trap": "Using `def` (Python) or `fn`.",
+    "feedback": {
+      "onCorrect": "Clean!",
+      "onWrong": "JavaScript uses `function`."
+    },
+    "tags": [
+      "functions",
+      "declaration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that throws a ReferenceError.",
+    "code": "const res = add(2, 3);\nconst add = function(a, b) {\n  return a + b;\n};",
+    "payload": {
+      "prompt": "Tap the line that throws a ReferenceError.",
+      "language": "javascript",
+      "lines": [
+        "const res = add(2, 3);",
+        "const add = function(a, b) {",
+        "  return a + b;",
+        "};"
+      ],
+      "buggyLineIndices": [
+        0
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Line 1 calls `add` before `const add` is initialized on line 2.",
+    "trap": "Thinking line 2 is invalid syntax.",
+    "feedback": {
+      "onCorrect": "Spotted!",
+      "onWrong": "`add` is in the Temporal Dead Zone on line 1."
+    },
+    "tags": [
+      "functions",
+      "expression",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the order so `add(2, 3)` works and logs `5`.",
+    "code": "console.log(add(2, 3));\nconst add = function(a, b) { return a + b; };",
+    "payload": {
+      "prompt": "Fix the order so `add(2, 3)` works and logs `5`.",
+      "code": "console.log(add(2, 3));\nconst add = function(a, b) { return a + b; };",
+      "language": "javascript",
+      "editableLineIndices": [
+        0,
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "5"
+        }
+      ],
+      "acceptedLineFixes": [
+        "const add = function(a, b) { return a + b; };",
+        "console.log(add(2, 3));",
+        "function add(a, b) { return a + b; }"
+      ]
+    },
+    "correctAnswer": "const add = function(a, b) { return a + b; };\nconsole.log(add(2, 3));",
+    "acceptedVariants": [
+      "console.log(add(2, 3));\nfunction add(a, b) { return a + b; }"
+    ],
+    "explanation": "Either define the `const` function expression before calling it, or use a function declaration.",
+    "trap": "Leaving `const add` below the call.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Define `const add` before calling it."
+    },
+    "tags": [
+      "functions",
+      "expression",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "arrange-code",
+    "difficulty": 1,
+    "prompt": "Arrange the lines to define a function expression `square` and log `square(4)`.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the lines to define a function expression `square` and log `square(4)`.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l1",
+          "text": "const square = function(n) {"
+        },
+        {
+          "id": "l2",
+          "text": "  return n * n;"
+        },
+        {
+          "id": "l3",
+          "text": "};"
+        },
+        {
+          "id": "l4",
+          "text": "console.log(square(4));"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Define `const square` first, close it, then call `square(4)`.",
+    "trap": "Calling `square(4)` before `const square`.",
+    "feedback": {
+      "onCorrect": "Clean order!",
+      "onWrong": "A `const` function expression must be defined before it is called."
+    },
+    "tags": [
+      "functions",
+      "expression"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "var ping = function() { return 'pong'; };\nconsole.log(typeof ping, ping());",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "var ping = function() { return 'pong'; };\nconsole.log(typeof ping, ping());",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "function pong"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "function pong",
+    "acceptedVariants": [],
+    "explanation": "`typeof ping` is `'function'`, and calling `ping()` returns `'pong'`.",
+    "trap": "Thinking `typeof ping` is `'object'`.",
+    "feedback": {
+      "onCorrect": "Exact!",
+      "onWrong": "`typeof` a function is `'function'`."
+    },
+    "tags": [
+      "functions",
+      "typeof"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "read-error",
+    "difficulty": 3,
+    "prompt": "Why does `go()` throw `TypeError: go is not a function`?",
+    "code": "go();\nvar go = function() { return 1; };",
+    "payload": {
+      "prompt": "Why does `go()` throw `TypeError: go is not a function`?",
+      "logOutput": "TypeError: go is not a function",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "a",
+          "label": "`var go` is hoisted as `undefined`, and calling `undefined()` throws TypeError"
+        },
+        {
+          "id": "b",
+          "label": "`var` cannot hold functions"
+        },
+        {
+          "id": "c",
+          "label": "`go` is missing a parameter"
+        },
+        {
+          "id": "d",
+          "label": "Anonymous functions cannot be called"
+        }
+      ],
+      "correctAnswer": "a"
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`var go` hoists the declaration with value `undefined`, not the function assignment.",
+    "trap": "Expecting ReferenceError (that's `let`/`const`) or expecting it to work (that's `function go()`).",
+    "feedback": {
+      "onCorrect": "Deep hoisting insight!",
+      "onWrong": "`var` initializes to `undefined` until the assignment line runs."
+    },
+    "tags": [
+      "functions",
+      "var",
+      "hoisting",
+      "read-error"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A function expression stored in `const` can be reassigned to a different function later.",
+    "code": null,
+    "payload": {
+      "statement": "You can reassign `const fn = () => 1; fn = () => 2;` because functions are mutable.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "`const` prevents reassigning the variable `fn` to a new value, regardless of type.",
+    "trap": "Confusing mutation with variable reassignment.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "`const` bindings can never be reassigned."
+    },
+    "tags": [
+      "functions",
+      "const"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-068-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "function declaration vs expression",
+    "coverage_map_item": "JS-068",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each syntax to its kind.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each syntax to its kind.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "dec",
+          "label": "function f() {}"
+        },
+        {
+          "id": "exp",
+          "label": "const f = function() {};"
+        },
+        {
+          "id": "arr",
+          "label": "const f = () => {};"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "r1",
+          "label": "Function declaration (hoisted)"
+        },
+        {
+          "id": "r2",
+          "label": "Function expression"
+        },
+        {
+          "id": "r3",
+          "label": "Arrow function expression"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "dec",
+          "to": "r1"
+        },
+        {
+          "from": "exp",
+          "to": "r2"
+        },
+        {
+          "from": "arr",
+          "to": "r3"
+        }
+      ]
+    },
+    "correctAnswer": {
+      "dec": [
+        "r1"
+      ],
+      "exp": [
+        "r2"
+      ],
+      "arr": [
+        "r3"
+      ]
+    },
+    "acceptedVariants": [],
+    "explanation": "Declarations begin with `function name()`; expressions assign a function or arrow to a variable.",
+    "trap": "Thinking arrow functions are hoisted declarations.",
+    "feedback": {
+      "onCorrect": "Clean match!",
+      "onWrong": "Only standalone `function name()` is a declaration."
+    },
+    "tags": [
+      "functions",
+      "match-nodes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this concise arrow function log?",
+    "code": "const add = (a, b) => a + b;\nconsole.log(add(2, 5));",
+    "payload": {
+      "prompt": "What does this concise arrow function log?",
+      "code": "const add = (a, b) => a + b;\nconsole.log(add(2, 5));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "7",
+    "acceptedVariants": [],
+    "explanation": "Without `{}` braces, an arrow function implicitly returns the expression `a + b`.",
+    "trap": "Thinking `undefined` is returned because there's no `return` keyword.",
+    "feedback": {
+      "onCorrect": "Implicit return!",
+      "onWrong": "Single-expression arrow functions return automatically."
+    },
+    "tags": [
+      "functions",
+      "arrow"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this block-body arrow function log?",
+    "code": "const double = x => { x * 2; };\nconsole.log(double(4));",
+    "payload": {
+      "prompt": "What does this block-body arrow function log?",
+      "code": "const double = x => { x * 2; };\nconsole.log(double(4));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "Adding `{}` creates a block body, which requires an explicit `return` statement. Without it, the function returns `undefined`.",
+    "trap": "Answering 8.",
+    "feedback": {
+      "onCorrect": "Sharp eye on `{}`!",
+      "onWrong": "Curly braces `{}` disable implicit return."
+    },
+    "tags": [
+      "functions",
+      "arrow",
+      "return"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the arrow function so `triple(3)` returns `9`.",
+    "code": "const triple = n => { n * 3; };\nconsole.log(triple(3));",
+    "payload": {
+      "prompt": "Fix the arrow function so `triple(3)` returns `9`.",
+      "code": "const triple = n => { n * 3; };\nconsole.log(triple(3));",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "9"
+        }
+      ],
+      "acceptedLineFixes": [
+        "const triple = n => n * 3;",
+        "const triple = n => { return n * 3; };"
+      ]
+    },
+    "correctAnswer": "const triple = n => n * 3;\nconsole.log(triple(3));",
+    "acceptedVariants": [
+      "const triple = n => { return n * 3; };\nconsole.log(triple(3));"
+    ],
+    "explanation": "Either remove `{}` for implicit return or add `return` inside `{}`.",
+    "trap": "Forgetting `return` inside `{}`.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Remove `{}` or add `return`."
+    },
+    "tags": [
+      "functions",
+      "arrow",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "How do you implicitly return an object literal `{ ok: true }` from an arrow function?",
+    "code": null,
+    "payload": {
+      "prompt": "How do you implicitly return an object literal `{ ok: true }` from an arrow function?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "const make = () => { ok: true };"
+        },
+        {
+          "id": "b",
+          "label": "const make = () => ({ ok: true });"
+        },
+        {
+          "id": "c",
+          "label": "const make = () => [ ok: true ];"
+        },
+        {
+          "id": "d",
+          "label": "const make = => { ok: true };"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "Wrap the object literal in parentheses `({ ok: true })` so JS doesn't treat `{` as a function block.",
+    "trap": "Picking `() => { ok: true }`, which parses `ok:` as a label and returns `undefined`.",
+    "feedback": {
+      "onCorrect": "Parentheses save the day!",
+      "onWrong": "Without `()`, `{` starts a block body instead of an object."
+    },
+    "tags": [
+      "functions",
+      "arrow",
+      "objects"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the arrow function with one parameter `x`.",
+    "code": "const inc = x ___ x + 1;",
+    "payload": {
+      "prompt": "Complete the arrow function with one parameter `x`.",
+      "template": "const inc = x {{0}} x + 1;",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "=>"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "=>",
+        "->",
+        ":",
+        "::"
+      ]
+    },
+    "correctAnswer": [
+      "=>"
+    ],
+    "acceptedVariants": [],
+    "explanation": "JavaScript arrow functions use the fat arrow `=>`.",
+    "trap": "Using `->`.",
+    "feedback": {
+      "onCorrect": "Fat arrow!",
+      "onWrong": "JS uses `=>`, not `->`."
+    },
+    "tags": [
+      "functions",
+      "arrow"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line with invalid arrow function syntax (zero parameters).",
+    "code": "const one = x => x + 1;\nconst two = => 42;\nconst three = () => 42;",
+    "payload": {
+      "prompt": "Tap the line with invalid arrow function syntax (zero parameters).",
+      "language": "javascript",
+      "lines": [
+        "const one = x => x + 1;",
+        "const two = => 42;",
+        "const three = () => 42;"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Zero parameters (or 2+ parameters) must have parentheses: `() => 42`.",
+    "trap": "Thinking `x =>` is invalid (1 parameter may omit parens).",
+    "feedback": {
+      "onCorrect": "Needs `()` for 0 params!",
+      "onWrong": "0 parameters require empty `()` before `=>`."
+    },
+    "tags": [
+      "functions",
+      "arrow",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "const make = () => ({ a: 1 });\nconsole.log(make().a);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "const make = () => ({ a: 1 });\nconsole.log(make().a);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "`({ a: 1 })` returns the object `{ a: 1 }`, and `.a` is `1`.",
+    "trap": "Expecting `undefined`.",
+    "feedback": {
+      "onCorrect": "Clean!",
+      "onWrong": "Parentheses wrap the object literal for implicit return."
+    },
+    "tags": [
+      "functions",
+      "arrow",
+      "objects"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "refactor-pick",
+    "difficulty": 1,
+    "prompt": "Which version is cleaner for a one-line transform?",
+    "code": null,
+    "payload": {
+      "prompt": "Which version is cleaner for a one-line transform?",
+      "language": "javascript",
+      "versionA": "const sq = x => {\n  return x * x;\n};",
+      "versionB": "const sq = x => x * x;",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Concise arrow functions keep single-expression transforms short and readable.",
+    "trap": "Adding unnecessary braces and `return`.",
+    "feedback": {
+      "onCorrect": "Concise and idiomatic!",
+      "onWrong": "Version B uses concise implicit return."
+    },
+    "tags": [
+      "functions",
+      "arrow",
+      "refactor-pick"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Parentheses around a single parameter in an arrow function are optional.",
+    "code": null,
+    "payload": {
+      "statement": "`x => x + 1` and `(x) => x + 1` are both valid JavaScript.",
+      "isTrue": true
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "With exactly one simple parameter, parentheses are optional. With 0 or 2+ parameters, parentheses are required.",
+    "trap": "Thinking parentheses are always required.",
+    "feedback": {
+      "onCorrect": "True!",
+      "onWrong": "1 simple parameter can omit `()`, though `(x)` is also valid."
+    },
+    "tags": [
+      "functions",
+      "arrow"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-069-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "arrow functions",
+    "coverage_map_item": "JS-069",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "const f = (x = 2) => y => x + y;\nconsole.log(f()(3));",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "const f = (x = 2) => y => x + y;\nconsole.log(f()(3));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "5",
+    "acceptedVariants": [],
+    "explanation": "`f()` uses default `x = 2` and returns `y => 2 + y`. Calling that with `3` returns `5`.",
+    "trap": "Getting confused by chained arrows.",
+    "feedback": {
+      "onCorrect": "Nice trace!",
+      "onWrong": "`f()` returns a function waiting for `y`, then `(3)` supplies `y = 3`."
+    },
+    "tags": [
+      "functions",
+      "arrow"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this log when the second argument is omitted?",
+    "code": "function show(a, b) {\n  console.log(a, b);\n}\nshow('hi');",
+    "payload": {
+      "prompt": "What does this log when the second argument is omitted?",
+      "code": "function show(a, b) {\n  console.log(a, b);\n}\nshow('hi');",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "hi undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hi undefined",
+    "acceptedVariants": [],
+    "explanation": "Missing arguments become `undefined` in JavaScript; no error is thrown.",
+    "trap": "Expecting a missing-argument error or `null`.",
+    "feedback": {
+      "onCorrect": "Missing args = undefined!",
+      "onWrong": "JS sets omitted parameters to `undefined`."
+    },
+    "tags": [
+      "functions",
+      "parameters"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this log?",
+    "code": "function greet(name = 'guest') {\n  return 'hi ' + name;\n}\nconsole.log(greet());",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "function greet(name = 'guest') {\n  return 'hi ' + name;\n}\nconsole.log(greet());",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "hi guest"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hi guest",
+    "acceptedVariants": [],
+    "explanation": "Because no argument is passed, `name` defaults to `'guest'`.",
+    "trap": "Expecting `'hi undefined'`.",
+    "feedback": {
+      "onCorrect": "Default used!",
+      "onWrong": "The default `'guest'` kicks in when `name` is `undefined`."
+    },
+    "tags": [
+      "functions",
+      "default-params"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log when `null` is passed?",
+    "code": "function greet(name = 'guest') {\n  return name;\n}\nconsole.log(greet(null));",
+    "payload": {
+      "prompt": "What does this log when `null` is passed?",
+      "code": "function greet(name = 'guest') {\n  return name;\n}\nconsole.log(greet(null));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "null"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "null",
+    "acceptedVariants": [],
+    "explanation": "Default parameters only trigger for `undefined` (or omitted args), NOT for `null`.",
+    "trap": "Expecting `'guest'`.",
+    "feedback": {
+      "onCorrect": "`null` keeps `null`!",
+      "onWrong": "Defaults only replace `undefined`, not `null`."
+    },
+    "tags": [
+      "functions",
+      "default-params",
+      "null"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "In `function add(a, b) {}` called with `add(3, 4)`, what are `a, b` vs `3, 4`?",
+    "code": null,
+    "payload": {
+      "prompt": "In `function add(a, b) {}` called with `add(3, 4)`, what are `a, b` vs `3, 4`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`a, b` are parameters; `3, 4` are arguments"
+        },
+        {
+          "id": "b",
+          "label": "`a, b` are arguments; `3, 4` are parameters"
+        },
+        {
+          "id": "c",
+          "label": "Both are called arguments"
+        },
+        {
+          "id": "d",
+          "label": "Both are called globals"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Parameters are the placeholders in the function definition; arguments are the actual values passed at the call site.",
+    "trap": "Swapping parameter and argument.",
+    "feedback": {
+      "onCorrect": "Terminology nailed!",
+      "onWrong": "Parameters = definition; Arguments = actual call values."
+    },
+    "tags": [
+      "functions",
+      "parameters",
+      "arguments"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Set a default value of `1` for `step`.",
+    "code": "function bump(n, step ___ 1) {\n  return n + step;\n}",
+    "payload": {
+      "prompt": "Set a default value of `1` for `step`.",
+      "template": "function bump(n, step {{0}} 1) {\n  return n + step;\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "="
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "=",
+        "||",
+        "??",
+        ":"
+      ]
+    },
+    "correctAnswer": [
+      "="
+    ],
+    "acceptedVariants": [],
+    "explanation": "Default parameter syntax uses `=` right after the parameter name.",
+    "trap": "Using `:` (object/TS syntax) or `||`.",
+    "feedback": {
+      "onCorrect": "Exact!",
+      "onWrong": "Use `=` for default parameter values."
+    },
+    "tags": [
+      "functions",
+      "default-params"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What happens if you pass MORE arguments than parameters?",
+    "code": "function one(a) {\n  return a;\n}\nconsole.log(one(10, 20, 30));",
+    "payload": {
+      "prompt": "What happens if you pass MORE arguments than parameters?",
+      "code": "function one(a) {\n  return a;\n}\nconsole.log(one(10, 20, 30));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "10",
+    "acceptedVariants": [],
+    "explanation": "Extra arguments are simply ignored unless collected with rest parameters (`...args`).",
+    "trap": "Expecting an arity error.",
+    "feedback": {
+      "onCorrect": "Extra args ignored!",
+      "onWrong": "JS doesn't throw on extra arguments; `a` gets `10`."
+    },
+    "tags": [
+      "functions",
+      "arguments"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the default parameter so `power(5)` returns `25` instead of `NaN`.",
+    "code": "function power(base, exp) {\n  return base ** exp;\n}\nconsole.log(power(5));",
+    "payload": {
+      "prompt": "Fix the default parameter so `power(5)` returns `25` instead of `NaN`.",
+      "code": "function power(base, exp) {\n  return base ** exp;\n}\nconsole.log(power(5));",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "25"
+        }
+      ],
+      "acceptedLineFixes": [
+        "function power(base, exp = 2) {"
+      ]
+    },
+    "correctAnswer": "function power(base, exp = 2) {\n  return base ** exp;\n}\nconsole.log(power(5));",
+    "acceptedVariants": [],
+    "explanation": "Adding `exp = 2` prevents `5 ** undefined` (`NaN`).",
+    "trap": "Leaving `exp` without a default.",
+    "feedback": {
+      "onCorrect": "No more NaN!",
+      "onWrong": "Give `exp` a default value of `2`."
+    },
+    "tags": [
+      "functions",
+      "default-params",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "function fn(a = 5, b = a * 2) {\n  return b;\n}\nconsole.log(fn(3));",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "function fn(a = 5, b = a * 2) {\n  return b;\n}\nconsole.log(fn(3));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "6",
+    "acceptedVariants": [],
+    "explanation": "Later default parameters can reference earlier parameters: `a` is 3, so `b` defaults to `3 * 2 = 6`.",
+    "trap": "Thinking `b` uses `5 * 2 = 10`.",
+    "feedback": {
+      "onCorrect": "3 * 2 = 6!",
+      "onWrong": "`a` gets 3, then `b` computes `a * 2`."
+    },
+    "tags": [
+      "functions",
+      "default-params"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Passing `undefined` explicitly triggers a parameter's default value.",
+    "code": "const f = (x = 10) => x;\nconsole.log(f(undefined));",
+    "payload": {
+      "statement": "Calling `f(undefined)` uses the default `x = 10`.",
+      "isTrue": true
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "Default parameters trigger whenever the argument is `undefined` (either omitted or explicitly passed as `undefined`).",
+    "trap": "Thinking explicit `undefined` keeps `undefined`.",
+    "feedback": {
+      "onCorrect": "True!",
+      "onWrong": "`undefined` always triggers the default value."
+    },
+    "tags": [
+      "functions",
+      "default-params"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-070-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "parameters, arguments, and defaults",
+    "coverage_map_item": "JS-070",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "Which call logs `0` instead of the default `10`?",
+    "code": "const limit = (n = 10) => console.log(n);",
+    "payload": {
+      "prompt": "Which call logs `0` instead of the default `10`?",
+      "code": "const limit = (n = 10) => console.log(n);",
+      "language": "javascript",
+      "options": [
+        {
+          "id": "a",
+          "label": "limit()"
+        },
+        {
+          "id": "b",
+          "label": "limit(undefined)"
+        },
+        {
+          "id": "c",
+          "label": "limit(0)"
+        },
+        {
+          "id": "d",
+          "label": "None, 0 is falsy so it defaults to 10"
+        }
+      ],
+      "correctOptionId": "c"
+    },
+    "correctAnswer": "c",
+    "acceptedVariants": [],
+    "explanation": "Default parameters check for `undefined`, not falsiness, so `0` is preserved cleanly!",
+    "trap": "Confusing `n = 10` with `n = n || 10`.",
+    "feedback": {
+      "onCorrect": "0 is preserved!",
+      "onWrong": "Default params only fall back on `undefined`, not `0`."
+    },
+    "tags": [
+      "functions",
+      "default-params",
+      "edge-case-hunt"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `console.log(res)` print?",
+    "code": "function say() {\n  console.log('hi');\n}\nconst res = say();\nconsole.log(res);",
+    "payload": {
+      "prompt": "What does `console.log(res)` print?",
+      "code": "function say() {\n  console.log('hi');\n}\nconst res = say();\nconsole.log(res);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "hi\nundefined",
+        "hi undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hi\nundefined",
+    "acceptedVariants": [
+      "hi undefined"
+    ],
+    "explanation": "`say()` logs `'hi'`, then returns `undefined` because it has no `return` statement, so `res` is `undefined`.",
+    "trap": "Thinking `console.log('hi')` returns `'hi'`.",
+    "feedback": {
+      "onCorrect": "Classic distinction!",
+      "onWrong": "`console.log` prints to the console; it does NOT return a value."
+    },
+    "tags": [
+      "functions",
+      "return",
+      "console"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this log?",
+    "code": "function test() {\n  return 5;\n  console.log(99);\n}\nconsole.log(test());",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "function test() {\n  return 5;\n  console.log(99);\n}\nconsole.log(test());",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "5",
+    "acceptedVariants": [],
+    "explanation": "`return` immediately exits the function, so `console.log(99)` never runs.",
+    "trap": "Thinking 99 also logs.",
+    "feedback": {
+      "onCorrect": "Early exit!",
+      "onWrong": "Code after `return` inside the same block is unreachable."
+    },
+    "tags": [
+      "functions",
+      "return"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "spot-line",
+    "difficulty": 1,
+    "prompt": "Tap the line that makes `total` equal `undefined` instead of `6`.",
+    "code": "function sum(a, b) {\n  console.log(a + b);\n}\nconst total = sum(2, 4);",
+    "payload": {
+      "prompt": "Tap the line that makes `total` equal `undefined` instead of `6`.",
+      "language": "javascript",
+      "lines": [
+        "function sum(a, b) {",
+        "  console.log(a + b);",
+        "}",
+        "const total = sum(2, 4);"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Line 2 uses `console.log` instead of `return`, so `sum(2, 4)` returns `undefined`.",
+    "trap": "Blaming line 4.",
+    "feedback": {
+      "onCorrect": "Spotted!",
+      "onWrong": "Line 2 prints the sum instead of returning it."
+    },
+    "tags": [
+      "functions",
+      "return",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "fix-bug",
+    "difficulty": 1,
+    "prompt": "Fix `sum` so `sum(2, 4) + 1` logs `7`.",
+    "code": "function sum(a, b) {\n  console.log(a + b);\n}\nconsole.log(sum(2, 4) + 1);",
+    "payload": {
+      "prompt": "Fix `sum` so `sum(2, 4) + 1` logs `7`.",
+      "code": "function sum(a, b) {\n  console.log(a + b);\n}\nconsole.log(sum(2, 4) + 1);",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "7"
+        }
+      ],
+      "acceptedLineFixes": [
+        "  return a + b;"
+      ]
+    },
+    "correctAnswer": "function sum(a, b) {\n  return a + b;\n}\nconsole.log(sum(2, 4) + 1);",
+    "acceptedVariants": [],
+    "explanation": "Returning `a + b` lets the caller do `6 + 1 = 7` instead of `undefined + 1` (`NaN`).",
+    "trap": "Leaving `console.log` inside `sum`.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Replace `console.log(a + b);` with `return a + b;`."
+    },
+    "tags": [
+      "functions",
+      "return",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does bare `return;` (with nothing after it) return?",
+    "code": "function check(ok) {\n  if (!ok) return;\n  return 'yes';\n}\nconsole.log(check(false));",
+    "payload": {
+      "prompt": "What does bare `return;` (with nothing after it) return?",
+      "code": "function check(ok) {\n  if (!ok) return;\n  return 'yes';\n}\nconsole.log(check(false));",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "null"
+        },
+        {
+          "id": "b",
+          "label": "false"
+        },
+        {
+          "id": "c",
+          "label": "undefined"
+        },
+        {
+          "id": "d",
+          "label": "SyntaxError"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ]
+    },
+    "correctAnswer": "c",
+    "acceptedVariants": [],
+    "explanation": "A bare `return;` exits the function immediately and returns `undefined`.",
+    "trap": "Thinking it returns `false` or `null`.",
+    "feedback": {
+      "onCorrect": "Right!",
+      "onWrong": "Bare `return;` always evaluates to `undefined`."
+    },
+    "tags": [
+      "functions",
+      "return"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log (watch the newline after `return`)?",
+    "code": "function getNum() {\n  return\n  42;\n}\nconsole.log(getNum());",
+    "payload": {
+      "prompt": "What does this log (watch the newline after `return`)?",
+      "code": "function getNum() {\n  return\n  42;\n}\nconsole.log(getNum());",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "Automatic Semicolon Insertion (ASI) inserts a semicolon right after `return`, so it returns `undefined` and `42;` is unreachable.",
+    "trap": "Expecting `42`.",
+    "feedback": {
+      "onCorrect": "ASI trap spotted!",
+      "onWrong": "Never put a newline right after `return`."
+    },
+    "tags": [
+      "functions",
+      "return",
+      "asi"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Send the result back to the caller.",
+    "code": "function half(n) {\n  ___ n / 2;\n}",
+    "payload": {
+      "prompt": "Send the result back to the caller.",
+      "template": "function half(n) {\n  {{0}} n / 2;\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "return"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "return",
+        "yield",
+        "send",
+        "console.log"
+      ]
+    },
+    "correctAnswer": [
+      "return"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`return` sends a value back to where the function was called.",
+    "trap": "Picking `console.log`.",
+    "feedback": {
+      "onCorrect": "Exact!",
+      "onWrong": "Use `return` to give a value back to the caller."
+    },
+    "tags": [
+      "functions",
+      "return"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A function with no `return` statement returns `null` by default.",
+    "code": null,
+    "payload": {
+      "statement": "In JavaScript, a function without a `return` statement returns `null`.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "It returns `undefined`, never `null`.",
+    "trap": "Confusing `undefined` with `null`.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "Default return value is `undefined`."
+    },
+    "tags": [
+      "functions",
+      "return",
+      "true-or-myth"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "function add(a, b) { return a + b; }\nconsole.log(add(1, add(2, 3)));",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "function add(a, b) { return a + b; }\nconsole.log(add(1, add(2, 3)));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "6",
+    "acceptedVariants": [],
+    "explanation": "`add(2, 3)` returns `5`, then `add(1, 5)` returns `6`.",
+    "trap": "Thinking nested calls don't work.",
+    "feedback": {
+      "onCorrect": "Composable functions!",
+      "onWrong": "Inner `add(2, 3)` evaluates to `5` first."
+    },
+    "tags": [
+      "functions",
+      "return"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-071-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "return vs console.log",
+    "coverage_map_item": "JS-071",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which function is reusable in calculations?",
+    "code": null,
+    "payload": {
+      "prompt": "Which function is reusable in calculations?",
+      "language": "javascript",
+      "versionA": "function calcTax(p) {\n  console.log(p * 0.1);\n}",
+      "versionB": "function calcTax(p) {\n  return p * 0.1;\n}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Returning the value lets callers display, store, or add it to a total.",
+    "trap": "Logging inside a utility function.",
+    "feedback": {
+      "onCorrect": "Reusable!",
+      "onWrong": "Version A only prints and returns `undefined`."
+    },
+    "tags": [
+      "functions",
+      "return",
+      "refactor-pick"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-072-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "rest parameters",
+    "coverage_map_item": "JS-072",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "function count(...items) {\n  return items.length;\n}\nconsole.log(count('a', 'b', 'c'));",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "function count(...items) {\n  return items.length;\n}\nconsole.log(count('a', 'b', 'c'));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3",
+    "acceptedVariants": [],
+    "explanation": "`...items` collects all passed arguments into a real array `['a', 'b', 'c']`, whose length is 3.",
+    "trap": "Thinking `items` is `'a'`.",
+    "feedback": {
+      "onCorrect": "Rest collects into an array!",
+      "onWrong": "`...items` packs all arguments into an array."
+    },
+    "tags": [
+      "functions",
+      "rest"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-072-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "rest parameters",
+    "coverage_map_item": "JS-072",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Collect all remaining arguments into `nums`.",
+    "code": "function logAll(first, ___nums) {\n  console.log(nums);\n}",
+    "payload": {
+      "prompt": "Collect all remaining arguments into `nums`.",
+      "template": "function logAll(first, {{0}}nums) {\n  console.log(nums);\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "..."
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "...",
+        "**",
+        "*",
+        "&"
+      ]
+    },
+    "correctAnswer": [
+      "..."
+    ],
+    "acceptedVariants": [],
+    "explanation": "Rest parameters use three dots `...` before the parameter name.",
+    "trap": "Using `*` (Python).",
+    "feedback": {
+      "onCorrect": "Three dots!",
+      "onWrong": "JS uses `...` for rest parameters."
+    },
+    "tags": [
+      "functions",
+      "rest"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-072-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "rest parameters",
+    "coverage_map_item": "JS-072",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Where must a rest parameter (`...rest`) appear in a parameter list?",
+    "code": null,
+    "payload": {
+      "prompt": "Where must a rest parameter (`...rest`) appear in a parameter list?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Only as the last parameter"
+        },
+        {
+          "id": "b",
+          "label": "Only as the first parameter"
+        },
+        {
+          "id": "c",
+          "label": "Anywhere in the list"
+        },
+        {
+          "id": "d",
+          "label": "You can have two rest parameters"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A rest parameter must be the last parameter, otherwise JS throws a SyntaxError.",
+    "trap": "Putting `...rest` before another parameter.",
+    "feedback": {
+      "onCorrect": "Last parameter only!",
+      "onWrong": "Rest parameter must always be last."
+    },
+    "tags": [
+      "functions",
+      "rest"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-072-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "rest parameters",
+    "coverage_map_item": "JS-072",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log when called with 0 arguments?",
+    "code": "function fn(...args) {\n  console.log(Array.isArray(args), args.length);\n}\nfn();",
+    "payload": {
+      "prompt": "What does this log when called with 0 arguments?",
+      "code": "function fn(...args) {\n  console.log(Array.isArray(args), args.length);\n}\nfn();",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "true 0"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true 0",
+    "acceptedVariants": [],
+    "explanation": "Even with 0 arguments, `...args` is an empty array `[]`.",
+    "trap": "Expecting `undefined`.",
+    "feedback": {
+      "onCorrect": "Empty array!",
+      "onWrong": "Rest parameters default to `[]` when no args are passed."
+    },
+    "tags": [
+      "functions",
+      "rest",
+      "arrays"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-072-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "rest parameters",
+    "coverage_map_item": "JS-072",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Tap the line with a SyntaxError.",
+    "code": "function ok(a, ...b) {\n  return b;\n}\nfunction bad(...a, b) {\n  return a;\n}",
+    "payload": {
+      "prompt": "Tap the line with a SyntaxError.",
+      "language": "javascript",
+      "lines": [
+        "function ok(a, ...b) {",
+        "  return b;",
+        "}",
+        "function bad(...a, b) {",
+        "  return a;",
+        "}"
+      ],
+      "buggyLineIndices": [
+        3
+      ]
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": "Line 4 puts `...a` before `b`, which is a SyntaxError: Rest parameter must be last formal parameter.",
+    "trap": "Picking line 1.",
+    "feedback": {
+      "onCorrect": "Spotted!",
+      "onWrong": "`...a` cannot be followed by `b`."
+    },
+    "tags": [
+      "functions",
+      "rest",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-073-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "scope and primitive pass-by-value",
+    "coverage_map_item": "JS-073",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this log?",
+    "code": "let x = 10;\nfunction bump(n) {\n  n = n + 5;\n}\nbump(x);\nconsole.log(x);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let x = 10;\nfunction bump(n) {\n  n = n + 5;\n}\nbump(x);\nconsole.log(x);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "10",
+    "acceptedVariants": [],
+    "explanation": "Primitives like numbers are passed by value (copied). Reassigning `n` inside `bump` does not change `x`.",
+    "trap": "Expecting `15`.",
+    "feedback": {
+      "onCorrect": "Primitives are copied!",
+      "onWrong": "`n` is a local copy of `x`, so `x` stays `10`."
+    },
+    "tags": [
+      "functions",
+      "scope",
+      "pass-by-value"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-073-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "scope and primitive pass-by-value",
+    "coverage_map_item": "JS-073",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "let msg = 'outer';\nfunction show() {\n  let msg = 'inner';\n  console.log(msg);\n}\nshow();\nconsole.log(msg);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let msg = 'outer';\nfunction show() {\n  let msg = 'inner';\n  console.log(msg);\n}\nshow();\nconsole.log(msg);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "inner\nouter",
+        "inner outer"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "inner\nouter",
+    "acceptedVariants": [
+      "inner outer"
+    ],
+    "explanation": "The local `let msg` inside `show()` shadows the outer `msg` without modifying it.",
+    "trap": "Expecting `'inner'` twice.",
+    "feedback": {
+      "onCorrect": "Shadowing understood!",
+      "onWrong": "Local `let msg` only lives inside `show()`."
+    },
+    "tags": [
+      "functions",
+      "scope",
+      "shadowing"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-073-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "scope and primitive pass-by-value",
+    "coverage_map_item": "JS-073",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens if you access a `let` variable declared inside a function from outside it?",
+    "code": "function make() {\n  let secret = 42;\n}\nmake();\nconsole.log(secret);",
+    "payload": {
+      "prompt": "What happens if you access a `let` variable declared inside a function from outside it?",
+      "code": "function make() {\n  let secret = 42;\n}\nmake();\nconsole.log(secret);",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Logs 42"
+        },
+        {
+          "id": "b",
+          "label": "Logs undefined"
+        },
+        {
+          "id": "c",
+          "label": "Throws ReferenceError: secret is not defined"
+        },
+        {
+          "id": "d",
+          "label": "Logs null"
+        }
+      ],
+      "correctOptionIds": [
+        "c"
+      ]
+    },
+    "correctAnswer": "c",
+    "acceptedVariants": [],
+    "explanation": "Variables declared inside a function are local to that function and don't exist outside.",
+    "trap": "Thinking calling `make()` makes `secret` global.",
+    "feedback": {
+      "onCorrect": "Function scope!",
+      "onWrong": "`secret` is local to `make()`."
+    },
+    "tags": [
+      "functions",
+      "scope",
+      "errors"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-073-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "scope and primitive pass-by-value",
+    "coverage_map_item": "JS-073",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "let score = 0;\nfunction addPoint() {\n  score += 1;\n}\naddPoint();\naddPoint();\nconsole.log(score);",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "let score = 0;\nfunction addPoint() {\n  score += 1;\n}\naddPoint();\naddPoint();\nconsole.log(score);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2",
+    "acceptedVariants": [],
+    "explanation": "`score` is in the outer scope and not redeclared inside `addPoint`, so `score += 1` updates the outer `score`.",
+    "trap": "Thinking functions can't read or update outer variables.",
+    "feedback": {
+      "onCorrect": "2 points!",
+      "onWrong": "Functions can access variables from their outer scope."
+    },
+    "tags": [
+      "functions",
+      "scope"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-073-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "scope and primitive pass-by-value",
+    "coverage_map_item": "JS-073",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Changing a string parameter inside a function changes the caller's string variable.",
+    "code": null,
+    "payload": {
+      "statement": "If you pass `let s = 'hi'` to `fn(str)` and do `str = 'bye'`, `s` becomes `'bye'`.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "Strings are primitives; reassigning the parameter only updates the local copy inside the function.",
+    "trap": "Thinking parameters alias caller variables.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "Primitives are passed by value."
+    },
+    "tags": [
+      "functions",
+      "pass-by-value"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-074-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "simple recursion recognition",
+    "coverage_map_item": "JS-074",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What makes `countdown` a recursive function?",
+    "code": "function countdown(n) {\n  if (n <= 0) return;\n  console.log(n);\n  countdown(n - 1);\n}",
+    "payload": {
+      "prompt": "What makes `countdown` a recursive function?",
+      "code": "function countdown(n) {\n  if (n <= 0) return;\n  console.log(n);\n  countdown(n - 1);\n}",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "It calls itself with a smaller input until hitting the base case `n <= 0`"
+        },
+        {
+          "id": "b",
+          "label": "It uses a `for` loop internally"
+        },
+        {
+          "id": "c",
+          "label": "It has no `return` value"
+        },
+        {
+          "id": "d",
+          "label": "It takes a number parameter"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Recursion is a function calling itself, paired with a base case (`if (n <= 0) return`) to stop.",
+    "trap": "Confusing recursion with loops.",
+    "feedback": {
+      "onCorrect": "Base case + self-call!",
+      "onWrong": "A recursive function calls itself and needs a base case to stop."
+    },
+    "tags": [
+      "functions",
+      "recursion",
+      "recognition"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-074-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "simple recursion recognition",
+    "coverage_map_item": "JS-074",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `sumTo(3)` log?",
+    "code": "function sumTo(n) {\n  if (n <= 1) return n;\n  return n + sumTo(n - 1);\n}\nconsole.log(sumTo(3));",
+    "payload": {
+      "prompt": "What does `sumTo(3)` log?",
+      "code": "function sumTo(n) {\n  if (n <= 1) return n;\n  return n + sumTo(n - 1);\n}\nconsole.log(sumTo(3));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "6",
+    "acceptedVariants": [],
+    "explanation": "`sumTo(3)` = 3 + `sumTo(2)` = 3 + 2 + `sumTo(1)` = 3 + 2 + 1 = 6.",
+    "trap": "Forgetting the base case returns 1.",
+    "feedback": {
+      "onCorrect": "3 + 2 + 1 = 6!",
+      "onWrong": "Trace `3 + sumTo(2)` -> `2 + sumTo(1)` -> `1`."
+    },
+    "tags": [
+      "functions",
+      "recursion",
+      "recognition"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this log?",
+    "code": "const greet = () => 'yo';\nfunction run(fn) {\n  return fn();\n}\nconsole.log(run(greet));",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "const greet = () => 'yo';\nfunction run(fn) {\n  return fn();\n}\nconsole.log(run(greet));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "yo"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "yo",
+    "acceptedVariants": [],
+    "explanation": "`greet` is passed as a function value (without `()`), then `run` invokes it with `fn()`.",
+    "trap": "Thinking you must pass `greet()`.",
+    "feedback": {
+      "onCorrect": "Clean callback!",
+      "onWrong": "Passing `greet` passes the function itself so `run` can call it."
+    },
+    "tags": [
+      "functions",
+      "callbacks"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What is the difference between `greet` and `greet()`?",
+    "code": "function greet() { return 'hi'; }",
+    "payload": {
+      "prompt": "What is the difference between `greet` and `greet()`?",
+      "code": "function greet() { return 'hi'; }",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`greet` references the function; `greet()` calls it and evaluates to `'hi'`"
+        },
+        {
+          "id": "b",
+          "label": "They are identical"
+        },
+        {
+          "id": "c",
+          "label": "`greet` is a SyntaxError without `()`"
+        },
+        {
+          "id": "d",
+          "label": "`greet()` references the function without running it"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Omitting `()` passes the function itself; adding `()` executes it right away.",
+    "trap": "Calling `greet()` when a callback function is expected.",
+    "feedback": {
+      "onCorrect": "Crucial distinction!",
+      "onWrong": "Parentheses `()` invoke the function immediately."
+    },
+    "tags": [
+      "functions",
+      "callbacks"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes `TypeError: cb is not a function`.",
+    "code": "function apply(x, cb) {\n  return cb(x);\n}\nconst double = n => n * 2;\nconsole.log(apply(5, double(5)));",
+    "payload": {
+      "prompt": "Tap the line that causes `TypeError: cb is not a function`.",
+      "language": "javascript",
+      "lines": [
+        "function apply(x, cb) {",
+        "  return cb(x);",
+        "}",
+        "const double = n => n * 2;",
+        "console.log(apply(5, double(5)));"
+      ],
+      "buggyLineIndices": [
+        4
+      ]
+    },
+    "correctAnswer": 5,
+    "acceptedVariants": [],
+    "explanation": "Line 5 calls `double(5)` immediately, passing the number `10` as `cb` instead of the function `double`.",
+    "trap": "Blaming line 2.",
+    "feedback": {
+      "onCorrect": "Caught `double(5)`!",
+      "onWrong": "Line 5 passes `10` instead of the function `double`."
+    },
+    "tags": [
+      "functions",
+      "callbacks",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 5 so `apply` receives the `double` function and logs `10`.",
+    "code": "function apply(x, cb) {\n  return cb(x);\n}\nconst double = n => n * 2;\nconsole.log(apply(5, double(5)));",
+    "payload": {
+      "prompt": "Fix line 5 so `apply` receives the `double` function and logs `10`.",
+      "code": "function apply(x, cb) {\n  return cb(x);\n}\nconst double = n => n * 2;\nconsole.log(apply(5, double(5)));",
+      "language": "javascript",
+      "editableLineIndices": [
+        4
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "10"
+        }
+      ],
+      "acceptedLineFixes": [
+        "console.log(apply(5, double));"
+      ]
+    },
+    "correctAnswer": "function apply(x, cb) {\n  return cb(x);\n}\nconst double = n => n * 2;\nconsole.log(apply(5, double));",
+    "acceptedVariants": [],
+    "explanation": "Pass `double` without `(5)` so `apply` can call `cb(5)`.",
+    "trap": "Leaving `double(5)`.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Pass `double`, not `double(5)`."
+    },
+    "tags": [
+      "functions",
+      "callbacks",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Pass an inline arrow callback that doubles `n`.",
+    "code": "function run(n, cb) { return cb(n); }\nconsole.log(run(4, ___));",
+    "payload": {
+      "prompt": "Pass an inline arrow callback that doubles `n`.",
+      "template": "function run(n, cb) { return cb(n); }\nconsole.log(run(4, {{0}}));",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "n => n * 2"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "n => n * 2",
+        "n * 2",
+        "return n * 2",
+        "cb()"
+      ]
+    },
+    "correctAnswer": [
+      "n => n * 2"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`n => n * 2` is a function that takes `n` and returns `n * 2`.",
+    "trap": "Passing `n * 2` (which isn't a function).",
+    "feedback": {
+      "onCorrect": "Inline callback!",
+      "onWrong": "Pass a function expression like `n => n * 2`."
+    },
+    "tags": [
+      "functions",
+      "callbacks"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this log?",
+    "code": "const shout = s => s.toUpperCase();\nconst alias = shout;\nconsole.log(alias('ok'));",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "const shout = s => s.toUpperCase();\nconst alias = shout;\nconsole.log(alias('ok'));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "OK"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "OK",
+    "acceptedVariants": [],
+    "explanation": "Functions are values; assigning `shout` to `alias` lets you call `alias('ok')`.",
+    "trap": "Thinking you can't copy a function reference to another variable.",
+    "feedback": {
+      "onCorrect": "Functions are first-class values!",
+      "onWrong": "`alias` points to the same function as `shout`."
+    },
+    "tags": [
+      "functions",
+      "first-class"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "Why does this throw `TypeError: cb is not a function`?",
+    "code": "function doTwice(cb) {\n  cb();\n  cb();\n}\ndoTwice('hello');",
+    "payload": {
+      "prompt": "Why does this throw `TypeError: cb is not a function`?",
+      "logOutput": "TypeError: cb is not a function",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "a",
+          "label": "A string `'hello'` was passed instead of a function, then called with `cb()`"
+        },
+        {
+          "id": "b",
+          "label": "You cannot call `cb()` twice"
+        },
+        {
+          "id": "c",
+          "label": "`cb` is a reserved keyword"
+        },
+        {
+          "id": "d",
+          "label": "Functions cannot take other functions"
+        }
+      ],
+      "correctAnswer": "a"
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Attempting to call a non-function value like `'hello'()` throws `TypeError`.",
+    "trap": "Thinking `cb` can't be called twice.",
+    "feedback": {
+      "onCorrect": "Clean diagnosis!",
+      "onWrong": "`'hello'` is a string, not a callable function."
+    },
+    "tags": [
+      "functions",
+      "callbacks",
+      "read-error"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "function chain(x, f1, f2) {\n  return f2(f1(x));\n}\nconsole.log(chain(3, n => n + 1, n => n * 10));",
+    "payload": {
+      "prompt": "What does this log?",
+      "code": "function chain(x, f1, f2) {\n  return f2(f1(x));\n}\nconsole.log(chain(3, n => n + 1, n => n * 10));",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "40"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "40",
+    "acceptedVariants": [],
+    "explanation": "`f1(3)` returns `4`, then `f2(4)` returns `40`.",
+    "trap": "Applying `f2` before `f1` (3 * 10 + 1 = 31).",
+    "feedback": {
+      "onCorrect": "(3 + 1) * 10 = 40!",
+      "onWrong": "`f1(x)` runs first inside `f2(f1(x))`."
+    },
+    "tags": [
+      "functions",
+      "callbacks"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A callback function always runs asynchronously.",
+    "code": null,
+    "payload": {
+      "statement": "Passing a callback to a function always makes it run asynchronously later.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "Callbacks like `arr.map(fn)` or `run(fn)` execute synchronously right away; only async APIs like `setTimeout` defer them.",
+    "trap": "Equating 'callback' with 'async'.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "Many callbacks (like `map`/`filter`) run synchronously."
+    },
+    "tags": [
+      "functions",
+      "callbacks",
+      "true-or-myth"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-075-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "callbacks and fn vs fn()",
+    "coverage_map_item": "JS-075",
+    "style": "short-answer",
+    "difficulty": 1,
+    "prompt": "What do we call a function passed as an argument into another function?",
+    "code": null,
+    "payload": {
+      "prompt": "What do we call a function passed as an argument into another function?",
+      "code": null,
+      "maxLength": 25,
+      "requiredKeywordGroups": [
+        [
+          "callback",
+          "a callback",
+          "callback function"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "A function passed into another function to be invoked later is called a callback."
+    },
+    "correctAnswer": "callback",
+    "acceptedVariants": [
+      "a callback",
+      "callback function"
+    ],
+    "explanation": "A function passed into another function to be invoked later is called a callback.",
+    "trap": "Saying 'parameter'.",
+    "feedback": {
+      "onCorrect": "Callback!",
+      "onWrong": "It's called a callback (or callback function)."
+    },
+    "tags": [
+      "functions",
+      "callbacks"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `map` produce here?",
+    "code": "const nums = [1, 2, 3];\nconst res = nums.map(n => n * 2);\nconsole.log(res);",
+    "payload": {
+      "prompt": "What does `map` produce here?",
+      "code": "const nums = [1, 2, 3];\nconst res = nums.map(n => n * 2);\nconsole.log(res);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "[ 2, 4, 6 ]",
+        "[2, 4, 6]",
+        "[2,4,6]"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "[ 2, 4, 6 ]",
+    "acceptedVariants": [
+      "[2, 4, 6]",
+      "[2,4,6]"
+    ],
+    "explanation": "`map` creates a new array by transforming every element with the callback.",
+    "trap": "Thinking `map` mutates `nums` or returns a single number.",
+    "feedback": {
+      "onCorrect": "Clean transform!",
+      "onWrong": "`map` returns a new array of the same length."
+    },
+    "tags": [
+      "functions",
+      "arrays",
+      "map"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `filter` produce here?",
+    "code": "const nums = [1, 4, 2, 7];\nconst big = nums.filter(n => n > 3);\nconsole.log(big);",
+    "payload": {
+      "prompt": "What does `filter` produce here?",
+      "code": "const nums = [1, 4, 2, 7];\nconst big = nums.filter(n => n > 3);\nconsole.log(big);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "[ 4, 7 ]",
+        "[4, 7]",
+        "[4,7]"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "[ 4, 7 ]",
+    "acceptedVariants": [
+      "[4, 7]",
+      "[4,7]"
+    ],
+    "explanation": "`filter` keeps only elements where the callback returns truthy (`4` and `7`).",
+    "trap": "Expecting `[false, true, false, true]`.",
+    "feedback": {
+      "onCorrect": "Filtered!",
+      "onWrong": "`filter` returns matching elements, not booleans."
+    },
+    "tags": [
+      "functions",
+      "arrays",
+      "filter"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `forEach` return?",
+    "code": "const out = [1, 2].forEach(n => n * 2);\nconsole.log(out);",
+    "payload": {
+      "prompt": "What does `forEach` return?",
+      "code": "const out = [1, 2].forEach(n => n * 2);\nconsole.log(out);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "undefined"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "`forEach` always returns `undefined`; use `map` when you want a new transformed array.",
+    "trap": "Expecting `[2, 4]`.",
+    "feedback": {
+      "onCorrect": "`forEach` returns `undefined`!",
+      "onWrong": "`forEach` is for side effects and always returns `undefined`."
+    },
+    "tags": [
+      "functions",
+      "arrays",
+      "forEach"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each array method to what it returns.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each array method to what it returns.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "fe",
+          "label": "forEach()"
+        },
+        {
+          "id": "mp",
+          "label": "map()"
+        },
+        {
+          "id": "fl",
+          "label": "filter()"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "r1",
+          "label": "Always undefined"
+        },
+        {
+          "id": "r2",
+          "label": "New array, same length, transformed"
+        },
+        {
+          "id": "r3",
+          "label": "New array of matching items"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "fe",
+          "to": "r1"
+        },
+        {
+          "from": "mp",
+          "to": "r2"
+        },
+        {
+          "from": "fl",
+          "to": "r3"
+        }
+      ]
+    },
+    "correctAnswer": {
+      "fe": [
+        "r1"
+      ],
+      "mp": [
+        "r2"
+      ],
+      "fl": [
+        "r3"
+      ]
+    },
+    "acceptedVariants": [],
+    "explanation": "`forEach` returns `undefined`, `map` transforms each item, and `filter` keeps items passing a test.",
+    "trap": "Confusing `forEach` and `map`.",
+    "feedback": {
+      "onCorrect": "Trio mastered!",
+      "onWrong": "`map` transforms, `filter` selects, `forEach` returns `undefined`."
+    },
+    "tags": [
+      "functions",
+      "arrays",
+      "match-nodes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Keep only strings longer than 2 characters.",
+    "code": "const words = ['hi', 'hey', 'a', 'code'];\nconst long = words.___(w => w.length > 2);",
+    "payload": {
+      "prompt": "Keep only strings longer than 2 characters.",
+      "template": "const words = ['hi', 'hey', 'a', 'code'];\nconst long = words.{{0}}(w => w.length > 2);",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "filter"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "filter",
+        "map",
+        "forEach",
+        "slice"
+      ]
+    },
+    "correctAnswer": [
+      "filter"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`filter` keeps elements for which the callback returns `true`.",
+    "trap": "Using `map`, which would return booleans `[false, true, false, true]`.",
+    "feedback": {
+      "onCorrect": "Filtered!",
+      "onWrong": "Use `filter` to keep matching items."
+    },
+    "tags": [
+      "functions",
+      "arrays",
+      "filter"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes `[undefined, undefined]` instead of `[2, 4]`.",
+    "code": "const nums = [1, 2];\nconst doubled = nums.map(n => {\n  n * 2;\n});\nconsole.log(doubled);",
+    "payload": {
+      "prompt": "Tap the line that causes `[undefined, undefined]` instead of `[2, 4]`.",
+      "language": "javascript",
+      "lines": [
+        "const nums = [1, 2];",
+        "const doubled = nums.map(n => {",
+        "  n * 2;",
+        "});",
+        "console.log(doubled);"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "Inside `{}` in `map`, forgetting `return` makes the callback return `undefined` for each item.",
+    "trap": "Blaming `nums.map`.",
+    "feedback": {
+      "onCorrect": "Missing `return`!",
+      "onWrong": "Line 3 needs `return n * 2;` when using `{}`."
+    },
+    "tags": [
+      "functions",
+      "map",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the callback so `doubled` is `[2, 4]`.",
+    "code": "const nums = [1, 2];\nconst doubled = nums.map(n => {\n  n * 2;\n});\nconsole.log(doubled);",
+    "payload": {
+      "prompt": "Fix the callback so `doubled` is `[2, 4]`.",
+      "code": "const nums = [1, 2];\nconst doubled = nums.map(n => {\n  n * 2;\n});\nconsole.log(doubled);",
+      "language": "javascript",
+      "editableLineIndices": [
+        2
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "[ 2, 4 ]"
+        }
+      ],
+      "acceptedLineFixes": [
+        "  return n * 2;"
+      ]
+    },
+    "correctAnswer": "const nums = [1, 2];\nconst doubled = nums.map(n => {\n  return n * 2;\n});\nconsole.log(doubled);",
+    "acceptedVariants": [],
+    "explanation": "Adding `return` returns the doubled value from the block-body arrow function.",
+    "trap": "Leaving `n * 2;` without `return`.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Add `return` before `n * 2;`."
+    },
+    "tags": [
+      "functions",
+      "map",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Does `map` mutate the original array `a`?",
+    "code": "const a = [1, 2];\nconst b = a.map(x => x + 10);\nconsole.log(a);",
+    "payload": {
+      "prompt": "Does `map` mutate the original array `a`?",
+      "code": "const a = [1, 2];\nconst b = a.map(x => x + 10);\nconsole.log(a);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "[ 1, 2 ]",
+        "[1, 2]",
+        "[1,2]"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "[ 1, 2 ]",
+    "acceptedVariants": [
+      "[1, 2]",
+      "[1,2]"
+    ],
+    "explanation": "`map` returns a brand-new array and leaves `a` untouched.",
+    "trap": "Thinking `a` becomes `[11, 12]`.",
+    "feedback": {
+      "onCorrect": "Non-mutating!",
+      "onWrong": "`map` never mutates the original array."
+    },
+    "tags": [
+      "functions",
+      "map",
+      "immutability"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which is the cleaner way to build `upper` from `words`?",
+    "code": null,
+    "payload": {
+      "prompt": "Which is the cleaner way to build `upper` from `words`?",
+      "language": "javascript",
+      "versionA": "const upper = [];\nwords.forEach(w => upper.push(w.toUpperCase()));",
+      "versionB": "const upper = words.map(w => w.toUpperCase());",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Use `map` directly whenever you are creating a transformed array from another array.",
+    "trap": "Using `forEach` + `push` when `map` fits directly.",
+    "feedback": {
+      "onCorrect": "Idiomatic `map`!",
+      "onWrong": "`map` expresses 1-to-1 array transformation directly."
+    },
+    "tags": [
+      "functions",
+      "map",
+      "refactor-pick"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-076-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "forEach, map, and filter",
+    "coverage_map_item": "JS-076",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does chaining `filter` then `map` log?",
+    "code": "const res = [1, 2, 3, 4]\n  .filter(n => n % 2 === 0)\n  .map(n => n * 10);\nconsole.log(res);",
+    "payload": {
+      "prompt": "What does chaining `filter` then `map` log?",
+      "code": "const res = [1, 2, 3, 4]\n  .filter(n => n % 2 === 0)\n  .map(n => n * 10);\nconsole.log(res);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "[ 20, 40 ]",
+        "[20, 40]",
+        "[20,40]"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "[ 20, 40 ]",
+    "acceptedVariants": [
+      "[20, 40]",
+      "[20,40]"
+    ],
+    "explanation": "`filter` keeps `[2, 4]`, then `map` turns them into `[20, 40]`.",
+    "trap": "Multiplying all 4 numbers.",
+    "feedback": {
+      "onCorrect": "Clean pipeline!",
+      "onWrong": "First `filter` keeps `[2, 4]`, then `map` multiplies each by 10."
+    },
+    "tags": [
+      "functions",
+      "filter",
+      "map"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-077-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "setTimeout and setInterval",
+    "coverage_map_item": "JS-077",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "In what order do these log?",
+    "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');",
+    "payload": {
+      "prompt": "In what order do these log?",
+      "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "A\nC\nB",
+        "A C B"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "A\nC\nB",
+    "acceptedVariants": [
+      "A C B"
+    ],
+    "explanation": "Even with a `0` ms delay, `setTimeout` schedules its callback to run after the current synchronous code finishes (`A`, then `C`, then `B`).",
+    "trap": "Expecting `A, B, C` because the delay is `0`.",
+    "feedback": {
+      "onCorrect": "Sync before async!",
+      "onWrong": "`setTimeout(..., 0)` still waits for current code (`C`) to finish."
+    },
+    "tags": [
+      "functions",
+      "setTimeout",
+      "async"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-077-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "setTimeout and setInterval",
+    "coverage_map_item": "JS-077",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "What unit is the delay argument in `setTimeout(fn, 1000)`?",
+    "code": null,
+    "payload": {
+      "prompt": "What unit is the delay argument in `setTimeout(fn, 1000)`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Milliseconds (1000 ms = 1 second)"
+        },
+        {
+          "id": "b",
+          "label": "Seconds (1000 seconds)"
+        },
+        {
+          "id": "c",
+          "label": "Microseconds"
+        },
+        {
+          "id": "d",
+          "label": "Minutes"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Both `setTimeout` and `setInterval` take delays in milliseconds (1000 ms = 1 s).",
+    "trap": "Thinking `1000` means 1000 seconds.",
+    "feedback": {
+      "onCorrect": "Milliseconds!",
+      "onWrong": "1000 ms equals 1 second."
+    },
+    "tags": [
+      "functions",
+      "setTimeout"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-077-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "setTimeout and setInterval",
+    "coverage_map_item": "JS-077",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "How does `setInterval(fn, 1000)` differ from `setTimeout(fn, 1000)`?",
+    "code": null,
+    "payload": {
+      "prompt": "How does `setInterval(fn, 1000)` differ from `setTimeout(fn, 1000)`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`setInterval` runs `fn` repeatedly every ~1000 ms; `setTimeout` runs it once"
+        },
+        {
+          "id": "b",
+          "label": "`setTimeout` repeats; `setInterval` runs once"
+        },
+        {
+          "id": "c",
+          "label": "`setInterval` blocks the browser"
+        },
+        {
+          "id": "d",
+          "label": "There is no difference"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`setTimeout` schedules one call; `setInterval` schedules repeated calls until `clearInterval(id)` is called.",
+    "trap": "Swapping timeout and interval.",
+    "feedback": {
+      "onCorrect": "Spot on!",
+      "onWrong": "Interval = repeating; Timeout = once."
+    },
+    "tags": [
+      "functions",
+      "setInterval",
+      "setTimeout"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-077-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "setTimeout and setInterval",
+    "coverage_map_item": "JS-077",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that runs `ping()` immediately instead of after 500 ms.",
+    "code": "function ping() {\n  console.log('ping');\n}\nsetTimeout(ping(), 500);",
+    "payload": {
+      "prompt": "Tap the line that runs `ping()` immediately instead of after 500 ms.",
+      "language": "javascript",
+      "lines": [
+        "function ping() {",
+        "  console.log('ping');",
+        "}",
+        "setTimeout(ping(), 500);"
+      ],
+      "buggyLineIndices": [
+        3
+      ]
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": "`ping()` calls `ping` right away and passes `undefined` to `setTimeout`. Pass `ping` without `()`.",
+    "trap": "Thinking `ping()` schedules it for 500 ms later.",
+    "feedback": {
+      "onCorrect": "Classic `fn()` vs `fn` bug!",
+      "onWrong": "Line 4 invokes `ping()` immediately instead of passing `ping`."
+    },
+    "tags": [
+      "functions",
+      "setTimeout",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-077-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Functions",
+    "subtopic": "setTimeout and setInterval",
+    "coverage_map_item": "JS-077",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Stop a running interval using its ID.",
+    "code": "const id = setInterval(() => console.log('tick'), 1000);\n___(id);",
+    "payload": {
+      "prompt": "Stop a running interval using its ID.",
+      "template": "const id = setInterval(() => console.log('tick'), 1000);\n{{0}}(id);",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "clearInterval"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "clearInterval",
+        "stopInterval",
+        "cancelInterval",
+        "break"
+      ]
+    },
+    "correctAnswer": [
+      "clearInterval"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Pass the ID returned by `setInterval` to `clearInterval(id)` to stop it.",
+    "trap": "Guessing `stopInterval` or `cancelInterval`.",
+    "feedback": {
+      "onCorrect": "Cleared!",
+      "onWrong": "The built-in function is `clearInterval`."
+    },
+    "tags": [
+      "functions",
+      "setInterval"
+    ],
+    "status": "draft"
+  }
+]

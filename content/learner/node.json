@@ -1,0 +1,970 @@
+[
+  {
+    "id": "lrn-node-001-01",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Runtime, Running Files, REPL",
+    "coverage_map_item": "NODE-001",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "What is Node.js?",
+    "code": null,
+    "payload": {
+      "prompt": "What is Node.js?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "A JavaScript runtime built to run JS outside the browser" },
+        { "id": "b", "label": "A replacement for HTML" },
+        { "id": "c", "label": "A browser-only CSS engine" },
+        { "id": "d", "label": "A cloud database like MongoDB" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Node.js lets you run JavaScript on servers and in your terminal, outside a web browser.",
+    "trap": "Thinking Node.js is a programming language or frontend library.",
+    "feedback": {
+      "onCorrect": "Right! Node.js is the JS runtime outside the browser.",
+      "onWrong": "Node.js is not a language or DB — it's a runtime for running JS outside the browser."
+    },
+    "tags": ["node", "runtime"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-001-02",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Runtime, Running Files, REPL",
+    "coverage_map_item": "NODE-001",
+    "style": "command-type",
+    "difficulty": 1,
+    "prompt": "Type the command to execute app.js using Node.js.",
+    "code": null,
+    "payload": {
+      "prompt": "Type the command to execute app.js using Node.js.",
+      "baseCommand": "node",
+      "acceptedCommands": ["node app.js", "node ./app.js"],
+      "flagOrderIndependent": true
+    },
+    "correctAnswer": "node app.js",
+    "acceptedVariants": ["node ./app.js"],
+    "explanation": "Running node followed by a filename executes that JavaScript file in Node.",
+    "trap": "Typing npm app.js instead of node app.js.",
+    "feedback": {
+      "onCorrect": "Executed cleanly!",
+      "onWrong": "Use node app.js (npm is the package manager, node runs files)."
+    },
+    "tags": ["cli", "node"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-001-03",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Runtime, Running Files, REPL",
+    "coverage_map_item": "NODE-001",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "You run `node index.js` and see this error. Why did it fail?",
+    "code": "ReferenceError: document is not defined",
+    "payload": {
+      "prompt": "You run `node index.js` and see this error. Why did it fail?",
+      "logOutput": "ReferenceError: document is not defined",
+      "responseMode": "tap-cause",
+      "options": [
+        { "id": "c1", "label": "Node.js has no browser DOM, so document does not exist" },
+        { "id": "c2", "label": "console.log is broken in Node" },
+        { "id": "c3", "label": "You must rename index.js to index.html" }
+      ],
+      "correctAnswer": "c1"
+    },
+    "correctAnswer": "c1",
+    "acceptedVariants": [],
+    "explanation": "document and window belong to the browser environment; Node.js runs outside the browser without a DOM.",
+    "trap": "Assuming browser globals like document and window exist in Node.",
+    "feedback": {
+      "onCorrect": "Spot on — no browser, no document!",
+      "onWrong": "Node runs on your machine/server without a browser DOM."
+    },
+    "tags": ["document", "node", "read-error"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-001-04",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Runtime, Running Files, REPL",
+    "coverage_map_item": "NODE-001",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about the Node REPL.",
+    "code": null,
+    "payload": {
+      "statement": "Typing `node` with no filename opens an interactive REPL where you can test JS expressions line by line.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "REPL stands for Read-Eval-Print Loop; running `node` alone starts it right in your terminal.",
+    "trap": "Thinking `node` without a filename always throws an error.",
+    "feedback": {
+      "onCorrect": "True! Great for quick experiments.",
+      "onWrong": "Actually true — running `node` alone opens the interactive REPL."
+    },
+    "tags": ["repl", "node"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-001-05",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Runtime, Running Files, REPL",
+    "coverage_map_item": "NODE-001",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Where does console.log('Ready') appear when executed in a Node.js server file?",
+    "code": null,
+    "payload": {
+      "prompt": "Where does console.log('Ready') appear when executed in a Node.js server file?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "In the terminal running Node" },
+        { "id": "b", "label": "In the visitor's browser DevTools console" },
+        { "id": "c", "label": "Inside index.html" },
+        { "id": "d", "label": "Inside MongoDB" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Node's console prints to stdout/stderr in the terminal or server logs, never to the client browser.",
+    "trap": "Looking in Chrome DevTools for backend console.log output.",
+    "feedback": {
+      "onCorrect": "Yep — backend logs go to your terminal!",
+      "onWrong": "Server console.log prints in the Node terminal, not the browser."
+    },
+    "tags": ["console", "node"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-002-01",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Terminal Basics",
+    "coverage_map_item": "NODE-002",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each terminal command to what it does.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each terminal command to what it does.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "cd" },
+        { "id": "L2", "label": "ls" },
+        { "id": "L3", "label": "mkdir" },
+        { "id": "L4", "label": "pwd" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Print current folder path" },
+        { "id": "R2", "label": "Create a new folder" },
+        { "id": "R3", "label": "Change directory" },
+        { "id": "R4", "label": "List files in folder" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R2" },
+        { "from": "L4", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R2", "L4->R1"],
+    "acceptedVariants": [],
+    "explanation": "cd changes directory, ls lists contents, mkdir makes a directory, and pwd prints the working directory.",
+    "trap": "Mixing up pwd and ls.",
+    "feedback": {
+      "onCorrect": "Terminal navigation unlocked!",
+      "onWrong": "cd = change dir, ls = list, mkdir = make dir, pwd = print working dir."
+    },
+    "tags": ["terminal", "cli"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-002-02",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Terminal Basics",
+    "coverage_map_item": "NODE-002",
+    "style": "command-type",
+    "difficulty": 1,
+    "prompt": "Type the terminal command to move into the server folder.",
+    "code": null,
+    "payload": {
+      "prompt": "Type the terminal command to move into the server folder.",
+      "baseCommand": "cd",
+      "acceptedCommands": ["cd server", "cd ./server"],
+      "flagOrderIndependent": true
+    },
+    "correctAnswer": "cd server",
+    "acceptedVariants": ["cd ./server"],
+    "explanation": "cd stands for change directory and moves your terminal into the target folder.",
+    "trap": "Typing open server or goto server.",
+    "feedback": {
+      "onCorrect": "Moved right into server/!",
+      "onWrong": "Use cd server."
+    },
+    "tags": ["cd", "terminal"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-002-03",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Terminal Basics",
+    "coverage_map_item": "NODE-002",
+    "style": "command-type",
+    "difficulty": 2,
+    "prompt": "Type the command to create a new folder named api.",
+    "code": null,
+    "payload": {
+      "prompt": "Type the command to create a new folder named api.",
+      "baseCommand": "mkdir",
+      "acceptedCommands": ["mkdir api"],
+      "flagOrderIndependent": true
+    },
+    "correctAnswer": "mkdir api",
+    "acceptedVariants": [],
+    "explanation": "mkdir (make directory) creates a new folder in the current path.",
+    "trap": "Confusing mkdir (folder) with touch (file).",
+    "feedback": {
+      "onCorrect": "api/ folder created!",
+      "onWrong": "Creating a folder uses mkdir api."
+    },
+    "tags": ["mkdir", "terminal"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-002-04",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Terminal Basics",
+    "coverage_map_item": "NODE-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does running `cd ..` do in the terminal?",
+    "code": null,
+    "payload": {
+      "prompt": "What does running `cd ..` do in the terminal?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Moves up one parent folder" },
+        { "id": "b", "label": "Deletes the current folder" },
+        { "id": "c", "label": "Restarts Node.js" },
+        { "id": "d", "label": "Lists hidden files" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": ".. always refers to the parent directory, so cd .. moves one level up.",
+    "trap": "Forgetting what .. means in file paths.",
+    "feedback": {
+      "onCorrect": "One level up!",
+      "onWrong": ".. means parent directory, so cd .. goes up one folder."
+    },
+    "tags": ["cd", "paths"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-002-05",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Terminal Basics",
+    "coverage_map_item": "NODE-002",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Fill in the command to check which directory you are currently in.",
+    "code": "$ {{0}}\n/Users/dev/hotfix",
+    "payload": {
+      "prompt": "Fill in the command to check which directory you are currently in.",
+      "template": "$ {{0}}\n/Users/dev/hotfix",
+      "language": null,
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["pwd"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["pwd"],
+    "acceptedVariants": [],
+    "explanation": "pwd prints the full path of your current working directory.",
+    "trap": "Guessing path or where instead of pwd.",
+    "feedback": {
+      "onCorrect": "pwd = print working directory!",
+      "onWrong": "Use pwd to print your current directory path."
+    },
+    "tags": ["pwd", "terminal"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-003-01",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "process.argv & Modules (CJS vs ESM)",
+    "coverage_map_item": "NODE-003",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match CommonJS and ES Modules to their import syntax.",
+    "code": null,
+    "payload": {
+      "prompt": "Match CommonJS and ES Modules to their import syntax.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "CommonJS" },
+        { "id": "L2", "label": "ES Modules (ESM)" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "import express from 'express'" },
+        { "id": "R2", "label": "const express = require('express')" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R2" },
+        { "from": "L2", "to": "R1" }
+      ]
+    },
+    "correctAnswer": ["L1->R2", "L2->R1"],
+    "acceptedVariants": [],
+    "explanation": "CommonJS uses require()/module.exports, whereas ES Modules use import/export.",
+    "trap": "Mixing require() and import syntax without knowing the module system.",
+    "feedback": {
+      "onCorrect": "CJS = require, ESM = import!",
+      "onWrong": "CommonJS uses require(); modern ES Modules use import."
+    },
+    "tags": ["commonjs", "esm", "modules"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-003-02",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "process.argv & Modules (CJS vs ESM)",
+    "coverage_map_item": "NODE-003",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does process.argv contain in Node.js?",
+    "code": null,
+    "payload": {
+      "prompt": "What does process.argv contain in Node.js?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "An array of command-line arguments passed when running node" },
+        { "id": "b", "label": "All CSS classes on the page" },
+        { "id": "c", "label": "The MongoDB connection string only" },
+        { "id": "d", "label": "A list of installed VS Code extensions" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "process.argv is an array holding the Node executable path, script path, and any extra CLI arguments.",
+    "trap": "Thinking process.argv is a single string.",
+    "feedback": {
+      "onCorrect": "Yep! argv = argument vector (array).",
+      "onWrong": "process.argv holds the command-line arguments array."
+    },
+    "tags": ["process-argv", "cli"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-004-01",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Built-in Modules",
+    "coverage_map_item": "NODE-004",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each built-in Node module to its purpose.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each built-in Node module to its purpose.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "fs" },
+        { "id": "L2", "label": "path" },
+        { "id": "L3", "label": "os" },
+        { "id": "L4", "label": "http" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Operating system info (CPU, memory)" },
+        { "id": "R2", "label": "Build HTTP servers and requests" },
+        { "id": "R3", "label": "Read and write files" },
+        { "id": "R4", "label": "Join and resolve file paths safely" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R4" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "fs handles files, path handles file paths, os gives system info, and http handles HTTP servers.",
+    "trap": "Installing npm packages for modules already built into Node.",
+    "feedback": {
+      "onCorrect": "Core Node toolkit mapped!",
+      "onWrong": "fs = file system, path = paths, os = operating system, http = web."
+    },
+    "tags": ["fs", "path", "os", "http"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-004-02",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Built-in Modules",
+    "coverage_map_item": "NODE-004",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Do you need `npm install` to use Node's built-in `fs` or `path` modules?",
+    "code": null,
+    "payload": {
+      "prompt": "Do you need `npm install` to use Node's built-in `fs` or `path` modules?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "No, they ship directly inside Node.js" },
+        { "id": "b", "label": "Yes, every module requires npm install" },
+        { "id": "c", "label": "Only on Windows" },
+        { "id": "d", "label": "Only when using React" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Built-in core modules like fs, path, os, and http come bundled with Node.js out of the box.",
+    "trap": "Running npm install fs unnecessarily.",
+    "feedback": {
+      "onCorrect": "Zero install needed for built-ins!",
+      "onWrong": "Built-in modules ship with Node itself."
+    },
+    "tags": ["built-in-modules", "node"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-01",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each npm/project item to its role.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each npm/project item to its role.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        { "id": "L1", "label": "package.json" },
+        { "id": "L2", "label": "node_modules" },
+        { "id": "L3", "label": "scripts" },
+        { "id": "L4", "label": ".gitignore" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Folder holding downloaded packages" },
+        { "id": "R2", "label": "Lists files Git should not track" },
+        { "id": "R3", "label": "Manifest of dependencies & metadata" },
+        { "id": "R4", "label": "Shortcuts like dev, build, test" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R3" },
+        { "from": "L2", "to": "R1" },
+        { "from": "L3", "to": "R4" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R3", "L2->R1", "L3->R4", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "package.json tracks project metadata and packages, node_modules stores installed code, scripts define commands, and .gitignore excludes folders like node_modules from Git.",
+    "trap": "Confusing package.json with node_modules.",
+    "feedback": {
+      "onCorrect": "All 4 matched!",
+      "onWrong": "package.json is the recipe; node_modules is the heavy pantry."
+    },
+    "tags": ["npm", "package-json", "gitignore"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-02",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "command-type",
+    "difficulty": 1,
+    "prompt": "Type the command to install the express package with npm.",
+    "code": null,
+    "payload": {
+      "prompt": "Type the command to install the express package with npm.",
+      "baseCommand": "npm",
+      "acceptedCommands": ["npm install express", "npm i express"],
+      "flagOrderIndependent": true
+    },
+    "correctAnswer": "npm install express",
+    "acceptedVariants": ["npm i express"],
+    "explanation": "npm install <pkg> (or npm i <pkg>) downloads the package into node_modules and adds it to package.json.",
+    "trap": "Running node install express instead of npm install express.",
+    "feedback": {
+      "onCorrect": "Express installed!",
+      "onWrong": "Use npm install express (or npm i express)."
+    },
+    "tags": ["npm", "install"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-03",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "command-type",
+    "difficulty": 1,
+    "prompt": "Type the command to create a new package.json quickly with default values.",
+    "code": null,
+    "payload": {
+      "prompt": "Type the command to create a new package.json quickly with default values.",
+      "baseCommand": "npm",
+      "acceptedCommands": ["npm init -y", "npm init --yes"],
+      "flagOrderIndependent": true
+    },
+    "correctAnswer": "npm init -y",
+    "acceptedVariants": ["npm init --yes"],
+    "explanation": "npm init -y initializes a package.json file immediately using defaults.",
+    "trap": "Forgetting -y or running node init.",
+    "feedback": {
+      "onCorrect": "package.json generated in 1 second!",
+      "onWrong": "Use npm init -y."
+    },
+    "tags": ["npm-init", "package-json"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-04",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why should node_modules be added to .gitignore instead of pushed to Git?",
+    "code": null,
+    "payload": {
+      "prompt": "Why should node_modules be added to .gitignore instead of pushed to Git?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "It holds thousands of files and can be rebuilt anytime via npm install" },
+        { "id": "b", "label": "Git refuses to store .js files" },
+        { "id": "c", "label": "node_modules deletes itself on push" },
+        { "id": "d", "label": "React crashes if node_modules is not in Git" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Anyone cloning the repo runs npm install to recreate node_modules from package.json, keeping the Git repo fast and clean.",
+    "trap": "Committing 50,000+ files from node_modules to Git.",
+    "feedback": {
+      "onCorrect": "Saved your teammates a huge Git clone!",
+      "onWrong": "node_modules is huge and reproducible with npm install."
+    },
+    "tags": ["gitignore", "node-modules"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-05",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What is the difference between dependencies and devDependencies in package.json?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the difference between dependencies and devDependencies in package.json?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "dependencies run in production; devDependencies are only for development/build tools" },
+        { "id": "b", "label": "devDependencies are faster at runtime" },
+        { "id": "c", "label": "dependencies are only for CSS" },
+        { "id": "d", "label": "devDependencies cannot be installed with npm" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Packages like express or react are needed when the app runs (dependencies); tools like nodemon or eslint are only needed while developing (devDependencies).",
+    "trap": "Thinking devDependencies are ignored completely on your laptop.",
+    "feedback": {
+      "onCorrect": "Clean separation: runtime vs dev tooling!",
+      "onWrong": "dependencies = needed in prod; devDependencies = dev/test/build tools."
+    },
+    "tags": ["dependencies", "devDependencies"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-06",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "command-type",
+    "difficulty": 2,
+    "prompt": "Type the command to run the \"dev\" script defined inside package.json.",
+    "code": "{\n  \"scripts\": {\n    \"dev\": \"node index.js\"\n  }\n}",
+    "payload": {
+      "prompt": "Type the command to run the \"dev\" script defined inside package.json.",
+      "baseCommand": "npm",
+      "acceptedCommands": ["npm run dev"],
+      "flagOrderIndependent": true
+    },
+    "correctAnswer": "npm run dev",
+    "acceptedVariants": [],
+    "explanation": "Custom scripts in package.json (other than start/test) are executed with npm run <scriptName>.",
+    "trap": "Running npm dev without the word run.",
+    "feedback": {
+      "onCorrect": "Script running!",
+      "onWrong": "Custom scripts require 'run': npm run dev."
+    },
+    "tags": ["scripts", "npm"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-07",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the invalid line in this package.json snippet.",
+    "code": "{\n  \"name\": \"hotfix-api\",\n  \"scripts\": {\n    \"start\": \"node src/index.js\",\n  }\n}",
+    "payload": {
+      "prompt": "Tap the invalid line in this package.json snippet.",
+      "language": "json",
+      "lines": [
+        "{",
+        "  \"name\": \"hotfix-api\",",
+        "  \"scripts\": {",
+        "    \"start\": \"node src/index.js\",",
+        "  }",
+        "}"
+      ],
+      "buggyLineIndices": [3]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "package.json is strict JSON, so a trailing comma after \"node src/index.js\" causes npm to fail parsing it.",
+    "trap": "Leaving trailing commas inside package.json.",
+    "feedback": {
+      "onCorrect": "Good catch! Trailing comma in JSON breaks npm.",
+      "onWrong": "Check line 4 — trailing commas are illegal in package.json."
+    },
+    "tags": ["package-json", "json"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-08",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about npm vs node.",
+    "code": null,
+    "payload": {
+      "statement": "node is the JavaScript runtime that executes code, while npm is the package manager that installs libraries and runs scripts.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "node runs JS files; npm manages packages and scripts.",
+    "trap": "Confusing npm and node CLI commands.",
+    "feedback": {
+      "onCorrect": "True! Runtime vs package manager.",
+      "onWrong": "Actually true — node executes JS, npm manages packages."
+    },
+    "tags": ["npm", "node"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-09",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Install nodemon as a devDependency using npm.",
+    "code": "npm install {{0}} nodemon",
+    "payload": {
+      "prompt": "Install nodemon as a devDependency using npm.",
+      "template": "npm install {{0}} nodemon",
+      "language": null,
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["-D", "--save-dev"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["-D"],
+    "acceptedVariants": ["--save-dev"],
+    "explanation": "Passing -D (or --save-dev) records the package under devDependencies in package.json.",
+    "trap": "Forgetting -D and putting dev tools into production dependencies.",
+    "feedback": {
+      "onCorrect": "-D keeps production dependencies lean!",
+      "onWrong": "Use -D or --save-dev to mark a devDependency."
+    },
+    "tags": ["devDependencies", "npm"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-005-10",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "npm, package.json & .gitignore",
+    "coverage_map_item": "NODE-005",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "You clone a friend's Node project that has package.json but no node_modules folder. What should you run first?",
+    "code": null,
+    "payload": {
+      "prompt": "You clone a friend's Node project that has package.json but no node_modules folder. What should you run first?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "npm install" },
+        { "id": "b", "label": "npm init -y" },
+        { "id": "c", "label": "mkdir node_modules" },
+        { "id": "d", "label": "git push" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "npm install reads package.json and downloads all listed dependencies into node_modules.",
+    "trap": "Running npm init again on a repo that already has package.json.",
+    "feedback": {
+      "onCorrect": "First step after every git clone: npm install!",
+      "onWrong": "Run npm install to restore dependencies from package.json."
+    },
+    "tags": ["npm-install", "workflow"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-006-01",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Environment Variables",
+    "coverage_map_item": "NODE-006",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "How do you read an environment variable named PORT inside a Node.js file?",
+    "code": null,
+    "payload": {
+      "prompt": "How do you read an environment variable named PORT inside a Node.js file?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "process.env.PORT" },
+        { "id": "b", "label": "window.env.PORT" },
+        { "id": "c", "label": "node.env.PORT" },
+        { "id": "d", "label": "env.get('PORT')" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Node exposes environment variables on the global process.env object.",
+    "trap": "Using window.env or guessing node.env.",
+    "feedback": {
+      "onCorrect": "process.env.PORT — classic Node!",
+      "onWrong": "In Node.js, environment variables live on process.env."
+    },
+    "tags": ["env", "process-env"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-006-02",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Environment Variables",
+    "coverage_map_item": "NODE-006",
+    "style": "true-or-myth",
+    "difficulty": 1,
+    "prompt": "Judge this claim about .env files.",
+    "code": null,
+    "payload": {
+      "statement": "A .env file lets you keep config like PORT and DB passwords out of your JavaScript source files.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Separating config into .env keeps secrets out of code and lets dev/prod use different values.",
+    "trap": "Hardcoding local URLs and secrets directly in JS files.",
+    "feedback": {
+      "onCorrect": "True! Config belongs in .env, not hardcoded in JS.",
+      "onWrong": "Actually true — .env separates environment config from code."
+    },
+    "tags": ["env", "config"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-006-03",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Environment Variables",
+    "coverage_map_item": "NODE-006",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line in .gitignore that is missing so secrets aren't committed.",
+    "code": "# Project ignores\nnode_modules/\ndist/\n.DS_Store\n# TODO: add secrets file",
+    "payload": {
+      "prompt": "Tap the line in .gitignore that is missing so secrets aren't committed.",
+      "language": "text",
+      "lines": [
+        "# Project ignores",
+        "node_modules/",
+        "dist/",
+        ".DS_Store",
+        "# TODO: add secrets file"
+      ],
+      "buggyLineIndices": [4]
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": ".env must be listed in .gitignore instead of a TODO comment so Git never tracks it.",
+    "trap": "Forgetting to add .env to .gitignore before the first commit.",
+    "feedback": {
+      "onCorrect": "Always replace that TODO with .env before git add!",
+      "onWrong": "Line 5 has the TODO placeholder where .env should be."
+    },
+    "tags": ["gitignore", "env"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-006-04",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Environment Variables",
+    "coverage_map_item": "NODE-006",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Read MONGO_URI from Node's environment with a fallback.",
+    "code": "const uri = {{0}}.MONGO_URI || 'mongodb://localhost/app';",
+    "payload": {
+      "prompt": "Read MONGO_URI from Node's environment with a fallback.",
+      "template": "const uri = {{0}}.MONGO_URI || 'mongodb://localhost/app';",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["process.env"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["process.env"],
+    "acceptedVariants": [],
+    "explanation": "process.env holds all environment variables available to the Node process.",
+    "trap": "Typing env or process without .env.",
+    "feedback": {
+      "onCorrect": "process.env.MONGO_URI — clean!",
+      "onWrong": "Access environment variables via process.env."
+    },
+    "tags": ["process-env", "node"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-node-006-05",
+    "level": "learner",
+    "category": "node",
+    "topic": "Node.js Basics",
+    "subtopic": "Environment Variables",
+    "coverage_map_item": "NODE-006",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "If PORT=5000 is set in .env, what data type is process.env.PORT in Node.js?",
+    "code": null,
+    "payload": {
+      "prompt": "If PORT=5000 is set in .env, what data type is process.env.PORT in Node.js?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "string (\"5000\")" },
+        { "id": "b", "label": "number (5000)" },
+        { "id": "c", "label": "boolean" },
+        { "id": "d", "label": "array" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "All values in process.env are strings, so numeric ports or flags often need Number() or === 'true'.",
+    "trap": "Assuming PORT=5000 in .env becomes a JS number automatically.",
+    "feedback": {
+      "onCorrect": "Great catch! Everything in process.env is a string.",
+      "onWrong": "Environment variables are always strings in process.env."
+    },
+    "tags": ["process-env", "types"],
+    "status": "draft"
+  }
+]

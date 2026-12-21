@@ -1,0 +1,1880 @@
+[
+  {
+    "id": "lrn-js-046-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `5 === '5'` print?",
+    "code": "console.log(5 === '5');",
+    "payload": {
+      "prompt": "What does `5 === '5'` print?",
+      "code": "console.log(5 === '5');",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "Strict equality (`===`) checks BOTH value AND type, so number `5` !== string `'5'`.",
+    "trap": "Confusing `===` with `==`.",
+    "feedback": {
+      "onCorrect": "false! === never coerces types.",
+      "onWrong": "`5` is a number and `'5'` is a string, so `5 === '5'` is `false`."
+    },
+    "tags": ["strict-equality", "types"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `5 == '5'` print?",
+    "code": "console.log(5 == '5');",
+    "payload": {
+      "prompt": "What does `5 == '5'` print?",
+      "code": "console.log(5 == '5');",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "Loose equality (`==`) coerces `'5'` to `5` before comparing, returning `true`.",
+    "trap": "Assuming `==` checks types.",
+    "feedback": {
+      "onCorrect": "true — and that's why === is preferred!",
+      "onWrong": "`==` converts `'5'` to `5` first -> `true`."
+    },
+    "tags": ["loose-equality", "coercion"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 to use strict inequality so `'5'` does not match `5`.",
+    "code": "if (input != 5) console.log('Not 5');",
+    "payload": {
+      "prompt": "Fix line 1 to use strict inequality so `'5'` does not match `5`.",
+      "code": "if (input != 5) console.log('Not 5');",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["if (input !== 5) console.log('Not 5');"]
+    },
+    "correctAnswer": "if (input !== 5) console.log('Not 5');",
+    "acceptedVariants": [],
+    "explanation": "Always pair `===` with strict inequality `!==` instead of `!=`.",
+    "trap": "Using `!=` when you meant `!==`.",
+    "feedback": {
+      "onCorrect": "Strict !== locked in!",
+      "onWrong": "Change `!=` to `!==`."
+    },
+    "tags": ["strict-inequality", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line where loose `==` causes `0 == ''` to wrongly pass as `'Non-empty'`? Wait: `val == ''` matches `0`! Tap the risky loose-equality line.",
+    "code": "const count = 0;\nif (count == '') {\n  console.log('Empty!');\n}",
+    "payload": {
+      "prompt": "`count` is `0`, yet this logs `'Empty!'`! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const count = 0;",
+        "if (count == '') {",
+        "  console.log('Empty!');",
+        "}"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`0 == ''` is `true` in JS because `''` coerces to `0`; use `===` so `0 === ''` is `false`.",
+    "trap": "Using `==` with `0` or `''`.",
+    "feedback": {
+      "onCorrect": "0 == '' is a classic loose-equality trap!",
+      "onWrong": "Line 2 uses `==`, which coerces `''` to `0`."
+    },
+    "tags": ["loose-equality", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `null == undefined` vs `null === undefined` print?",
+    "code": "console.log(null == undefined, null === undefined);",
+    "payload": {
+      "prompt": "What does `null == undefined` vs `null === undefined` print?",
+      "code": "console.log(null == undefined, null === undefined);",
+      "language": "javascript",
+      "acceptedAnswers": ["true false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true false",
+    "acceptedVariants": [],
+    "explanation": "`null` and `undefined` are loosely equal (`==` -> `true`), but strictly different types (`===` -> `false`).",
+    "trap": "Thinking `null === undefined` is `true`.",
+    "feedback": {
+      "onCorrect": "true false!",
+      "onWrong": "`null == undefined` is `true`, while `null === undefined` is `false`."
+    },
+    "tags": ["null", "undefined", "equality"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `===`.",
+    "code": null,
+    "payload": {
+      "statement": "In modern JavaScript, you should default to `===` and `!==` for comparisons to avoid accidental type coercion.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Strict equality (`===` / `!==`) is predictable and catches type mismatches immediately.",
+    "trap": "Using `==` out of habit from other languages.",
+    "feedback": {
+      "onCorrect": "True! Always default to === and !==.",
+      "onWrong": "Actually true — always prefer `===` and `!==`."
+    },
+    "tags": ["strict-equality", "best-practice"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does `false == 0` evaluate to?",
+    "code": "console.log(false == 0);",
+    "payload": {
+      "prompt": "What does `false == 0` evaluate to?",
+      "code": "console.log(false == 0);",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "true" },
+        { "id": "b", "label": "false" },
+        { "id": "c", "label": "undefined" },
+        { "id": "d", "label": "TypeError" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "With `==`, `false` converts to `0`, and `0 == 0` is `true`.",
+    "trap": "Assuming `false` doesn't coerce to `0` under `==`.",
+    "feedback": {
+      "onCorrect": "true! Another reason to use ===.",
+      "onWrong": "`==` coerces `false` to `0`, so `false == 0` is `true`."
+    },
+    "tags": ["loose-equality", "coercion"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `[1] === [1]` print? (Careful: objects/arrays compare by reference!)",
+    "code": "console.log([1] === [1]);",
+    "payload": {
+      "prompt": "What does `[1] === [1]` print? (Careful: objects/arrays compare by reference!)",
+      "code": "console.log([1] === [1]);",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "Two separate array literals are two distinct objects in memory, so `[1] === [1]` is `false`.",
+    "trap": "Expecting `[1] === [1]` to compare contents.",
+    "feedback": {
+      "onCorrect": "false! Arrays and objects compare by reference.",
+      "onWrong": "Each `[1]` is a separate object in memory, so `[1] === [1]` is `false`."
+    },
+    "tags": ["references", "equality"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `1 !== '1'` print?",
+    "code": "console.log(1 !== '1');",
+    "payload": {
+      "prompt": "What does `1 !== '1'` print?",
+      "code": "console.log(1 !== '1');",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "Number `1` is strictly NOT equal (`!==`) to string `'1'`, so it returns `true`.",
+    "trap": "Reading `!==` as `!=` (`1 != '1'` is `false`).",
+    "feedback": {
+      "onCorrect": "true!",
+      "onWrong": "`1` and `'1'` are different types, so `1 !== '1'` is `true`."
+    },
+    "tags": ["strict-inequality"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-046-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Strict (===) vs Loose (==) Equality",
+    "coverage_map_item": "JS-046",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What is the ONE place many JS developers intentionally allow `== null` (`if (x == null)`)?",
+    "code": null,
+    "payload": {
+      "prompt": "What is the ONE place many JS developers intentionally allow `== null` (`if (x == null)`)?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Checking if `x` is either `null` OR `undefined` at once" },
+        { "id": "b", "label": "Checking if `x` is `0`" },
+        { "id": "c", "label": "Checking if `x` is `false`" },
+        { "id": "d", "label": "Checking if `x` is `''`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`x == null` is `true` ONLY for `null` and `undefined` (never `0`, `''`, or `false`).",
+    "trap": "Thinking `0 == null` is `true` (it's `false`).",
+    "feedback": {
+      "onCorrect": "x == null matches ONLY null and undefined!",
+      "onWrong": "`x == null` matches `null` and `undefined` and nothing else."
+    },
+    "tags": ["null", "loose-equality"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-047-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Relational Operators",
+    "coverage_map_item": "JS-047",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log(10 >= 10, 10 > 10);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log(10 >= 10, 10 > 10);",
+      "language": "javascript",
+      "acceptedAnswers": ["true false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true false",
+    "acceptedVariants": [],
+    "explanation": "`>=` includes equality (`true`), while `>` is strictly greater (`false`).",
+    "trap": "Treating `>` as `>=`.",
+    "feedback": {
+      "onCorrect": "true false!",
+      "onWrong": "`10 >= 10` is `true`, `10 > 10` is `false`."
+    },
+    "tags": ["relational", "comparison"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-047-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Relational Operators",
+    "coverage_map_item": "JS-047",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This tries to check if `x` is between `1` and `10`, but `1 < 5 < 10` is a JS trap! Tap the buggy line.",
+    "code": "const x = 15;\nif (1 < x < 10) {\n  console.log('In range');\n}",
+    "payload": {
+      "prompt": "For `x = 15`, this STILL logs `'In range'`! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const x = 15;",
+        "if (1 < x < 10) {",
+        "  console.log('In range');",
+        "}"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "JS evaluates `1 < 15` as `true`, then `true < 10` becomes `1 < 10` -> `true`! Always write `x > 1 && x < 10`.",
+    "trap": "Chaining inequalities (`1 < x < 10`) like in math or Python.",
+    "feedback": {
+      "onCorrect": "Never chain 1 < x < 10 in JS — use &&!",
+      "onWrong": "Line 2 evaluates `(1 < 15)` -> `true`, then `true < 10` -> `true`!"
+    },
+    "tags": ["relational", "chained-comparison"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-047-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Relational Operators",
+    "coverage_map_item": "JS-047",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `1 <= x <= 10` checks the range properly in JS.",
+    "code": "const x = 15;\nif (1 <= x <= 10) console.log('OK');",
+    "payload": {
+      "prompt": "Fix line 2 so `1 <= x <= 10` checks the range properly in JS.",
+      "code": "const x = 15;\nif (1 <= x <= 10) console.log('OK');",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "if (x >= 1 && x <= 10) console.log('OK');",
+        "if (1 <= x && x <= 10) console.log('OK');"
+      ]
+    },
+    "correctAnswer": "if (x >= 1 && x <= 10) console.log('OK');",
+    "acceptedVariants": ["if (1 <= x && x <= 10) console.log('OK');"],
+    "explanation": "Combine two separate comparisons using `&&`: `x >= 1 && x <= 10`.",
+    "trap": "Chaining `1 <= x <= 10`.",
+    "feedback": {
+      "onCorrect": "x >= 1 && x <= 10!",
+      "onWrong": "Split into two comparisons with `&&`: `x >= 1 && x <= 10`."
+    },
+    "tags": ["relational", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-047-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Relational Operators",
+    "coverage_map_item": "JS-047",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Check if `age` is at least `18` (`18` or older).",
+    "code": "const canVote = age {{0}} 18;",
+    "payload": {
+      "prompt": "Check if `age` is at least `18` (`18` or older).",
+      "template": "const canVote = age {{0}} 18;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": [">="], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [">="],
+    "acceptedVariants": [],
+    "explanation": "`>=` checks greater than or equal to (`18` is allowed).",
+    "trap": "Writing `=>` (which is arrow function syntax, not `>=`!).",
+    "feedback": {
+      "onCorrect": ">= (greater than or equal)!",
+      "onWrong": "Greater-than-or-equal is `>=` (never `=>`)."
+    },
+    "tags": ["relational", "operators"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-047-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Relational Operators",
+    "coverage_map_item": "JS-047",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `'20' > 5` print? (String `'20'` vs number `5`!)",
+    "code": "console.log('20' > 5);",
+    "payload": {
+      "prompt": "What does `'20' > 5` print? (String `'20'` vs number `5`!)",
+      "code": "console.log('20' > 5);",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "When comparing a string and a number with `>`, JS converts `'20'` to number `20`, so `20 > 5` is `true`.",
+    "trap": "Confusing `'20' > 5` (numeric coercion -> `true`) with `'20' > '5'` (string comparison -> `false`).",
+    "feedback": {
+      "onCorrect": "true! One number side triggers numeric comparison.",
+      "onWrong": "Because `5` is a number, `'20'` converts to `20` -> `true`."
+    },
+    "tags": ["relational", "coercion"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log(true && false, true || false, !true);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "console.log(true && false, true || false, !true);",
+      "language": "javascript",
+      "acceptedAnswers": ["false true false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false true false",
+    "acceptedVariants": [],
+    "explanation": "`&&` needs both true (`false`), `||` needs at least one true (`true`), and `!` flips the boolean (`false`).",
+    "trap": "Mixing up `&&` and `||`.",
+    "feedback": {
+      "onCorrect": "false true false!",
+      "onWrong": "`&&` = false, `||` = true, `!true` = false."
+    },
+    "tags": ["logical-operators"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Allow access if the user is either an `admin` OR an `editor`.",
+    "code": "const canEdit = isAdmin {{0}} isEditor;",
+    "payload": {
+      "prompt": "Allow access if the user is either an `admin` OR an `editor`.",
+      "template": "const canEdit = isAdmin {{0}} isEditor;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["||"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["||"],
+    "acceptedVariants": [],
+    "explanation": "`||` (logical OR) is true if either operand is true.",
+    "trap": "Using `&&` when either condition is enough.",
+    "feedback": {
+      "onCorrect": "|| for either/or!",
+      "onWrong": "Logical OR is `||`."
+    },
+    "tags": ["logical-or"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does double negation `!!` print?",
+    "code": "console.log(!!'hello', !!0);",
+    "payload": {
+      "prompt": "What does double negation `!!` print?",
+      "code": "console.log(!!'hello', !!0);",
+      "language": "javascript",
+      "acceptedAnswers": ["true false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true false",
+    "acceptedVariants": [],
+    "explanation": "`!!val` converts any value to a strict boolean (`Boolean(val)`): `'hello'` is truthy (`true`), `0` is falsy (`false`).",
+    "trap": "Thinking `!!` leaves the value unchanged.",
+    "feedback": {
+      "onCorrect": "true false! !! converts any value to a boolean.",
+      "onWrong": "`!!'hello'` is `true` and `!!0` is `false`."
+    },
+    "tags": ["double-negation", "booleans"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Line 1 checks `!x === 0` (`!x` runs before `===`!). Fix line 1 to check `x` is not strictly equal to `0`.",
+    "code": "if (!x === 0) console.log('Non-zero');",
+    "payload": {
+      "prompt": "Line 1 checks `!x === 0` (`!x` runs before `===`!). Fix line 1 to check `x` is not strictly equal to `0`.",
+      "code": "if (!x === 0) console.log('Non-zero');",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": ["if (x !== 0) console.log('Non-zero');"]
+    },
+    "correctAnswer": "if (x !== 0) console.log('Non-zero');",
+    "acceptedVariants": [],
+    "explanation": "`!x === 0` negates `x` into a boolean and compares `boolean === 0` (always `false`!); use `x !== 0`.",
+    "trap": "Writing `!x === 0` instead of `x !== 0`.",
+    "feedback": {
+      "onCorrect": "x !== 0!",
+      "onWrong": "Use `x !== 0` instead of `!x === 0`."
+    },
+    "tags": ["precedence", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which operator has HIGHER precedence: `&&` or `||`?",
+    "code": "console.log(true || false && false);",
+    "payload": {
+      "prompt": "Which operator has HIGHER precedence: `&&` or `||`?",
+      "code": "console.log(true || false && false);",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`&&` runs before `||`, so `true || (false && false)` = `true`" },
+        { "id": "b", "label": "`||` runs before `&&`, so `(true || false) && false` = `false`" },
+        { "id": "c", "label": "They never mix in one expression" },
+        { "id": "d", "label": "Throws SyntaxError" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`&&` binds tighter than `||` (just like `*` binds tighter than `+`), though parentheses make mixed conditions clearer.",
+    "trap": "Evaluating `true || false && false` strictly left-to-right as `false`.",
+    "feedback": {
+      "onCorrect": "&& beats || (and parentheses make it crystal clear)!",
+      "onWrong": "`&&` binds tighter than `||`, so `false && false` runs first -> `true`."
+    },
+    "tags": ["precedence", "logical-operators"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `!(5 > 2)` print?",
+    "code": "console.log(!(5 > 2));",
+    "payload": {
+      "prompt": "What does `!(5 > 2)` print?",
+      "code": "console.log(!(5 > 2));",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "`5 > 2` is `true`, and `!true` flips it to `false`.",
+    "trap": "Forgetting the outer `!`.",
+    "feedback": {
+      "onCorrect": "false!",
+      "onWrong": "`5 > 2` is `true`, negated by `!` -> `false`."
+    },
+    "tags": ["logical-not"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about `&&` and `||`.",
+    "code": null,
+    "payload": {
+      "statement": "Writing `if (role === 'admin' || 'mod')` checks if `role` is `'admin'` or `'mod'`.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "`'mod'` is always truthy, so `role === 'admin' || 'mod'` is ALWAYS truthy even if `role` is `'guest'`! Write `role === 'admin' || role === 'mod'`.",
+    "trap": "Shortcuts like `if (x === 1 || 2)`.",
+    "feedback": {
+      "onCorrect": "Myth busted! Repeat `role ===` on both sides of `||`.",
+      "onWrong": "`'mod'` alone is truthy! Always write `role === 'admin' || role === 'mod'`."
+    },
+    "tags": ["logical-or", "trap"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "Fix line 1 so it returns `true` ONLY when `day` is `'Sat'` or `'Sun'`.",
+    "code": "const isWeekend = day === 'Sat' || 'Sun';",
+    "payload": {
+      "prompt": "Fix line 1 so it returns `true` ONLY when `day` is `'Sat'` or `'Sun'`.",
+      "code": "const isWeekend = day === 'Sat' || 'Sun';",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "const isWeekend = day === 'Sat' || day === 'Sun';",
+        "const isWeekend = ['Sat', 'Sun'].includes(day);"
+      ]
+    },
+    "correctAnswer": "const isWeekend = day === 'Sat' || day === 'Sun';",
+    "acceptedVariants": ["const isWeekend = ['Sat', 'Sun'].includes(day);"],
+    "explanation": "Compare `day` on both sides (`day === 'Sat' || day === 'Sun'`) or use `['Sat', 'Sun'].includes(day)`.",
+    "trap": "Omitting `day ===` after `||`.",
+    "feedback": {
+      "onCorrect": "Clean weekend check!",
+      "onWrong": "Write `day === 'Sat' || day === 'Sun'`."
+    },
+    "tags": ["logical-or", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which expression is equivalent to `!(a && b)` (De Morgan's Law)?",
+    "code": null,
+    "payload": {
+      "prompt": "Which expression is equivalent to `!(a && b)` (De Morgan's Law)?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "!a || !b" },
+        { "id": "b", "label": "!a && !b" },
+        { "id": "c", "label": "a || b" },
+        { "id": "d", "label": "a && !b" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Negating an AND flips it to OR with negated terms: `!(a && b) === (!a || !b)`.",
+    "trap": "Thinking `!(a && b)` equals `!a && !b`.",
+    "feedback": {
+      "onCorrect": "De Morgan's Law: !(a && b) === !a || !b!",
+      "onWrong": "Flip `&&` to `||` when distributing `!`: `!a || !b`."
+    },
+    "tags": ["de-morgan", "logic"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-048-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Logical Operators (&&, ||, !, !!)",
+    "coverage_map_item": "JS-048",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `Boolean('false')` print?",
+    "code": "console.log(Boolean('false'));",
+    "payload": {
+      "prompt": "What does `Boolean('false')` print?",
+      "code": "console.log(Boolean('false'));",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "`'false'` is a non-empty string, and every non-empty string is truthy (`true`).",
+    "trap": "Thinking the string `'false'` is falsy.",
+    "feedback": {
+      "onCorrect": "true! Any non-empty string is truthy.",
+      "onWrong": "`'false'` is a non-empty string, so `Boolean('false')` is `true`."
+    },
+    "tags": ["truthy", "booleans"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'' || 'Guest'` print?",
+    "code": "console.log('' || 'Guest');",
+    "payload": {
+      "prompt": "What does `'' || 'Guest'` print?",
+      "code": "console.log('' || 'Guest');",
+      "language": "javascript",
+      "acceptedAnswers": ["Guest"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Guest",
+    "acceptedVariants": [],
+    "explanation": "`||` returns the first truthy operand (`'Guest'`), not `true`.",
+    "trap": "Expecting `true` instead of `'Guest'`.",
+    "feedback": {
+      "onCorrect": "Guest! || returns the actual operand value.",
+      "onWrong": "`||` returns the first truthy value (`'Guest'`), not a boolean."
+    },
+    "tags": ["short-circuit", "logical-or"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `'Asha' && 42` print?",
+    "code": "console.log('Asha' && 42);",
+    "payload": {
+      "prompt": "What does `'Asha' && 42` print?",
+      "code": "console.log('Asha' && 42);",
+      "language": "javascript",
+      "acceptedAnswers": ["42"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "42",
+    "acceptedVariants": [],
+    "explanation": "`&&` returns the first falsy value, or the LAST value (`42`) if all are truthy.",
+    "trap": "Expecting `true`.",
+    "feedback": {
+      "onCorrect": "42!",
+      "onWrong": "Since `'Asha'` is truthy, `&&` evaluates and returns `42`."
+    },
+    "tags": ["short-circuit", "logical-and"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this print? (Watch whether `logIt()` runs!)",
+    "code": "function logIt() { console.log('RUN'); return true; }\nfalse && logIt();\nconsole.log('END');",
+    "payload": {
+      "prompt": "What does this print? (Watch whether `logIt()` runs!)",
+      "code": "function logIt() { console.log('RUN'); return true; }\nfalse && logIt();\nconsole.log('END');",
+      "language": "javascript",
+      "acceptedAnswers": ["END"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "END",
+    "acceptedVariants": [],
+    "explanation": "Because the left side of `&&` is `false`, JS short-circuits and never calls `logIt()` — only `'END'` logs.",
+    "trap": "Thinking `logIt()` still executes.",
+    "feedback": {
+      "onCorrect": "END only! Short-circuiting skipped logIt().",
+      "onWrong": "`false && ...` short-circuits immediately, so `logIt()` never runs."
+    },
+    "tags": ["short-circuit", "predict-output"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Default `port` to `5000` if `envPort` is falsy.",
+    "code": "const port = envPort {{0}} 5000;",
+    "payload": {
+      "prompt": "Default `port` to `5000` if `envPort` is falsy.",
+      "template": "const port = envPort {{0}} 5000;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["||", "??"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["||"],
+    "acceptedVariants": ["??"],
+    "explanation": "`envPort || 5000` falls back to `5000` when `envPort` is falsy (or `??` for `null`/`undefined` only).",
+    "trap": "Writing `&&` instead of `||`.",
+    "feedback": {
+      "onCorrect": "Clean fallback!",
+      "onWrong": "Use `||` (or `??`) for default fallbacks."
+    },
+    "tags": ["short-circuit", "fallback"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why does `user && user.name` NOT crash when `user` is `null`?",
+    "code": null,
+    "payload": {
+      "prompt": "Why does `user && user.name` NOT crash when `user` is `null`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Because `null` is falsy, `&&` short-circuits and never evaluates `user.name`" },
+        { "id": "b", "label": "`null.name` returns `undefined` in JS" },
+        { "id": "c", "label": "`&&` catches TypeErrors" },
+        { "id": "d", "label": "It does crash" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`&&` stops as soon as it sees falsy `null`, preventing `user.name` from throwing a `TypeError`.",
+    "trap": "Thinking `null.name` wouldn't crash on its own.",
+    "feedback": {
+      "onCorrect": "Guard short-circuiting!",
+      "onWrong": "`&&` stops at `null`, so `user.name` is never evaluated."
+    },
+    "tags": ["short-circuit", "null-guard"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `0 || '' || 'fallback' || 'last'` print?",
+    "code": "console.log(0 || '' || 'fallback' || 'last');",
+    "payload": {
+      "prompt": "What does `0 || '' || 'fallback' || 'last'` print?",
+      "code": "console.log(0 || '' || 'fallback' || 'last');",
+      "language": "javascript",
+      "acceptedAnswers": ["fallback"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "fallback",
+    "acceptedVariants": [],
+    "explanation": "`||` skips falsy `0` and `''`, then stops and returns the first truthy value (`'fallback'`).",
+    "trap": "Continuing all the way to `'last'`.",
+    "feedback": {
+      "onCorrect": "fallback!",
+      "onWrong": "`||` stops at the FIRST truthy value: `'fallback'`."
+    },
+    "tags": ["short-circuit", "logical-or"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "When `discount` is `0` (free/no discount), `0 || 10` accidentally gives `10`! Tap the buggy line.",
+    "code": "const discount = 0;\nconst finalDisc = discount || 10;\nconsole.log(finalDisc);",
+    "payload": {
+      "prompt": "When `discount` is `0`, `0 || 10` accidentally gives `10`! Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const discount = 0;",
+        "const finalDisc = discount || 10;",
+        "console.log(finalDisc);"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`0` is falsy, so `||` treats `0` as missing; use `discount ?? 10` when `0` is a valid number!",
+    "trap": "Using `||` defaults on numbers where `0` is valid.",
+    "feedback": {
+      "onCorrect": "Use ?? when 0 or '' are valid values!",
+      "onWrong": "Line 2 uses `||`, which treats `0` as missing."
+    },
+    "tags": ["short-circuit", "zero-trap"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `null && 'ok'` print?",
+    "code": "console.log(null && 'ok');",
+    "payload": {
+      "prompt": "What does `null && 'ok'` print?",
+      "code": "console.log(null && 'ok');",
+      "language": "javascript",
+      "acceptedAnswers": ["null"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "null",
+    "acceptedVariants": [],
+    "explanation": "`&&` returns the first falsy operand (`null`) without converting it to `false`.",
+    "trap": "Expecting `false` instead of `null`.",
+    "feedback": {
+      "onCorrect": "null! && returns the falsy operand itself.",
+      "onWrong": "`null && 'ok'` returns `null`, not `false`."
+    },
+    "tags": ["short-circuit", "logical-and"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "In `true || expensiveCall()`, why is `expensiveCall()` never executed?",
+    "code": null,
+    "payload": {
+      "prompt": "In `true || expensiveCall()`, why is `expensiveCall()` never executed?",
+      "code": null,
+      "maxLength": 100,
+      "requiredKeywordGroups": [
+        ["short-circuit", "short circuit", "already true", "first is true", "stops"]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "Short-circuit evaluation: since the left operand is already true, || doesn't need to evaluate the right side."
+    },
+    "correctAnswer": "Short-circuit evaluation stops as soon as the left side of || is truthy.",
+    "acceptedVariants": ["short-circuit"],
+    "explanation": "Because `true || anything` is guaranteed truthy, JavaScript short-circuits and skips `expensiveCall()`.",
+    "trap": "Thinking both sides always execute.",
+    "feedback": {
+      "onCorrect": "Short-circuit evaluation!",
+      "onWrong": "Key concept: short-circuiting skips the right side once the result is already known."
+    },
+    "tags": ["short-circuit"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-049-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Short-Circuit Evaluation",
+    "coverage_map_item": "JS-049",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `true || logIt()` print?",
+    "code": "function logIt() { console.log('HI'); }\nconsole.log(true || logIt());",
+    "payload": {
+      "prompt": "What does `true || logIt()` print?",
+      "code": "function logIt() { console.log('HI'); }\nconsole.log(true || logIt());",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "`true || ...` short-circuits and returns `true`, so `logIt()` never runs and `'HI'` never prints.",
+    "trap": "Logging `'HI'` before `true`.",
+    "feedback": {
+      "onCorrect": "true only — logIt() was skipped!",
+      "onWrong": "`true || logIt()` short-circuits before calling `logIt()`."
+    },
+    "tags": ["short-circuit"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Select ALL values that are FALSY in JavaScript.",
+    "code": null,
+    "payload": {
+      "prompt": "Select ALL values that are FALSY in JavaScript.",
+      "code": null,
+      "language": null,
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "0" },
+        { "id": "b", "label": "'' (empty string)" },
+        { "id": "c", "label": "[]" },
+        { "id": "d", "label": "NaN" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "`0`, `''`, and `NaN` are falsy, whereas `[]` (empty array) and `{}` (empty object) are TRUTHY!",
+    "trap": "Thinking empty arrays `[]` or `{}` are falsy.",
+    "feedback": {
+      "onCorrect": "Nailed it — [] is truthy!",
+      "onWrong": "Remember: `[]` and `{}` are TRUTHY in JS!"
+    },
+    "tags": ["falsy", "truthy"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `if ([])` print?",
+    "code": "if ([]) {\n  console.log('Truthy');\n} else {\n  console.log('Falsy');\n}",
+    "payload": {
+      "prompt": "What does `if ([])` print?",
+      "code": "if ([]) {\n  console.log('Truthy');\n} else {\n  console.log('Falsy');\n}",
+      "language": "javascript",
+      "acceptedAnswers": ["Truthy"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Truthy",
+    "acceptedVariants": [],
+    "explanation": "Every object and array (even an empty `[]` or `{}`) is truthy in JavaScript; check `arr.length > 0` for emptiness.",
+    "trap": "Using `if (arr)` to check if an array has items.",
+    "feedback": {
+      "onCorrect": "Truthy! Always check arr.length > 0.",
+      "onWrong": "Empty array `[]` is an object, so it's `Truthy` in JS."
+    },
+    "tags": ["truthy", "arrays"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Classify each value as Truthy or Falsy.",
+    "code": null,
+    "payload": {
+      "prompt": "Classify each value as Truthy or Falsy.",
+      "mode": "connect",
+      "cardinality": "one-to-many",
+      "leftNodes": [
+        { "id": "L1", "label": "'0'" },
+        { "id": "L2", "label": "0" },
+        { "id": "L3", "label": "{}" },
+        { "id": "L4", "label": "null" }
+      ],
+      "rightNodes": [
+        { "id": "R1", "label": "Truthy" },
+        { "id": "R2", "label": "Falsy" }
+      ],
+      "correctEdges": [
+        { "from": "L1", "to": "R1" },
+        { "from": "L2", "to": "R2" },
+        { "from": "L3", "to": "R1" },
+        { "from": "L4", "to": "R2" }
+      ]
+    },
+    "correctAnswer": ["L1->R1", "L2->R2", "L3->R1", "L4->R2"],
+    "acceptedVariants": [],
+    "explanation": "`'0'` (non-empty string) and `{}` are truthy; `0` and `null` are falsy.",
+    "trap": "Thinking `'0'` is falsy.",
+    "feedback": {
+      "onCorrect": "'0' and {} are truthy; 0 and null are falsy!",
+      "onWrong": "`'0'` is a non-empty string (truthy), `{}` is an object (truthy)."
+    },
+    "tags": ["truthy", "falsy"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about JS falsy values.",
+    "code": null,
+    "payload": {
+      "statement": "The complete list of falsy values in JS is: `false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, and `NaN` — everything else is truthy.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Those 8 values are the ONLY falsy values in JavaScript; every other value (including `'0'`, `'false'`, `[]`, `{}`) is truthy.",
+    "trap": "Adding `[]`, `{}`, or `'false'` to the falsy list.",
+    "feedback": {
+      "onCorrect": "True! Memorize those 8 and you're set forever.",
+      "onWrong": "Actually true — those 8 are the complete falsy list in JS."
+    },
+    "tags": ["falsy", "complete-list"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "Type a non-empty array input that STILL makes `hasItems([])` return `false`? Wait — `hasItems` checks `if (arr)`! Type an EMPTY array `[]` that makes `hasItems([])` wrongly return `true`.",
+    "code": "function hasItems(arr) {\n  if (arr) return true;\n  return false;\n}",
+    "payload": {
+      "prompt": "Type an array input that makes `hasItems(arr)` wrongly return `true` even though it has 0 items.",
+      "code": "function hasItems(arr) {\n  if (arr) return true;\n  return false;\n}",
+      "language": "javascript",
+      "evalRule": "returns-wrong",
+      "exampleBreakingInputs": ["[]"]
+    },
+    "correctAnswer": "[]",
+    "acceptedVariants": [],
+    "explanation": "`[]` is truthy in JS, so `if ([])` returns `true` even though the array is empty!",
+    "trap": "Using `if (arr)` instead of `if (arr.length > 0)`.",
+    "feedback": {
+      "onCorrect": "[] broke it! Always check arr.length > 0.",
+      "onWrong": "Try `[]` — an empty array is still truthy!"
+    },
+    "tags": ["edge-case", "truthy"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `Boolean(0n)` print? (`0n` is BigInt zero.)",
+    "code": "console.log(Boolean(0n));",
+    "payload": {
+      "prompt": "What does `Boolean(0n)` print? (`0n` is BigInt zero.)",
+      "code": "console.log(Boolean(0n));",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "`0n` (BigInt zero) is one of the 8 falsy values in JS.",
+    "trap": "Thinking `0n` is truthy.",
+    "feedback": {
+      "onCorrect": "false!",
+      "onWrong": "`0n` is falsy -> `false`."
+    },
+    "tags": ["bigint", "falsy"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-07",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `Boolean(' ')` (a single space) print?",
+    "code": "console.log(Boolean(' '));",
+    "payload": {
+      "prompt": "What does `Boolean(' ')` (a single space) print?",
+      "code": "console.log(Boolean(' '));",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "`' '` has length 1, so it is a non-empty string and therefore truthy (`true`).",
+    "trap": "Treating whitespace strings as empty/falsy (always `.trim()` first!).",
+    "feedback": {
+      "onCorrect": "true! Use str.trim() before checking emptiness.",
+      "onWrong": "`' '` is non-empty, so `Boolean(' ')` is `true`."
+    },
+    "tags": ["whitespace", "truthy"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which value is TRUTHY?",
+    "code": null,
+    "payload": {
+      "prompt": "Which value is TRUTHY?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "'undefined' (in quotes)" },
+        { "id": "b", "label": "undefined" },
+        { "id": "c", "label": "-0" },
+        { "id": "d", "label": "NaN" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`'undefined'` in quotes is a non-empty 9-character string, so it is truthy!",
+    "trap": "Confusing `'undefined'` (string) with `undefined`.",
+    "feedback": {
+      "onCorrect": "Quotes make `'undefined'` a truthy string!",
+      "onWrong": "`'undefined'` is a non-empty string, so it's truthy."
+    },
+    "tags": ["truthy", "strings"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about `{}` (empty object).",
+    "code": null,
+    "payload": {
+      "statement": "Writing `if ({})` enters the `if` block because empty objects are truthy in JavaScript.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "All objects (including `{}`) are truthy; check `Object.keys(obj).length > 0` to test if an object is empty.",
+    "trap": "Using `if (obj)` expecting `{}` to be falsy.",
+    "feedback": {
+      "onCorrect": "True! Check Object.keys(obj).length for emptiness.",
+      "onWrong": "Actually true — `{}` is truthy in JS."
+    },
+    "tags": ["truthy", "objects"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-050-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Truthy & Falsy Values",
+    "coverage_map_item": "JS-050",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `Boolean(-0)` print?",
+    "code": "console.log(Boolean(-0));",
+    "payload": {
+      "prompt": "What does `Boolean(-0)` print?",
+      "code": "console.log(Boolean(-0));",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "Both `0` and `-0` are falsy in JavaScript.",
+    "trap": "Thinking `-0` is truthy.",
+    "feedback": {
+      "onCorrect": "false!",
+      "onWrong": "`-0` is one of the 8 falsy values -> `false`."
+    },
+    "tags": ["falsy", "numbers"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-051-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Nullish Coalescing (??)",
+    "coverage_map_item": "JS-051",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `0 ?? 10` print?",
+    "code": "console.log(0 ?? 10);",
+    "payload": {
+      "prompt": "What does `0 ?? 10` print?",
+      "code": "console.log(0 ?? 10);",
+      "language": "javascript",
+      "acceptedAnswers": ["0"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0",
+    "acceptedVariants": [],
+    "explanation": "`??` only falls back for `null` or `undefined` — since `0` is neither, `0 ?? 10` keeps `0`.",
+    "trap": "Confusing `??` with `||` (where `0 || 10` returns `10`).",
+    "feedback": {
+      "onCorrect": "0! ?? preserves 0, '', and false.",
+      "onWrong": "`??` only triggers on `null`/`undefined`, so `0` stays `0`."
+    },
+    "tags": ["nullish-coalescing"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-051-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Nullish Coalescing (??)",
+    "coverage_map_item": "JS-051",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `null ?? 'Anon'` and `'' ?? 'Anon'` print?",
+    "code": "console.log(null ?? 'Anon', '' ?? 'Anon');",
+    "payload": {
+      "prompt": "What does `null ?? 'Anon'` and `'' ?? 'Anon'` print?",
+      "code": "console.log(null ?? 'Anon', '' ?? 'Anon');",
+      "language": "javascript",
+      "acceptedAnswers": ["Anon "],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "Anon ",
+    "acceptedVariants": ["Anon"],
+    "explanation": "`null ?? 'Anon'` falls back to `'Anon'`, while `'' ?? 'Anon'` keeps `''` (empty string).",
+    "trap": "Expecting `'' ?? 'Anon'` to return `'Anon'`.",
+    "feedback": {
+      "onCorrect": "Anon (followed by empty string '')!",
+      "onWrong": "`null` triggers `'Anon'`, while `''` is NOT nullish so it stays `''`."
+    },
+    "tags": ["nullish-coalescing"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-051-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Nullish Coalescing (??)",
+    "coverage_map_item": "JS-051",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "A user can have `0` unread messages. Which fallback safely preserves `0`?",
+    "code": "// A: const count = user.unread || 5;\n// B: const count = user.unread ?? 5;",
+    "payload": {
+      "prompt": "A user can have `0` unread messages. Which fallback safely preserves `0`?",
+      "language": "javascript",
+      "versionA": "const count = user.unread || 5;",
+      "versionB": "const count = user.unread ?? 5;",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`??` only falls back when `user.unread` is `null` or `undefined`, keeping `0` intact.",
+    "trap": "Using `||` on numeric counts that can be `0`.",
+    "feedback": {
+      "onCorrect": "Version B keeps 0 intact!",
+      "onWrong": "`||` turns `0` into `5`; `??` keeps `0`."
+    },
+    "tags": ["nullish-coalescing", "refactor-pick"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-051-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Nullish Coalescing (??)",
+    "coverage_map_item": "JS-051",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Use nullish coalescing so `false` is preserved, but `undefined` defaults to `true`.",
+    "code": "const darkMode = userPref {{0}} true;",
+    "payload": {
+      "prompt": "Use nullish coalescing so `false` is preserved, but `undefined` defaults to `true`.",
+      "template": "const darkMode = userPref {{0}} true;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["??"], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["??"],
+    "acceptedVariants": [],
+    "explanation": "If `userPref` is `false`, `false ?? true` keeps `false` (whereas `false || true` would force light mode off!).",
+    "trap": "Using `||` for boolean settings that default to `true`.",
+    "feedback": {
+      "onCorrect": "?? keeps explicit `false` settings!",
+      "onWrong": "Use `??` so `false` isn't overridden by `true`."
+    },
+    "tags": ["nullish-coalescing", "booleans"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-051-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Nullish Coalescing (??)",
+    "coverage_map_item": "JS-051",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which two values are considered \"nullish\" by `??`?",
+    "code": null,
+    "payload": {
+      "prompt": "Which two values are considered \"nullish\" by `??`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "`null` and `undefined` only" },
+        { "id": "b", "label": "`null`, `undefined`, `0`, and `''`" },
+        { "id": "c", "label": "All 8 falsy values" },
+        { "id": "d", "label": "`NaN` and `false`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "\"Nullish\" strictly means `null` or `undefined` — nothing else.",
+    "trap": "Thinking `??` treats `0`, `''`, or `NaN` as nullish.",
+    "feedback": {
+      "onCorrect": "Strictly null and undefined!",
+      "onWrong": "Nullish = `null` or `undefined` only."
+    },
+    "tags": ["nullish-coalescing"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-052-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Optional Chaining (?.)",
+    "coverage_map_item": "JS-052",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `user?.profile?.name` print when `user` is `null`?",
+    "code": "const user = null;\nconsole.log(user?.profile?.name);",
+    "payload": {
+      "prompt": "What does `user?.profile?.name` print when `user` is `null`?",
+      "code": "const user = null;\nconsole.log(user?.profile?.name);",
+      "language": "javascript",
+      "acceptedAnswers": ["undefined"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "`?.` short-circuits when the left side is `null` or `undefined` and returns `undefined` instead of crashing.",
+    "trap": "Expecting a `TypeError` or `null`.",
+    "feedback": {
+      "onCorrect": "undefined — no crash!",
+      "onWrong": "`?.` safely short-circuits to `undefined`."
+    },
+    "tags": ["optional-chaining", "null"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-052-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Optional Chaining (?.)",
+    "coverage_map_item": "JS-052",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Safely read `user.address.city` when `address` might be `undefined`.",
+    "code": "const city = user.address{{0}}city;",
+    "payload": {
+      "prompt": "Safely read `user.address.city` when `address` might be `undefined`.",
+      "template": "const city = user.address{{0}}city;",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["?."], "caseSensitive": true }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": ["?."],
+    "acceptedVariants": [],
+    "explanation": "`user.address?.city` returns `undefined` if `user.address` is `null` or `undefined`.",
+    "trap": "Writing `.?` instead of `?.`.",
+    "feedback": {
+      "onCorrect": "?. stops TypeErrors cold!",
+      "onWrong": "Optional chaining is `?.` (question mark before dot)."
+    },
+    "tags": ["optional-chaining"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-052-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Optional Chaining (?.)",
+    "coverage_map_item": "JS-052",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so it safely returns `undefined` instead of crashing when `user.prefs` is missing.",
+    "code": "const user = { name: 'Dev' };\nconst theme = user.prefs.theme;",
+    "payload": {
+      "prompt": "Fix line 2 so it safely returns `undefined` instead of crashing when `user.prefs` is missing.",
+      "code": "const user = { name: 'Dev' };\nconst theme = user.prefs.theme;",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "const theme = user.prefs?.theme;",
+        "const theme = user?.prefs?.theme;"
+      ]
+    },
+    "correctAnswer": "const theme = user.prefs?.theme;",
+    "acceptedVariants": ["const theme = user?.prefs?.theme;"],
+    "explanation": "Adding `?.` after `prefs` prevents `Cannot read properties of undefined (reading 'theme')`.",
+    "trap": "Reading nested `.theme` without checking if `.prefs` exists.",
+    "feedback": {
+      "onCorrect": "Safe optional chaining!",
+      "onWrong": "Add `?.` after `prefs`: `user.prefs?.theme`."
+    },
+    "tags": ["optional-chaining", "fix-bug"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-052-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Optional Chaining (?.)",
+    "coverage_map_item": "JS-052",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Combining `?.` and `??`: what does this print?",
+    "code": "const user = {};\nconsole.log(user.profile?.bio ?? 'No bio');",
+    "payload": {
+      "prompt": "Combining `?.` and `??`: what does this print?",
+      "code": "const user = {};\nconsole.log(user.profile?.bio ?? 'No bio');",
+      "language": "javascript",
+      "acceptedAnswers": ["No bio"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "No bio",
+    "acceptedVariants": [],
+    "explanation": "`user.profile?.bio` evaluates to `undefined`, and `?? 'No bio'` supplies the fallback `'No bio'`.",
+    "trap": "Expecting `'undefined'`.",
+    "feedback": {
+      "onCorrect": "?. + ?? is the cleanest MERN combo!",
+      "onWrong": "`user.profile?.bio` is `undefined`, so `??` returns `'No bio'`."
+    },
+    "tags": ["optional-chaining", "nullish-coalescing"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-052-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "Optional Chaining (?.)",
+    "coverage_map_item": "JS-052",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Can you put `?.` on the LEFT side of an assignment like `user?.name = 'Asha';`?",
+    "code": null,
+    "payload": {
+      "prompt": "Can you put `?.` on the LEFT side of an assignment like `user?.name = 'Asha';`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "No — SyntaxError (`?.` is only for reading/calling, not assigning)" },
+        { "id": "b", "label": "Yes, it assigns if `user` exists" },
+        { "id": "c", "label": "Only with `let`" },
+        { "id": "d", "label": "Only in React" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Optional chaining is invalid on the left-hand side of `=`; use `if (user) user.name = 'Asha';`.",
+    "trap": "Writing `user?.name = 'Asha'`.",
+    "feedback": {
+      "onCorrect": "SyntaxError! ?. is read/call only.",
+      "onWrong": "`?.` cannot be on the left side of `=` — use `if (user) user.name = ...`."
+    },
+    "tags": ["optional-chaining", "syntaxerror"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-053-01",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "NaN !== NaN & Cross-Type Comparisons",
+    "coverage_map_item": "JS-053",
+    "style": "predict-output",
+    "difficulty": 1,
+    "prompt": "What does `NaN === NaN` print?",
+    "code": "console.log(NaN === NaN);",
+    "payload": {
+      "prompt": "What does `NaN === NaN` print?",
+      "code": "console.log(NaN === NaN);",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "`NaN` is the only JS value not equal to itself (`NaN === NaN` is `false`).",
+    "trap": "Expecting `true`.",
+    "feedback": {
+      "onCorrect": "false! Use Number.isNaN(x).",
+      "onWrong": "`NaN === NaN` is always `false`."
+    },
+    "tags": ["nan", "equality"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-053-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "NaN !== NaN & Cross-Type Comparisons",
+    "coverage_map_item": "JS-053",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `NaN !== NaN` print?",
+    "code": "console.log(NaN !== NaN);",
+    "payload": {
+      "prompt": "What does `NaN !== NaN` print?",
+      "code": "console.log(NaN !== NaN);",
+      "language": "javascript",
+      "acceptedAnswers": ["true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "true",
+    "acceptedVariants": [],
+    "explanation": "Because `NaN === NaN` is `false`, `NaN !== NaN` is `true`.",
+    "trap": "Assuming `x !== x` is always `false`.",
+    "feedback": {
+      "onCorrect": "true!",
+      "onWrong": "`NaN` is not equal to itself, so `NaN !== NaN` is `true`."
+    },
+    "tags": ["nan", "inequality"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-053-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "NaN !== NaN & Cross-Type Comparisons",
+    "coverage_map_item": "JS-053",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that NEVER runs even when `num` is `NaN`.",
+    "code": "const num = Number('abc');\nif (num === NaN) {\n  console.log('Bad number');\n}",
+    "payload": {
+      "prompt": "Tap the line that NEVER runs even when `num` is `NaN`.",
+      "language": "javascript",
+      "lines": [
+        "const num = Number('abc');",
+        "if (num === NaN) {",
+        "  console.log('Bad number');",
+        "}"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`num === NaN` is always `false`; use `Number.isNaN(num)` instead.",
+    "trap": "Checking `=== NaN`.",
+    "feedback": {
+      "onCorrect": "Replace num === NaN with Number.isNaN(num)!",
+      "onWrong": "Line 2 (`num === NaN`) is always `false`."
+    },
+    "tags": ["nan", "spot-line"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-053-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "NaN !== NaN & Cross-Type Comparisons",
+    "coverage_map_item": "JS-053",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about comparing different types with `===`.",
+    "code": null,
+    "payload": {
+      "statement": "If two values have different types (like `0` and `false`, or `1` and `'1'`), `===` always returns `false` immediately.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "`===` never performs type conversion; different types immediately return `false`.",
+    "trap": "Thinking `0 === false` or `'' === false` could be `true`.",
+    "feedback": {
+      "onCorrect": "True! Different types = instant false with ===.",
+      "onWrong": "Actually true — `===` returns `false` whenever types differ."
+    },
+    "tags": ["strict-equality", "types"],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-053-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Booleans, Comparison & Logic",
+    "subtopic": "NaN !== NaN & Cross-Type Comparisons",
+    "coverage_map_item": "JS-053",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What does `Number('abc') < 10` evaluate to?",
+    "code": null,
+    "payload": {
+      "prompt": "What does `Number('abc') < 10` evaluate to?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "false (`NaN` compared with `<` or `>` is always `false`)" },
+        { "id": "b", "label": "true" },
+        { "id": "c", "label": "NaN" },
+        { "id": "d", "label": "Throws TypeError" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Any relational comparison (`<`, `<=`, `>`, `>=`) involving `NaN` returns `false`.",
+    "trap": "Assuming `NaN < 10` returns `NaN` or `true`.",
+    "feedback": {
+      "onCorrect": "false! NaN fails every < and > comparison.",
+      "onWrong": "Comparisons with `NaN` (`<`, `>`) always return `false`."
+    },
+    "tags": ["nan", "relational"],
+    "status": "draft"
+  }
+]

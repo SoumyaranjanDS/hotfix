@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    overscroll-behavior-y: contain;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.safe-top {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Liquid glass surface */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 32px -10px rgba(37, 99, 235, 0.1);
+}
+
+.dark .liquid-glass {
+  background: rgba(12, 17, 30, 0.62);
+  border: 1px solid rgba(147, 197, 253, 0.12);
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Exact AnimatedList frosted frame & raised tile tokens */
+.al-frame {
+  background: rgba(240, 240, 243, 0.82);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    0 22px 44px -22px rgba(24, 24, 27, 0.3),
+    0 6px 16px -10px rgba(24, 24, 27, 0.16),
+    inset 0 0 0 1px rgba(24, 24, 27, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .al-frame {
+  background: rgba(30, 32, 38, 0.72);
+  box-shadow:
+    0 22px 44px -20px rgba(0, 0, 0, 0.8),
+    0 6px 16px -8px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.al-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%);
+  box-shadow:
+    0 4px 10px -5px rgba(24, 24, 27, 0.25),
+    inset 0 0 0 1px rgba(24, 24, 27, 0.08),
+    inset 0 1px 0 #ffffff;
+}
+
+.dark .al-tile {
+  background: linear-gradient(180deg, #2d3039 0%, #20232a 100%);
+  box-shadow:
+    0 4px 10px -4px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.al-well {
+  background: rgba(24, 24, 27, 0.05);
+}
+
+.dark .al-well {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Exact AnimatedList pop + spring transition for Question Card tiles */
+.al-pop-tile {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.8);
+  transition:
+    transform 620ms linear(0, 0.0603, 0.2033, 0.3821, 0.5633, 0.7258, 0.8584, 0.9574, 1.0242, 1.0634, 1.0809, 1.0828, 1.0747, 1.0613, 1.046, 1.0313, 1.0186, 1.0085, 1.0012, 0.9965, 0.994, 0.9931, 0.9933, 0.9941, 0.9953, 0.9966, 0.9978, 0.9988, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.al-pop-tile[data-in='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes refuseShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  40% {
+    transform: translate3d(6px, 0, 0);
+  }
+  60% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  80% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.animate-refuse {
+  animation: refuseShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes emeraldPulse {
+  0% {
+    box-shadow:
+      0 22px 44px -20px rgba(0, 0, 0, 0.8),
+      0 0 0 0 rgba(52, 211, 153, 0.55),
+      inset 0 0 0 1px rgba(52, 211, 153, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 22px 44px -20px rgba(0, 0, 0, 0.8),
+      0 0 28px 4px rgba(124, 255, 103, 0.25),
+      inset 0 0 0 1.5px rgba(124, 255, 103, 0.65);
+  }
+  100% {
+    box-shadow:
+      0 22px 44px -20px rgba(0, 0, 0, 0.8),
+      0 6px 16px -8px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 1px rgba(52, 211, 153, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+}
+
+.animate-correct-glow {
+  animation: emeraldPulse 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes barShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-bar-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: barShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0.4;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0.4;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-slide-right {
+  animation: slideFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-left {
+  animation: slideFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes plasmaFlowA {
+  0%,
+  100% {
+    transform: translate3d(-12%, 2%, 0) scale(1) skewX(-3deg);
+  }
+  50% {
+    transform: translate3d(14%, -8%, 0) scale(1.12) skewX(4deg);
+  }
+}
+
+@keyframes plasmaFlowB {
+  0%,
+  100% {
+    transform: translate3d(12%, 5%, 0) scale(1.06) skewX(3deg);
+  }
+  50% {
+    transform: translate3d(-14%, -6%, 0) scale(0.96) skewX(-4deg);
+  }
+}
+
+@keyframes plasmaHueShift {
+  0% {
+    filter: hue-rotate(0deg) saturate(1.15);
+    opacity: 0.88;
+  }
+  33% {
+    filter: hue-rotate(55deg) saturate(1.25);
+    opacity: 0.95;
+  }
+  66% {
+    filter: hue-rotate(-35deg) saturate(1.2);
+    opacity: 0.85;
+  }
+  100% {
+    filter: hue-rotate(0deg) saturate(1.15);
+    opacity: 0.88;
+  }
+}
+
+.plasma-flow-a {
+  animation: plasmaFlowA 12s ease-in-out infinite;
+}
+
+.plasma-flow-b {
+  animation: plasmaFlowB 14s ease-in-out infinite;
+}
+
+.plasma-hue-pulse {
+  animation: plasmaHueShift 10s ease-in-out infinite;
+}
+
+.plasma-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.plasma-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.15px, transparent 1.15px);
+  background-size: 16px 16px;
+}
+
+.dark .plasma-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.15px, transparent 1.15px);
+}
+
+@keyframes wavyDots {
+  0% {
+    background-position: 0px 0px;
+    transform: translate3d(0, 0, 0) skewY(-1deg);
+  }
+  50% {
+    background-position: 16px -8px;
+    transform: translate3d(6px, -4px, 0) skewY(1.2deg);
+  }
+  100% {
+    background-position: 32px 0px;
+    transform: translate3d(0, 0, 0) skewY(-1deg);
+  }
+}
+
+.animate-wavy-texture {
+  animation: wavyDots 7s ease-in-out infinite;
+}
