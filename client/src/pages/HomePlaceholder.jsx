@@ -116,31 +116,19 @@ export function HomePlaceholder() {
                 {push.statusMessage || 'Streak reminders & updates'}
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              {push.subscribed && (
-                <button
-                  type="button"
-                  disabled={push.busy}
-                  onClick={() => void push.sendTestPush()}
-                  className="px-2.5 py-1.5 rounded-[11px] bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-[#f4f4f5] disabled:opacity-40 transition"
-                >
-                  Test
-                </button>
-              )}
-              <BellToggle
-                offLabel="Notify me"
-                onLabel="Notified"
-                size="sm"
-                radius={14}
-                color="#f4f4f5"
-                background="#20232a"
-                onColor="#18181b"
-                onBackground="#f4f4f5"
-                pressed={push.subscribed}
-                disabled={push.busy || !push.supported}
-                onChange={(next) => void push.togglePush(next)}
-              />
-            </div>
+            <BellToggle
+              offLabel="Notify me"
+              onLabel="Notified"
+              size="sm"
+              radius={14}
+              color="#f4f4f5"
+              background="#20232a"
+              onColor="#18181b"
+              onBackground="#f4f4f5"
+              pressed={push.subscribed}
+              disabled={push.busy || !push.supported}
+              onChange={(next) => void push.togglePush(next)}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -263,31 +251,19 @@ export function HomePlaceholder() {
                 {push.statusMessage || 'Streak reminders & updates'}
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              {push.subscribed && (
-                <button
-                  type="button"
-                  disabled={push.busy}
-                  onClick={() => void push.sendTestPush()}
-                  className="px-2.5 py-1.5 rounded-[11px] bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-[#f4f4f5] disabled:opacity-40 transition"
-                >
-                  Test
-                </button>
-              )}
-              <BellToggle
-                offLabel="Notify me"
-                onLabel="Notified"
-                size="sm"
-                radius={14}
-                color="#f4f4f5"
-                background="#20232a"
-                onColor="#18181b"
-                onBackground="#f4f4f5"
-                pressed={push.subscribed}
-                disabled={push.busy || !push.supported}
-                onChange={(next) => void push.togglePush(next)}
-              />
-            </div>
+            <BellToggle
+              offLabel="Notify me"
+              onLabel="Notified"
+              size="sm"
+              radius={14}
+              color="#f4f4f5"
+              background="#20232a"
+              onColor="#18181b"
+              onBackground="#f4f4f5"
+              pressed={push.subscribed}
+              disabled={push.busy || !push.supported}
+              onChange={(next) => void push.togglePush(next)}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-2">

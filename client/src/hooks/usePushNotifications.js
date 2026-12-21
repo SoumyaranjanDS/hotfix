@@ -118,23 +118,6 @@ export function usePushNotifications() {
     [supported]
   );
 
-  const sendTestPush = useCallback(async () => {
-    setBusy(true);
-    setStatusMessage('');
-    try {
-      const res = await apiFetch('/api/push/test', { method: 'POST' });
-      if (res.sent > 0) {
-        setStatusMessage('Test notification sent!');
-      } else {
-        setStatusMessage('No active browser push subscription found.');
-      }
-    } catch {
-      setStatusMessage('Failed to send test notification.');
-    } finally {
-      setBusy(false);
-    }
-  }, []);
-
   return {
     supported,
     permission,
@@ -142,6 +125,5 @@ export function usePushNotifications() {
     busy,
     statusMessage,
     togglePush,
-    sendTestPush,
   };
 }

@@ -4,7 +4,6 @@ import { env } from '../config/env.js';
 import { requireAuth } from '../middleware/auth.js';
 import { validateBody } from '../middleware/validate.js';
 import { PushSubscription } from '../models/PushSubscription.js';
-import { sendPushToUser } from '../services/pushService.js';
 
 export const pushRouter = Router();
 
@@ -65,19 +64,6 @@ pushRouter.post('/unsubscribe', requireAuth, async (req, res, next) => {
       await PushSubscription.deleteMany({ userId: req.user.sub });
     }
     res.json({ subscribed: false });
-  } catch (err) {
-    next(err);
-  }
-});
-
-pushRouter.post('/test', requireAuth, async (req, res, next) => {
-  try {
-    const result = await sendPushToUser(req.user.sub, {
-      title: 'hotfix',
-      body: 'Push notifications are live! Keep your streak going.',
-      url: '/feed',
-    });
-    res.json(result);
   } catch (err) {
     next(err);
   }
