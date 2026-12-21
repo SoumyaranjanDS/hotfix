@@ -329,15 +329,62 @@ export function RefactorPickPost({ post, wrongIds = [], result, onSubmit, submit
 export function EdgeCaseHuntPost({ post, wrongIds = [], result, onSubmit, submitting }) {
   const haptics = useHaptics();
   const { code = '', options = [] } = post.payload || {};
+  const [val, setVal] = useState('');
 
   return (
     <div className="space-y-2.5">
       {code && <CodeCard code={code} filename="edge-case.js" />}
+      {options.length > 0 ? (
+        <AnimatedList
+          items={buildOptionItems(options, result, wrongIds, true)}
+          frame={false}
+          width="100%"
+          maxHeight={260}
+          radius={14}
+          gap={8}
+          animation="pop"
+          theme="dark"
+          displayScrollbar={false}
+          showGradients={false}
+          selectOnHover={!result}
+          onItemSelect={(item) => {
+            if (result || submitting || wrongIds.includes(String(item.id))) return;
+            haptics.tap();
+            onSubmit(item.id);
+          }}
+        />
+      ) : (
+        !result && (
+          <CodeKeyboard
+            value={val}
+            onChange={setVal}
+            showSymbols={false}
+            placeholder="Type an input that breaks it..."
+            submitLabel="Test Input"
+            disabled={submitting}
+            onSubmit={() => onSubmit(val)}
+          />
+        )
+      )}
+    </div>
+  );
+}
+
+export function ComplexityCallPost({ post, wrongIds = [], result, onSubmit, submitting }) {
+  const haptics = useHaptics();
+  const { code = '', choices = [], options = [] } = post.payload || {};
+  const normalizedOpts = options.length
+    ? options
+    : choices.map((c) => ({ id: c, label: c }));
+
+  return (
+    <div className="space-y-2.5">
+      {code && <CodeCard code={code} filename="complexity.js" />}
       <AnimatedList
-        items={buildOptionItems(options, result, wrongIds, true)}
+        items={buildOptionItems(normalizedOpts, result, wrongIds, true)}
         frame={false}
         width="100%"
-        maxHeight={260}
+        maxHeight={240}
         radius={14}
         gap={8}
         animation="pop"
@@ -351,6 +398,98 @@ export function EdgeCaseHuntPost({ post, wrongIds = [], result, onSubmit, submit
           onSubmit(item.id);
         }}
       />
+    </div>
+  );
+}
+
+export function AddComponentPost({ post, wrongIds = [], result, onSubmit, submitting }) {
+  const haptics = useHaptics();
+  const { treeOrCode = '', slots = ['slot_1'], candidates = [] } = post.payload || {};
+  const mappedResult = result
+    ? { ...result, correctAnswer: result.correctAnswer?.candidateId ?? result.correctAnswer }
+    : null;
+
+  return (
+    <div className="space-y-2.5">
+      {treeOrCode && <CodeCard code={treeOrCode} filename="component.html" />}
+      <AnimatedList
+        items={buildOptionItems(candidates, mappedResult, wrongIds, true)}
+        frame={false}
+        width="100%"
+        maxHeight={240}
+        radius={14}
+        gap={8}
+        animation="pop"
+        theme="dark"
+        displayScrollbar={false}
+        showGradients={false}
+        selectOnHover={!result}
+        onItemSelect={(item) => {
+          if (result || submitting || wrongIds.includes(String(item.id))) return;
+          haptics.tap();
+          onSubmit({ slotId: slots[0] || 'slot_1', candidateId: item.id });
+        }}
+      />
+    </div>
+  );
+}
+
+export function QueryBuilderPost({ post, result, onSubmit, submitting }) {
+  const haptics = useHaptics();
+  const tokens = post.payload?.tokens || [];
+  const [seq, setSeq] = useState([]);
+
+  return (
+    <div className="space-y-3">
+      <div className="rounded-[14px] bg-[#18181b] p-3.5 min-h-[48px] ring-1 ring-white/10 font-mono text-xs text-emerald-300 flex flex-wrap gap-1.5 items-center">
+        {seq.length ? (
+          seq.map((t, i) => (
+            <span key={i} className="px-2 py-0.5 rounded bg-white/10 text-white">
+              {t}
+            </span>
+          ))
+        ) : (
+          <span className="text-white/35">Tap tokens below to build query...</span>
+        )}
+      </div>
+
+      {!result && (
+        <>
+          <div className="flex flex-wrap gap-1.5">
+            {tokens.map((tok, i) => (
+              <button
+                key={`${tok}-${i}`}
+                type="button"
+                disabled={submitting}
+                onClick={() => {
+                  haptics.tap();
+                  setSeq((prev) => [...prev, tok]);
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono text-white ring-1 ring-white/15"
+              >
+                {tok}
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setSeq([])}
+              className="px-3 py-2 rounded-[12px] bg-white/10 text-xs text-white/80"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              disabled={seq.length === 0 || submitting}
+              onClick={() => onSubmit(seq)}
+              className="flex-1 py-2 rounded-[12px] bg-white text-[#121016] text-xs font-bold disabled:opacity-40"
+            >
+              Run Query
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

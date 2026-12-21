@@ -82,7 +82,7 @@ export function evaluateAnswer(question, selectedAnswer) {
   }
 
   if (postType === 'arrange-code' || postType === 'workflow-design') {
-    const exp = payload.correctOrder || (Array.isArray(correctAnswer) ? correctAnswer : []);
+    const exp = payload.correctOrder || payload.correctGraph?.nodes || (Array.isArray(correctAnswer) ? correctAnswer : []);
     const got = Array.isArray(selectedAnswer) ? selectedAnswer : [];
     if (exp.length === got.length && exp.every((v, i) => String(v) === String(got[i]))) {
       return true;
@@ -123,7 +123,32 @@ export function evaluateAnswer(question, selectedAnswer) {
   }
 
   if (postType === 'edge-case-hunt') {
-    return String(selectedAnswer) === String(payload.correctOptionId ?? correctAnswer);
+    if (payload.options?.length) {
+      return String(selectedAnswer) === String(payload.correctOptionId ?? correctAnswer);
+    }
+    const got = String(selectedAnswer ?? '').trim().toLowerCase();
+    const accepted = [
+      String(correctAnswer ?? ''),
+      ...(acceptedVariants || []).map(String),
+      ...(payload.exampleBreakingInputs || []).map((x) => (typeof x === 'string' ? x : JSON.stringify(x))),
+    ];
+    return accepted.some((a) => a.trim().toLowerCase() === got);
+  }
+
+  if (postType === 'complexity-call') {
+    return String(selectedAnswer).trim() === String(payload.correctTime ?? correctAnswer).trim();
+  }
+
+  if (postType === 'add-component') {
+    const expId = payload.correctPlacement?.candidateId ?? correctAnswer?.candidateId ?? correctAnswer;
+    const gotId = selectedAnswer?.candidateId ?? selectedAnswer;
+    return String(gotId) === String(expId);
+  }
+
+  if (postType === 'query-builder') {
+    const got = Array.isArray(selectedAnswer) ? selectedAnswer : [];
+    const seqs = payload.acceptedSequences || (Array.isArray(correctAnswer) ? [correctAnswer] : []);
+    return seqs.some((s) => s.length === got.length && s.every((v, i) => String(v) === String(got[i])));
   }
 
   if (postType === 'boss-post') {

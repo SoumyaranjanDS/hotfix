@@ -3,12 +3,15 @@ import { McqPost } from './McqPost';
 import { TypeTheFixPost } from './TypeTheFixPost';
 import { WhatPrintsPost } from './WhatPrintsPost';
 import {
+  AddComponentPost,
   ArrangeCodePost,
+  ComplexityCallPost,
   EdgeCaseHuntPost,
   FillBlankPost,
   FixBugPost,
   MatchNodesPost,
   PredictOutputPost,
+  QueryBuilderPost,
   ReadErrorPost,
   RefactorPickPost,
   ShortAnswerPost,
@@ -33,9 +36,9 @@ export const POST_TYPE_REGISTRY = {
   'edge-case-hunt': { label: 'Edge Case Hunt', Component: EdgeCaseHuntPost },
   'short-answer': { label: 'Short Answer', Component: ShortAnswerPost },
   'command-type': { label: 'Command Type', Component: ShortAnswerPost },
-  'complexity-call': { label: 'Complexity Call', Component: McqPost },
-  'add-component': { label: 'Add Component', Component: McqPost },
-  'query-builder': { label: 'Query Builder', Component: McqPost },
+  'complexity-call': { label: 'Complexity Call', Component: ComplexityCallPost },
+  'add-component': { label: 'Add Component', Component: AddComponentPost },
+  'query-builder': { label: 'Query Builder', Component: QueryBuilderPost },
   'boss-post': { label: 'Boss Gate', Component: BossPost },
 };
 
