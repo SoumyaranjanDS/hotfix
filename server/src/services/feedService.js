@@ -110,6 +110,10 @@ export function evaluateAnswer(question, selectedAnswer) {
     if (groups.length > 0) {
       return groups.every((group) => group.some((kw) => got.includes(String(kw).toLowerCase())));
     }
+    const kws = payload.acceptedKeywords || [];
+    if (kws.length > 0 && kws.some((kw) => got.includes(String(kw).toLowerCase()))) {
+      return true;
+    }
     const accepted = [String(correctAnswer ?? ''), ...(acceptedVariants || []).map(String)];
     return accepted.some((a) => a.trim().toLowerCase() === got);
   }

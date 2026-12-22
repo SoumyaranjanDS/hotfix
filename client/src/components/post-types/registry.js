@@ -5,6 +5,7 @@ import { WhatPrintsPost } from './WhatPrintsPost';
 import {
   AddComponentPost,
   ArrangeCodePost,
+  CommandTypePost,
   ComplexityCallPost,
   EdgeCaseHuntPost,
   FillBlankPost,
@@ -17,6 +18,7 @@ import {
   ShortAnswerPost,
   SpotLinePost,
   TrueOrMythPost,
+  WorkflowDesignPost,
 } from './UniversalStylePosts';
 
 export const POST_TYPE_REGISTRY = {
@@ -30,12 +32,12 @@ export const POST_TYPE_REGISTRY = {
   'true-or-myth': { label: 'True or Myth', Component: TrueOrMythPost },
   'match-nodes': { label: 'Match Nodes', Component: MatchNodesPost },
   'arrange-code': { label: 'Arrange Code', Component: ArrangeCodePost },
-  'workflow-design': { label: 'Workflow Design', Component: ArrangeCodePost },
+  'workflow-design': { label: 'Workflow Design', Component: WorkflowDesignPost },
   'read-error': { label: 'Read Error', Component: ReadErrorPost },
   'refactor-pick': { label: 'Refactor Pick', Component: RefactorPickPost },
   'edge-case-hunt': { label: 'Edge Case Hunt', Component: EdgeCaseHuntPost },
   'short-answer': { label: 'Short Answer', Component: ShortAnswerPost },
-  'command-type': { label: 'Command Type', Component: ShortAnswerPost },
+  'command-type': { label: 'Command Type', Component: CommandTypePost },
   'complexity-call': { label: 'Complexity Call', Component: ComplexityCallPost },
   'add-component': { label: 'Add Component', Component: AddComponentPost },
   'query-builder': { label: 'Query Builder', Component: QueryBuilderPost },

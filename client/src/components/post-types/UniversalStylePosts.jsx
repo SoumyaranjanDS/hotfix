@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useHaptics } from '../../hooks/useHaptics';
 import { AnimatedList } from '../common/AnimatedList';
 import { CodeCard } from './CodeCard';
@@ -217,44 +217,59 @@ export function FixBugPost({ post, result, onSubmit, submitting }) {
 export function TrueOrMythPost({ post, wrongIds = [], result, onSubmit, submitting }) {
   const haptics = useHaptics();
   const statement = post.payload?.statement || post.prompt;
+  const expectedTrue =
+    typeof post.payload?.isTrue === 'boolean'
+      ? post.payload.isTrue
+      : String(result?.correctAnswer).toLowerCase() === 'true';
+
   const options = [
-    { id: 'true', label: 'True' },
-    { id: 'false', label: 'Myth' },
+    { id: 'true', label: 'TRUE', sub: 'Accurate in production' },
+    { id: 'false', label: 'MYTH', sub: 'False or misleading' },
   ];
-  const mappedResult = result
-    ? {
-        ...result,
-        correctAnswer: String(
-          typeof post.payload?.isTrue === 'boolean'
-            ? post.payload.isTrue
-            : String(result.correctAnswer).toLowerCase() === 'true'
-        ),
-      }
-    : null;
 
   return (
     <div className="space-y-3">
-      <div className="rounded-[14px] bg-[#18181b]/90 p-3.5 text-sm text-[#f4f4f5] ring-1 ring-white/10">
-        {statement}
+      <div className="rounded-[14px] bg-[#18181b]/90 px-4 py-3.5 text-sm text-[#f4f4f5] ring-1 ring-white/10 leading-relaxed">
+        “{statement}”
       </div>
-      <AnimatedList
-        items={buildOptionItems(options, mappedResult, wrongIds, false)}
-        frame={false}
-        width="100%"
-        maxHeight={200}
-        radius={14}
-        gap={8}
-        animation="pop"
-        theme="dark"
-        displayScrollbar={false}
-        showGradients={false}
-        selectOnHover={!result}
-        onItemSelect={(item) => {
-          if (result || submitting || wrongIds.includes(String(item.id))) return;
-          haptics.tap();
-          onSubmit(item.id === 'true');
-        }}
-      />
+
+      <div className="grid grid-cols-2 gap-2.5">
+        {options.map((opt) => {
+          const isTrueBtn = opt.id === 'true';
+          const isCorrect = result && String(expectedTrue) === String(opt.id);
+          const isWrong = wrongIds.includes(String(opt.id));
+
+          let cls =
+            'rounded-[14px] p-3.5 text-left transition border active:scale-[0.98] ';
+          if (isCorrect) {
+            cls += 'bg-emerald-500/20 border-emerald-400/60 text-white';
+          } else if (isWrong) {
+            cls += 'bg-rose-500/20 border-rose-400/60 text-rose-200 opacity-75';
+          } else if (isTrueBtn) {
+            cls += 'bg-emerald-500/8 hover:bg-emerald-500/15 border-emerald-500/25 text-emerald-200';
+          } else {
+            cls += 'bg-rose-500/8 hover:bg-rose-500/15 border-rose-500/25 text-rose-200';
+          }
+
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              disabled={Boolean(result) || submitting || isWrong}
+              onClick={() => {
+                haptics.tap();
+                onSubmit(opt.id === 'true');
+              }}
+              className={cls}
+            >
+              <div className="font-mono text-sm font-bold tracking-wider">
+                {opt.label}
+              </div>
+              <div className="text-[11px] opacity-65 mt-0.5">{opt.sub}</div>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -590,14 +605,63 @@ export function ArrangeCodePost({ post, result, onSubmit, submitting }) {
   );
 }
 
+const PAIR_COLORS = ['#60A5FA', '#34D399', '#FBBF24', '#C084FC', '#F472B6', '#38BDF8'];
+
 export function MatchNodesPost({ post, result, onSubmit, submitting }) {
   const haptics = useHaptics();
-  const leftNodes = post.payload?.leftNodes || [];
-  const rightNodes = post.payload?.rightNodes || [];
+  const payload = post.payload || {};
+  const leftNodes = payload.leftNodes || payload.left || [];
+  const rightNodes = payload.rightNodes || payload.right || [];
+  const isReviewMode = payload.mode === 'review' && Array.isArray(payload.prewiredEdges);
+
   const [selectedLeft, setSelectedLeft] = useState(null);
-  const [pairs, setPairs] = useState({});
+  const [pairs, setPairs] = useState(() => {
+    if (!isReviewMode) return {};
+    const init = {};
+    for (const edge of payload.prewiredEdges) {
+      init[edge.from] = edge.to;
+    }
+    return init;
+  });
+
+  const gridRef = useRef(null);
+  const leftBtnRefs = useRef({});
+  const rightBtnRefs = useRef({});
+  const [lines, setLines] = useState([]);
 
   const rightLabels = new Map(rightNodes.map((r) => [r.id, r.label]));
+  const colorByLeft = new Map(leftNodes.map((l, idx) => [l.id, PAIR_COLORS[idx % PAIR_COLORS.length]]));
+
+  useEffect(() => {
+    const measure = () => {
+      const box = gridRef.current;
+      if (!box) return;
+      const boxRect = box.getBoundingClientRect();
+      const next = [];
+      for (const [lId, rId] of Object.entries(pairs)) {
+        const lEl = leftBtnRefs.current[lId];
+        const rEl = rightBtnRefs.current[rId];
+        if (!lEl || !rEl) continue;
+        const lr = lEl.getBoundingClientRect();
+        const rr = rEl.getBoundingClientRect();
+        next.push({
+          lId,
+          rId,
+          x1: lr.right - boxRect.left,
+          y1: lr.top + lr.height / 2 - boxRect.top,
+          x2: rr.left - boxRect.left,
+          y2: rr.top + rr.height / 2 - boxRect.top,
+          color: colorByLeft.get(lId) || '#60A5FA',
+        });
+      }
+      setLines(next);
+    };
+
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro && gridRef.current) ro.observe(gridRef.current);
+    return () => ro?.disconnect();
+  }, [pairs, leftNodes.length, rightNodes.length]);
 
   const handleRightTap = (rightId) => {
     if (!selectedLeft || result) return;
@@ -608,14 +672,44 @@ export function MatchNodesPost({ post, result, onSubmit, submitting }) {
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-2">
-        <div className="space-y-1.5">
+      {isReviewMode && (
+        <p className="text-[11px] font-mono text-amber-300/85">
+          Review pre-wired links — tap a left item then its right match to fix any wrong edge.
+        </p>
+      )}
+
+      <div ref={gridRef} className="relative grid grid-cols-[1fr_28px_1fr] items-stretch">
+        <svg
+          className="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
+          aria-hidden="true"
+        >
+          {lines.map((ln) => {
+            const cx = (ln.x1 + ln.x2) / 2;
+            const d = `M ${ln.x1} ${ln.y1} C ${cx} ${ln.y1}, ${cx} ${ln.y2}, ${ln.x2} ${ln.y2}`;
+            return (
+              <path
+                key={`${ln.lId}-${ln.rId}`}
+                d={d}
+                fill="none"
+                stroke={ln.color}
+                strokeWidth="2"
+                strokeOpacity="0.85"
+              />
+            );
+          })}
+        </svg>
+
+        <div className="space-y-2 relative z-20">
           {leftNodes.map((l) => {
             const linked = pairs[l.id];
             const active = selectedLeft === l.id;
+            const dotColor = colorByLeft.get(l.id);
             return (
               <button
                 key={l.id}
+                ref={(el) => {
+                  leftBtnRefs.current[l.id] = el;
+                }}
                 type="button"
                 disabled={Boolean(result)}
                 onClick={() => {
@@ -624,36 +718,57 @@ export function MatchNodesPost({ post, result, onSubmit, submitting }) {
                 }}
                 className={`w-full text-left rounded-[12px] px-2.5 py-2 text-xs font-mono transition ${
                   active
-                    ? 'bg-sky-500/30 ring-1 ring-sky-400 text-white'
+                    ? 'bg-sky-500/25 ring-1 ring-sky-400 text-white'
                     : linked
-                      ? 'bg-emerald-500/20 ring-1 ring-emerald-400/50 text-white'
+                      ? 'bg-[#18181b] ring-1 ring-white/25 text-white'
                       : 'bg-[#18181b] ring-1 ring-white/10 text-white/90'
                 }`}
               >
-                <div className="truncate">{l.label}</div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: dotColor }}
+                  />
+                  <span className="break-words">{l.label}</span>
+                </div>
                 {linked && (
-                  <div className="text-[10px] text-emerald-300 truncate mt-0.5">→ {rightLabels.get(linked)}</div>
+                  <div className="text-[10px] text-white/55 truncate mt-1 pl-4">
+                    → {rightLabels.get(linked)}
+                  </div>
                 )}
               </button>
             );
           })}
         </div>
-        <div className="space-y-1.5">
-          {rightNodes.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              disabled={Boolean(result) || !selectedLeft}
-              onClick={() => handleRightTap(r.id)}
-              className={`w-full text-left rounded-[12px] px-2.5 py-2 text-xs transition ${
-                selectedLeft
-                  ? 'bg-white/15 hover:bg-white/25 ring-1 ring-white/30 text-white cursor-pointer'
-                  : 'bg-[#18181b] ring-1 ring-white/10 text-white/80'
-              }`}
-            >
-              {r.label}
-            </button>
-          ))}
+
+        <div aria-hidden="true" />
+
+        <div className="space-y-2 relative z-20">
+          {rightNodes.map((r) => {
+            const matchedLeft = Object.entries(pairs).find(([, v]) => v === r.id)?.[0];
+            const matchColor = matchedLeft ? colorByLeft.get(matchedLeft) : null;
+            return (
+              <button
+                key={r.id}
+                ref={(el) => {
+                  rightBtnRefs.current[r.id] = el;
+                }}
+                type="button"
+                disabled={Boolean(result) || !selectedLeft}
+                onClick={() => handleRightTap(r.id)}
+                style={matchColor ? { borderColor: matchColor } : undefined}
+                className={`w-full text-left rounded-[12px] px-2.5 py-2 text-xs transition border ${
+                  selectedLeft
+                    ? 'bg-white/12 hover:bg-white/20 border-white/30 text-white cursor-pointer'
+                    : matchedLeft
+                      ? 'bg-[#18181b] text-white'
+                      : 'bg-[#18181b] border-white/10 text-white/80'
+                }`}
+              >
+                {r.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -678,6 +793,103 @@ export function MatchNodesPost({ post, result, onSubmit, submitting }) {
             Check Matches ({Object.keys(pairs).length}/{leftNodes.length})
           </button>
         </div>
+      )}
+    </div>
+  );
+}
+
+export function WorkflowDesignPost({ post, result, onSubmit, submitting }) {
+  const haptics = useHaptics();
+  const initialLines = post.payload?.lines || [];
+  const [items, setItems] = useState(initialLines);
+
+  const move = (idx, dir) => {
+    const nextIdx = idx + dir;
+    if (nextIdx < 0 || nextIdx >= items.length) return;
+    haptics.tap();
+    const copy = [...items];
+    const [picked] = copy.splice(idx, 1);
+    copy.splice(nextIdx, 0, picked);
+    setItems(copy);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="space-y-1">
+        {items.map((line, idx) => (
+          <div key={line.id} className="flex flex-col items-center">
+            <div className="w-full flex items-center gap-2.5 rounded-[12px] bg-[#0F172A]/90 px-3 py-2.5 ring-1 ring-sky-400/20">
+              <span className="w-6 h-6 rounded-md bg-sky-500/20 text-sky-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="flex-1 text-xs text-white/95 leading-snug">{line.text}</span>
+              {!result && (
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    disabled={idx === 0}
+                    onClick={() => move(idx, -1)}
+                    className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-xs text-white disabled:opacity-25"
+                    aria-label="Move step up"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx === items.length - 1}
+                    onClick={() => move(idx, 1)}
+                    className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-xs text-white disabled:opacity-25"
+                    aria-label="Move step down"
+                  >
+                    ↓
+                  </button>
+                </div>
+              )}
+            </div>
+            {idx < items.length - 1 && (
+              <span className="text-[11px] font-mono text-sky-400/60 leading-none py-0.5">↓</span>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {!result && (
+        <button
+          type="button"
+          disabled={submitting}
+          onClick={() => onSubmit(items.map((x) => x.id))}
+          className="w-full py-2.5 rounded-[12px] bg-white text-[#121016] text-xs font-bold active:scale-[0.99] transition"
+        >
+          {submitting ? 'Checking Flow...' : 'Verify Workflow'}
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function CommandTypePost({ post, result, onSubmit, submitting }) {
+  const [val, setVal] = useState('');
+  const placeholder = post.payload?.placeholder || 'git ...';
+
+  return (
+    <div className="space-y-3">
+      <div className="rounded-[14px] bg-[#090D16] ring-1 ring-white/12 px-3.5 py-3 font-mono text-xs flex items-center gap-2">
+        <span className="text-emerald-400 font-bold select-none">$</span>
+        <span className="text-white/75 truncate">
+          {val || <span className="text-white/30">{placeholder}</span>}
+        </span>
+      </div>
+
+      {!result && (
+        <CodeKeyboard
+          value={val}
+          onChange={setVal}
+          showSymbols={false}
+          placeholder="Type the exact CLI command..."
+          submitLabel="Run Command"
+          disabled={submitting}
+          onSubmit={() => onSubmit(val)}
+        />
       )}
     </div>
   );
