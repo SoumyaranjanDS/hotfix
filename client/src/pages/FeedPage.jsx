@@ -20,6 +20,8 @@ export function FeedPage() {
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [activeLevel, setActiveLevel] = useState(initialLevel);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
   const { washState, setWashState } = useBackdrop();
   const [combo, setCombo] = useState(0);
   const feedRef = useRef(null);
@@ -35,10 +37,37 @@ export function FeedPage() {
       setPosts(res.posts || []);
       setCategories(res.categories || []);
       setLevelProgress(res.levelProgress || null);
+      setHasMore(Boolean(res.hasMore));
     } finally {
       setLoading(false);
     }
   }, []);
+
+  const loadMorePosts = useCallback(async () => {
+    if (loadingMore || !hasMore || loading) return;
+    setLoadingMore(true);
+    try {
+      const params = {};
+      if (activeCategory && activeCategory !== 'all') params.category = activeCategory;
+      if (activeLevel && activeLevel !== 'all') params.level = activeLevel;
+      const recentIds = posts.slice(-150).map((p) => p.id).join(',');
+      if (recentIds) params.exclude = recentIds;
+      const res = await apiFetch('/api/feed', { params });
+      const incoming = res.posts || [];
+      if (incoming.length > 0) {
+        setPosts((prev) => {
+          const seen = new Set(prev.map((p) => p.id));
+          const unique = incoming.filter((p) => !seen.has(p.id));
+          return unique.length > 0 ? [...prev, ...unique] : prev;
+        });
+      }
+      setHasMore(Boolean(res.hasMore));
+    } catch {
+      // ignore background pagination errors
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [activeCategory, activeLevel, hasMore, loading, loadingMore, posts]);
 
   useEffect(() => {
     void loadFeed(activeCategory, activeLevel);
@@ -81,6 +110,9 @@ export function FeedPage() {
   const scrollToNext = (index) => {
     if (!feedRef.current) return;
     setWashState('idle');
+    if (index >= posts.length - 5) {
+      void loadMorePosts();
+    }
     const nextEl = feedRef.current.children[index + 1];
     if (nextEl) {
       nextEl.scrollIntoView({ behavior: 'smooth' });
@@ -216,8 +248,12 @@ export function FeedPage() {
       ) : (
         <main
           ref={feedRef}
-          onScroll={() => {
+          onScroll={(e) => {
             if (washState !== 'idle') setWashState('idle');
+            const el = e.currentTarget;
+            if (el.scrollHeight - el.scrollTop - el.clientHeight < el.clientHeight * 3) {
+              void loadMorePosts();
+            }
           }}
           className="h-dvh w-full overflow-y-scroll no-scrollbar snap-y snap-mandatory scroll-smooth relative z-10"
         >

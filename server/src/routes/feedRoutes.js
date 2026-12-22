@@ -57,7 +57,7 @@ async function buildProgressSnapshot(userId, categoryDoc) {
 
 feedRouter.get('/', requireAuth, async (req, res, next) => {
   try {
-    const { category, level } = req.query;
+    const { category, level, exclude } = req.query;
     const filter = { status: 'approved' };
     let activeCategoryDoc = null;
 
@@ -72,17 +72,31 @@ feedRouter.get('/', requireAuth, async (req, res, next) => {
       filter.levelKey = String(level);
     }
 
-    const [sampledRegular, bossDocs, savedDocs, categories] = await Promise.all([
+    const excludeIds = String(exclude || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => /^[0-9a-fA-F]{24}$/.test(s));
+
+    const matchStage = { ...filter, isBoss: { $ne: true } };
+    if (excludeIds.length > 0) {
+      const { Types } = await import('mongoose');
+      matchStage._id = { $nin: excludeIds.map((id) => new Types.ObjectId(id)) };
+    }
+
+    const isInitialBatch = excludeIds.length === 0;
+    const [sampledRegular, bossDocs, remainingCount, savedDocs, categories] = await Promise.all([
       Question.aggregate([
-        { $match: { ...filter, isBoss: { $ne: true } } },
+        { $match: matchStage },
         { $sample: { size: 24 } },
       ]),
-      Question.find({ ...filter, isBoss: true }).limit(2).lean(),
+      isInitialBatch ? Question.find({ ...filter, isBoss: true }).limit(2).lean() : Promise.resolve([]),
+      Question.countDocuments(matchStage),
       SavedPost.find({ userId: req.user.sub }).select('questionId').lean(),
       Category.find({ isActive: true }).sort({ order: 1 }).select('slug name icon').lean(),
     ]);
 
     const rawQuestions = [...sampledRegular, ...bossDocs];
+    const hasMore = remainingCount > sampledRegular.length;
     const catMap = new Map(categories.map((c) => [c._id.toString(), c]));
 
     const fallbackCatDoc =
@@ -112,7 +126,7 @@ feedRouter.get('/', requireAuth, async (req, res, next) => {
       reactions: q.reactions || [],
     }));
 
-    res.json({ posts, categories, levelProgress });
+    res.json({ posts, categories, levelProgress, hasMore });
   } catch (err) {
     next(err);
   }
