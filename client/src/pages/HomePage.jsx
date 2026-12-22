@@ -132,16 +132,16 @@ export function HomePage() {
         </div>
 
         <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
-          <div className="al-tile rounded-[14px] p-4 space-y-2">
-            <h1 className="text-xl font-bold tracking-tight leading-snug">
-              Hey @{user?.username}, ready for a 5-minute sprint?
-            </h1>
-            <p className="text-xs text-[#f4f4f5]/65 leading-relaxed">
-              Solve at least 45% of questions in your current level (with 80% accuracy) to unlock
-              the next tier.
-            </p>
-            <div className="pt-1 space-y-1">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/60">
+          <div className="al-tile rounded-[14px] overflow-hidden">
+            <div className="w-full bg-[#06090F]">
+              <img
+                src="/hotfix-banner.jpg"
+                alt="hotfix"
+                className="w-full h-auto block object-cover"
+              />
+            </div>
+            <div className="px-4 py-3 space-y-1.5 border-t border-white/10">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/65">
                 <span>XP Level {xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}</span>
                 <span>
                   {xpInfo?.xpInLevel ?? user?.gamification?.xpInLevel ?? 0}/

@@ -57,11 +57,11 @@ export function HotfixCardNav({ maxWidth = 420 }) {
 
   const logoElement = (
     <span className="inline-flex items-center">
-      <span className="h-8 w-8 rounded-xl overflow-hidden bg-[#0B1120] ring-1 ring-white/20 shadow-[0_2px_10px_rgba(0,0,0,0.45)] flex items-center justify-center">
+      <span className="h-8 w-8 rounded-xl overflow-hidden bg-[#0B1120] p-1.5 ring-1 ring-white/20 shadow-[0_2px_10px_rgba(0,0,0,0.45)] flex items-center justify-center">
         <img
-          src="/hotfix-logo.jpg"
+          src="/logo.svg"
           alt="hotfix"
-          className="w-full h-full object-cover scale-105"
+          className="w-full h-full object-contain"
         />
       </span>
     </span>
