@@ -11,28 +11,30 @@ function RouterLink({ href, children, ...props }) {
 }
 
 export function HotfixCardNav({ maxWidth = 420 }) {
-  const { user, logout } = useAuth();
+  const { user, logout, openAuthModal } = useAuth();
   const location = useLocation();
+
+  const authOrHref = (href) => (user ? { href } : { onClick: () => openAuthModal() });
 
   const items = [
     {
       label: 'Practice',
       description: 'Level-wise developer tickets from Learner to Staff.',
       links: [
-        { label: 'Quick Feed', href: user ? '/feed' : '/auth' },
+        { label: 'Quick Feed', ...authOrHref('/feed') },
         { label: 'Tracks & Syllabus', href: '/tracks' },
-        { label: 'Leaderboard', href: user ? '/leaderboard' : '/auth' },
-        { label: 'Saved Stash', href: user ? '/stash' : '/auth' },
+        { label: 'Leaderboard', ...authOrHref('/leaderboard') },
+        { label: 'Saved Stash', ...authOrHref('/stash') },
       ],
     },
     {
       label: 'Tracks',
       description: 'Jump straight into a stack.',
       links: [
-        { label: 'JavaScript', href: user ? '/feed?category=js' : '/auth' },
-        { label: 'React', href: user ? '/feed?category=react' : '/auth' },
-        { label: 'Node & Express', href: user ? '/feed?category=node' : '/auth' },
-        { label: 'MongoDB', href: user ? '/feed?category=mongo' : '/auth' },
+        { label: 'JavaScript', ...authOrHref('/feed?category=js') },
+        { label: 'React', ...authOrHref('/feed?category=react') },
+        { label: 'Node & Express', ...authOrHref('/feed?category=node') },
+        { label: 'MongoDB', ...authOrHref('/feed?category=mongo') },
       ],
     },
     {
@@ -50,13 +52,13 @@ export function HotfixCardNav({ maxWidth = 420 }) {
           ]
         : [
             { label: 'Home', href: '/' },
-            { label: 'Sign in', href: '/auth' },
+            { label: 'Sign in', onClick: () => openAuthModal() },
           ],
     },
   ];
 
   const cta = !user
-    ? { label: 'Sign in', href: '/auth' }
+    ? { label: 'Sign in', onClick: () => openAuthModal() }
     : location.pathname === '/feed'
       ? { label: 'Home', href: '/' }
       : { label: 'Open Feed', href: '/feed' };

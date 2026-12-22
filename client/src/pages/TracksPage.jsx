@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { LEVEL_METADATA, QUESTION_FORMATS, TRACK_METADATA } from '../lib/curriculum';
 
 export function TracksPage() {
-  const { user } = useAuth();
+  const { user, openAuthModal } = useAuth();
   const navigate = useNavigate();
 
   return (
@@ -47,7 +47,7 @@ export function TracksPage() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => navigate(user ? `/feed?category=${track.slug}` : '/auth')}
+                  onClick={() => (user ? navigate(`/feed?category=${track.slug}`) : openAuthModal())}
                   className="text-xs font-mono text-[#7BA0FF] hover:text-white transition shrink-0 pt-0.5"
                 >
                   Open →
@@ -73,7 +73,7 @@ export function TracksPage() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => navigate(user ? `/feed?level=${lvl.key}` : '/auth')}
+                    onClick={() => (user ? navigate(`/feed?level=${lvl.key}`) : openAuthModal())}
                     className="text-[11px] font-mono text-[#f4f4f5]/55 hover:text-[#7BA0FF] transition"
                   >
                     Practice →
@@ -104,12 +104,13 @@ export function TracksPage() {
 
         {!user && (
           <div className="pt-2">
-            <Link
-              to="/auth"
+            <button
+              type="button"
+              onClick={() => openAuthModal()}
               className="block w-full py-3 px-4 rounded-md bg-[#1F4FFF] hover:bg-[#325EFF] text-white text-center text-sm font-semibold transition"
             >
               Sign in to start tracking progress
-            </Link>
+            </button>
           </div>
         )}
       </div>

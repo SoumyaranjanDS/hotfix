@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { BottomNav } from './components/common/BottomNav';
+import { GoogleAuthModal } from './components/common/GoogleAuthModal';
 import { InstallPwaPrompt } from './components/common/InstallPwaPrompt';
 import { LiquidBackdrop } from './components/common/LiquidBackdrop';
 import { PushPermissionBanner } from './components/common/PushPermissionBanner';
@@ -9,7 +10,6 @@ import { BackdropProvider, useBackdrop } from './context/BackdropContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { AdminPage } from './pages/AdminPage';
-import { AuthPage } from './pages/AuthPage';
 import { FeedPage } from './pages/FeedPage';
 import { HomePage } from './pages/HomePage';
 import { HomePlaceholder } from './pages/HomePlaceholder';
@@ -36,7 +36,7 @@ function ProtectedRoute({ children }) {
       </div>
     );
   }
-  if (!user) return <Navigate to="/auth" replace />;
+  if (!user) return <Navigate to="/?auth=1" replace />;
   if (user.role === 'admin') return <Navigate to="/admin" replace />;
   return <>{children}</>;
 }
@@ -76,9 +76,10 @@ function AnimatedRoutes() {
   return (
     <div className="min-h-dvh w-full bg-[#06090F] text-[#f4f4f5] relative overflow-x-hidden">
       <LiquidBackdrop state={washState} />
+      <GoogleAuthModal />
       <div key={location.pathname} className={`relative z-10 ${slideClass}`}>
         <Routes location={location}>
-          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/auth" element={<Navigate to="/?auth=1" replace />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/tracks" element={<TracksPage />} />
           <Route

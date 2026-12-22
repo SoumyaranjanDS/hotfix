@@ -2,13 +2,26 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { apiFetch } from '../api/client';
+import { DottedGlobe } from '../components/common/DottedGlobe';
+import { Footer8 } from '../components/common/Footer8';
 import { HotfixCardNav } from '../components/common/HotfixCardNav';
 import { HotfixLogoAnimation } from '../components/common/HotfixLogoAnimation';
-import ReflectiveCard from '../components/common/ReflectiveCard';
+import LogoLoop from '../components/common/LogoLoop';
 import { useAuth } from '../context/AuthContext';
 import { LEVEL_METADATA, TRACK_METADATA } from '../lib/curriculum';
 
 const EASE_EXPO = [0.22, 1, 0.36, 1];
+
+const STACK_LOGOS = [
+  { node: <span className="font-mono font-bold text-[#FACC15]">JS</span>, title: 'JavaScript', hoverColor: '#FACC15' },
+  { node: <span className="font-mono font-bold text-[#60A5FA]">React</span>, title: 'React', hoverColor: '#60A5FA' },
+  { node: <span className="font-mono font-bold text-[#34D399]">Node</span>, title: 'Node & Express', hoverColor: '#34D399' },
+  { node: <span className="font-mono font-bold text-[#4ADE80]">Mongo</span>, title: 'MongoDB', hoverColor: '#4ADE80' },
+  { node: <span className="font-mono font-bold text-[#A78BFA]">DSA</span>, title: 'DSA', hoverColor: '#A78BFA' },
+  { node: <span className="font-mono font-bold text-[#38BDF8]">Deploy</span>, title: 'Deploy', hoverColor: '#38BDF8' },
+  { node: <span className="font-mono font-bold text-[#F472B6]">System</span>, title: 'System Design', hoverColor: '#F472B6' },
+  { node: <span className="font-mono font-bold text-[#FB7185]">Sec</span>, title: 'Security', hoverColor: '#FB7185' },
+];
 
 function LiveTriageGraphic({ onStart }) {
   const [fixed, setFixed] = useState(false);
@@ -105,11 +118,11 @@ function KineticScrollBand() {
     <section
       ref={bandRef}
       aria-hidden="true"
-      className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-8 border-y border-white/10 select-none"
+      className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-7 border-y border-white/10 select-none"
     >
       <motion.div
         style={{ x: xLeft }}
-        className="flex items-center gap-8 whitespace-nowrap font-display text-[clamp(2.2rem,6vw,4.5rem)] font-bold tracking-[-0.04em] leading-none"
+        className="flex items-center gap-8 whitespace-nowrap font-display text-[clamp(2rem,5.5vw,4.25rem)] font-bold tracking-[-0.04em] leading-none"
       >
         <span className="text-[#F5F0DE]">DEBUG FASTER</span>
         <span className="text-transparent [-webkit-text-stroke:1px_rgba(245,240,222,0.32)]">
@@ -124,7 +137,7 @@ function KineticScrollBand() {
 
       <motion.div
         style={{ x: xRight }}
-        className="mt-3 flex items-center gap-8 whitespace-nowrap font-display text-[clamp(2.2rem,6vw,4.5rem)] font-bold tracking-[-0.04em] leading-none"
+        className="mt-3 flex items-center gap-8 whitespace-nowrap font-display text-[clamp(2rem,5.5vw,4.25rem)] font-bold tracking-[-0.04em] leading-none"
       >
         <span className="text-transparent [-webkit-text-stroke:1px_rgba(245,240,222,0.28)]">
           30-SECOND REELS
@@ -138,6 +151,106 @@ function KineticScrollBand() {
           30-SECOND REELS
         </span>
       </motion.div>
+    </section>
+  );
+}
+
+function ScrollableTrackCards({ displayTracks, user, navigate, openAuthModal }) {
+  const [levelBySlug, setLevelBySlug] = useState({});
+
+  return (
+    <section className="space-y-6">
+      <div className="flex items-end justify-between gap-4">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.05]">
+          Eight tracks.
+        </h2>
+        <Link
+          to="/tracks"
+          className="text-xs font-mono text-[#F5F0DE]/60 hover:text-white transition"
+        >
+          Syllabus ↗
+        </Link>
+      </div>
+
+      <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+        <div className="flex items-stretch gap-4 px-5 sm:px-10 w-max pb-2">
+          {displayTracks.map((cat, idx) => {
+            const selectedKey = levelBySlug[cat.slug] || cat.currentLevelKey || 'learner';
+            const activeLevel =
+              (cat.levels || []).find((l) => l.key === selectedKey) || cat.levels?.[0];
+            const levelPct = activeLevel?.solvedPct ?? 0;
+            const levelHasQuestions = !user || (activeLevel?.questionCount ?? 0) > 0;
+
+            return (
+              <div
+                key={cat.slug}
+                onClick={() => {
+                  if (!levelHasQuestions) return;
+                  if (user) {
+                    navigate(`/feed?category=${cat.slug}&level=${activeLevel?.key || 'learner'}`);
+                  } else {
+                    openAuthModal();
+                  }
+                }}
+                className="snap-start shrink-0 w-[272px] sm:w-[290px] rounded-2xl border border-white/10 bg-[#0A0F1A]/85 p-5 flex flex-col justify-between cursor-pointer hover:border-[#60A5FA]/45 transition-colors"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#F5F0DE]/45">
+                    <span>{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{user ? `${cat.categoryXp ?? 0} XP` : cat.short}</span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#F5F0DE]">
+                      {cat.name}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-[#F5F0DE]/60 line-clamp-3">
+                      {cat.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-white/8 space-y-3">
+                  <div
+                    className="flex items-center gap-1 overflow-x-auto no-scrollbar"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {(cat.levels || []).map((lvl, lIdx) => {
+                      const isSel = lvl.key === activeLevel?.key;
+                      return (
+                        <button
+                          key={lvl.key}
+                          type="button"
+                          onClick={() =>
+                            setLevelBySlug((prev) => ({ ...prev, [cat.slug]: lvl.key }))
+                          }
+                          className={`px-2 py-1 rounded-md text-[10px] font-mono whitespace-nowrap transition-colors ${
+                            isSel
+                              ? 'bg-white text-[#06090F] font-semibold'
+                              : 'bg-white/6 text-[#F5F0DE]/55 hover:text-white'
+                          }`}
+                        >
+                          L{lIdx + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs font-mono">
+                    <span className="text-[#F5F0DE]/75 truncate">
+                      {activeLevel?.name}
+                      {user ? ` · ${levelPct}%` : ''}
+                    </span>
+                    <span className={levelHasQuestions ? 'text-[#7BA0FF]' : 'text-[#F5F0DE]/35'}>
+                      {levelHasQuestions ? 'Open →' : 'Soon'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }
@@ -187,19 +300,9 @@ function WorkflowScrollStage({ onLaunch }) {
 
   return (
     <section className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7BA0FF]">
-            03 · The Loop
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.05]">
-            Built for how engineers actually learn.
-          </h2>
-        </div>
-        <span className="text-xs font-mono text-[#F5F0DE]/45">
-          Tap a stage to inspect
-        </span>
-      </div>
+      <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.05]">
+        Built for how engineers actually learn.
+      </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         <div className="md:col-span-6 divide-y divide-white/10 border-y border-white/10">
@@ -310,137 +413,8 @@ function WorkflowScrollStage({ onLaunch }) {
   );
 }
 
-function ReflectiveTracksSection({ displayTracks, user, navigate }) {
-  const sectionRef = useRef(null);
-  const [levelBySlug, setLevelBySlug] = useState({});
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.45 });
-  const swipeX = useTransform(smooth, [0.08, 0.92], ['4%', '-62%']);
-
-  return (
-    <section ref={sectionRef} className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7BA0FF]">
-            02 · Engineering Stacks
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.05]">
-            Eight tracks. Zero filler.
-          </h2>
-        </div>
-        <Link
-          to="/tracks"
-          className="text-xs font-mono text-[#F5F0DE]/60 hover:text-white transition self-start sm:self-end"
-        >
-          Explore full syllabus ↗
-        </Link>
-      </div>
-
-      <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-x-auto no-scrollbar py-4">
-        <motion.div
-          style={{ x: swipeX }}
-          className="flex items-stretch gap-5 px-5 sm:px-12 w-max"
-        >
-          {displayTracks.map((cat, idx) => {
-            const selectedKey = levelBySlug[cat.slug] || cat.currentLevelKey || 'learner';
-            const activeLevel =
-              (cat.levels || []).find((l) => l.key === selectedKey) || cat.levels?.[0];
-            const levelPct = activeLevel?.solvedPct ?? 0;
-            const levelHasQuestions = !user || (activeLevel?.questionCount ?? 0) > 0;
-
-            return (
-              <div
-                key={cat.slug}
-                onClick={() => {
-                  if (!levelHasQuestions) return;
-                  navigate(
-                    user
-                      ? `/feed?category=${cat.slug}&level=${activeLevel?.key || 'learner'}`
-                      : '/auth'
-                  );
-                }}
-                className="shrink-0 cursor-pointer"
-              >
-                <ReflectiveCard
-                  theme="dark"
-                  tint="#dbeafe"
-                  metalness={0.92}
-                  roughness={0.3}
-                  blurStrength={6}
-                  shine={1.15}
-                  glare={0.45}
-                  tiltStrength={10}
-                  intro={false}
-                  width={284}
-                  height={360}
-                  radius={22}
-                >
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/55">
-                    <span>{String(idx + 1).padStart(2, '0')}</span>
-                    <span>{user ? `${cat.categoryXp ?? 0} XP` : cat.short}</span>
-                  </div>
-
-                  <div className="mt-8 space-y-2">
-                    <h3 className="font-display text-[28px] font-bold tracking-[-0.03em] leading-[1.05] text-[#f4f4f5]">
-                      {cat.name}
-                    </h3>
-                    <p className="text-[13px] leading-relaxed text-[#f4f4f5]/60 line-clamp-3">
-                      {cat.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-auto space-y-3 pt-4 border-t border-white/10">
-                    <div
-                      className="flex items-center gap-1 overflow-x-auto no-scrollbar"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {(cat.levels || []).map((lvl, lIdx) => {
-                        const isSel = lvl.key === activeLevel?.key;
-                        return (
-                          <button
-                            key={lvl.key}
-                            type="button"
-                            onClick={() =>
-                              setLevelBySlug((prev) => ({ ...prev, [cat.slug]: lvl.key }))
-                            }
-                            className={`px-2 py-1 rounded-md text-[10px] font-mono whitespace-nowrap transition-colors ${
-                              isSel
-                                ? 'bg-white text-[#090d16] font-semibold'
-                                : 'bg-white/6 text-[#f4f4f5]/55 hover:text-white'
-                            }`}
-                          >
-                            L{lIdx + 1}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-[#f4f4f5]/75 truncate">
-                        {activeLevel?.name}
-                        {user ? ` · ${levelPct}%` : ''}
-                      </span>
-                      <span className={levelHasQuestions ? 'text-[#7BA0FF]' : 'text-[#f4f4f5]/35'}>
-                        {levelHasQuestions ? 'Open →' : 'Soon'}
-                      </span>
-                    </div>
-                  </div>
-                </ReflectiveCard>
-              </div>
-            );
-          })}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 export function HomePage() {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, openAuthModal } = useAuth();
   const navigate = useNavigate();
 
   const [categories, setCategories] = useState([]);
@@ -491,8 +465,7 @@ export function HomePage() {
   const xpPct = xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0;
 
   return (
-    <div className="min-h-dvh w-full text-[#F5F0DE] relative overflow-x-hidden pb-36">
-      {/* Top scroll-progress hairline */}
+    <div className="min-h-dvh w-full text-[#F5F0DE] relative overflow-x-hidden pb-28">
       <motion.div
         style={{ scaleX: scrollScaleX }}
         className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#1F4FFF] via-[#60A5FA] to-[#34d399] z-50 pointer-events-none"
@@ -503,7 +476,7 @@ export function HomePage() {
           <HotfixCardNav maxWidth={440} />
         </div>
 
-        {/* SECTION 1: Kinetic Logo & Bold Editorial Hero */}
+        {/* Hero */}
         <section className="max-w-[440px] mx-auto space-y-6">
           <HotfixLogoAnimation />
 
@@ -564,12 +537,22 @@ export function HomePage() {
               transition={{ duration: 0.5, delay: 0.2, ease: EASE_EXPO }}
               className="flex items-center gap-3 pt-1"
             >
-              <Link
-                to={user ? '/feed' : '/auth'}
-                className="flex-1 py-3.5 px-5 rounded-xl bg-[#1F4FFF] hover:bg-[#325EFF] text-white font-semibold text-sm text-center shadow-[0_10px_28px_-8px_rgba(31,79,255,0.65)] active:scale-[0.99] transition"
-              >
-                {user ? 'Start Practice →' : 'Sign in to Start →'}
-              </Link>
+              {user ? (
+                <Link
+                  to="/feed"
+                  className="flex-1 py-3.5 px-5 rounded-xl bg-[#1F4FFF] hover:bg-[#325EFF] text-white font-semibold text-sm text-center shadow-[0_10px_28px_-8px_rgba(31,79,255,0.65)] active:scale-[0.99] transition"
+                >
+                  Start Practice →
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openAuthModal()}
+                  className="flex-1 py-3.5 px-5 rounded-xl bg-[#1F4FFF] hover:bg-[#325EFF] text-white font-semibold text-sm text-center shadow-[0_10px_28px_-8px_rgba(31,79,255,0.65)] active:scale-[0.99] transition"
+                >
+                  Sign in to Start →
+                </button>
+              )}
               <Link
                 to={user ? '/leaderboard' : '/tracks'}
                 className="py-3.5 px-4 rounded-xl border border-white/15 hover:border-white/30 text-[#f4f4f5] text-sm font-medium transition"
@@ -580,70 +563,79 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 2: Motion Graphic — Live Code Triage */}
-        <section className="max-w-[440px] mx-auto space-y-3">
-          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#7BA0FF]">
-            01 · Live Triage
-          </p>
-          <LiveTriageGraphic onStart={() => navigate(user ? '/feed' : '/auth')} />
+        {/* Live Code Triage */}
+        <section className="max-w-[440px] mx-auto">
+          <LiveTriageGraphic
+            onStart={() => (user ? navigate('/feed') : openAuthModal())}
+          />
         </section>
 
-        {/* FULL-BLEED KINETIC SCROLL MARQUEE */}
+        {/* Kinetic Scroll Marquee */}
         <KineticScrollBand />
 
-        {/* SECTION 3: Reflective Track Cards (Scroll-Linked Horizontal Swipe) */}
-        <ReflectiveTracksSection
+        {/* LogoLoop Stack Strip */}
+        <section className="relative w-screen left-1/2 -translate-x-1/2">
+          <LogoLoop
+            logos={STACK_LOGOS}
+            speed={85}
+            direction="left"
+            logoHeight={24}
+            gap={48}
+            hoverSpeed={0}
+            scaleOnHover
+            ariaLabel="Engineering stacks"
+          />
+        </section>
+
+        {/* Simple Manual Scrollable Track Cards */}
+        <ScrollableTrackCards
           displayTracks={displayTracks}
           user={user}
           navigate={navigate}
+          openAuthModal={openAuthModal}
         />
 
-        {/* SECTION 4: Interactive 3-Beat Workflow */}
-        <WorkflowScrollStage onLaunch={() => navigate(user ? '/feed' : '/auth')} />
+        {/* Interactive 3-Beat Workflow */}
+        <WorkflowScrollStage
+          onLaunch={() => (user ? navigate('/feed') : openAuthModal())}
+        />
 
-        {/* SECTION 5: Agency Closing CTA */}
-        <motion.section
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: EASE_EXPO }}
-          className="pt-12 border-t border-white/10 space-y-8"
-        >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-lg">
-              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7BA0FF]">
-                Ready to ship
-              </p>
-              <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.02] text-[#F5F0DE]">
-                Stop scrolling tutorials. Fix real code.
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Link
-                to={user ? '/feed' : '/auth'}
-                className="px-6 py-3.5 rounded-xl bg-[#1F4FFF] hover:bg-[#325EFF] text-white font-semibold text-sm shadow-[0_12px_32px_-8px_rgba(31,79,255,0.65)] active:scale-[0.98] transition"
-              >
-                {user ? 'Open Practice Feed →' : 'Create Free Account →'}
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/8 text-xs font-mono text-[#F5F0DE]/45">
-            <span>8 STACKS · 7 TIERS · PWA READY</span>
-            <div className="flex items-center gap-6">
-              <Link to="/tracks" className="hover:text-[#F5F0DE] transition">
-                Tracks
-              </Link>
-              <Link to={user ? '/leaderboard' : '/auth'} className="hover:text-[#F5F0DE] transition">
-                Leaderboard
-              </Link>
-              <Link to={user ? '/profile' : '/auth'} className="hover:text-[#F5F0DE] transition">
-                Profile
-              </Link>
+        {/* Dotted Globe Showcase */}
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-6 space-y-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.06]">
+              Practice alongside engineers everywhere.
+            </h2>
+            <p className="text-sm text-[#F5F0DE]/60 leading-relaxed max-w-md">
+              Solve daily production bugs, climb the live leaderboard, and benchmark your instincts across every stack.
+            </p>
+            <div>
+              {user ? (
+                <Link
+                  to="/leaderboard"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#7BA0FF] hover:text-white transition"
+                >
+                  View Leaderboard →
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openAuthModal()}
+                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#7BA0FF] hover:text-white transition"
+                >
+                  Join with Google →
+                </button>
+              )}
             </div>
           </div>
-        </motion.section>
+
+          <div className="md:col-span-6 flex justify-center">
+            <DottedGlobe size={320} />
+          </div>
+        </section>
+
+        {/* Centered Minimal Footer with Repo Link & Animated Give a Star */}
+        <Footer8 />
       </div>
     </div>
   );
