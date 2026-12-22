@@ -70,6 +70,8 @@ const BUG_OFFSETS = [
   { x: 7, y: -7 },
 ];
 
+let hasPlayedLogoIntro = false;
+
 export function HotfixLogoAnimation({ className = '' }) {
   const rootRef = useRef(null);
 
@@ -115,10 +117,25 @@ export function HotfixLogoAnimation({ className = '' }) {
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     const ctx = gsap.context(() => {
-      if (prefersReduced) {
-        gsap.fromTo(elLockup, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' });
+      if (hasPlayedLogoIntro || prefersReduced) {
+        gsap.set(elLockup, { scale: 1, opacity: 1, svgOrigin: '500 180' });
+        gsap.set(elXRotator, { rotation: 45, svgOrigin: '742 197' });
+        elXBarA.setAttribute(
+          'd',
+          `M 742 ${(197 - X_ARM_END).toFixed(2)} L 742 ${(197 + X_ARM_END).toFixed(2)}`
+        );
+        elXBarB.setAttribute(
+          'd',
+          `M ${(742 - X_ARM_END).toFixed(2)} 197 L ${(742 + X_ARM_END).toFixed(2)} 197`
+        );
+        if (!hasPlayedLogoIntro && prefersReduced) {
+          hasPlayedLogoIntro = true;
+          gsap.fromTo(elLockup, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' });
+        }
         return;
       }
+
+      hasPlayedLogoIntro = true;
 
       const hMorph = createPathMorph(elH, H_TPL, H_START, H_END);
       const tStemMorph = createPathMorph(elTStem, T_STEM_TPL, T_STEM_START, T_STEM_END);
