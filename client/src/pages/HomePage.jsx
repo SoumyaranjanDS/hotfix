@@ -502,6 +502,22 @@ export function HomePage() {
     publicStats?.totalQuestions ??
     meterItems.reduce((sum, item) => sum + item.tokens, 0);
 
+  const levelMeterItems = useMemo(() => {
+    const levelCountMap = new Map(
+      (publicStats?.levels || []).map((l) => [l.key, l.count])
+    );
+    return LEVEL_METADATA.map((lvl, idx) => ({
+      label: lvl.name,
+      tokens:
+        levelCountMap.get(lvl.key) ??
+        displayTracks.reduce((sum, t) => {
+          const found = (t.levels || []).find((x) => x.key === lvl.key);
+          return sum + (found?.questionCount || 0);
+        }, 0),
+      color: meterPalette[idx % meterPalette.length],
+    }));
+  }, [publicStats, displayTracks]);
+
   return (
     <div className="min-h-dvh w-full text-[#F5F0DE] relative overflow-x-hidden pb-28">
       <motion.div
@@ -638,22 +654,22 @@ export function HomePage() {
           onLaunch={() => (user ? navigate('/feed') : openAuthModal())}
         />
 
-        {/* Question Bank Meter */}
-        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-6 space-y-3">
+        {/* Question Bank Meters (Category + Level) */}
+        <section className="space-y-8">
+          <div className="space-y-3 max-w-xl">
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.06]">
               {totalQuestionsCount > 0
                 ? `${totalQuestionsCount.toLocaleString()} live questions.`
                 : 'Live question bank.'}
             </h2>
-            <p className="text-sm text-[#F5F0DE]/60 leading-relaxed max-w-md">
-              Tap the dial to inspect how questions are distributed across every engineering category.
+            <p className="text-sm text-[#F5F0DE]/60 leading-relaxed">
+              Tap either dial to inspect how questions are distributed by engineering category or career level.
             </p>
           </div>
 
-          <div className="md:col-span-6 flex justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start justify-items-center">
             <ContextMeter
-              title="Question Bank"
+              title="By Category"
               limit={Math.max(totalQuestionsCount, 1)}
               segments={48}
               defaultOpen={false}
@@ -661,9 +677,23 @@ export function HomePage() {
               surfaceColor="#0B101B"
               color="#F5F0DE"
               duration={360}
-              width={340}
+              width={360}
               radius={22}
               items={meterItems}
+            />
+
+            <ContextMeter
+              title="By Level"
+              limit={Math.max(totalQuestionsCount, 1)}
+              segments={48}
+              defaultOpen={false}
+              showRemaining={false}
+              surfaceColor="#0B101B"
+              color="#F5F0DE"
+              duration={360}
+              width={360}
+              radius={22}
+              items={levelMeterItems}
             />
           </div>
         </section>
