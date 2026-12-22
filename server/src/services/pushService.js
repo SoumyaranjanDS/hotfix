@@ -4,7 +4,70 @@ import { PushSubscription } from '../models/PushSubscription.js';
 import { User } from '../models/User.js';
 
 let configured = false;
-const lastRemindedAt = new Map();
+const lastRemindedState = new Map();
+
+const PUNCHY_MESSAGES = {
+  active: [
+    {
+      title: 'hotfix · Nice pace',
+      body: 'Glad you are utilizing your time — ready for 1 more quick fix?',
+    },
+    {
+      title: 'hotfix · Keep rolling',
+      body: 'Sharp focus today. Knock out one more 20-second ticket!',
+    },
+  ],
+  scrollNudge: [
+    {
+      title: 'hotfix · Quick check',
+      body: 'Wait — are you scrolling in other apps? Scroll some code instead.',
+    },
+    {
+      title: 'hotfix · XP waiting',
+      body: 'Trade 60 seconds of doomscrolling for +15 XP on hotfix.',
+    },
+    {
+      title: 'hotfix · Streak check',
+      body: 'Your streak is side-eyeing you. One quick ticket keeps it alive.',
+    },
+  ],
+  comeback: [
+    {
+      title: 'hotfix · Prod alert',
+      body: 'Prod has a bug with your name on it. Hop back in for a 30s fix.',
+    },
+    {
+      title: 'hotfix · Level up',
+      body: 'That 45% cutoff is waiting — knock out 3 quick questions now.',
+    },
+  ],
+};
+
+export function pickNotificationMessage(user = {}, cycleIndex = 0, now = new Date()) {
+  const lastActive = user.gamification?.lastActiveDate
+    ? new Date(user.gamification.lastActiveDate)
+    : null;
+  const hoursSinceActive = lastActive
+    ? (now.getTime() - lastActive.getTime()) / (60 * 60 * 1000)
+    : 72;
+
+  let pool = PUNCHY_MESSAGES.scrollNudge;
+  if (hoursSinceActive < 20) {
+    pool = PUNCHY_MESSAGES.active;
+  } else if (hoursSinceActive >= 48) {
+    pool = PUNCHY_MESSAGES.comeback;
+  }
+
+  const chosen = pool[Math.abs(cycleIndex) % pool.length];
+  const streak = user.gamification?.currentStreak || 0;
+  if (streak > 0 && hoursSinceActive >= 20 && cycleIndex % 2 === 1) {
+    return {
+      title: chosen.title,
+      body: `${chosen.body} (${streak}d streak on the line!)`,
+    };
+  }
+  return chosen;
+}
 
 export function initWebPush() {
   if (configured) return true;
@@ -62,12 +125,11 @@ export async function sendPushToUser(userId, payload = {}) {
 export function startDailyReminderLoop() {
   if (env.NODE_ENV === 'test' || !initWebPush()) return null;
 
-  const TWENTY_HOURS_MS = 20 * 60 * 60 * 1000;
-  const ONE_HOUR_MS = 60 * 60 * 1000;
+  const REMINDER_COOLDOWN_MS = 16 * 60 * 60 * 1000;
+  const THIRTY_MIN_MS = 30 * 60 * 1000;
 
   const tick = async () => {
     try {
-      const today = new Date().toISOString().slice(0, 10);
       const userIds = await PushSubscription.distinct('userId');
       if (!userIds.length) return;
 
@@ -78,26 +140,20 @@ export function startDailyReminderLoop() {
       const now = Date.now();
       for (const u of users) {
         const uid = u._id.toString();
-        const lastActive = u.gamification?.lastActiveDate
-          ? new Date(u.gamification.lastActiveDate).toISOString().slice(0, 10)
-          : null;
-        if (lastActive === today) continue;
+        const prevState = lastRemindedState.get(uid) || { sentAt: 0, cycleIndex: 0 };
+        if (now - prevState.sentAt < REMINDER_COOLDOWN_MS) continue;
 
-        const prev = lastRemindedAt.get(uid) || 0;
-        if (now - prev < TWENTY_HOURS_MS) continue;
-
-        const streak = u.gamification?.currentStreak || 0;
-        const msg = streak > 0
-          ? `Keep your ${streak}-day streak alive — 1 quick fix takes 20s.`
-          : 'Ready for a quick 1-minute code fix?';
-
+        const msg = pickNotificationMessage(u, prevState.cycleIndex, new Date(now));
         const res = await sendPushToUser(u._id, {
-          title: 'hotfix',
-          body: msg,
+          title: msg.title,
+          body: msg.body,
           url: '/feed',
         });
         if (res.sent > 0) {
-          lastRemindedAt.set(uid, now);
+          lastRemindedState.set(uid, {
+            sentAt: now,
+            cycleIndex: prevState.cycleIndex + 1,
+          });
         }
       }
     } catch {
@@ -105,7 +161,7 @@ export function startDailyReminderLoop() {
     }
   };
 
-  const timer = setInterval(tick, ONE_HOUR_MS);
+  const timer = setInterval(tick, THIRTY_MIN_MS);
   timer.unref?.();
   return timer;
 }

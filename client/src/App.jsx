@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { BottomNav } from './components/common/BottomNav';
 import { InstallPwaPrompt } from './components/common/InstallPwaPrompt';
 import { LiquidBackdrop } from './components/common/LiquidBackdrop';
+import { PushPermissionBanner } from './components/common/PushPermissionBanner';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BackdropProvider, useBackdrop } from './context/BackdropContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -142,6 +143,7 @@ function AnimatedRoutes() {
         </Routes>
       </div>
       <InstallPwaPrompt />
+      {showBottomNav && <PushPermissionBanner />}
       {showBottomNav && <BottomNav />}
     </div>
   );
