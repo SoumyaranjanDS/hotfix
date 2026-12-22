@@ -192,5 +192,485 @@
     },
     "tags": ["testing", "vitest"],
     "status": "approved"
+  },
+  {
+    "id": "jun-js-007",
+    "level": "junior",
+    "category": "js",
+    "topic": "Event Loop",
+    "subtopic": "Microtasks vs Macrotasks",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What order do the numbers log to the console (space-separated)?",
+    "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
+    "payload": {
+      "prompt": "Type the logged numbers separated by spaces.",
+      "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
+      "language": "javascript",
+      "acceptedAnswers": ["1 4 3 2"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "1 4 3 2",
+    "acceptedVariants": ["1432"],
+    "explanation": "Synchronous logs (`1`, `4`) run first, then the microtask queue (`Promise.then` -> `3`) drains completely before the next macrotask (`setTimeout` -> `2`).",
+    "trap": "Assuming `setTimeout(..., 0)` runs before `Promise.resolve().then(...)` because it was registered earlier.",
+    "feedback": {
+      "onCorrect": "Event loop mastery! Microtasks always flush before macrotasks.",
+      "onWrong": "Sync code (`1`, `4`) runs first, then Promise microtasks (`3`), then `setTimeout` (`2`)."
+    },
+    "tags": ["event-loop", "promises"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-008",
+    "level": "junior",
+    "category": "js",
+    "topic": "Async / Await",
+    "subtopic": "forEach with async callbacks",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "The function prints `'Done'` BEFORE any email finishes sending. Tap the broken line.",
+    "code": "async function notifyAll(users) {\n  users.forEach(async (user) => {\n    await sendEmail(user.email);\n  });\n  console.log('Done');\n}",
+    "payload": {
+      "lines": [
+        "async function notifyAll(users) {",
+        "  users.forEach(async (user) => {",
+        "    await sendEmail(user.email);",
+        "  });",
+        "  console.log('Done');",
+        "}"
+      ],
+      "buggyLineIndices": [1],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`Array.prototype.forEach` ignores returned Promises and does not `await` async callbacks. Use `for (const user of users)` or `Promise.all(users.map(...))` instead.",
+    "trap": "Thinking `await` inside `forEach` pauses the outer `notifyAll` function.",
+    "feedback": {
+      "onCorrect": "Classic JS bug! `forEach` fires all callbacks without awaiting them.",
+      "onWrong": "Look at line 2: `forEach` doesn't await async callbacks."
+    },
+    "tags": ["async-await", "arrays"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-009",
+    "level": "junior",
+    "category": "js",
+    "topic": "Immutability",
+    "subtopic": "Array.sort mutation",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Sorting `scores` mutates the original `scores` array. Fix line 2 so `scores` stays untouched.",
+    "code": "const scores = [30, 10, 20];\nconst sorted = scores.sort((a, b) => a - b);\nreturn { scores, sorted };",
+    "payload": {
+      "code": "const scores = [30, 10, 20];\nconst sorted = scores.sort((a, b) => a - b);\nreturn { scores, sorted };",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "acceptedAnswers": [
+        "const sorted = [...scores].sort((a, b) => a - b);",
+        "const sorted = scores.toSorted((a, b) => a - b);",
+        "const sorted = scores.slice().sort((a, b) => a - b);"
+      ]
+    },
+    "correctAnswer": "const sorted = [...scores].sort((a, b) => a - b);",
+    "acceptedVariants": [
+      "const sorted = scores.toSorted((a, b) => a - b);",
+      "const sorted = scores.slice().sort((a, b) => a - b);"
+    ],
+    "explanation": "`.sort()` mutates the array in place. Copy first with `[...scores].sort(...)` or use ES2023 `.toSorted(...)`.",
+    "trap": "Assuming `const sorted = scores.sort(...)` creates a new array.",
+    "feedback": {
+      "onCorrect": "No more accidental state mutation!",
+      "onWrong": "`.sort()` mutates `scores` in place — copy it first or use `.toSorted()`."
+    },
+    "tags": ["arrays", "immutability"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-010",
+    "level": "junior",
+    "category": "js",
+    "topic": "Objects & Cloning",
+    "subtopic": "Shallow Spread Copy",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `console.log(user.prefs.theme)` print?",
+    "code": "const user = { name: 'Dev', prefs: { theme: 'dark' } };\nconst copy = { ...user };\ncopy.prefs.theme = 'light';\nconsole.log(user.prefs.theme);",
+    "payload": {
+      "prompt": "Type the exact logged string.",
+      "code": "const user = { name: 'Dev', prefs: { theme: 'dark' } };\nconst copy = { ...user };\ncopy.prefs.theme = 'light';\nconsole.log(user.prefs.theme);",
+      "language": "javascript",
+      "acceptedAnswers": ["light", "'light'", "\"light\""],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "light",
+    "acceptedVariants": ["'light'", "\"light\""],
+    "explanation": "Object spread `{ ...user }` only creates a shallow copy: `copy.prefs` and `user.prefs` still point to the exact same nested object.",
+    "trap": "Believing `{ ...user }` deep-clones nested objects.",
+    "feedback": {
+      "onCorrect": "Shallow copy caught! Use `structuredClone(user)` for deep cloning.",
+      "onWrong": "Spread is shallow — `copy.prefs` shares the same reference as `user.prefs`."
+    },
+    "tags": ["objects", "references"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-011",
+    "level": "junior",
+    "category": "js",
+    "topic": "Nullish & Guards",
+    "subtopic": "?? vs || with 0",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Fill in the operator so `retries = 0` is kept as `0`, while `null`/`undefined` falls back to `3`.",
+    "code": "const maxRetries = config.retries {{0}} 3;",
+    "payload": {
+      "template": "const maxRetries = config.retries {{0}} 3;",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["??"], "caseSensitive": true }],
+      "wordBank": ["??", "||", "&&", "?."]
+    },
+    "correctAnswer": "??",
+    "acceptedVariants": [],
+    "explanation": "Nullish coalescing (`??`) only falls back on `null` or `undefined`. Logical OR (`||`) treats `0`, `''`, and `false` as falsy and overwrites `0` with `3`.",
+    "trap": "Using `||` when `0` or `''` is a valid config value.",
+    "feedback": {
+      "onCorrect": "`??` preserves `0` and `false` safely!",
+      "onWrong": "`||` would replace `0` with `3` because `0` is falsy."
+    },
+    "tags": ["operators", "guards"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-012",
+    "level": "junior",
+    "category": "js",
+    "topic": "Promises",
+    "subtopic": "Promise.race vs Promise.any",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which statements accurately distinguish `Promise.race` from `Promise.any`? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Promise.race settles as soon as ANY promise fulfills OR rejects first" },
+        { "id": "b", "label": "Promise.any resolves with the first FULFILLED promise, ignoring earlier rejections" },
+        { "id": "c", "label": "Promise.any rejects with an AggregateError only if ALL input promises reject" },
+        { "id": "d", "label": "Promise.race waits for all promises if the fastest one rejects" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "`Promise.race` settles on the first settled promise (win or lose), which is why it's used for timeouts. `Promise.any` ignores rejections and only rejects if every promise fails.",
+    "trap": "Assuming `Promise.race` ignores fast rejections.",
+    "feedback": {
+      "onCorrect": "Clean distinction between `race` and `any`!",
+      "onWrong": "`Promise.race` settles on the very first fulfillment OR rejection."
+    },
+    "tags": ["promises", "concurrency"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-013",
+    "level": "junior",
+    "category": "js",
+    "topic": "Error Reading",
+    "subtopic": "Destructuring Undefined",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "You see this error in production logs. What caused it?",
+    "code": "TypeError: Cannot destructure property 'name' of 'undefined' as it is undefined.\n    at renderBadge (Badge.js:4:11)",
+    "payload": {
+      "logOutput": "TypeError: Cannot destructure property 'name' of 'undefined' as it is undefined.\n    at renderBadge (Badge.js:4:11)",
+      "options": [
+        { "id": "a", "label": "renderBadge(user) was called with undefined and tried `const { name } = user`" },
+        { "id": "b", "label": "user.name was undefined inside an existing user object" },
+        { "id": "c", "label": "name is a reserved keyword in JavaScript" },
+        { "id": "d", "label": "Badge.js forgot to export renderBadge" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Destructuring `const { name } = user` throws a `TypeError` when `user` itself is `null` or `undefined`. Guard with `const { name } = user || {}` or default parameter `user = {}`.",
+    "trap": "Confusing a missing property (`user.name === undefined`, which doesn't throw) with `user` itself being `undefined`.",
+    "feedback": {
+      "onCorrect": "Right! Always default destructured objects: `function renderBadge({ name } = {})`.",
+      "onWrong": "If `user` were an object with missing `name`, `name` would just be `undefined` without throwing."
+    },
+    "tags": ["errors", "destructuring"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-014",
+    "level": "junior",
+    "category": "js",
+    "topic": "Fetch & Cancellation",
+    "subtopic": "AbortController",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Order the lines to create an abortable `fetch` request that cancels after 2 seconds.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "const controller = new AbortController();" },
+        { "id": "l2", "text": "const timer = setTimeout(() => controller.abort(), 2000);" },
+        { "id": "l3", "text": "const res = await fetch('/api/feed', { signal: controller.signal });" },
+        { "id": "l4", "text": "clearTimeout(timer);" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Create `AbortController`, schedule `controller.abort()`, pass `controller.signal` to `fetch`, and clear the timer once `fetch` resolves.",
+    "trap": "Calling `clearTimeout` before `fetch` or forgetting to pass `{ signal: controller.signal }`.",
+    "feedback": {
+      "onCorrect": "Clean timeout cancellation with `AbortController`!",
+      "onWrong": "Create the controller and timer first, pass `signal` to `fetch`, then clear the timer."
+    },
+    "tags": ["fetch", "abort-controller"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-015",
+    "level": "junior",
+    "category": "js",
+    "topic": "Clean Code",
+    "subtopic": "Guard Clauses",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which implementation uses guard clauses to avoid deep nesting while keeping the exact same behavior?",
+    "code": null,
+    "payload": {
+      "versionA": "function discount(user) {\n  if (user) {\n    if (user.isPro) {\n      return 0.2;\n    }\n  }\n  return 0;\n}",
+      "versionB": "function discount(user) {\n  if (!user || !user.isPro) return 0;\n  return 0.2;\n}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Early guard clauses handle invalid/default cases up front and keep the happy path flat and readable.",
+    "trap": "Nesting `if` inside `if` when an early return handles both checks cleanly.",
+    "feedback": {
+      "onCorrect": "Flat, readable, and easy to extend!",
+      "onWrong": "Version B eliminates nested `if` blocks with an early return."
+    },
+    "tags": ["clean-code", "guards"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-016",
+    "level": "junior",
+    "category": "js",
+    "topic": "Error Handling",
+    "subtopic": "try / catch / finally",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `run()` return?",
+    "code": "function run() {\n  try {\n    throw new Error('boom');\n  } catch {\n    return 'caught';\n  } finally {\n    return 'finally';\n  }\n}\nconsole.log(run());",
+    "payload": {
+      "prompt": "Type the exact console output.",
+      "code": "function run() {\n  try {\n    throw new Error('boom');\n  } catch {\n    return 'caught';\n  } finally {\n    return 'finally';\n  }\n}\nconsole.log(run());",
+      "language": "javascript",
+      "acceptedAnswers": ["finally", "'finally'", "\"finally\""],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "finally",
+    "acceptedVariants": ["'finally'", "\"finally\""],
+    "explanation": "A `return` inside a `finally` block overrides any pending `return` or `throw` from `try` or `catch` — which is why returning from `finally` is an anti-pattern.",
+    "trap": "Assuming `return 'caught'` exits immediately before `finally` runs.",
+    "feedback": {
+      "onCorrect": "Exactly — `finally` always runs, and a `return` inside it overrides `catch`!",
+      "onWrong": "`finally` executes even after `return` in `catch`, and its `return` wins."
+    },
+    "tags": ["try-catch", "control-flow"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-017",
+    "level": "junior",
+    "category": "js",
+    "topic": "Fetch API",
+    "subtopic": "HTTP 404 vs Promise Rejection",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "`fetch('/api/missing')` automatically rejects its Promise when the server responds with HTTP `404` or `500`.",
+    "code": null,
+    "payload": {
+      "statement": "`fetch('/api/missing')` automatically rejects its Promise when the server responds with HTTP `404` or `500`.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! `fetch()` only rejects on network failures or aborted requests. HTTP `404`/`500` responses still resolve, so you must check `if (!res.ok) throw new Error(...)`.",
+    "trap": "Thinking `try { await fetch(...) } catch` catches `404` and `500` responses automatically.",
+    "feedback": {
+      "onCorrect": "Always check `res.ok` before parsing `res.json()`!",
+      "onWrong": "`fetch()` resolves on HTTP 404/500 — only network errors reject."
+    },
+    "tags": ["fetch", "http"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-018",
+    "level": "junior",
+    "category": "js",
+    "topic": "Immutability",
+    "subtopic": "Object.freeze Shallow Trap",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "`Object.freeze(cfg)` is supposed to make `cfg` immutable. Type a single JS line that STILL mutates `cfg.db.host` without throwing in non-strict mode.",
+    "code": "const cfg = Object.freeze({ port: 3000, db: { host: 'localhost' } });",
+    "payload": {
+      "code": "const cfg = Object.freeze({ port: 3000, db: { host: 'localhost' } });",
+      "acceptedAnswers": [
+        "cfg.db.host = 'evil.com'",
+        "cfg.db.host = 'evil.com';",
+        "cfg.db.host='evil.com'",
+        "cfg.db.host = \"evil.com\""
+      ],
+      "hint": "Object.freeze is shallow — look at the nested `db` object."
+    },
+    "correctAnswer": "cfg.db.host = 'evil.com'",
+    "acceptedVariants": ["cfg.db.host = 'evil.com';", "cfg.db.host='evil.com'"],
+    "explanation": "`Object.freeze` only freezes top-level properties (`port`, `db`). Nested objects like `cfg.db` remain mutable unless deep-frozen recursively.",
+    "trap": "Assuming `Object.freeze` locks nested objects.",
+    "feedback": {
+      "onCorrect": "Nailed the shallow-freeze trap!",
+      "onWrong": "Try reassigning `cfg.db.host` — nested objects aren't frozen."
+    },
+    "tags": ["objects", "immutability"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-019",
+    "level": "junior",
+    "category": "js",
+    "topic": "Data Structures",
+    "subtopic": "Map vs Plain Object",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Why is `new Map()` safer than `{}` when counting arbitrary user-submitted strings like `'constructor'` or `'toString'`?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["prototype", "inherited", "collision", "__proto__", "Object.prototype"],
+      "sampleAnswer": "Plain objects inherit prototype keys like constructor and toString, whereas Map has no inherited keys."
+    },
+    "correctAnswer": "Plain objects inherit prototype keys like constructor and toString, whereas Map has no inherited keys.",
+    "acceptedVariants": [],
+    "explanation": "A plain `{}` inherits properties from `Object.prototype` (like `toString`, `constructor`), which can collide with user keys. `Map` keeps keys completely separate from its prototype.",
+    "trap": "Running `counts[word] = (counts[word] || 0) + 1` when `word === 'toString'`, which coerces a function to `'function toString()...1'`.",
+    "feedback": {
+      "onCorrect": "Exactly — prototype key collisions vanish with `Map` (or `Object.create(null)`).",
+      "onWrong": "Think about `Object.prototype` inherited keys like `constructor` and `toString`."
+    },
+    "tags": ["map", "objects", "edge-cases"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-020",
+    "level": "junior",
+    "category": "js",
+    "topic": "Testing Basics",
+    "subtopic": "Testing Rejected Promises",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the Vitest assertion to verify that `login('')` rejects.",
+    "code": "await expect(login('')).{{0}}.toThrow('Email required');",
+    "payload": {
+      "template": "await expect(login('')).{{0}}.toThrow('Email required');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["rejects"], "caseSensitive": true }]
+    },
+    "correctAnswer": "rejects",
+    "acceptedVariants": [],
+    "explanation": "Use `await expect(promise).rejects.toThrow(...)` to unwrap and assert an async rejection in Vitest/Jest.",
+    "trap": "Forgetting `await` or `.rejects`, which causes the test to pass before the promise rejects.",
+    "feedback": {
+      "onCorrect": "Async test assertion nailed!",
+      "onWrong": "Vitest/Jest uses `.rejects` before `.toThrow()` for async promises."
+    },
+    "tags": ["testing", "promises"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-021",
+    "level": "junior",
+    "category": "js",
+    "topic": "Array Methods",
+    "subtopic": "Method Semantics",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each array method to what it returns.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "arr.find(fn)" },
+        { "id": "l2", "label": "arr.some(fn)" },
+        { "id": "l3", "label": "arr.every(fn)" },
+        { "id": "l4", "label": "arr.filter(fn)" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Boolean: true if at least one item matches" },
+        { "id": "r2", "label": "New array of all matching items" },
+        { "id": "r3", "label": "First matching element (or undefined)" },
+        { "id": "r4", "label": "Boolean: true only if all items match" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "`find` stops at the first match (returning the item or `undefined`); `filter` returns a new array; `some` and `every` short-circuit and return booleans.",
+    "trap": "Using `filter(...)[0]` when `find(...)` short-circuits early.",
+    "feedback": {
+      "onCorrect": "All 4 array helpers matched cleanly!",
+      "onWrong": "Remember `find` returns an element, `filter` an array, and `some`/`every` booleans."
+    },
+    "tags": ["arrays", "methods"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-022",
+    "level": "junior",
+    "category": "js",
+    "topic": "Promises",
+    "subtopic": "Sequential vs Parallel Loops",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "You need to process 50 items calling an external API that rate-limits you to 1 request at a time. Which approach runs them strictly one-by-one in order?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "for (const item of items) { await syncItem(item); }" },
+        { "id": "b", "label": "items.map(async (item) => await syncItem(item))" },
+        { "id": "c", "label": "await Promise.all(items.map(syncItem))" },
+        { "id": "d", "label": "items.forEach(async (item) => await syncItem(item))" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "A `for...of` loop pauses at `await` on each iteration, running requests strictly sequentially. `map` + `Promise.all` and `forEach` fire all 50 concurrently.",
+    "trap": "Assuming `map(async ...)` waits between iterations.",
+    "feedback": {
+      "onCorrect": "`for...of` with `await` is the clean way to serialize async work.",
+      "onWrong": "`map` and `forEach` start all 50 requests immediately in parallel."
+    },
+    "tags": ["async-await", "loops"],
+    "status": "approved"
   }
 ]

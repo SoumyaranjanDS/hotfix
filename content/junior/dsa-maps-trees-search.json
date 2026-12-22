@@ -152,5 +152,338 @@
     },
     "tags": ["recursion", "base-case"],
     "status": "approved"
+  },
+  {
+    "id": "jun-dsa-006",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Complexity Analysis",
+    "subtopic": "Sort + Two Pointers",
+    "style": "complexity-call",
+    "difficulty": 2,
+    "prompt": "What is the overall time complexity of sorting `nums` (length `n`) and then running a two-pointer scan to find a pair sum?",
+    "code": "nums.sort((a, b) => a - b);\nlet l = 0, r = nums.length - 1;\nwhile (l < r) {\n  const sum = nums[l] + nums[r];\n  if (sum === target) return true;\n  if (sum < target) l++; else r--;\n}",
+    "payload": {
+      "code": "nums.sort((a, b) => a - b);\nlet l = 0, r = nums.length - 1;\nwhile (l < r) {\n  const sum = nums[l] + nums[r];\n  if (sum === target) return true;\n  if (sum < target) l++; else r--;\n}",
+      "options": [
+        { "id": "a", "label": "O(n)" },
+        { "id": "b", "label": "O(n log n)" },
+        { "id": "c", "label": "O(n^2)" },
+        { "id": "d", "label": "O(log n)" }
+      ]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "Sorting takes `O(n log n)` and the two-pointer scan takes `O(n)`. `O(n log n + n)` simplifies to `O(n log n)`.",
+    "trap": "Focusing only on the `while (l < r)` loop and forgetting `.sort()` dominates.",
+    "feedback": {
+      "onCorrect": "Right — `O(n log n)` dominates `O(n)`!",
+      "onWrong": "Remember `.sort()` at line 1 is `O(n log n)`."
+    },
+    "tags": ["big-o", "two-pointers"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-007",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Stacks & Queues",
+    "subtopic": "Data Structure Operations",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each data structure or operation to its behavior.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Stack" },
+        { "id": "l2", "label": "Queue" },
+        { "id": "l3", "label": "Set.has(x)" },
+        { "id": "l4", "label": "arr.shift()" }
+      ],
+      "right": [
+        { "id": "r1", "label": "O(1) average membership check" },
+        { "id": "r2", "label": "LIFO (Last In, First Out)" },
+        { "id": "r3", "label": "O(n) because all remaining indices shift left" },
+        { "id": "r4", "label": "FIFO (First In, First Out)" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r3" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r4", "l3": "r1", "l4": "r3" },
+    "acceptedVariants": [],
+    "explanation": "Stacks are LIFO, queues are FIFO, `Set.has()` is `O(1)` average, and `Array.shift()` is `O(n)` because every element re-indexes.",
+    "trap": "Using `arr.shift()` in a BFS queue on large inputs, turning `O(V + E)` into `O(V^2)`.",
+    "feedback": {
+      "onCorrect": "All 4 complexity & DS properties matched!",
+      "onWrong": "`arr.shift()` is `O(n)` — use a head index pointer for fast JS queues."
+    },
+    "tags": ["stack", "queue", "set"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-008",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Binary Search",
+    "subtopic": "Midpoint Calculation",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the overflow-safe integer midpoint calculation for binary search.",
+    "code": "const mid = left + Math.floor(({{0}}) / 2);",
+    "payload": {
+      "template": "const mid = left + Math.floor(({{0}}) / 2);",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["right - left", "right-left"], "caseSensitive": true }]
+    },
+    "correctAnswer": "right - left",
+    "acceptedVariants": ["right-left"],
+    "explanation": "`left + Math.floor((right - left) / 2)` gives the integer midpoint without risking `(left + right)` overflow in typed/32-bit environments.",
+    "trap": "Forgetting `Math.floor` in JS, which produces fractional indices like `2.5`.",
+    "feedback": {
+      "onCorrect": "Clean binary search midpoint!",
+      "onWrong": "Subtract `left` from `right`: `right - left`."
+    },
+    "tags": ["binary-search", "algorithms"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-009",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Sliding Window",
+    "subtopic": "Fixed-Window Sum",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Arrange the lines to compute the maximum sum of any contiguous subarray of length `k` in `O(n)`.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "let windowSum = 0, best = -Infinity;" },
+        { "id": "l2", "text": "for (let i = 0; i < nums.length; i++) {" },
+        { "id": "l3", "text": "  windowSum += nums[i];" },
+        { "id": "l4", "text": "  if (i >= k - 1) { best = Math.max(best, windowSum); windowSum -= nums[i - k + 1]; }" },
+        { "id": "l5", "text": "}" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "Add the incoming element `nums[i]`; once the window reaches size `k` (`i >= k - 1`), update `best` and subtract the outgoing element `nums[i - k + 1]`.",
+    "trap": "Subtracting `nums[i - k]` instead of `nums[i - k + 1]`, or initializing `best = 0` when all numbers can be negative.",
+    "feedback": {
+      "onCorrect": "O(n) sliding window nailed!",
+      "onWrong": "Add `nums[i]` first, then once `i >= k - 1`, record `best` and slide out `nums[i - k + 1]`."
+    },
+    "tags": ["sliding-window", "arrays"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-010",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Recursion",
+    "subtopic": "Negative Input Edge Case",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "This factorial function works for `0`, `1`, and `5`. Type an integer input that causes a `Maximum call stack size exceeded` crash.",
+    "code": "function fact(n) {\n  if (n === 0) return 1;\n  return n * fact(n - 1);\n}",
+    "payload": {
+      "code": "function fact(n) {\n  if (n === 0) return 1;\n  return n * fact(n - 1);\n}",
+      "acceptedAnswers": ["-1", "-2", "-5", "-10"],
+      "hint": "What happens if `n` starts below `0`?"
+    },
+    "correctAnswer": "-1",
+    "acceptedVariants": ["-2", "-5", "-10"],
+    "explanation": "For `n = -1`, `n === 0` is never reached because `n - 1` goes `-2, -3, -4...` forever until the call stack overflows.",
+    "trap": "Assuming `n === 0` covers all invalid/edge inputs.",
+    "feedback": {
+      "onCorrect": "Negative input caught! Guard with `if (n < 0) throw ...` or `if (n <= 1) return 1`.",
+      "onWrong": "Try a negative integer like `-1`."
+    },
+    "tags": ["recursion", "edge-cases"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-011",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Lookup Optimization",
+    "subtopic": "Set vs Array.includes",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "`allowedIds` has 20,000 items and `users` has 20,000 items. Which version avoids an `O(n * m)` freeze?",
+    "code": null,
+    "payload": {
+      "versionA": "const valid = users.filter(u => allowedIds.includes(u.id));",
+      "versionB": "const allowedSet = new Set(allowedIds);\nconst valid = users.filter(u => allowedSet.has(u.id));",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`allowedIds.includes()` scans up to 20,000 items per user (400 million checks!). Converting to a `Set` makes each `.has()` lookup `O(1)` average.",
+    "trap": "Nesting `.includes()` or `.find()` inside `.filter()` or `.map()`.",
+    "feedback": {
+      "onCorrect": "Dropped from 400M operations to ~40K!",
+      "onWrong": "Version A is `O(n * m)`; Version B is `O(n + m)` using `Set`."
+    },
+    "tags": ["set", "performance", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-012",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Trees",
+    "subtopic": "In-Order BST Traversal",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "A BST has root `4`, left child `2` (children `1`, `3`), and right child `6` (children `5`, `7`). What does in-order traversal print (space-separated)?",
+    "code": "function inorder(node, out = []) {\n  if (!node) return out;\n  inorder(node.left, out);\n  out.push(node.val);\n  inorder(node.right, out);\n  return out;\n}",
+    "payload": {
+      "prompt": "Type the 7 values in-order separated by spaces.",
+      "code": "function inorder(node, out = []) {\n  if (!node) return out;\n  inorder(node.left, out);\n  out.push(node.val);\n  inorder(node.right, out);\n  return out;\n}",
+      "language": "javascript",
+      "acceptedAnswers": ["1 2 3 4 5 6 7"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "1 2 3 4 5 6 7",
+    "acceptedVariants": [],
+    "explanation": "In-order traversal (`left -> node -> right`) on a Binary Search Tree always visits values in sorted ascending order.",
+    "trap": "Confusing in-order (`1 2 3 4 5 6 7`) with pre-order (`4 2 1 3 6 5 7`).",
+    "feedback": {
+      "onCorrect": "BST in-order = sorted ascending!",
+      "onWrong": "Visit `left`, then `node`, then `right`: `1 2 3 4 5 6 7`."
+    },
+    "tags": ["trees", "bst", "recursion"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-013",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Linked Lists",
+    "subtopic": "Losing Next Pointer on Reverse",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "This singly linked list reversal drops the rest of the list after the first node. Tap the buggy line.",
+    "code": "function reverseList(head) {\n  let prev = null, curr = head;\n  while (curr) {\n    curr.next = prev;\n    prev = curr;\n    curr = curr.next;\n  }\n  return prev;\n}",
+    "payload": {
+      "lines": [
+        "function reverseList(head) {",
+        "  let prev = null, curr = head;",
+        "  while (curr) {",
+        "    curr.next = prev;",
+        "    prev = curr;",
+        "    curr = curr.next;",
+        "  }",
+        "  return prev;",
+        "}"
+      ],
+      "buggyLineIndices": [3, 5],
+      "language": "javascript"
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [5],
+    "explanation": "Overwriting `curr.next = prev` BEFORE saving `const next = curr.next` loses the rest of the list, so `curr = curr.next` walks backwards into `prev`!",
+    "trap": "Reassigning `curr.next` without storing `const next = curr.next` first.",
+    "feedback": {
+      "onCorrect": "Always save `const next = curr.next` before reversing the pointer!",
+      "onWrong": "Line 4 overwrites `curr.next` before `curr = curr.next` can advance."
+    },
+    "tags": ["linked-list", "pointers"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-014",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Sorting Algorithms",
+    "subtopic": "Merge Sort vs Quick Sort",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which statements about sorting algorithms are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Merge sort guarantees O(n log n) time even in the worst case" },
+        { "id": "b", "label": "Quick sort has O(n log n) average time but O(n^2) worst-case if pivots are always min/max" },
+        { "id": "c", "label": "Standard Merge sort requires O(1) extra space" },
+        { "id": "d", "label": "Counting/bucket sort can beat O(n log n) for bounded integer keys" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Merge sort is `O(n log n)` worst-case and uses `O(n)` auxiliary space; Quick sort averages `O(n log n)` with `O(n^2)` worst case; non-comparison sorts can run in `O(n + k)`.",
+    "trap": "Thinking Merge sort is `O(1)` in-place space.",
+    "feedback": {
+      "onCorrect": "Sorting trade-offs nailed!",
+      "onWrong": "Merge sort uses `O(n)` extra memory to merge halves."
+    },
+    "tags": ["sorting", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-015",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Hash Maps",
+    "subtopic": "Average vs Worst-Case Lookup",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A hash map (`Map`) guarantees `O(1)` average lookup time, assuming a good hash function and load factor.",
+    "code": null,
+    "payload": {
+      "statement": "A hash map (`Map`) guarantees `O(1)` average lookup time, assuming a good hash function and load factor.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Hash tables deliver `O(1)` average-case `get`/`set`/`has`, though pathological hash collisions can degrade to `O(n)` in the worst case.",
+    "trap": "Confusing hash maps (`O(1)` average) with balanced BSTs (`O(log n)`).",
+    "feedback": {
+      "onCorrect": "`O(1)` average lookup is why hash maps are a go-to tool!",
+      "onWrong": "Hash maps give `O(1)` average-case lookup."
+    },
+    "tags": ["hash-map", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-016",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Frequency Counting",
+    "subtopic": "Valid Anagram Check",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "`isAnagram('ab', 'a')` returns `true` instead of `false` because lengths aren't checked. Fix line 2.",
+    "code": "function isAnagram(a, b) {\n  if (a.length === b.length) return false;\n  const counts = new Map();\n  for (const ch of a) counts.set(ch, (counts.get(ch) || 0) + 1);\n  for (const ch of b) {\n    if (!counts.get(ch)) return false;\n    counts.set(ch, counts.get(ch) - 1);\n  }\n  return true;\n}",
+    "payload": {
+      "code": "function isAnagram(a, b) {\n  if (a.length === b.length) return false;\n  const counts = new Map();\n  for (const ch of a) counts.set(ch, (counts.get(ch) || 0) + 1);\n  for (const ch of b) {\n    if (!counts.get(ch)) return false;\n    counts.set(ch, counts.get(ch) - 1);\n  }\n  return true;\n}",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "acceptedAnswers": [
+        "if (a.length !== b.length) return false;",
+        "  if (a.length !== b.length) return false;"
+      ]
+    },
+    "correctAnswer": "if (a.length !== b.length) return false;",
+    "acceptedVariants": ["  if (a.length !== b.length) return false;"],
+    "explanation": "Two strings can only be anagrams if their lengths are equal — return `false` when `a.length !== b.length`.",
+    "trap": "Inverting `===` and `!==` in an early guard.",
+    "feedback": {
+      "onCorrect": "Length guard fixed!",
+      "onWrong": "Return `false` when `a.length !== b.length`."
+    },
+    "tags": ["hash-map", "strings"],
+    "status": "approved"
   }
 ]

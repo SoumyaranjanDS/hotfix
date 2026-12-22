@@ -112,5 +112,364 @@
     },
     "tags": ["mongoose", "populate"],
     "status": "approved"
+  },
+  {
+    "id": "jun-mongo-005",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Queries & Sorting",
+    "subtopic": "Paginated Sorted Query",
+    "style": "query-builder",
+    "difficulty": 2,
+    "prompt": "Assemble the Mongoose query to fetch the 10 newest approved posts.",
+    "code": null,
+    "payload": {
+      "tokens": [
+        "Post",
+        ".find({ status: 'approved' })",
+        ".sort({ createdAt: -1 })",
+        ".limit(10)",
+        ".lean()",
+        ".deleteMany()"
+      ],
+      "correctSequence": [
+        "Post",
+        ".find({ status: 'approved' })",
+        ".sort({ createdAt: -1 })",
+        ".limit(10)",
+        ".lean()"
+      ]
+    },
+    "correctAnswer": [
+      "Post",
+      ".find({ status: 'approved' })",
+      ".sort({ createdAt: -1 })",
+      ".limit(10)",
+      ".lean()"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Filter with `.find({ status: 'approved' })`, sort descending with `{ createdAt: -1 }`, cap with `.limit(10)`, and use `.lean()` for fast plain JS objects.",
+    "trap": "Sorting with `{ createdAt: 1 }` (oldest first) or omitting `.limit(10)`.",
+    "feedback": {
+      "onCorrect": "Fast, bounded, lean Mongoose query!",
+      "onWrong": "Chain `Post` -> `.find(...)` -> `.sort({ createdAt: -1 })` -> `.limit(10)` -> `.lean()`."
+    },
+    "tags": ["mongoose", "queries"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-006",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Update Operators",
+    "subtopic": "Atomic Updates",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each MongoDB update operator to what it does atomically.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "$inc" },
+        { "id": "l2", "label": "$set" },
+        { "id": "l3", "label": "$addToSet" },
+        { "id": "l4", "label": "$pull" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Removes matching elements from an array" },
+        { "id": "r2", "label": "Adds a value to an array only if not already present" },
+        { "id": "r3", "label": "Increments a numeric field atomically" },
+        { "id": "r4", "label": "Updates specific fields without replacing the document" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r2" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r2", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "`$inc` avoids read-modify-write race conditions on counters; `$set` updates fields; `$addToSet` deduplicates array inserts; `$pull` removes array items.",
+    "trap": "Reading a counter, adding 1 in JS, and saving — which loses increments under concurrent requests.",
+    "feedback": {
+      "onCorrect": "Atomic operators keep concurrent writes safe!",
+      "onWrong": "`$inc` increments numbers, `$pull` removes from arrays, `$addToSet` adds unique items."
+    },
+    "tags": ["mongodb", "operators"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-007",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Performance",
+    "subtopic": "Mongoose .lean()",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Adding `.lean()` to a read-only Mongoose `find()` query returns plain JavaScript objects instead of full Mongoose Documents, reducing memory overhead.",
+    "code": null,
+    "payload": {
+      "statement": "Adding `.lean()` to a read-only Mongoose `find()` query returns plain JavaScript objects instead of full Mongoose Documents, reducing memory overhead.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! `.lean()` skips hydrating Mongoose getters, change tracking, and `.save()` methods — great for read-only JSON endpoints.",
+    "trap": "Calling `.save()` on a `.lean()` result (which throws because it's a plain object).",
+    "feedback": {
+      "onCorrect": "Use `.lean()` on read-only GET endpoints!",
+      "onWrong": "`.lean()` skips Mongoose Document hydration and returns plain JS objects."
+    },
+    "tags": ["mongoose", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-008",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "MongoDB Errors",
+    "subtopic": "E11000 Duplicate Key",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "Your signup endpoint throws this MongoDB error. What happened and what HTTP status should you return?",
+    "code": "MongoServerError: E11000 duplicate key error collection: hotfix.users index: email_1 dup key: { email: \"a@b.com\" }",
+    "payload": {
+      "logOutput": "MongoServerError: E11000 duplicate key error collection: hotfix.users index: email_1 dup key: { email: \"a@b.com\" }",
+      "options": [
+        { "id": "a", "label": "Unique index violation on `email` — return 409 Conflict" },
+        { "id": "b", "label": "MongoDB connection timed out — return 503 Service Unavailable" },
+        { "id": "c", "label": "Invalid ObjectId format — return 400 Bad Request" },
+        { "id": "d", "label": "Schema missing `required: true` — return 500" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`E11000` is MongoDB's duplicate key error on a unique index (`email_1`). Catch `err.code === 11000` and return `409 Conflict`.",
+    "trap": "Letting `E11000` bubble up as an unhandled `500 Internal Server Error`.",
+    "feedback": {
+      "onCorrect": "Map `err.code === 11000` to `409 Conflict`!",
+      "onWrong": "`E11000` means a unique index (`email_1`) already has that value."
+    },
+    "tags": ["mongodb", "errors"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-009",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Mongoose Updates",
+    "subtopic": "findByIdAndUpdate { new: true }",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "`user.xp` is `10` in MongoDB. What does `console.log(updated.xp)` print here?",
+    "code": "const updated = await User.findByIdAndUpdate(id, { $set: { xp: 50 } });\nconsole.log(updated.xp);",
+    "payload": {
+      "prompt": "Type the logged number.",
+      "code": "const updated = await User.findByIdAndUpdate(id, { $set: { xp: 50 } });\nconsole.log(updated.xp);",
+      "language": "javascript",
+      "acceptedAnswers": ["10"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "10",
+    "acceptedVariants": [],
+    "explanation": "By default, `findByIdAndUpdate` returns the document BEFORE the update (`10`). Pass `{ new: true }` (or `{ returnDocument: 'after' }`) to get `50`.",
+    "trap": "Assuming `findByIdAndUpdate` returns the newly updated document by default.",
+    "feedback": {
+      "onCorrect": "Classic Mongoose `{ new: true }` catch!",
+      "onWrong": "Without `{ new: true }`, Mongoose returns the pre-update document (`10`)."
+    },
+    "tags": ["mongoose", "crud"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-010",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Validation & ObjectId",
+    "subtopic": "CastError on Invalid ObjectId",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "When a user visits `/api/posts/not-an-id`, `findById` throws a `CastError` (500) instead of returning `400`. Tap the line that needs an `isValidObjectId` guard before it.",
+    "code": "app.get('/api/posts/:id', async (req, res) => {\n  const post = await Post.findById(req.params.id);\n  if (!post) return res.status(404).json({ error: 'Not found' });\n  res.json({ post });\n});",
+    "payload": {
+      "lines": [
+        "app.get('/api/posts/:id', async (req, res) => {",
+        "  const post = await Post.findById(req.params.id);",
+        "  if (!post) return res.status(404).json({ error: 'Not found' });",
+        "  res.json({ post });",
+        "});"
+      ],
+      "buggyLineIndices": [1],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Passing a non-24-hex string to `Post.findById()` throws a Mongoose `CastError`. Guard with `if (!mongoose.isValidObjectId(req.params.id)) return res.status(400)...`.",
+    "trap": "Assuming `findById('bad-id')` returns `null` instead of throwing `CastError`.",
+    "feedback": {
+      "onCorrect": "Always validate `ObjectId` format before `findById`!",
+      "onWrong": "Line 2 throws `CastError` when `req.params.id` isn't a valid ObjectId."
+    },
+    "tags": ["mongoose", "validation"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-011",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Schemas",
+    "subtopic": "Automatic Timestamps",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Fill in the Mongoose schema option that automatically manages `createdAt` and `updatedAt`.",
+    "code": "const postSchema = new Schema({ title: String }, { {{0}}: true });",
+    "payload": {
+      "template": "const postSchema = new Schema({ title: String }, { {{0}}: true });",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["timestamps"], "caseSensitive": true }]
+    },
+    "correctAnswer": "timestamps",
+    "acceptedVariants": [],
+    "explanation": "Setting `{ timestamps: true }` on a Mongoose Schema automatically adds and updates `createdAt` and `updatedAt` Date fields.",
+    "trap": "Manually maintaining `updatedAt: Date.now()` in every update query.",
+    "feedback": {
+      "onCorrect": "`{ timestamps: true }` handles both `createdAt` and `updatedAt`!",
+      "onWrong": "The Mongoose schema option is `timestamps`."
+    },
+    "tags": ["mongoose", "schema"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-012",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Queries",
+    "subtopic": "Dot Notation on Nested Docs",
+    "style": "query-builder",
+    "difficulty": 2,
+    "prompt": "Build a Mongoose filter to find users whose nested `profile.city` is `'Delhi'` and `xp` is at least `100`.",
+    "code": null,
+    "payload": {
+      "tokens": [
+        "User.find({",
+        "'profile.city': 'Delhi',",
+        "xp: { $gte: 100 }",
+        "})",
+        "xp: { $gt: 100 }",
+        "profile: { city: 'Delhi' },"
+      ],
+      "correctSequence": [
+        "User.find({",
+        "'profile.city': 'Delhi',",
+        "xp: { $gte: 100 }",
+        "})"
+      ]
+    },
+    "correctAnswer": [
+      "User.find({",
+      "'profile.city': 'Delhi',",
+      "xp: { $gte: 100 }",
+      "})"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Use dot notation (`'profile.city'`) so you don't require an exact whole-object match on `profile`, and `$gte` for 'at least 100'.",
+    "trap": "Using `profile: { city: 'Delhi' }` (which only matches if `profile` has NO other fields) or `$gt` instead of `$gte`.",
+    "feedback": {
+      "onCorrect": "Dot notation + `$gte` nailed!",
+      "onWrong": "Use `'profile.city': 'Delhi'` and `xp: { $gte: 100 }`."
+    },
+    "tags": ["mongodb", "queries"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-013",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "CRUD Operations",
+    "subtopic": "Delete Methods",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which statements about Mongoose deletion methods are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "findOneAndDelete({ _id, userId }) returns the deleted document (or null)" },
+        { "id": "b", "label": "deleteMany({ status: 'expired' }) returns { deletedCount: N } rather than the deleted docs" },
+        { "id": "c", "label": "deleteOne({}) with an empty filter deletes ALL documents in the collection" },
+        { "id": "d", "label": "findByIdAndDelete(id) returns null if no document matched that ID" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "`deleteOne({})` deletes at most ONE matching document; `deleteMany({})` is the one that deletes all. `findOneAndDelete`/`findByIdAndDelete` return the deleted doc or `null`.",
+    "trap": "Confusing `deleteOne({})` with `deleteMany({})`.",
+    "feedback": {
+      "onCorrect": "Delete semantics crystal clear!",
+      "onWrong": "`deleteOne({})` deletes only 1 document — `deleteMany({})` deletes all."
+    },
+    "tags": ["mongodb", "crud"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-014",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Schema Validation",
+    "subtopic": "runValidators on Update",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "`findByIdAndUpdate` bypasses your schema's `min: 0` validator on `age`. Fix line 1 to enforce schema validators during the update.",
+    "code": "await User.findByIdAndUpdate(id, { $set: { age: -5 } }, { new: true });",
+    "payload": {
+      "code": "await User.findByIdAndUpdate(id, { $set: { age: -5 } }, { new: true });",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "acceptedAnswers": [
+        "await User.findByIdAndUpdate(id, { $set: { age: -5 } }, { new: true, runValidators: true });",
+        "await User.findByIdAndUpdate(id, { $set: { age: -5 } }, { runValidators: true, new: true });"
+      ]
+    },
+    "correctAnswer": "await User.findByIdAndUpdate(id, { $set: { age: -5 } }, { new: true, runValidators: true });",
+    "acceptedVariants": [
+      "await User.findByIdAndUpdate(id, { $set: { age: -5 } }, { runValidators: true, new: true });"
+    ],
+    "explanation": "Mongoose disables update validators by default! Pass `runValidators: true` in the options object so `min`, `max`, `enum`, and `required` run on updates.",
+    "trap": "Assuming schema validators automatically run on `findByIdAndUpdate`.",
+    "feedback": {
+      "onCorrect": "`runValidators: true` protects update paths!",
+      "onWrong": "Add `runValidators: true` to the options object."
+    },
+    "tags": ["mongoose", "validation"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-015",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Data Modeling",
+    "subtopic": "Embed vs Reference",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Why should a `Post` document reference `Comment` documents in a separate collection instead of embedding an unbounded `comments: []` array inside `Post`?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["16mb", "limit", "unbounded", "size", "document", "grow", "pagination"],
+      "sampleAnswer": "Unbounded arrays can hit MongoDB's 16MB document size limit and hurt pagination/write performance."
+    },
+    "correctAnswer": "Unbounded arrays can hit MongoDB's 16MB document size limit and hurt pagination/write performance.",
+    "acceptedVariants": [],
+    "explanation": "MongoDB documents have a hard 16MB BSON limit, and rewriting huge embedded arrays slows down updates and pagination.",
+    "trap": "Embedding everything in one document regardless of cardinality.",
+    "feedback": {
+      "onCorrect": "Bounded 1:few -> embed; unbounded 1:many -> reference!",
+      "onWrong": "Think about MongoDB's 16MB document limit and unbounded array growth."
+    },
+    "tags": ["mongodb", "schema-design"],
+    "status": "approved"
   }
 ]

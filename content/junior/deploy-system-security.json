@@ -180,5 +180,470 @@
     },
     "tags": ["security", "idor", "authorization"],
     "status": "approved"
+  },
+  {
+    "id": "jun-dep-003",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "Vite & Env Vars",
+    "subtopic": "VITE_ Prefix Requirement",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "In a Vite React app, `API_URL` is always `undefined` in production even though it's set in `.env`. Tap the broken line.",
+    "code": "// .env\nAPI_URL=https://api.hotfix.dev\n\n// client/src/api.js\nconst base = import.meta.env.API_URL;",
+    "payload": {
+      "lines": [
+        "// .env",
+        "API_URL=https://api.hotfix.dev",
+        "// client/src/api.js",
+        "const base = import.meta.env.API_URL;"
+      ],
+      "buggyLineIndices": [1, 3],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [3],
+    "explanation": "Vite only exposes client-side env vars prefixed with `VITE_` (`VITE_API_URL`) to prevent accidentally leaking server secrets into the browser bundle.",
+    "trap": "Naming frontend env vars without `VITE_`.",
+    "feedback": {
+      "onCorrect": "Always prefix browser env vars with `VITE_` in Vite!",
+      "onWrong": "Vite ignores env vars without the `VITE_` prefix on `import.meta.env`."
+    },
+    "tags": ["vite", "env", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dep-004",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "Git Workflows",
+    "subtopic": "Stashing Uncommitted Work",
+    "style": "command-type",
+    "difficulty": 2,
+    "prompt": "Type the Git command to temporarily save your dirty working-tree changes so you can switch branches cleanly.",
+    "code": null,
+    "payload": {
+      "acceptedAnswers": ["git stash", "git stash push"],
+      "caseSensitive": true
+    },
+    "correctAnswer": "git stash",
+    "acceptedVariants": ["git stash push"],
+    "explanation": "`git stash` shelves tracked uncommitted changes onto a stack so your working directory is clean; restore them later with `git stash pop`.",
+    "trap": "Committing half-broken WIP code just to switch branches.",
+    "feedback": {
+      "onCorrect": "`git stash` + `git stash pop` keeps branch switches clean!",
+      "onWrong": "Use `git stash` to shelve uncommitted changes."
+    },
+    "tags": ["git", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dep-005",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "Static Hosting",
+    "subtopic": "SPA Fallback Rewrite",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Cloudflare Pages / Netlify returns 404 when refreshing `/feed` in a React Router SPA. Fix this `_redirects` rule so all routes serve `/index.html` with status 200.",
+    "code": "/* /404.html 404",
+    "payload": {
+      "code": "/* /404.html 404",
+      "language": "text",
+      "editableLineIndices": [0],
+      "acceptedAnswers": ["/* /index.html 200"]
+    },
+    "correctAnswer": "/* /index.html 200",
+    "acceptedVariants": [],
+    "explanation": "Client-side routers need every path rewritten to `/index.html` with HTTP `200` so React Router can handle the route.",
+    "trap": "Serving a 404 page or redirecting (`301`) to `/` instead of rewriting to `/index.html 200`.",
+    "feedback": {
+      "onCorrect": "SPA deep-link refreshes fixed!",
+      "onWrong": "The rewrite rule is `/* /index.html 200`."
+    },
+    "tags": ["spa", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dep-006",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "CI & Dependencies",
+    "subtopic": "npm ci vs npm install",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "In CI pipelines and production builds, `npm ci` is preferred over `npm install` because it strictly installs exact versions from `package-lock.json` and fails if the lockfile is out of sync.",
+    "code": null,
+    "payload": {
+      "statement": "In CI pipelines and production builds, `npm ci` is preferred over `npm install` because it strictly installs exact versions from `package-lock.json` and fails if the lockfile is out of sync.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! `npm ci` performs a clean, deterministic install from `package-lock.json` without modifying it.",
+    "trap": "Running `npm install` in CI and getting unexpected minor/patch drift.",
+    "feedback": {
+      "onCorrect": "Deterministic CI builds with `npm ci`!",
+      "onWrong": "`npm ci` guarantees lockfile-exact reproducible builds."
+    },
+    "tags": ["npm", "ci", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dep-007",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "Server Debugging",
+    "subtopic": "Port Already in Use",
+    "style": "read-error",
+    "difficulty": 1,
+    "prompt": "Starting your Node server locally fails with this error. What does it mean?",
+    "code": "Error: listen EADDRINUSE: address already in use :::5000",
+    "payload": {
+      "logOutput": "Error: listen EADDRINUSE: address already in use :::5000",
+      "options": [
+        { "id": "a", "label": "Another process is already listening on port 5000" },
+        { "id": "b", "label": "MongoDB rejected the connection string" },
+        { "id": "c", "label": "Node doesn't have permission to read .env" },
+        { "id": "d", "label": "Port 5000 is blocked by CORS" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`EADDRINUSE` means port `5000` is already bound by another running process (often an older Node dev server). Stop the old process or use a different `PORT`.",
+    "trap": "Confusing a port conflict with a database or CORS error.",
+    "feedback": {
+      "onCorrect": "Kill the lingering process on 5000 or switch `PORT`!",
+      "onWrong": "`EADDRINUSE` literally means another process already owns port 5000."
+    },
+    "tags": ["node", "debugging", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dep-008",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "Deployment Flow",
+    "subtopic": "MERN Production Deploy Steps",
+    "style": "workflow-design",
+    "difficulty": 2,
+    "prompt": "Order the steps to deploy a MERN app cleanly with frontend on Cloudflare Pages and backend on Render.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Provision MongoDB Atlas & restrict/configure DB user" },
+        { "id": "l2", "text": "Deploy Express API to Render with MONGO_URI, JWT_SECRET, CORS_ORIGIN" },
+        { "id": "l3", "text": "Build Vite client with VITE_API_URL pointing to Render URL" },
+        { "id": "l4", "text": "Deploy dist/ to Cloudflare Pages & verify /api/health" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Database first, then backend API with `MONGO_URI` & `CORS_ORIGIN`, then frontend build baking in `VITE_API_URL`, then static deploy + health check.",
+    "trap": "Building the frontend before knowing the live `VITE_API_URL`.",
+    "feedback": {
+      "onCorrect": "Exact MERN deploy sequence!",
+      "onWrong": "DB -> Backend API -> Frontend build with `VITE_API_URL` -> Static deploy."
+    },
+    "tags": ["deploy", "mern"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sys-003",
+    "level": "junior",
+    "category": "system-design",
+    "topic": "Backend Layering",
+    "subtopic": "Route -> Controller -> Service -> Model",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Order the clean 4-layer architecture from HTTP entry point to database.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Route (URL mapping + middleware)" },
+        { "id": "l2", "text": "Controller (parse req, return res)" },
+        { "id": "l3", "text": "Service (business rules & orchestration)" },
+        { "id": "l4", "text": "Model / Repository (database queries)" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Keeping HTTP concerns in Controllers and DB queries in Models/Services makes business logic easy to unit test and reuse.",
+    "trap": "Putting `res.status()` inside Services or raw Mongoose queries inside Routes.",
+    "feedback": {
+      "onCorrect": "Clean separation of concerns!",
+      "onWrong": "Order: Route -> Controller -> Service -> Model."
+    },
+    "tags": ["system-design", "architecture"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sys-004",
+    "level": "junior",
+    "category": "system-design",
+    "topic": "Auth Scaling",
+    "subtopic": "Stateless JWT vs In-Memory Sessions",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "You scale your Express API from 1 instance to 3 instances behind a load balancer. Which statements are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Signed stateless JWTs can be verified by any of the 3 instances sharing the secret/public key" },
+        { "id": "b", "label": "In-memory Express sessions (`MemoryStore`) break if a user's next request hits a different instance" },
+        { "id": "c", "label": "A shared Redis session store allows server-side sessions to work across all 3 instances" },
+        { "id": "d", "label": "MongoDB cannot store session tokens across multiple Node instances" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Stateless JWTs or centralized stores (Redis/MongoDB) work across multiple instances; process-local `MemoryStore` does not.",
+    "trap": "Thinking `express-session` default `MemoryStore` works behind a load balancer.",
+    "feedback": {
+      "onCorrect": "Multi-instance auth scaling understood!",
+      "onWrong": "Both stateless JWTs and shared stores (Redis/Mongo) work across instances."
+    },
+    "tags": ["system-design", "scaling", "auth"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sys-005",
+    "level": "junior",
+    "category": "system-design",
+    "topic": "Caching",
+    "subtopic": "Cache-Aside Read Pattern",
+    "style": "workflow-design",
+    "difficulty": 2,
+    "prompt": "Order the steps of a Cache-Aside read when a user requests `/api/leaderboard`.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Check Redis for key `leaderboard:top50`" },
+        { "id": "l2", "text": "On cache miss, query MongoDB for top 50 users" },
+        { "id": "l3", "text": "Write result to Redis with a TTL (e.g. 60s)" },
+        { "id": "l4", "text": "Return JSON response to client" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Always check cache first; on a miss, read from the DB, populate cache with a TTL, and return the response.",
+    "trap": "Writing to Redis without a TTL, causing stale data forever.",
+    "feedback": {
+      "onCorrect": "Cache-aside pattern nailed!",
+      "onWrong": "Check cache -> DB on miss -> set cache with TTL -> return."
+    },
+    "tags": ["system-design", "caching"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sys-006",
+    "level": "junior",
+    "category": "system-design",
+    "topic": "Caching",
+    "subtopic": "Why Caches Need TTLs",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Why should cached API responses in Redis almost always include an expiration (`TTL`)?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["stale", "memory", "evict", "fresh", "expire", "outdated"],
+      "sampleAnswer": "To prevent stale data from living forever and to keep cache memory bounded."
+    },
+    "correctAnswer": "To prevent stale data from living forever and to keep cache memory bounded.",
+    "acceptedVariants": [],
+    "explanation": "A TTL bounds staleness if an invalidation event is missed and prevents unbounded memory growth.",
+    "trap": "Caching forever with no eviction or expiration.",
+    "feedback": {
+      "onCorrect": "Bounds both staleness and RAM!",
+      "onWrong": "Think about stale data and bounded memory."
+    },
+    "tags": ["system-design", "caching"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sys-007",
+    "level": "junior",
+    "category": "system-design",
+    "topic": "Stateless Services",
+    "subtopic": "Local Disk Upload Trap",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "Users upload profile avatars to `./uploads/avatar.png` on your Render/cloud server. Why do those avatars disappear after a deploy or restart? Type the missing concept (e.g. `ephemeral disk` or `object storage`).",
+    "code": "app.post('/api/avatar', upload.single('file'), (req, res) => {\n  fs.writeFileSync('./uploads/avatar.png', req.file.buffer);\n});",
+    "payload": {
+      "code": "app.post('/api/avatar', upload.single('file'), (req, res) => {\n  fs.writeFileSync('./uploads/avatar.png', req.file.buffer);\n});",
+      "acceptedAnswers": ["ephemeral disk", "ephemeral", "ephemeral filesystem", "object storage", "cloudinary", "s3"],
+      "hint": "Cloud containers wipe their local filesystem on redeploy — use Cloudinary/S3/R2 instead."
+    },
+    "correctAnswer": "ephemeral disk",
+    "acceptedVariants": ["ephemeral", "object storage", "cloudinary", "s3"],
+    "explanation": "Cloud containers run on ephemeral filesystems that reset on every deploy/restart. Store user uploads in object storage (Cloudinary, S3, R2).",
+    "trap": "Saving user uploads to `./uploads` on a PaaS server.",
+    "feedback": {
+      "onCorrect": "Use Cloudinary/S3/R2 — never local container disk!",
+      "onWrong": "Container disks are ephemeral; uploads belong in object storage."
+    },
+    "tags": ["system-design", "storage"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sec-003",
+    "level": "junior",
+    "category": "security",
+    "topic": "CORS",
+    "subtopic": "Wildcard Origin + Credentials Error",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "The browser blocks your authenticated `fetch` with this CORS error. How do you fix the Express `cors()` config?",
+    "code": "Access to fetch at 'https://api.hotfix.dev/me' from origin 'https://hotfix.soumya.site' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.",
+    "payload": {
+      "logOutput": "Access-Control-Allow-Origin must not be '*' when credentials mode is 'include'.",
+      "options": [
+        { "id": "a", "label": "Set `origin: 'https://hotfix.soumya.site'` (explicit allowlist) alongside `credentials: true`" },
+        { "id": "b", "label": "Set `origin: '*'` and remove `credentials: true`" },
+        { "id": "c", "label": "Disable HTTPS on the backend" },
+        { "id": "d", "label": "Move `cors()` after all Express routes" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Browsers forbid `Access-Control-Allow-Origin: *` when `credentials: true` is enabled. Always specify the exact trusted origin(s).",
+    "trap": "Setting `cors({ origin: '*', credentials: true })`.",
+    "feedback": {
+      "onCorrect": "Explicit origin allowlist + `credentials: true`!",
+      "onWrong": "Wildcard `'*'` is incompatible with `credentials: true`."
+    },
+    "tags": ["security", "cors"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sec-004",
+    "level": "junior",
+    "category": "security",
+    "topic": "Auth Cookies",
+    "subtopic": "Cookie Security Flags",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each cookie flag to the attack or leak it prevents.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "httpOnly: true" },
+        { "id": "l2", "label": "secure: true" },
+        { "id": "l3", "label": "sameSite: 'lax'" },
+        { "id": "l4", "label": "maxAge" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Limits cookie lifetime so stolen sessions expire" },
+        { "id": "r2", "label": "Prevents cookie transmission over unencrypted HTTP" },
+        { "id": "r3", "label": "Blocks XSS scripts from reading `document.cookie`" },
+        { "id": "r4", "label": "Reduces cross-site request forgery (CSRF) on POST forms" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r2" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r2", "l3": "r4", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "`httpOnly` blocks JS access, `secure` requires HTTPS, `sameSite` mitigates CSRF, and `maxAge` bounds session lifetime.",
+    "trap": "Assuming `httpOnly` alone protects against CSRF.",
+    "feedback": {
+      "onCorrect": "All 4 cookie flags matched!",
+      "onWrong": "`httpOnly` -> XSS, `sameSite` -> CSRF, `secure` -> HTTPS."
+    },
+    "tags": ["security", "cookies"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sec-005",
+    "level": "junior",
+    "category": "security",
+    "topic": "Injection",
+    "subtopic": "NoSQL Injection in Login",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "An attacker sends `{\"email\": {\"$ne\": null}, \"password\": {\"$ne\": null}}` and logs in! Tap the vulnerable line.",
+    "code": "app.post('/api/login', async (req, res) => {\n  const user = await User.findOne({ email: req.body.email, password: req.body.password });\n  if (!user) return res.status(401).json({ error: 'Invalid' });\n  res.json({ ok: true });\n});",
+    "payload": {
+      "lines": [
+        "app.post('/api/login', async (req, res) => {",
+        "  const user = await User.findOne({ email: req.body.email, password: req.body.password });",
+        "  if (!user) return res.status(401).json({ error: 'Invalid' });",
+        "  res.json({ ok: true });",
+        "});"
+      ],
+      "buggyLineIndices": [1],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Passing unvalidated `req.body` fields directly into `findOne()` lets attackers inject MongoDB query operators like `{ $ne: null }`. Always validate types with Zod (`z.string()`) and use `bcrypt.compare`.",
+    "trap": "Assuming MongoDB is immune to injection because it doesn't use SQL strings.",
+    "feedback": {
+      "onCorrect": "Validate `req.body` with `z.string()` so `$ne` objects are rejected!",
+      "onWrong": "Line 2 passes raw `req.body` objects straight into `User.findOne`."
+    },
+    "tags": ["security", "nosql-injection", "mongodb"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sec-006",
+    "level": "junior",
+    "category": "security",
+    "topic": "Password Hashing",
+    "subtopic": "bcrypt.compare vs Plain Check",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which login password check is secure?",
+    "code": null,
+    "payload": {
+      "versionA": "if (user.password === req.body.password) {\n  issueToken(user);\n}",
+      "versionB": "const ok = await bcrypt.compare(req.body.password, user.passwordHash);\nif (ok) {\n  issueToken(user);\n}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Never store or compare plaintext passwords. Hash with `bcrypt.hash` on signup and verify with `bcrypt.compare` on login.",
+    "trap": "Storing plaintext passwords or using fast unsalted `SHA-256`.",
+    "feedback": {
+      "onCorrect": "Always hash with bcrypt/argon2 and verify with `bcrypt.compare`!",
+      "onWrong": "Version A compares plaintext passwords."
+    },
+    "tags": ["security", "bcrypt", "auth"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sec-007",
+    "level": "junior",
+    "category": "security",
+    "topic": "Brute Force Protection",
+    "subtopic": "Rate Limiting Login",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Adding `express-rate-limit` on `/api/auth/login` helps stop automated credential-stuffing and brute-force password guessing.",
+    "code": null,
+    "payload": {
+      "statement": "Adding `express-rate-limit` on `/api/auth/login` helps stop automated credential-stuffing and brute-force password guessing.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Rate limiting caps repeated login attempts per IP/window (returning `429 Too Many Requests`), slowing brute-force attacks.",
+    "trap": "Only rate limiting `/api/posts` while leaving `/api/auth/login` wide open.",
+    "feedback": {
+      "onCorrect": "Always rate-limit auth endpoints!",
+      "onWrong": "Rate limiting on `/login` directly mitigates brute-force attempts."
+    },
+    "tags": ["security", "rate-limiting"],
+    "status": "approved"
   }
 ]

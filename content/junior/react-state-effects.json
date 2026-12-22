@@ -145,5 +145,434 @@
     },
     "tags": ["keys", "state", "patterns"],
     "status": "approved"
+  },
+  {
+    "id": "jun-react-006",
+    "level": "junior",
+    "category": "react",
+    "topic": "State Updates",
+    "subtopic": "Mutating State Arrays",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Clicking Add updates `items` in memory, but the list never re-renders. Tap the buggy line.",
+    "code": "function TodoList() {\n  const [items, setItems] = useState(['Milk']);\n  function addItem(text) {\n    items.push(text);\n    setItems(items);\n  }\n  return <button onClick={() => addItem('Eggs')}>Add</button>;\n}",
+    "payload": {
+      "lines": [
+        "function TodoList() {",
+        "  const [items, setItems] = useState(['Milk']);",
+        "  function addItem(text) {",
+        "    items.push(text);",
+        "    setItems(items);",
+        "  }",
+        "  return <button onClick={() => addItem('Eggs')}>Add</button>;",
+        "}"
+      ],
+      "buggyLineIndices": [3],
+      "language": "jsx"
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "`items.push(text)` mutates the existing array in place, so `setItems(items)` sees the exact same array reference (`Object.is(prev, next) === true`) and skips re-rendering. Use `setItems([...items, text])`.",
+    "trap": "Thinking `setItems(items)` triggers a render even when `items` is the same array reference.",
+    "feedback": {
+      "onCorrect": "Never mutate state in place — create a new array with `[...items, text]`!",
+      "onWrong": "Line 4 mutates `items` in place, so React sees the same reference on line 5."
+    },
+    "tags": ["state", "immutability"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-007",
+    "level": "junior",
+    "category": "react",
+    "topic": "State Updates",
+    "subtopic": "Immutable Nested Object Update",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Fill in the spread syntax so updating `city` preserves `user.name` and other `user.address` fields.",
+    "code": "setUser(prev => ({ ...prev, address: { {{0}}, city: 'Pune' } }));",
+    "payload": {
+      "template": "setUser(prev => ({ ...prev, address: { {{0}}, city: 'Pune' } }));",
+      "language": "jsx",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["...prev.address"], "caseSensitive": true }],
+      "wordBank": ["...prev.address", "...prev", "...address", "prev.address"]
+    },
+    "correctAnswer": "...prev.address",
+    "acceptedVariants": [],
+    "explanation": "Because React state updates replace objects, you must spread each nested level you are copying (`...prev.address`) so sibling fields like `zip` aren't lost.",
+    "trap": "Spreading only `...prev` and overwriting `address` with `{ city: 'Pune' }`.",
+    "feedback": {
+      "onCorrect": "Nested immutable update nailed!",
+      "onWrong": "You need `...prev.address` inside the new `address` object."
+    },
+    "tags": ["state", "objects"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-008",
+    "level": "junior",
+    "category": "react",
+    "topic": "useEffect",
+    "subtopic": "Timer Cleanup",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "This `useEffect` leaks an interval timer every time the component unmounts. Fix line 3 by returning a cleanup function.",
+    "code": "useEffect(() => {\n  const id = setInterval(() => setTick(t => t + 1), 1000);\n  clearInterval(id);\n}, []);",
+    "payload": {
+      "code": "useEffect(() => {\n  const id = setInterval(() => setTick(t => t + 1), 1000);\n  clearInterval(id);\n}, []);",
+      "language": "jsx",
+      "editableLineIndices": [2],
+      "acceptedAnswers": [
+        "return () => clearInterval(id);",
+        "return () => { clearInterval(id); };"
+      ]
+    },
+    "correctAnswer": "return () => clearInterval(id);",
+    "acceptedVariants": ["return () => { clearInterval(id); };"],
+    "explanation": "Calling `clearInterval(id)` directly cancels the timer immediately on mount! Returning `() => clearInterval(id)` tells React to run it on unmount.",
+    "trap": "Calling `clearInterval(id)` directly instead of returning a cleanup function.",
+    "feedback": {
+      "onCorrect": "Clean unmount cleanup!",
+      "onWrong": "Return a function `() => clearInterval(id)` so React runs it on cleanup."
+    },
+    "tags": ["useEffect", "cleanup"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-009",
+    "level": "junior",
+    "category": "react",
+    "topic": "Forms",
+    "subtopic": "Controlled Input Warning",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "React logs this warning in DevTools and typing into the input does nothing. Why?",
+    "code": "Warning: You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field.",
+    "payload": {
+      "logOutput": "Warning: You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field.",
+      "options": [
+        { "id": "a", "label": "The input has `value={email}` without `onChange` (or should use `defaultValue` if uncontrolled)" },
+        { "id": "b", "label": "The input is missing a `name` attribute" },
+        { "id": "c", "label": "`useState('')` must be `useState(null)` for text inputs" },
+        { "id": "d", "label": "The `<input>` is not wrapped in a `<form>` tag" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Passing `value` makes an input controlled by React state; without `onChange` to update that state, React locks the DOM value to whatever `value` was passed.",
+    "trap": "Using `value={initial}` instead of `defaultValue={initial}` for an uncontrolled input.",
+    "feedback": {
+      "onCorrect": "Either pair `value` with `onChange`, or use `defaultValue`!",
+      "onWrong": "Passing `value` without `onChange` makes it a locked controlled input."
+    },
+    "tags": ["forms", "controlled-inputs"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-010",
+    "level": "junior",
+    "category": "react",
+    "topic": "State Initialization",
+    "subtopic": "Lazy useState Initializer",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "You initialize state from `JSON.parse(localStorage.getItem('prefs'))`. Which statements are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "`useState(() => JSON.parse(localStorage.getItem('prefs')))` runs the parser only on the first render" },
+        { "id": "b", "label": "`useState(JSON.parse(localStorage.getItem('prefs')))` re-runs `JSON.parse` on every re-render even though React ignores the result" },
+        { "id": "c", "label": "Passing an arrow function to `useState` makes the state value itself a function" },
+        { "id": "d", "label": "Lazy initializer functions take no arguments and must return the initial state synchronously" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Passing a function `() => compute()` to `useState` tells React to invoke it once on mount. Calling `compute()` directly evaluates it on every render.",
+    "trap": "Thinking `useState(fn)` stores `fn` as state instead of calling it as an initializer.",
+    "feedback": {
+      "onCorrect": "Lazy initializers keep re-renders fast!",
+      "onWrong": "Pass `() => compute()` to `useState` so React calls it only once on mount."
+    },
+    "tags": ["useState", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-011",
+    "level": "junior",
+    "category": "react",
+    "topic": "useEffect",
+    "subtopic": "Infinite Render Loop",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Opening this page freezes the browser tab in an infinite re-render loop. Tap the line causing the loop.",
+    "code": "function Counter() {\n  const [count, setCount] = useState(0);\n  useEffect(() => {\n    setCount(count + 1);\n  });\n  return <p>{count}</p>;\n}",
+    "payload": {
+      "lines": [
+        "function Counter() {",
+        "  const [count, setCount] = useState(0);",
+        "  useEffect(() => {",
+        "    setCount(count + 1);",
+        "  });",
+        "  return <p>{count}</p>;",
+        "}"
+      ],
+      "buggyLineIndices": [4],
+      "language": "jsx"
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": "With no dependency array on line 5, `useEffect` runs after EVERY render, calls `setCount`, triggers another render, and repeats forever.",
+    "trap": "Omitting the `[]` dependency array when calling `setState` inside `useEffect`.",
+    "feedback": {
+      "onCorrect": "Missing dependency array = effect runs after every single render!",
+      "onWrong": "Look at line 5: `useEffect` has no dependency array `[]`."
+    },
+    "tags": ["useEffect", "infinite-loop"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-012",
+    "level": "junior",
+    "category": "react",
+    "topic": "Component Architecture",
+    "subtopic": "Lifting State Up",
+    "style": "add-component",
+    "difficulty": 2,
+    "prompt": "`<SearchInput />` and `<ResultsList />` are siblings that both need `query`. Where should `const [query, setQuery] = useState('')` live?",
+    "code": "<Page>\n  {/* slot */}\n  <SearchInput />\n  <ResultsList />\n</Page>",
+    "payload": {
+      "treeOrCode": "<Page>\n  {/* slot_1 */}\n  <SearchInput />\n  <ResultsList />\n</Page>",
+      "slots": ["slot_1"],
+      "candidates": [
+        { "id": "a", "label": "In <Page />, passed down as `query` and `onChange={setQuery}` props" },
+        { "id": "b", "label": "Inside <SearchInput />, exported via `window.query`" },
+        { "id": "c", "label": "Duplicated in both <SearchInput /> and <ResultsList />" },
+        { "id": "d", "label": "Inside index.html as a global script variable" }
+      ]
+    },
+    "correctAnswer": { "slotId": "slot_1", "candidateId": "a" },
+    "acceptedVariants": [],
+    "explanation": "Lift shared state to the closest common parent (`<Page />`) and pass the value and setter down via props.",
+    "trap": "Duplicating state in sibling components and trying to sync them.",
+    "feedback": {
+      "onCorrect": "Single source of truth in the common parent!",
+      "onWrong": "Lift state to `<Page />` so both siblings stay in sync."
+    },
+    "tags": ["architecture", "props"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-013",
+    "level": "junior",
+    "category": "react",
+    "topic": "JSX & Lists",
+    "subtopic": "Fragment Keys in map()",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Inside `items.map(...)`, shorthand `<>...</>` supports a `key` prop just like `<React.Fragment key={id}>...</React.Fragment>`.",
+    "code": null,
+    "payload": {
+      "statement": "Inside `items.map(...)`, shorthand `<>...</>` supports a `key` prop just like `<React.Fragment key={id}>...</React.Fragment>`.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! The `<>...</>` shorthand does not accept any attributes (including `key`). Use `<Fragment key={item.id}>` when mapping multiple sibling elements.",
+    "trap": "Trying to write `< key={id}>` or omitting `key` on `<>` inside `.map()`.",
+    "feedback": {
+      "onCorrect": "Use `<Fragment key={id}>` whenever a mapped fragment needs a key!",
+      "onWrong": "Shorthand `<>` cannot take a `key` prop — import `Fragment`."
+    },
+    "tags": ["jsx", "keys"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-014",
+    "level": "junior",
+    "category": "react",
+    "topic": "Closures in React",
+    "subtopic": "Stale Closure in Timeout",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "`count` starts at `0`. The user clicks 'Delayed +1' once, then immediately clicks '+1' twice within 500ms. After the 2-second timeout fires, what does `count` become?",
+    "code": "const [count, setCount] = useState(0);\nconst handleDelayed = () => {\n  setTimeout(() => setCount(count + 1), 2000);\n};",
+    "payload": {
+      "prompt": "Type the final number rendered for `count`.",
+      "code": "const [count, setCount] = useState(0);\nconst handleDelayed = () => {\n  setTimeout(() => setCount(count + 1), 2000);\n};",
+      "language": "jsx",
+      "acceptedAnswers": ["1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "`handleDelayed` captured `count = 0` from the render when it was clicked. After 2s, `setCount(0 + 1)` overwrites `2` back to `1`! Use `setCount(c => c + 1)` to avoid stale closures.",
+    "trap": "Assuming `count` inside `setTimeout` reads the latest state (`2 + 1 = 3`).",
+    "feedback": {
+      "onCorrect": "Stale closure spotted! Always use `c => c + 1` in async callbacks.",
+      "onWrong": "`count` was captured as `0` when `handleDelayed` ran, so `0 + 1 = 1` overwrites `2`."
+    },
+    "tags": ["closures", "useState"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-015",
+    "level": "junior",
+    "category": "react",
+    "topic": "useEffect Dependencies",
+    "subtopic": "Object Reference in Deps",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "`useEffect` re-fetches on EVERY unrelated parent re-render even though `filters` has the same values. What expression on line 1 causes this?",
+    "code": "function Feed({ tag }) {\n  const filters = { tag, limit: 10 };\n  useEffect(() => {\n    fetchFeed(filters);\n  }, [filters]);\n}",
+    "payload": {
+      "code": "function Feed({ tag }) {\n  const filters = { tag, limit: 10 };\n  useEffect(() => {\n    fetchFeed(filters);\n  }, [filters]);\n}",
+      "acceptedAnswers": [
+        "const filters = { tag, limit: 10 };",
+        "{ tag, limit: 10 }",
+        "filters"
+      ],
+      "hint": "Look at how `filters` is created on every render."
+    },
+    "correctAnswer": "const filters = { tag, limit: 10 };",
+    "acceptedVariants": ["{ tag, limit: 10 }", "filters"],
+    "explanation": "`{ tag, limit: 10 }` creates a brand-new object reference on every render, so `[filters]` fails `Object.is` equality every time. Depend on primitive `[tag]` or memoize with `useMemo`.",
+    "trap": "Putting a freshly created object or array literal inside a `useEffect` dependency array.",
+    "feedback": {
+      "onCorrect": "New object literal = new reference every render!",
+      "onWrong": "`const filters = { tag, limit: 10 };` creates a new reference on every render."
+    },
+    "tags": ["useEffect", "references"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-016",
+    "level": "junior",
+    "category": "react",
+    "topic": "Hooks",
+    "subtopic": "useState vs useRef vs useEffect",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each React hook to its primary job.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "useState" },
+        { "id": "l2", "label": "useRef" },
+        { "id": "l3", "label": "useEffect" },
+        { "id": "l4", "label": "useMemo" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Stores mutable value or DOM ref without triggering re-render" },
+        { "id": "r2", "label": "Caches an expensive derived calculation between renders" },
+        { "id": "r3", "label": "Stores reactive UI state that triggers a re-render on update" },
+        { "id": "r4", "label": "Synchronizes component with external systems after commit" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "`useState` triggers re-renders; `useRef` persists across renders silently; `useEffect` syncs side effects; `useMemo` memoizes expensive computations.",
+    "trap": "Using `useState` for timer IDs or `useRef` expecting UI updates.",
+    "feedback": {
+      "onCorrect": "Core hooks matched!",
+      "onWrong": "`useRef` never triggers re-renders; `useState` does."
+    },
+    "tags": ["hooks", "fundamentals"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-017",
+    "level": "junior",
+    "category": "react",
+    "topic": "Lifecycle Order",
+    "subtopic": "Render, Effect, and Cleanup Order",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Arrange the React execution sequence when a component mounts, its `userId` prop changes once, and then it unmounts.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "1. Initial render -> DOM commit -> Effect runs for userId=1" },
+        { "id": "l2", "text": "2. Prop userId changes to 2 -> Re-render -> DOM commit" },
+        { "id": "l3", "text": "3. Cleanup for userId=1 runs -> New Effect runs for userId=2" },
+        { "id": "l4", "text": "4. Component unmounts -> Cleanup for userId=2 runs" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "React always commits the new DOM first, then runs the previous effect's cleanup, then runs the new effect. Final cleanup runs on unmount.",
+    "trap": "Thinking cleanup runs before the component re-renders.",
+    "feedback": {
+      "onCorrect": "Exact React lifecycle order!",
+      "onWrong": "Remember: commit happens first, then previous cleanup, then new effect."
+    },
+    "tags": ["useEffect", "lifecycle"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-018",
+    "level": "junior",
+    "category": "react",
+    "topic": "Lists & Keys",
+    "subtopic": "Why Array Index Keys Break",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Why does using `key={index}` in `.map((item, index) => <Row key={index} />)` cause bugs when items are deleted or reordered?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["shift", "index", "state", "mismatch", "identity", "reorder", "wrong"],
+      "sampleAnswer": "Deleting or reordering shifts array indices, so React reuses DOM/state for the wrong item."
+    },
+    "correctAnswer": "Deleting or reordering shifts array indices, so React reuses DOM/state for the wrong item.",
+    "acceptedVariants": [],
+    "explanation": "If item 0 is deleted, item 1 becomes index 0. React sees `key={0}` still exists and attaches the old item 0's local state/input value to the new item.",
+    "trap": "Thinking `key={index}` only hurts performance rather than corrupting component state.",
+    "feedback": {
+      "onCorrect": "Always use a stable unique ID like `item.id`!",
+      "onWrong": "Indices shift when items are removed/inserted, causing React to mix up component state."
+    },
+    "tags": ["keys", "lists"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-019",
+    "level": "junior",
+    "category": "react",
+    "topic": "JSX Rendering",
+    "subtopic": "Falsy 0 in Conditional JSX",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "When `unreadCount` is `0`, what text renders on screen?",
+    "code": "function Inbox({ unreadCount }) {\n  return <div>{unreadCount && <span>{unreadCount} new</span>}</div>;\n}",
+    "payload": {
+      "prompt": "Type what renders inside the `<div>`.",
+      "code": "function Inbox({ unreadCount }) {\n  return <div>{unreadCount && <span>{unreadCount} new</span>}</div>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["0"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0",
+    "acceptedVariants": [],
+    "explanation": "In JS, `0 && <span...>` evaluates to `0`, and React renders the number `0` as text! Use `unreadCount > 0 && ...` instead.",
+    "trap": "Assuming `0` renders nothing in JSX like `false` or `null`.",
+    "feedback": {
+      "onCorrect": "Classic React `&&` gotcha! Always coerce to boolean (`unreadCount > 0`).",
+      "onWrong": "`0 && jsx` returns `0`, and React renders `0` on screen!"
+    },
+    "tags": ["jsx", "conditional-rendering"],
+    "status": "approved"
   }
 ]
