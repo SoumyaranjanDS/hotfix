@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, Flag } from 'lucide-react';
+import { Bookmark, Eye, EyeOff, Flag } from 'lucide-react';
 import { apiFetch } from '../../api/client';
 import { useHaptics } from '../../hooks/useHaptics';
+import { formatCorrectAnswer } from '../../lib/formatQuestion';
 import { getPostRenderer } from '../post-types/registry';
 import { ReactionFeedback } from './ReactionFeedback';
 
@@ -143,6 +144,7 @@ export function PostCard({
   const [wrongIds, setWrongIds] = useState([]);
   const [refuseShaking, setRefuseShaking] = useState(false);
   const [result, setResult] = useState(null);
+  const [revealed, setRevealed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
   const [inView, setInView] = useState(false);
@@ -168,13 +170,13 @@ export function PostCard({
   }, []);
 
   useEffect(() => {
-    if (!result?.isCorrect) return;
+    if (!result?.isCorrect && !revealed) return;
     requestAnimationFrame(() => {
       if (cardRef.current) {
         cardRef.current.scrollTo({ top: cardRef.current.scrollHeight, behavior: 'smooth' });
       }
     });
-  }, [result]);
+  }, [result, revealed]);
 
   useEffect(() => {
     return () => {
@@ -315,6 +317,24 @@ export function PostCard({
           </div>
 
           <div className="flex items-center gap-1.5">
+            {!result && (
+              <button
+                type="button"
+                onClick={() => {
+                  haptics.tap();
+                  setRevealed((v) => !v);
+                }}
+                aria-label={revealed ? 'Hide answer' : 'Reveal answer'}
+                title={revealed ? 'Hide answer' : 'Reveal answer'}
+                className={`h-8 px-2.5 rounded-[10px] text-[11px] font-semibold inline-flex items-center gap-1 transition active:scale-95 ${
+                  revealed ? 'bg-amber-400/20 text-amber-200 ring-1 ring-amber-400/40' : 'al-well text-zinc-300'
+                }`}
+              >
+                {revealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                <span>{revealed ? 'Hide' : 'Reveal'}</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => {
@@ -368,6 +388,23 @@ export function PostCard({
         </div>
 
         <div onClick={(e) => e.stopPropagation()}>
+          {revealed && !result && (
+            <div className="al-tile rounded-[14px] p-3.5 space-y-2 border border-amber-400/25 mb-2">
+              <div className="rounded-[10px] bg-emerald-500/10 border border-emerald-500/20 px-3 py-2">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-300/80">
+                  Answer
+                </p>
+                <p className="text-xs font-mono text-emerald-200 whitespace-pre-wrap break-words mt-0.5">
+                  {formatCorrectAnswer(post)}
+                </p>
+              </div>
+              {post.explanation && (
+                <p className="text-xs text-[#f4f4f5]/75 leading-relaxed">
+                  {post.explanation}
+                </p>
+              )}
+            </div>
+          )}
           <ReactionFeedback result={result} />
         </div>
       </div>
