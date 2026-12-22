@@ -1,117 +1,121 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { HotfixCardNav } from '../components/common/HotfixCardNav';
 import { useAuth } from '../context/AuthContext';
-import { LEVEL_METADATA, QUESTION_FORMATS, TRACK_METADATA } from '../lib/curriculum';
+import { LEVEL_METADATA, TRACK_METADATA } from '../lib/curriculum';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 export function TracksPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [selectedSlug, setSelectedSlug] = useState(TRACK_METADATA[0].slug);
+
+  const activeTrack =
+    TRACK_METADATA.find((t) => t.slug === selectedSlug) || TRACK_METADATA[0];
 
   return (
-    <div className="min-h-dvh w-full text-[#f4f4f5] px-4 safe-top pb-28 relative overflow-x-hidden">
-      <div className="max-w-[440px] mx-auto space-y-8 relative z-10">
+    <div className="min-h-dvh w-full text-[#F3EEE3] px-5 safe-top pb-32 relative overflow-x-hidden">
+      <div className="max-w-4xl mx-auto space-y-14 relative z-10">
         <div className="relative z-30">
-          <HotfixCardNav maxWidth={440} />
+          <HotfixCardNav maxWidth={896} />
         </div>
 
-        <header className="space-y-2 border-b border-white/10 pb-5">
-          <p className="text-[11px] font-mono uppercase tracking-widest text-[#7BA0FF]">
-            Curriculum Index
-          </p>
-          <h1 className="text-2xl font-bold tracking-tight">
-            8 Engineering Tracks, 7 Career Levels
-          </h1>
-          <p className="text-xs text-[#f4f4f5]/60 leading-relaxed">
-            Every track progresses from Learner fundamentals to Staff architecture. Switch levels
-            anytime or auto-advance at 45% solved + 80% accuracy.
-          </p>
+        <header className="pt-4">
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06]"
+          >
+            Engineering Tracks
+          </motion.h1>
         </header>
 
-        <section className="space-y-3">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#f4f4f5]/50">
-            Tracks
-          </h2>
-          <div className="divide-y divide-white/8 border-y border-white/8">
-            {TRACK_METADATA.map((track, idx) => (
-              <div key={track.slug} className="py-3.5 flex items-start justify-between gap-4">
-                <div className="flex items-start gap-3 min-w-0">
-                  <span className="text-xs font-mono text-[#7BA0FF] pt-0.5 shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          {/* Left Track List */}
+          <div className="md:col-span-4 divide-y divide-white/10 border-y border-white/10">
+            {TRACK_METADATA.map((track) => {
+              const active = track.slug === activeTrack.slug;
+              return (
+                <button
+                  key={track.slug}
+                  type="button"
+                  onClick={() => setSelectedSlug(track.slug)}
+                  className={`w-full py-3.5 px-2 text-left flex items-center justify-between transition ${
+                    active
+                      ? 'text-white font-semibold'
+                      : 'text-[#F3EEE3]/50 hover:text-[#F3EEE3]/85'
+                  }`}
+                >
+                  <span className="text-base">{track.name}</span>
+                  <span
+                    className={`font-mono text-xs ${
+                      active ? 'text-[#60A5FA]' : 'opacity-0'
+                    }`}
+                  >
+                    ●
                   </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Track Detail */}
+          <motion.div
+            key={activeTrack.slug}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="md:col-span-8 rounded-2xl border border-white/10 bg-[#0A0F1A]/80 p-6 sm:p-8 space-y-6"
+          >
+            <div className="space-y-2">
+              <h2 className="text-2xl font-bold tracking-tight">{activeTrack.name}</h2>
+              <p className="text-sm text-[#F3EEE3]/65 leading-relaxed">
+                {activeTrack.description}
+              </p>
+            </div>
+
+            <div className="divide-y divide-white/8 border-t border-white/8">
+              {LEVEL_METADATA.map((lvl, idx) => (
+                <div
+                  key={lvl.key}
+                  className="py-3.5 flex items-center justify-between gap-4"
+                >
                   <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-[#f4f4f5]">{track.name}</h3>
-                    <p className="text-xs text-[#f4f4f5]/55 leading-snug mt-0.5">
-                      {track.description}
+                    <p className="text-sm font-semibold text-[#F3EEE3]">
+                      <span className="font-mono text-xs text-[#7BA0FF] mr-2.5">
+                        0{idx + 1}
+                      </span>
+                      {lvl.name}
                     </p>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigate(user ? `/feed?category=${track.slug}` : '/auth')}
-                  className="text-xs font-mono text-[#7BA0FF] hover:text-white transition shrink-0 pt-0.5"
-                >
-                  Open →
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#f4f4f5]/50">
-            Career Levels
-          </h2>
-          <div className="border-l border-white/12 ml-2 pl-4 space-y-4">
-            {LEVEL_METADATA.map((lvl, idx) => (
-              <div key={lvl.key} className="space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-[#f4f4f5]">
-                    <span className="font-mono text-xs text-[#7BA0FF] mr-2">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    {lvl.name}
-                  </span>
                   <button
                     type="button"
-                    onClick={() => navigate(user ? `/feed?level=${lvl.key}` : '/auth')}
-                    className="text-[11px] font-mono text-[#f4f4f5]/55 hover:text-[#7BA0FF] transition"
+                    onClick={() =>
+                      navigate(
+                        user ? `/feed?category=${activeTrack.slug}&level=${lvl.key}` : '/auth'
+                      )
+                    }
+                    className="font-mono text-xs text-[#7BA0FF] hover:text-white transition shrink-0"
                   >
                     Practice →
                   </button>
                 </div>
-                <p className="text-xs text-[#f4f4f5]/55 leading-relaxed">{lvl.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
 
-        <section className="space-y-3">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-[#f4f4f5]/50">
-            Interactive Formats
-          </h2>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/8 pt-3">
-            {QUESTION_FORMATS.map((fmt) => (
-              <div key={fmt.code} className="space-y-0.5">
-                <p className="text-xs font-bold text-[#f4f4f5]">
-                  <span className="font-mono text-[#7BA0FF] mr-1.5">{fmt.code}</span>
-                  {fmt.name}
-                </p>
-                <p className="text-[11px] text-[#f4f4f5]/55 leading-snug">{fmt.detail}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {!user && (
-          <div className="pt-2">
-            <Link
-              to="/auth"
-              className="block w-full py-3 px-4 rounded-md bg-[#1F4FFF] hover:bg-[#325EFF] text-white text-center text-sm font-semibold transition"
-            >
-              Sign in to start tracking progress
-            </Link>
-          </div>
-        )}
+            {!user && (
+              <Link
+                to="/auth"
+                className="inline-block px-5 py-3 rounded-xl bg-[#1F4FFF] hover:bg-[#325EFF] text-white text-sm font-semibold transition"
+              >
+                Sign in to Start →
+              </Link>
+            )}
+          </motion.div>
+        </div>
       </div>
     </div>
   );
