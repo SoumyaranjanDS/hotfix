@@ -1,0 +1,211 @@
+[
+  {
+    "id": "snr-dsa-001",
+    "level": "senior",
+    "category": "dsa",
+    "topic": "Systems DSA",
+    "subtopic": "O(1) LRU Cache",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which two data structures combine to implement `get(key)` and `put(key, val)` in `O(1)` time for an LRU Cache?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Hash Map (`key -> node`) + Doubly Linked List (most-recent at head, least-recent at tail)" },
+        { "id": "b", "label": "Binary Search Tree + Stack" },
+        { "id": "c", "label": "Min-Heap + Array" },
+        { "id": "d", "label": "Trie + Queue" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Hash Map gives `O(1)` node lookup, and a Doubly Linked List gives `O(1)` unlink + move-to-head + tail eviction (in JS, `Map` also preserves insertion order!).",
+    "trap": "Using a Singly Linked List (`O(n)` unlink) or an Array (`O(n)` splice).",
+    "feedback": {
+      "onCorrect": "Hash Map + Doubly Linked List = `O(1)` LRU!",
+      "onWrong": "You need `O(1)` lookup (Hash Map) + `O(1)` arbitrary node removal (Doubly Linked List)."
+    },
+    "tags": ["lru-cache", "systems-dsa"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dsa-002",
+    "level": "senior",
+    "category": "dsa",
+    "topic": "Systems DSA",
+    "subtopic": "Consistent Hashing",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "Why does Consistent Hashing with virtual nodes (vnodes) beat `hash(key) % N` when scaling a Redis/cache cluster from `N = 4` to `N = 5` nodes?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["remap", "1/n", "fraction", "ring", "miss", "stampede", "balance"],
+      "sampleAnswer": "Consistent hashing only remaps ~1/N of keys when a node is added/removed (preventing mass cache misses), and virtual nodes keep key distribution balanced."
+    },
+    "correctAnswer": "Consistent hashing only remaps ~1/N of keys when a node is added/removed (preventing mass cache misses), and virtual nodes keep key distribution balanced.",
+    "acceptedVariants": [],
+    "explanation": "`hash(key) % N` remaps almost 80% of keys when `N` changes from 4 to 5, causing a massive cache-miss storm; consistent hashing only moves ~1/N keys.",
+    "trap": "Using `% N` modulo hashing for distributed caches.",
+    "feedback": {
+      "onCorrect": "Consistent hashing + vnodes keep resharding disruption minimal!",
+      "onWrong": "Think about how `% N` remaps almost all keys vs `~1/N` on a hash ring."
+    },
+    "tags": ["consistent-hashing", "distributed-systems"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dsa-003",
+    "level": "senior",
+    "category": "dsa",
+    "topic": "Systems DSA",
+    "subtopic": "Bloom Filter Guarantees",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "A Bloom Filter can return false positives ('username might exist'), but NEVER returns false negatives ('username definitely does NOT exist').",
+    "code": null,
+    "payload": {
+      "statement": "A Bloom Filter can return false positives ('username might exist'), but NEVER returns false negatives ('username definitely does NOT exist').",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! If any bit for `k` hash positions is `0`, the item was definitely never inserted; if all are `1`, it might be a collision (false positive), so confirm in DB.",
+    "trap": "Deleting items from a standard Bloom filter (bits are shared!) or trusting a `true` without checking DB.",
+    "feedback": {
+      "onCorrect": "Zero false negatives, tiny memory footprint!",
+      "onWrong": "Bloom filters never have false negatives (unless bits are wrongly cleared)."
+    },
+    "tags": ["bloom-filter", "probabilistic"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dsa-004",
+    "level": "senior",
+    "category": "dsa",
+    "topic": "Systems DSA",
+    "subtopic": "Token Bucket Refill Math",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Refill tokens proportionally to elapsed seconds, capped at `capacity`.",
+    "code": "tokens = Math.min(capacity, tokens + {{0}} * refillRatePerSec);",
+    "payload": {
+      "template": "tokens = Math.min(capacity, tokens + {{0}} * refillRatePerSec);",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["elapsedSec", "elapsed", "dt"], "caseSensitive": true }]
+    },
+    "correctAnswer": "elapsedSec",
+    "acceptedVariants": ["elapsed", "dt"],
+    "explanation": "Lazy token-bucket refill computes `tokens + elapsedSec * rate` on each request, needing no background timer per user!",
+    "trap": "Running a `setInterval` per user to refill buckets.",
+    "feedback": {
+      "onCorrect": "Lazy timestamp-based refill scales to millions of users!",
+      "onWrong": "Multiply `elapsedSec` by `refillRatePerSec`."
+    },
+    "tags": ["token-bucket", "rate-limiting"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dsa-005",
+    "level": "senior",
+    "category": "dsa",
+    "topic": "Systems DSA",
+    "subtopic": "Probabilistic & Caching Structures",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each systems data structure to its primary job.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Bloom Filter" },
+        { "id": "l2", "label": "HyperLogLog" },
+        { "id": "l3", "label": "LRU Cache" },
+        { "id": "l4", "label": "Consistent Hash Ring" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Estimates unique cardinality (e.g. daily active users) in ~12KB" },
+        { "id": "r2", "label": "Routes keys across changing cache nodes with minimal movement" },
+        { "id": "r3", "label": "Fast probabilistic set-membership pre-filter before disk/DB" },
+        { "id": "r4", "label": "Evicts least-recently-used entries in O(1) when full" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Bloom Filter = membership pre-check; HyperLogLog = approximate distinct count; LRU = bounded cache; Consistent Hashing = shard routing.",
+    "trap": "Storing 50M raw user IDs in a `Set` just to display approximate unique viewers.",
+    "feedback": {
+      "onCorrect": "All 4 systems structures matched!",
+      "onWrong": "HyperLogLog = unique count (~12KB); Bloom Filter = membership."
+    },
+    "tags": ["systems-dsa", "probabilistic"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dsa-006",
+    "level": "senior",
+    "category": "dsa",
+    "topic": "LRU Cache",
+    "subtopic": "JS Map Insertion-Order Trick",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "In JS `Map`, deleting and re-inserting `'a'` moves `'a'` to the end (most recent). What is the FIRST key yielded by `m.keys().next().value` (the LRU key)?",
+    "code": "const m = new Map([['a', 1], ['b', 2]]);\nm.delete('a'); m.set('a', 1);\nconsole.log(m.keys().next().value);",
+    "payload": {
+      "prompt": "Type the key.",
+      "code": "const m = new Map([['a', 1], ['b', 2]]);\nm.delete('a'); m.set('a', 1);\nconsole.log(m.keys().next().value);",
+      "language": "javascript",
+      "acceptedAnswers": ["b", "'b'"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": ["'b'"],
+    "explanation": "JS `Map` iterates in insertion order, so deleting and re-setting `'a'` moves `'a'` to the back, leaving `'b'` at the front as the oldest (LRU) key!",
+    "trap": "Using `m.set('a', 1)` WITHOUT `m.delete('a')` first (updating an existing key does NOT change its insertion order in `Map`).",
+    "feedback": {
+      "onCorrect": "JS `Map` `delete` + `set` gives a clean `O(1)` LRU!",
+      "onWrong": "`'a'` moved to the back, so `'b'` is now first (LRU)."
+    },
+    "tags": ["lru-cache", "map"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dsa-007",
+    "level": "senior",
+    "category": "dsa",
+    "topic": "Rate Limiting",
+    "subtopic": "Sliding Window Counter",
+    "style": "complexity-call",
+    "difficulty": 3,
+    "prompt": "Unlike Sliding Window Log (which stores every timestamp per user -> `O(R)` memory), what is the per-user memory complexity of Sliding Window Counter (2 fixed buckets + weighted overlap)?",
+    "code": "// Store only prevWindowCount + currWindowCount per user",
+    "payload": {
+      "code": "// Sliding Window Counter",
+      "options": [
+        { "id": "a", "label": "O(1) per user" },
+        { "id": "b", "label": "O(log R) per user" },
+        { "id": "c", "label": "O(R) per user" },
+        { "id": "d", "label": "O(R^2) per user" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Sliding Window Counter stores just two integers (previous + current bucket) per user (`O(1)` memory) while smoothing boundary spikes.",
+    "trap": "Storing full timestamp arrays in Redis for high-rate users.",
+    "feedback": {
+      "onCorrect": "`O(1)` memory per user with smooth rate limiting!",
+      "onWrong": "Two counters per user = `O(1)` space."
+    },
+    "tags": ["rate-limiting", "big-o"],
+    "status": "approved"
+  }
+]

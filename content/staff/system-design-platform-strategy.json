@@ -1,0 +1,87 @@
+[
+  {
+    "id": "stf-sys-001",
+    "level": "staff",
+    "category": "system-design",
+    "topic": "Cascading Failures",
+    "subtopic": "Spotting Failure Amplification",
+    "style": "mcq",
+    "difficulty": 5,
+    "prompt": "A minor 200ms slowdown in Auth Service escalates into a full platform outage across 8 services. Which mechanisms turned a slowdown into a cascading failure? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Missing circuit breakers & missing timeouts caused upstream services to exhaust their connection pools waiting on Auth" },
+        { "id": "b", "label": "Every service retried 3x with no jitter, multiplying Auth's load by 9x–27x" },
+        { "id": "c", "label": "Stale-cache fallback was NOT enabled for non-critical reads" },
+        { "id": "d", "label": "Health checks returned `200 OK` without checking local deadlock" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Cascading failures happen when slow dependencies exhaust upstream pools, retries amplify load, and services lack graceful degradation (cached fallback / load shedding).",
+    "trap": "Designing services with zero graceful degradation when a dependency slows down.",
+    "feedback": {
+      "onCorrect": "Timeouts + circuit breakers + jitter + graceful degradation stop cascades!",
+      "onWrong": "Missing timeouts/breakers, un-jittered retries, and lack of fallbacks cause cascades."
+    },
+    "tags": ["cascading-failure", "resilience"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-sys-002",
+    "level": "staff",
+    "category": "system-design",
+    "topic": "Capacity Planning",
+    "subtopic": "Back-of-the-Envelope Sizing",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "An API serves `86.4 million` requests/day evenly (plus 3x peak factor). What is the average RPS (`requests / 86,400`), and what is the peak RPS (space-separated)?",
+    "code": "// 1 day = 86,400 seconds\n// Avg = 86,400,000 / 86,400\n// Peak = Avg * 3",
+    "payload": {
+      "prompt": "Type AvgRPS and PeakRPS separated by a space.",
+      "code": "86.4M req/day, 3x peak multiplier",
+      "language": "text",
+      "acceptedAnswers": ["1000 3000", "1,000 3,000"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "1000 3000",
+    "acceptedVariants": ["1,000 3,000"],
+    "explanation": "`86,400,000 / 86,400 = 1,000` avg RPS; with a `3x` peak factor, design for `3,000` peak RPS (plus headroom).",
+    "trap": "Sizing infrastructure for average RPS instead of peak RPS + single-AZ loss headroom.",
+    "feedback": {
+      "onCorrect": "`1000` avg, `3000` peak RPS!",
+      "onWrong": "`86.4M / 86,400 = 1000` avg, times `3` = `3000` peak."
+    },
+    "tags": ["capacity-planning", "system-design"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-sys-003",
+    "level": "staff",
+    "category": "system-design",
+    "topic": "Multi-Region Consistency",
+    "subtopic": "Split-Brain Prevention",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "In an Active-Active multi-region setup, why is a 2-region quorum unsafe for strongly consistent primary election compared to 3 regions (or a tie-breaker witness)?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["quorum", "split", "tie", "odd", "majority", "both"],
+      "sampleAnswer": "With 2 regions partitioned, neither side has a strict majority (2/2), so either both stop accepting writes or both elect themselves primary (split-brain); 3 regions allow a 2/3 majority."
+    },
+    "correctAnswer": "With 2 regions partitioned, neither side has a strict majority (2/2), so either both stop accepting writes or both elect themselves primary (split-brain); 3 regions allow a 2/3 majority.",
+    "acceptedVariants": [],
+    "explanation": "Distributed consensus (Raft/Paxos) needs an odd number of voting failure domains (`2f + 1`) so one side can form a strict majority during a partition.",
+    "trap": "Deploying 2 consensus nodes and expecting automatic failover without split-brain.",
+    "feedback": {
+      "onCorrect": "Odd quorum (`3+` zones/regions) prevents split-brain!",
+      "onWrong": "Think about majority quorum (`2/3`) vs a 2-way tie (`split-brain`)."
+    },
+    "tags": ["consensus", "multi-region"],
+    "status": "approved"
+  }
+]

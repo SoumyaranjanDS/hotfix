@@ -1,0 +1,100 @@
+[
+  {
+    "id": "stf-dsa-001",
+    "level": "staff",
+    "category": "dsa",
+    "topic": "Scale Algorithms",
+    "subtopic": "External Merge Sort",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "You need to sort a 200GB log file on a machine with only 8GB of RAM. Which algorithm solves this cleanly?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "External K-Way Merge Sort (sort 4GB chunks in RAM -> write sorted runs -> K-way merge using a Min-Heap)" },
+        { "id": "b", "label": "In-memory Quicksort (`fs.readFileSync().sort()`)" },
+        { "id": "c", "label": "Bubble Sort on disk" },
+        { "id": "d", "label": "Store all 200GB in a single JS `Array`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "External Merge Sort splits the 200GB file into RAM-sized sorted runs and merges them sequentially with a `k`-element Min-Heap in `O(n log n)` I/O.",
+    "trap": "Trying to load 200GB into RAM for in-memory sorting.",
+    "feedback": {
+      "onCorrect": "Chunk sort + K-way Min-Heap merge handles datasets bigger than RAM!",
+      "onWrong": "External K-Way Merge Sort sorts datasets larger than RAM."
+    },
+    "tags": ["external-sort", "scale"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-dsa-002",
+    "level": "staff",
+    "category": "dsa",
+    "topic": "Stream Processing",
+    "subtopic": "Approximate Sketch Structures",
+    "style": "match-nodes",
+    "difficulty": 4,
+    "prompt": "Match each streaming/scale sketch to the query it answers in bounded memory.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Count-Min Sketch" },
+        { "id": "l2", "label": "HyperLogLog" },
+        { "id": "l3", "label": "T-Digest / DDSketch" },
+        { "id": "l4", "label": "Reservoir Sampling" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Estimates p99/p99.9 latency percentiles accurately across distributed nodes" },
+        { "id": "r2", "label": "Uniformly samples `k` items from a stream of unknown length in O(k) space" },
+        { "id": "r3", "label": "Tracks approximate heavy-hitter item frequencies in sublinear memory" },
+        { "id": "r4", "label": "Counts approximate distinct elements (cardinality) in ~12KB" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Streaming sketches answer heavy-hitter frequency (Count-Min), cardinality (HLL), mergeable percentiles (DDSketch/T-Digest), and uniform sampling (Reservoir) in fixed RAM.",
+    "trap": "Averaging per-pod p99s (mathematically invalid! Use mergeable DDSketch/histograms).",
+    "feedback": {
+      "onCorrect": "All 4 streaming sketches matched!",
+      "onWrong": "Count-Min = frequencies; DDSketch = mergeable p99; Reservoir = uniform sample."
+    },
+    "tags": ["streaming", "sketches"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-dsa-003",
+    "level": "staff",
+    "category": "dsa",
+    "topic": "Distributed State",
+    "subtopic": "CRDTs (Conflict-Free Replicated Data Types)",
+    "style": "true-or-myth",
+    "difficulty": 4,
+    "prompt": "State-based CRDTs (like G-Counter or OR-Set) allow multi-region replicas to accept concurrent offline/partitioned writes and merge deterministically without coordination locks.",
+    "code": null,
+    "payload": {
+      "statement": "State-based CRDTs (like G-Counter or OR-Set) allow multi-region replicas to accept concurrent offline/partitioned writes and merge deterministically without coordination locks.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Because CRDT merge functions are commutative, associative, and idempotent (join-semilattice), replicas converge to the exact same state regardless of message order or duplicates.",
+    "trap": "Using naive Last-Write-Wins (LWW) timestamps across unsynchronized clocks and silently dropping concurrent edits.",
+    "feedback": {
+      "onCorrect": "CRDTs converge deterministically without distributed locks!",
+      "onWrong": "CRDTs merge concurrent updates without coordination."
+    },
+    "tags": ["crdt", "distributed-systems"],
+    "status": "approved"
+  }
+]

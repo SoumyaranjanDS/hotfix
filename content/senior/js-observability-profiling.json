@@ -1,0 +1,225 @@
+[
+  {
+    "id": "snr-js-001",
+    "level": "senior",
+    "category": "js",
+    "topic": "Incident Response",
+    "subtopic": "Retry Storm Amplification",
+    "style": "spot-line",
+    "difficulty": 4,
+    "prompt": "A downstream payment service slows down, and every retry layer multiplies traffic 27x, knocking it completely offline! Tap the line missing jittered backoff & max-attempt cap.",
+    "code": "async function callWithRetry(fn) {\n  for (let i = 0; i < 10; i++) {\n    try { return await fn(); } catch {}\n  }\n  throw new Error('Failed');\n}",
+    "payload": {
+      "lines": [
+        "async function callWithRetry(fn) {",
+        "  for (let i = 0; i < 10; i++) {",
+        "    try { return await fn(); } catch {}",
+        "  }",
+        "  throw new Error('Failed');",
+        "}"
+      ],
+      "buggyLineIndices": [1, 2],
+      "language": "javascript"
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [1],
+    "explanation": "Immediate tight-loop retries (10x) across multiple service hops (`10 * 10 = 100x`) cause retry storms. Only retry idempotent calls on transient `5xx`/network errors with exponential backoff + random jitter and a circuit breaker.",
+    "trap": "Retrying `400`/`401` errors or retrying immediately with zero backoff.",
+    "feedback": {
+      "onCorrect": "Add exponential backoff + jitter, retry budget, and skip non-retryable 4xx!",
+      "onWrong": "Line 3 retries immediately with no backoff, jitter, or error-type check."
+    },
+    "tags": ["retries", "reliability"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-js-002",
+    "level": "senior",
+    "category": "js",
+    "topic": "Profiling",
+    "subtopic": "GC Pauses & Hidden Classes",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "In V8 hot loops (millions of objects/sec), what hurts throughput and triggers frequent GC pauses? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Adding/deleting object properties dynamically (`delete obj.x`), causing V8 hidden-class (Map) transitions" },
+        { "id": "b", "label": "Allocating thousands of short-lived large buffers/closures per second inside tight loops" },
+        { "id": "c", "label": "Initializing objects with consistent property order in constructors" },
+        { "id": "d", "label": "Mixing integers and strings in the same hot array (`ELEMENTS_KIND` deopt)" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Consistent object shapes let V8 inline property offsets; `delete obj.x`, mixed-type arrays, and excessive short-lived allocations cause deopts and GC pressure.",
+    "trap": "Using `delete obj.prop` instead of setting `obj.prop = undefined` or creating consistent shapes.",
+    "feedback": {
+      "onCorrect": "Consistent shapes = fast V8 inline caches!",
+      "onWrong": "Initializing consistent shapes helps V8; `delete` and mixed arrays hurt."
+    },
+    "tags": ["v8", "profiling"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-js-003",
+    "level": "senior",
+    "category": "js",
+    "topic": "Observability",
+    "subtopic": "PerformanceObserver for Long Tasks",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Observe browser main-thread tasks longer than 50ms (affecting INP) using `PerformanceObserver`.",
+    "code": "const obs = new PerformanceObserver((list) => { /* report */ });\nobs.observe({ entryTypes: ['{{0}}'] });",
+    "payload": {
+      "template": "const obs = new PerformanceObserver((list) => { /* report */ });\nobs.observe({ entryTypes: ['{{0}}'] });",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["longtask"], "caseSensitive": true }],
+      "wordBank": ["longtask", "paint", "navigation", "resource"]
+    },
+    "correctAnswer": "longtask",
+    "acceptedVariants": [],
+    "explanation": "`longtask` entries fire whenever JS blocks the main thread for >50ms, helping pinpoint INP regressions in real user monitoring (RUM).",
+    "trap": "Only measuring initial page load (`navigation`) and missing runtime UI freezes.",
+    "feedback": {
+      "onCorrect": "`longtask` RUM telemetry catches UI freezes in the wild!",
+      "onWrong": "The entryType is `'longtask'`."
+    },
+    "tags": ["observability", "web-vitals"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-js-004",
+    "level": "senior",
+    "category": "js",
+    "topic": "Reliability",
+    "subtopic": "Full Jitter Backoff Formula",
+    "style": "refactor-pick",
+    "difficulty": 4,
+    "prompt": "1,000 clients fail at `t = 0`. Which backoff helper prevents them from all waking up and hitting the server together at `t = 2s, 4s, 8s`?",
+    "code": null,
+    "payload": {
+      "versionA": "const delay = baseMs * 2 ** attempt;",
+      "versionB": "const cap = Math.min(maxMs, baseMs * 2 ** attempt);\nconst delay = Math.random() * cap;",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Full Jitter (`Math.random() * min(maxMs, base * 2^attempt)`) spreads retry spikes smoothly across the interval instead of creating synchronized waves.",
+    "trap": "Using deterministic exponential backoff without jitter.",
+    "feedback": {
+      "onCorrect": "Full Jitter spreads out retry waves!",
+      "onWrong": "Version A wakes all 1,000 clients at the exact same millisecond."
+    },
+    "tags": ["retries", "jitter"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-js-005",
+    "level": "senior",
+    "category": "js",
+    "topic": "Concurrency",
+    "subtopic": "Promise.allSettled Partial Failure Audit",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "How many items in `results` have `status === 'rejected'`?",
+    "code": "const results = await Promise.allSettled([\n  Promise.resolve('a'),\n  Promise.reject(new Error('x')),\n  Promise.resolve('b')\n]);\nconsole.log(results.filter(r => r.status === 'rejected').length);",
+    "payload": {
+      "prompt": "Type the count.",
+      "code": "Promise.allSettled([resolve('a'), reject('x'), resolve('b')])",
+      "language": "javascript",
+      "acceptedAnswers": ["1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "`Promise.allSettled` never short-circuits and returns an outcome object for every input promise (`1` rejected, `2` fulfilled).",
+    "trap": "Confusing `allSettled` with `all`.",
+    "feedback": {
+      "onCorrect": "`1` rejected, `2` fulfilled!",
+      "onWrong": "Only the middle promise rejected -> `1`."
+    },
+    "tags": ["promises", "resilience"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-js-006",
+    "level": "senior",
+    "category": "js",
+    "topic": "Mentoring & Review",
+    "subtopic": "Idempotent Webhook Processing",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "A junior dev writes a Stripe webhook handler that immediately runs `grantProPlan(event.data.userId)` without checking `event.id`. What happens if Stripe retries the webhook?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["duplicate", "twice", "idempotent", "repeat", "re-run", "double"],
+      "sampleAnswer": "Without deduplicating by event.id, retried webhooks execute side effects multiple times (double grants, duplicate emails, or corrupted balances)."
+    },
+    "correctAnswer": "Without deduplicating by event.id, retried webhooks execute side effects multiple times (double grants, duplicate emails, or corrupted balances).",
+    "acceptedVariants": [],
+    "explanation": "Store processed `event.id`s with a unique index so duplicate webhook deliveries are safely ignored with `200 OK`.",
+    "trap": "Assuming webhook providers deliver each event strictly once.",
+    "feedback": {
+      "onCorrect": "Deduplicate by `event.id` with a unique constraint!",
+      "onWrong": "Think about duplicate execution on webhook retries."
+    },
+    "tags": ["webhooks", "idempotency"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-js-007",
+    "level": "senior",
+    "category": "js",
+    "topic": "Web Workers",
+    "subtopic": "Transferable ArrayBuffers",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Passing a 50MB `Uint8Array.buffer` to `worker.postMessage(buf, [buf.buffer])` transfers ownership in `O(1)` without copying 50MB.",
+    "code": null,
+    "payload": {
+      "statement": "Passing a 50MB `Uint8Array.buffer` to `worker.postMessage(buf, [buf.buffer])` transfers ownership in `O(1)` without copying 50MB.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Listing `buf.buffer` in the transfer list moves ownership in `O(1)` (zero-copy) and detaches it from the sender thread.",
+    "trap": "Structured-cloning huge `ArrayBuffer`s across workers.",
+    "feedback": {
+      "onCorrect": "Transferable `ArrayBuffer`s give zero-copy worker IPC!",
+      "onWrong": "The transfer list moves ownership in `O(1)`."
+    },
+    "tags": ["workers", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-js-008",
+    "level": "senior",
+    "category": "js",
+    "topic": "Event Loop",
+    "subtopic": "Yielding Long Tasks with scheduler.yield()",
+    "style": "edge-case-hunt",
+    "difficulty": 4,
+    "prompt": "A 250ms client-side parse freezes clicks and INP. Using `setTimeout(0)` yields to the browser, but can lose priority to background timers. What modern browser API yields to input/paint and resumes with continuation priority?",
+    "code": null,
+    "payload": {
+      "code": "// Break up 250ms work so browser can handle taps/paints in between",
+      "acceptedAnswers": ["scheduler.yield", "scheduler.yield()", "yield"],
+      "hint": "Part of the Prioritized Task Scheduling API: `scheduler.____()`."
+    },
+    "correctAnswer": "scheduler.yield()",
+    "acceptedVariants": ["scheduler.yield", "yield"],
+    "explanation": "`await scheduler.yield()` lets the browser handle pending user input and paint frames, then resumes your continuation ahead of low-priority work.",
+    "trap": "Running 250ms synchronous loops without chunking.",
+    "feedback": {
+      "onCorrect": "`scheduler.yield()` keeps INP crisp during heavy client work!",
+      "onWrong": "The API is `scheduler.yield()`."
+    },
+    "tags": ["inp", "performance"],
+    "status": "approved"
+  }
+]

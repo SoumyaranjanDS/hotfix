@@ -1,0 +1,211 @@
+[
+  {
+    "id": "snr-node-001",
+    "level": "senior",
+    "category": "node",
+    "topic": "Observability",
+    "subtopic": "OpenTelemetry Distributed Tracing",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each observability pillar to what it answers during an incident.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Metrics (Prometheus)" },
+        { "id": "l2", "label": "Structured Logs (JSON)" },
+        { "id": "l3", "label": "Distributed Traces (OTel)" },
+        { "id": "l4", "label": "Flamegraph Profile" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Which exact JS function spent 80% of CPU time" },
+        { "id": "r2", "label": "Where time was spent across API -> Redis -> MongoDB hops for one request" },
+        { "id": "r3", "label": "Aggregated p99 latency & 5xx error rate trends over time" },
+        { "id": "r4", "label": "Discrete event details (`requestId`, error stack, userId)" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r2" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r2", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "Metrics alert on SLOs, traces pinpoint slow cross-service hops, logs explain specific failures, and flamegraphs expose hot CPU functions.",
+    "trap": "Using `console.log` alone to diagnose a p99 CPU spike.",
+    "feedback": {
+      "onCorrect": "Observability pillars matched!",
+      "onWrong": "Traces = cross-service span timing; Metrics = p99/error rates."
+    },
+    "tags": ["observability", "opentelemetry"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-node-002",
+    "level": "senior",
+    "category": "node",
+    "topic": "Incident Triage",
+    "subtopic": "Heap OOM vs Event Loop Block",
+    "style": "read-error",
+    "difficulty": 4,
+    "prompt": "During peak traffic, Node memory climbs steadily from 200MB to 1.8GB and crashes with this error. What is your first diagnostic step?",
+    "code": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+    "payload": {
+      "logOutput": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "options": [
+        { "id": "a", "label": "Capture two heap snapshots (before & after load) and diff retained objects/closures in Chrome DevTools" },
+        { "id": "b", "label": "Set `--max-old-space-size=65536` and ignore the leak" },
+        { "id": "c", "label": "Switch from `https` to `http`" },
+        { "id": "d", "label": "Remove `async/await` from all controllers" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Bumping `--max-old-space-size` only delays an unbounded leak. Diffing two heap snapshots reveals which array/Map/listener is retaining objects across GC cycles.",
+    "trap": "Treating memory leaks by endlessly increasing RAM limits.",
+    "feedback": {
+      "onCorrect": "3-snapshot / 2-snapshot heap diff finds leaks fast!",
+      "onWrong": "Diffing heap snapshots under load pinpoints the retaining reference."
+    },
+    "tags": ["memory", "profiling"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-node-003",
+    "level": "senior",
+    "category": "node",
+    "topic": "Idempotency",
+    "subtopic": "Concurrent In-Flight Duplicate Requests",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "Two identical `POST /api/pay` requests with the SAME `Idempotency-Key` arrive 2ms apart before the first finishes. What should the second request do?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Detect the `in_progress` lock for that key and return `409 Conflict` (or wait briefly) instead of running a second charge" },
+        { "id": "b", "label": "Run a second payment charge and overwrite the key later" },
+        { "id": "c", "label": "Delete the idempotency key and retry" },
+        { "id": "d", "label": "Return `200 OK` with `{ paid: false }`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "An atomic `in_progress` lock on `(userId, idempotencyKey)` prevents concurrent duplicate execution while the first request is still talking to Stripe.",
+    "trap": "Only writing the idempotency record AFTER the payment succeeds.",
+    "feedback": {
+      "onCorrect": "Lock before charging -> store response after!",
+      "onWrong": "Return `409` (or wait) when the key is already `in_progress`."
+    },
+    "tags": ["idempotency", "concurrency"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-node-004",
+    "level": "senior",
+    "category": "node",
+    "topic": "Load Shedding",
+    "subtopic": "Protecting Tail Latency Under Overload",
+    "style": "true-or-myth",
+    "difficulty": 4,
+    "prompt": "When event-loop lag exceeds a threshold (e.g. >150ms), shedding non-critical requests early with `503 Service Unavailable` keeps critical endpoints healthy instead of letting every request time out.",
+    "code": null,
+    "payload": {
+      "statement": "When event-loop lag exceeds a threshold (e.g. >150ms), shedding non-critical requests early with `503 Service Unavailable` keeps critical endpoints healthy instead of letting every request time out.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Load shedding prevents queue buildup (Little's Law) from collapsing the entire service under overload.",
+    "trap": "Accepting 100% of queued requests until every single one exceeds timeout.",
+    "feedback": {
+      "onCorrect": "Graceful load shedding saves the healthy core under spikes!",
+      "onWrong": "Early `503` load shedding protects event-loop latency for critical traffic."
+    },
+    "tags": ["load-shedding", "resilience"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-node-005",
+    "level": "senior",
+    "category": "node",
+    "topic": "Dead-Letter Queues",
+    "subtopic": "Poison Pill Messages",
+    "style": "workflow-design",
+    "difficulty": 3,
+    "prompt": "Order the webhook worker retry + Dead-Letter Queue (DLQ) flow so one malformed event doesn't block the queue forever.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Worker attempts job; transient 5xx triggers exponential backoff + jitter" },
+        { "id": "l2", "text": "Track attempt count (`attempts >= maxRetries`, e.g. 5)" },
+        { "id": "l3", "text": "Move permanently failing 'poison pill' job to Dead-Letter Queue (DLQ)" },
+        { "id": "l4", "text": "Alert on-call & inspect/replay DLQ after deploying bugfix" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Bounding retries and routing poison-pill messages to a DLQ keeps healthy jobs flowing while preserving failed payloads for replay.",
+    "trap": "Retrying a broken payload infinitely and starving all other jobs.",
+    "feedback": {
+      "onCorrect": "DLQs isolate poison pills without losing data!",
+      "onWrong": "Retry with backoff -> cap attempts -> move to DLQ -> alert & replay."
+    },
+    "tags": ["queues", "dlq"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-node-006",
+    "level": "senior",
+    "category": "node",
+    "topic": "Memory Profiling",
+    "subtopic": "CPU Profiling Flag",
+    "style": "command-type",
+    "difficulty": 3,
+    "prompt": "Type the Node CLI flag that records a V8 CPU profile (`.cpuprofile`) on exit.",
+    "code": null,
+    "payload": {
+      "acceptedAnswers": ["--cpu-prof", "node --cpu-prof"],
+      "caseSensitive": true,
+      "placeholder": "node --..."
+    },
+    "correctAnswer": "--cpu-prof",
+    "acceptedVariants": ["node --cpu-prof"],
+    "explanation": "`node --cpu-prof src/index.js` writes a `.cpuprofile` flamegraph you can open directly in Chrome DevTools Performance or Speedscope.",
+    "trap": "Guessing CPU bottlenecks without a flamegraph.",
+    "feedback": {
+      "onCorrect": "`--cpu-prof` generates ready-to-view V8 flamegraphs!",
+      "onWrong": "The Node flag is `--cpu-prof`."
+    },
+    "tags": ["profiling", "cli"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-node-007",
+    "level": "senior",
+    "category": "node",
+    "topic": "Timeouts",
+    "subtopic": "Deadline Propagation",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "If Service A has 2 seconds left on its incoming request deadline and calls Service B, why should Service A pass the remaining 2s deadline (not a hardcoded 10s timeout) to Service B?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["cascade", "client", "already", "timed out", "wasted", "budget", "deadline"],
+      "sampleAnswer": "If the client already timed out after 2s, letting Service B run for 10s wastes downstream DB/CPU work on an abandoned request."
+    },
+    "correctAnswer": "If the client already timed out after 2s, letting Service B run for 10s wastes downstream DB/CPU work on an abandoned request.",
+    "acceptedVariants": [],
+    "explanation": "Deadline propagation prevents zombie work from piling up in downstream services after the caller has already given up.",
+    "trap": "Using fixed 30s timeouts at every internal hop.",
+    "feedback": {
+      "onCorrect": "Deadline propagation stops wasted zombie work!",
+      "onWrong": "Think about wasted work after the upstream caller already timed out."
+    },
+    "tags": ["resilience", "timeouts"],
+    "status": "approved"
+  }
+]

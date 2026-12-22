@@ -1,0 +1,155 @@
+[
+  {
+    "id": "snr-sys-001",
+    "level": "senior",
+    "category": "system-design",
+    "topic": "Distributed Systems",
+    "subtopic": "CAP Theorem During Network Partition",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "During a network partition (`P`) between two data centers, what trade-off does the CAP theorem force you to choose between?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Consistency (reject writes on the minority side) vs Availability (accept writes and reconcile conflicts later)" },
+        { "id": "b", "label": "HTTPS vs HTTP" },
+        { "id": "c", "label": "SQL vs NoSQL indexing" },
+        { "id": "d", "label": "Compression vs Encryption" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Network partitions (`P`) are inevitable in distributed systems; when partitioned, a system chooses `CP` (linearizable consistency, reject minority writes) or `AP` (stay available, eventual consistency).",
+    "trap": "Claiming a distributed system can guarantee `CA` (both Consistency and Availability) during a network partition.",
+    "feedback": {
+      "onCorrect": "In a partition, choose `CP` (bank ledger) or `AP` (social feed/cart)!",
+      "onWrong": "CAP forces choosing Consistency (`CP`) or Availability (`AP`) during a partition."
+    },
+    "tags": ["cap", "distributed-systems"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-sys-002",
+    "level": "senior",
+    "category": "system-design",
+    "topic": "Architecture",
+    "subtopic": "Monolith vs Microservices",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "A 10-engineer startup has 2 services today and wants clean boundaries without distributed-transaction headaches. Which architecture fits best?",
+    "code": null,
+    "payload": {
+      "versionA": "12 separate microservices with gRPC, Kafka, and 12 CI pipelines",
+      "versionB": "Modular Monolith with strict module boundaries + async job queue for slow tasks",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "A Modular Monolith keeps in-process function calls, local ACID transactions, and 1 deploy pipeline while preserving clean module boundaries to extract later if scale demands.",
+    "trap": "Splitting into 12 microservices prematurely and turning simple joins into distributed sagas.",
+    "feedback": {
+      "onCorrect": "Modular Monolith first — extract services only at real scaling/team boundaries!",
+      "onWrong": "12 microservices for 10 engineers creates massive network and ops tax."
+    },
+    "tags": ["architecture", "monolith"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-sys-003",
+    "level": "senior",
+    "category": "system-design",
+    "topic": "Distributed Transactions",
+    "subtopic": "Saga Pattern (Choreography vs Orchestration)",
+    "style": "match-nodes",
+    "difficulty": 4,
+    "prompt": "Match each distributed-data pattern to its mechanism.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Transactional Outbox" },
+        { "id": "l2", "label": "Compensating Action (Saga)" },
+        { "id": "l3", "label": "Idempotency Key" },
+        { "id": "l4", "label": "Dead-Letter Queue" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Reverses an earlier step (e.g. refund payment) if a later step fails" },
+        { "id": "r2", "label": "Isolates messages that repeatedly fail after max retries" },
+        { "id": "r3", "label": "Writes domain row + event row in one local DB transaction" },
+        { "id": "r4", "label": "Ensures retried commands only take effect once" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Sagas coordinate multi-service workflows with compensating rollbacks; Outbox guarantees reliable event publishing; Idempotency + DLQ make consumers safe.",
+    "trap": "Using distributed 2PC locks across independent microservices over the WAN.",
+    "feedback": {
+      "onCorrect": "All 4 distributed reliability patterns matched!",
+      "onWrong": "Saga = compensating actions; Outbox = atomic DB + event write."
+    },
+    "tags": ["saga", "outbox", "distributed-systems"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-sys-004",
+    "level": "senior",
+    "category": "system-design",
+    "topic": "Kafka & Event Streams",
+    "subtopic": "Partition Ordering & Consumer Groups",
+    "style": "true-or-myth",
+    "difficulty": 4,
+    "prompt": "In Kafka, global ordering is guaranteed across ALL partitions of a topic, even with 12 partitions and 12 consumers.",
+    "code": null,
+    "payload": {
+      "statement": "In Kafka, global ordering is guaranteed across ALL partitions of a topic, even with 12 partitions and 12 consumers.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Kafka only guarantees strict ordering WITHIN a single partition. Partition by entity key (e.g. `orderId` or `userId`) so all events for one entity land on the same partition in order.",
+    "trap": "Publishing `order.created` and `order.cancelled` with random partition keys.",
+    "feedback": {
+      "onCorrect": "Key by `orderId`/`userId` to preserve per-entity ordering!",
+      "onWrong": "Kafka guarantees ordering only within a single partition."
+    },
+    "tags": ["kafka", "ordering"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-sys-005",
+    "level": "senior",
+    "category": "system-design",
+    "topic": "URL Shortener Design",
+    "subtopic": "62^7 Keyspace vs Collision",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "Using Base62 (`0-9, a-z, A-Z`) with 7-character short codes (`62^7 ≈ 3.5 trillion`), how do you generate unique short codes across distributed API servers WITHOUT hitting DB collisions on every write?",
+    "code": "// Option: Pre-allocated counter ranges per node / Snowflake ID -> Base62 encode",
+    "payload": {
+      "prompt": "Type `Base62` (or `counter` / `Snowflake`).",
+      "code": "// Distributed ID -> Base62 encode",
+      "language": "text",
+      "acceptedAnswers": ["Base62", "Snowflake", "counter", "range", "Redis INCR"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Base62",
+    "acceptedVariants": ["Snowflake", "counter", "range", "Redis INCR"],
+    "explanation": "Allocating disjoint ID ranges per node (or Snowflake IDs) and Base62-encoding them guarantees zero collisions without global coordination per request.",
+    "trap": "Generating random 7-char strings and retrying `insert()` in a loop until unique.",
+    "feedback": {
+      "onCorrect": "Disjoint counter ranges + Base62 = zero-collision fast writes!",
+      "onWrong": "Encode unique counter/Snowflake IDs in `Base62`."
+    },
+    "tags": ["url-shortener", "system-design"],
+    "status": "approved"
+  }
+]

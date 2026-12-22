@@ -1,0 +1,93 @@
+[
+  {
+    "id": "stf-mongo-001",
+    "level": "staff",
+    "category": "mongo",
+    "topic": "Zero-Downtime Migrations",
+    "subtopic": "Expand-and-Contract Column/Field Rename",
+    "style": "workflow-design",
+    "difficulty": 5,
+    "prompt": "Order the 5-step zero-downtime migration to rename `user.name` -> `user.fullName` across live rolling deploys without downtime.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Expand: App v2 dual-writes BOTH `name` and `fullName`, reads `fullName ?? name`" },
+        { "id": "l2", "text": "Backfill: Idempotent batch job copies `name` -> `fullName` for historical docs" },
+        { "id": "l3", "text": "Verify: Check 100% of docs have `fullName` and no v1 instances remain" },
+        { "id": "l4", "text": "Switch: App v3 reads/writes ONLY `fullName`" },
+        { "id": "l5", "text": "Contract: Drop legacy `name` field & old index safely" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "Expand-and-Contract ensures old and new app instances can run side-by-side during rolling deploys without ever breaking reads or losing writes.",
+    "trap": "Renaming the DB field first (breaking v1 pods) or deploying code that reads only `fullName` before backfilling.",
+    "feedback": {
+      "onCorrect": "Expand -> Backfill -> Verify -> Switch -> Contract = zero downtime!",
+      "onWrong": "Dual-write first -> backfill -> verify -> switch reads -> drop legacy field."
+    },
+    "tags": ["migrations", "zero-downtime"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-mongo-002",
+    "level": "staff",
+    "category": "mongo",
+    "topic": "Multi-Region Data",
+    "subtopic": "Zone Sharding for Data Residency",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "GDPR/compliance requires EU users' data to stay physically on EU servers while US users stay on US servers. How does MongoDB support this in one logical cluster?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Zone Sharding keyed by `{ region: 1, userId: 1 }` pinning `region: 'EU'` chunks to EU shard tags" },
+        { "id": "b", "label": "Using `readConcern: 'local'`" },
+        { "id": "c", "label": "Encrypting `_id` with Base64" },
+        { "id": "d", "label": "Setting `maxPoolSize: 2`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Zone Sharding maps shard-key ranges (`region: 'EU'`) to geographically tagged shards, keeping data local for compliance and low latency.",
+    "trap": "Running an un-zoned global cluster that replicates EU PII to US shards.",
+    "feedback": {
+      "onCorrect": "Zone Sharding solves data residency + geo-locality!",
+      "onWrong": "Use Zone Sharding keyed by `{ region, ... }`."
+    },
+    "tags": ["sharding", "compliance"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-mongo-003",
+    "level": "staff",
+    "category": "mongo",
+    "topic": "Dual-Write Migration",
+    "subtopic": "Backfill Throttling",
+    "style": "spot-line",
+    "difficulty": 4,
+    "prompt": "This backfill script overloads the production MongoDB primary, causing user-facing API latency to spike 10x! Tap the risky line.",
+    "code": "const docs = await User.find({ fullName: { $exists: false } });\nawait Promise.all(docs.map(d => User.updateOne({ _id: d._id }, { $set: { fullName: d.name } })));",
+    "payload": {
+      "lines": [
+        "const docs = await User.find({ fullName: { $exists: false } });",
+        "await Promise.all(docs.map(d => User.updateOne({ _id: d._id }, { $set: { fullName: d.name } })));"
+      ],
+      "buggyLineIndices": [0, 1],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [0],
+    "explanation": "Loading millions of docs at once and firing unbounded `Promise.all` writes saturates DB IOPS and replication oplog. Stream in small batches (500–1000 via `bulkWrite`) with a sleep/throttle between batches.",
+    "trap": "Running unbounded `Promise.all` backfills against production primaries.",
+    "feedback": {
+      "onCorrect": "Batch + `bulkWrite` + sleep throttle keeps prod healthy during backfills!",
+      "onWrong": "Unbounded `find()` + `Promise.all()` floods DB IOPS and RAM."
+    },
+    "tags": ["migrations", "backfill"],
+    "status": "approved"
+  }
+]

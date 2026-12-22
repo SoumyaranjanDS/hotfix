@@ -1,0 +1,139 @@
+[
+  {
+    "id": "snr-dep-001",
+    "level": "senior",
+    "category": "deploy",
+    "topic": "Kubernetes",
+    "subtopic": "Liveness vs Readiness Probes",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "Why should a Kubernetes `livenessProbe` NEVER check external dependencies like MongoDB or a third-party API?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "If MongoDB blips for 10s, failing `livenessProbe` restarts ALL healthy API pods in a CrashLoopBackOff storm instead of just failing `readinessProbe`" },
+        { "id": "b", "label": "Kubernetes only supports `livenessProbe` on UDP ports" },
+        { "id": "c", "label": "`livenessProbe` runs only once at build time" },
+        { "id": "d", "label": "Checking MongoDB in `readinessProbe` deletes the database" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Put DB checks in `readinessProbe` (removes pod from Service load balancer until DB recovers). Keep `livenessProbe` strictly for local process deadlock checks.",
+    "trap": "Pointing both `livenessProbe` and `readinessProbe` at `/api/health` with a DB check.",
+    "feedback": {
+      "onCorrect": "Readiness = DB/downstream health; Liveness = process alive!",
+      "onWrong": "Failing `livenessProbe` kills and restarts pods unnecessarily on DB blips."
+    },
+    "tags": ["kubernetes", "probes"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dep-002",
+    "level": "senior",
+    "category": "deploy",
+    "topic": "SLOs & Error Budgets",
+    "subtopic": "Error Budget Policy",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "If your API has a `99.9%` monthly availability SLO (leaving ~43 minutes of error budget), what should happen if a buggy deploy burns 80% of that budget in 2 hours?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["freeze", "rollback", "reliability", "stop", "halt", "pause", "feature"],
+      "sampleAnswer": "Immediately roll back the offending release and freeze non-critical feature launches to focus on reliability until the error budget recovers."
+    },
+    "correctAnswer": "Immediately roll back the offending release and freeze non-critical feature launches to focus on reliability until the error budget recovers.",
+    "acceptedVariants": [],
+    "explanation": "Error budgets align product velocity with reliability: fast burn triggers rollbacks and reliability-first sprints.",
+    "trap": "Ignoring SLO burn alerts and pushing more risky features.",
+    "feedback": {
+      "onCorrect": "SLO burn-rate alerts drive objective rollback & reliability decisions!",
+      "onWrong": "Think about rolling back and pausing risky feature releases."
+    },
+    "tags": ["slo", "sre"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dep-003",
+    "level": "senior",
+    "category": "deploy",
+    "topic": "Canary Releases",
+    "subtopic": "Automated Canary Progression",
+    "style": "workflow-design",
+    "difficulty": 3,
+    "prompt": "Order the automated Canary rollout sequence.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Deploy v2 canary to 5% of traffic alongside v1 baseline" },
+        { "id": "l2", "text": "Compare canary vs baseline p99 latency and 5xx rate over 10 minutes" },
+        { "id": "l3", "text": "Promote gradually (25% -> 50% -> 100%) if SLO metrics pass" },
+        { "id": "l4", "text": "Auto-abort and shift 100% back to v1 if error budget burns" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Canary releases limit blast radius to 5% while comparing real error/latency metrics against the v1 baseline.",
+    "trap": "Shipping 100% traffic to v2 immediately after a single 200 OK healthcheck.",
+    "feedback": {
+      "onCorrect": "Metrics-gated canary rollout!",
+      "onWrong": "5% canary -> compare baseline metrics -> ramp up -> auto-abort on regression."
+    },
+    "tags": ["canary", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dep-004",
+    "level": "senior",
+    "category": "deploy",
+    "topic": "Infrastructure as Code",
+    "subtopic": "IaC Drift",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Making manual hotfixes directly in the AWS/Cloudflare dashboard without updating Terraform/IaC creates 'configuration drift' that the next `terraform apply` can overwrite.",
+    "code": null,
+    "payload": {
+      "statement": "Making manual hotfixes directly in the AWS/Cloudflare dashboard without updating Terraform/IaC creates 'configuration drift' that the next `terraform apply` can overwrite.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Emergency dashboard changes must be codified into Terraform/IaC (or imported) immediately so future applies don't revert them.",
+    "trap": "Fixing a firewall rule in the console during an outage and forgetting to commit it to IaC.",
+    "feedback": {
+      "onCorrect": "Keep IaC as the single source of truth!",
+      "onWrong": "Manual console edits create drift that `terraform apply` reverts."
+    },
+    "tags": ["iac", "terraform"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-dep-005",
+    "level": "senior",
+    "category": "deploy",
+    "topic": "Kubernetes Autoscaling",
+    "subtopic": "HPA Metrics",
+    "style": "command-type",
+    "difficulty": 3,
+    "prompt": "Type the `kubectl` command to watch live CPU & memory usage of running pods.",
+    "code": null,
+    "payload": {
+      "acceptedAnswers": ["kubectl top pods", "kubectl top pod"],
+      "caseSensitive": true,
+      "placeholder": "kubectl ..."
+    },
+    "correctAnswer": "kubectl top pods",
+    "acceptedVariants": ["kubectl top pod"],
+    "explanation": "`kubectl top pods` reads Metrics Server telemetry to show real-time CPU and RAM consumption per pod.",
+    "trap": "Running `kubectl get pods` (which only shows status/restarts, not CPU/RAM).",
+    "feedback": {
+      "onCorrect": "`kubectl top pods` shows live pod CPU/RAM!",
+      "onWrong": "Use `kubectl top pods`."
+    },
+    "tags": ["kubernetes", "cli"],
+    "status": "approved"
+  }
+]

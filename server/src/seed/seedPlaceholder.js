@@ -12,6 +12,8 @@ const CONTENT_DIRS = [
   path.resolve(__dirname, '../../../content/junior'),
   path.resolve(__dirname, '../../../content/sde1'),
   path.resolve(__dirname, '../../../content/sde2'),
+  path.resolve(__dirname, '../../../content/senior'),
+  path.resolve(__dirname, '../../../content/staff'),
 ];
 
 const LEVELS = [
@@ -85,7 +87,12 @@ const LEVELS = [
     name: 'Senior',
     order: 6,
     description: 'Retries, idempotency, observability, LRU/consistent hashing, K8s, queues & CAP.',
-    allowedPostTypes: ['mcq', 'what-prints', 'bug-hunt', 'order-the-steps', 'edge-case', 'pr-review', 'pick-the-tradeoff'],
+    allowedPostTypes: [
+      'mcq', 'predict-output', 'fill-blank', 'short-answer', 'fix-bug',
+      'arrange-code', 'spot-line', 'match-nodes', 'true-or-myth', 'read-error',
+      'refactor-pick', 'command-type', 'edge-case-hunt', 'workflow-design',
+      'complexity-call', 'add-component', 'query-builder', 'boss-post',
+    ],
     levelUpConfig: { targetAccuracy: 0.8, windowSize: 12, requireBossPost: true },
   },
   {
@@ -93,7 +100,12 @@ const LEVELS = [
     name: 'Staff / Architect',
     order: 7,
     description: 'Zero-downtime migrations, strangler-fig, streaming/CRDTs, multi-region & strategy.',
-    allowedPostTypes: ['mcq', 'what-prints', 'bug-hunt', 'order-the-steps', 'edge-case', 'pr-review', 'pick-the-tradeoff'],
+    allowedPostTypes: [
+      'mcq', 'predict-output', 'fill-blank', 'short-answer', 'fix-bug',
+      'arrange-code', 'spot-line', 'match-nodes', 'true-or-myth', 'read-error',
+      'refactor-pick', 'command-type', 'edge-case-hunt', 'workflow-design',
+      'complexity-call', 'add-component', 'query-builder', 'boss-post',
+    ],
     levelUpConfig: { targetAccuracy: 0.85, windowSize: 15, requireBossPost: true },
   },
 ];

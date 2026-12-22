@@ -1,0 +1,100 @@
+[
+  {
+    "id": "stf-react-001",
+    "level": "staff",
+    "category": "react",
+    "topic": "Design Systems",
+    "subtopic": "Org-Wide UI Governance",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "How do Staff engineers prevent an org-wide design system from becoming a bottleneck across 15 product teams? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Ship accessible headless primitives + design tokens, allowing teams to compose product-specific variants" },
+        { "id": "b", "label": "Provide an inner-source contribution model with automated visual regression & a11y checks" },
+        { "id": "c", "label": "Require a 3-week architecture committee review to change any button padding" },
+        { "id": "d", "label": "Version and publish tokens/components with codemods for breaking upgrades" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Composable headless primitives, design tokens, inner-source PRs, and codemods scale across teams without central bottlenecks.",
+    "trap": "Building rigid, non-composable components with 40 boolean props.",
+    "feedback": {
+      "onCorrect": "Tokens + headless primitives + codemods scale org-wide!",
+      "onWrong": "Rigid gatekeeping stalls teams; composable primitives + inner-source scale."
+    },
+    "tags": ["design-systems", "architecture"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-react-002",
+    "level": "staff",
+    "category": "react",
+    "topic": "Edge & Rendering",
+    "subtopic": "CSR vs SSR vs Edge Streaming",
+    "style": "match-nodes",
+    "difficulty": 4,
+    "prompt": "Match each rendering strategy to the product workload it optimizes.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "CSR + PWA Cache" },
+        { "id": "l2", "label": "SSG / ISR" },
+        { "id": "l3", "label": "Streaming SSR" },
+        { "id": "l4", "label": "Edge Middleware" }
+      ],
+      "right": [
+        { "id": "r1", "label": "SEO marketing/docs pages rebuilt on content changes" },
+        { "id": "r2", "label": "Fast geo-routing, A/B flag evaluation, and auth redirects before origin" },
+        { "id": "r3", "label": "Authenticated interactive app with offline shell & instant nav" },
+        { "id": "r4", "label": "Personalized dynamic pages that flush fast shell while slow widgets stream" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Choose rendering per route: SSG/ISR for public SEO, Streaming SSR for dynamic TTFB, CSR+PWA for app-like offline shells, Edge for low-latency routing.",
+    "trap": "Forcing SSR onto an offline-capable authenticated PWA or CSR onto SEO landing pages.",
+    "feedback": {
+      "onCorrect": "Per-route rendering architecture matched!",
+      "onWrong": "ISR = SEO docs; Edge Middleware = geo/flags/auth routing."
+    },
+    "tags": ["rendering", "edge"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-react-003",
+    "level": "staff",
+    "category": "react",
+    "topic": "Performance Budgets",
+    "subtopic": "CI Bundle Size Gates",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Enforcing automated bundle-size budgets and Core Web Vitals checks in PR CI catches accidental 300KB dependency regressions before they reach users.",
+    "code": null,
+    "payload": {
+      "statement": "Enforcing automated bundle-size budgets and Core Web Vitals checks in PR CI catches accidental 300KB dependency regressions before they reach users.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Automated size-limit checks in PRs prevent silent bundle bloat from heavy libraries like `moment` or un-shaken icon packs.",
+    "trap": "Auditing bundle size only once a year after mobile users complain.",
+    "feedback": {
+      "onCorrect": "CI bundle budgets keep mobile performance fast permanently!",
+      "onWrong": "Automated PR bundle checks prevent silent regressions."
+    },
+    "tags": ["performance", "ci"],
+    "status": "approved"
+  }
+]

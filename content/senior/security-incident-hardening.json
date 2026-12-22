@@ -1,0 +1,81 @@
+[
+  {
+    "id": "snr-sec-001",
+    "level": "senior",
+    "category": "security",
+    "topic": "Key Rotation",
+    "subtopic": "JWKS & kid Header",
+    "style": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Include the key identifier field in JWT headers so verifiers can look up the right public key from JWKS during zero-downtime key rotation.",
+    "code": "jwt.sign(payload, privateKey, { algorithm: 'RS256', keyid: '{{0}}' }); // sets header.kid",
+    "payload": {
+      "template": "jwt.sign(payload, privateKey, { algorithm: 'RS256', {{0}}: '2026-12-key-2' });",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["keyid"], "caseSensitive": true }],
+      "wordBank": ["keyid", "secret", "issuer", "audience"]
+    },
+    "correctAnswer": "keyid",
+    "acceptedVariants": [],
+    "explanation": "Setting `keyid` (`kid` in JWT header) lets you publish both old and new public keys in JWKS so existing tokens stay valid while new tokens sign with the new key.",
+    "trap": "Rotating the single `JWT_SECRET` in place and instantly logging out every active user.",
+    "feedback": {
+      "onCorrect": "`kid` + JWKS gives zero-downtime key rotation!",
+      "onWrong": "Use `keyid` in `jwt.sign` options to set the `kid` header."
+    },
+    "tags": ["jwt", "key-rotation", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-sec-002",
+    "level": "senior",
+    "category": "security",
+    "topic": "SSRF Hardening",
+    "subtopic": "DNS Rebinding & Redirect Bypass",
+    "style": "edge-case-hunt",
+    "difficulty": 4,
+    "prompt": "You validate `url` via `dns.lookup()`, see it resolves to a public IP, and then call `fetch(url)` which follows a `302` redirect to `http://169.254.169.254/`! What `fetch` option prevents automatic redirect SSRF?",
+    "code": "await fetch(url, { redirect: 'manual' });",
+    "payload": {
+      "code": "// Attacker's server returns 302 Location: http://169.254.169.254/latest/meta-data/",
+      "acceptedAnswers": ["redirect: 'manual'", "redirect: 'error'", "manual", "error"],
+      "hint": "Set `redirect` in `fetch()` options to `'manual'` or `'error'`."
+    },
+    "correctAnswer": "redirect: 'manual'",
+    "acceptedVariants": ["redirect: 'error'", "manual", "error"],
+    "explanation": "`fetch` follows `302` redirects by default, bypassing initial URL checks! Disable auto-redirects (`redirect: 'error'` or `'manual'`) and connect directly to the validated IP to stop DNS rebinding too.",
+    "trap": "Checking the initial URL only and letting `fetch` follow `302` redirects to internal IPs.",
+    "feedback": {
+      "onCorrect": "Block or re-validate every redirect hop!",
+      "onWrong": "Set `redirect: 'manual'` or `'error'` on `fetch()`."
+    },
+    "tags": ["ssrf", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-sec-003",
+    "level": "senior",
+    "category": "security",
+    "topic": "Zero Trust",
+    "subtopic": "Service-to-Service Auth (mTLS)",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "In a Zero-Trust internal network, services verify each other using mTLS or short-lived signed service tokens rather than trusting any request coming from the private VPC subnet.",
+    "code": null,
+    "payload": {
+      "statement": "In a Zero-Trust internal network, services verify each other using mTLS or short-lived signed service tokens rather than trusting any request coming from the private VPC subnet.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Zero-Trust assumes the network perimeter can be breached (lateral movement / SSRF) and authenticates + authorizes every service-to-service call.",
+    "trap": "Leaving internal admin/DB HTTP APIs unauthenticated inside a VPC.",
+    "feedback": {
+      "onCorrect": "Never trust the network alone — authenticate every hop!",
+      "onWrong": "Zero-Trust authenticates service-to-service calls even inside private subnets."
+    },
+    "tags": ["zero-trust", "mtls", "security"],
+    "status": "approved"
+  }
+]

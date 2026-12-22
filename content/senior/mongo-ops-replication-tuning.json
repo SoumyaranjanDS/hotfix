@@ -1,0 +1,163 @@
+[
+  {
+    "id": "snr-mongo-001",
+    "level": "senior",
+    "category": "mongo",
+    "topic": "Operations",
+    "subtopic": "Oplog Window Sizing",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "A MongoDB secondary goes offline for maintenance for 4 hours. If your replica set's oplog only holds 2 hours of writes, what happens when the secondary reconnects?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "The secondary falls off the oplog and requires a full initial resync (copying all data from scratch)" },
+        { "id": "b", "label": "MongoDB replays writes from client browsers" },
+        { "id": "c", "label": "The primary deletes its own data to match the secondary" },
+        { "id": "d", "label": "The secondary catches up silently in 1ms" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "If a secondary lags past the oldest entry in the primary's capped `oplog.rs`, it enters `RECOVERING` and needs an expensive full initial sync. Size the oplog window safely (e.g. 24–72h).",
+    "trap": "Running a tiny oplog window during bulk migrations or node maintenance.",
+    "feedback": {
+      "onCorrect": "Size the oplog window > max expected maintenance/outage duration!",
+      "onWrong": "Falling off the oplog forces a full initial resync."
+    },
+    "tags": ["replication", "oplog"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-mongo-002",
+    "level": "senior",
+    "category": "mongo",
+    "topic": "WiredTiger Cache",
+    "subtopic": "Working Set in RAM",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "Why does MongoDB latency spike 20x when your active indexes + hot working set exceed WiredTiger's RAM cache?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["disk", "iops", "evict", "page", "ram", "fault", "thrash"],
+      "sampleAnswer": "MongoDB has to evict hot pages and read index/document pages from disk IOPS instead of serving them from RAM."
+    },
+    "correctAnswer": "MongoDB has to evict hot pages and read index/document pages from disk IOPS instead of serving them from RAM.",
+    "acceptedVariants": [],
+    "explanation": "Once the working set overflows WiredTiger cache, disk reads and page evictions thrash IOPS. Keep hot indexes in RAM via partial indexes, archiving, or scaling RAM.",
+    "trap": "Letting unused indexes bloat beyond available WiredTiger cache.",
+    "feedback": {
+      "onCorrect": "Keep hot indexes + working set inside WiredTiger RAM!",
+      "onWrong": "Overflowing WiredTiger cache forces disk reads and page eviction thrashing."
+    },
+    "tags": ["wiredtiger", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-mongo-003",
+    "level": "senior",
+    "category": "mongo",
+    "topic": "Consistency",
+    "subtopic": "Read Concern Majority",
+    "style": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Ensure a read only returns data that has been acknowledged by a majority of replica set members (cannot be rolled back).",
+    "code": "await Order.findById(id).readConcern('{{0}}');",
+    "payload": {
+      "template": "await Order.findById(id).readConcern('{{0}}');",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["majority"], "caseSensitive": true }],
+      "wordBank": ["majority", "local", "available", "nearest"]
+    },
+    "correctAnswer": "majority",
+    "acceptedVariants": [],
+    "explanation": "`readConcern: 'majority'` prevents dirty reads of uncommitted/unreplicated writes that could roll back on a primary failover.",
+    "trap": "Using `readConcern: 'local'` for financial settlement reads.",
+    "feedback": {
+      "onCorrect": "`readConcern: 'majority'` guarantees durable, non-rollback reads!",
+      "onWrong": "Use `'majority'`."
+    },
+    "tags": ["replication", "consistency"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-mongo-004",
+    "level": "senior",
+    "category": "mongo",
+    "topic": "Profiling",
+    "subtopic": "Slow Query Profiler Threshold",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "MongoDB's database profiler (`slowms: 100`) logs queries slower than 100ms to `system.profile` so you can find missing indexes without guessing.",
+    "code": null,
+    "payload": {
+      "statement": "MongoDB's database profiler (`slowms: 100`) logs queries slower than 100ms to `system.profile` so you can find missing indexes without guessing.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Level 1 profiling (`db.setProfilingLevel(1, { slowms: 100 })`) captures slow queries with low overhead.",
+    "trap": "Turning on Level 2 profiling (logs EVERY query) in high-QPS production.",
+    "feedback": {
+      "onCorrect": "Level 1 profiling (`slowms`) catches real slow queries safely!",
+      "onWrong": "Level 1 profiling logs queries exceeding `slowms`."
+    },
+    "tags": ["profiling", "mongodb"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-mongo-005",
+    "level": "senior",
+    "category": "mongo",
+    "topic": "Schema Evolution",
+    "subtopic": "Hidden Indexes Before Dropping",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "You suspect an old index is unused on a 200M-doc collection. Which is safer than immediately running `dropIndex()`?",
+    "code": null,
+    "payload": {
+      "versionA": "db.orders.dropIndex('legacy_idx_1')",
+      "versionB": "db.orders.hideIndex('legacy_idx_1') // monitor p95, then drop later",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`hideIndex()` hides the index from the query planner immediately without deleting it — if latency spikes, `unhideIndex()` restores it in milliseconds instead of rebuilding for hours!",
+    "trap": "Dropping a large index directly and needing 2 hours to rebuild it when a report breaks.",
+    "feedback": {
+      "onCorrect": "Hide -> monitor -> drop is zero-regret index cleanup!",
+      "onWrong": "Version A requires a slow full rebuild if a query still needed that index."
+    },
+    "tags": ["indexes", "operations"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-mongo-006",
+    "level": "senior",
+    "category": "mongo",
+    "topic": "Change Streams",
+    "subtopic": "Resume Token Recovery",
+    "style": "edge-case-hunt",
+    "difficulty": 4,
+    "prompt": "Your Change Stream worker restarts after a deploy and misses 30 seconds of `Order` inserts! What Change Stream token should you persist to resume from the exact missed event?",
+    "code": null,
+    "payload": {
+      "code": "changeStream.on('change', (ev) => { /* save ev._id to resume later */ });",
+      "acceptedAnswers": ["resume token", "resumeToken", "resumeAfter", "ev._id", "_id"],
+      "hint": "Every change event has `_id` used with `resumeAfter`."
+    },
+    "correctAnswer": "resume token",
+    "acceptedVariants": ["resumeToken", "resumeAfter", "ev._id", "_id"],
+    "explanation": "Persisting `event._id` (the resume token) and passing `{ resumeAfter: lastToken }` on restart replays every missed event from the oplog.",
+    "trap": "Opening `Model.watch()` with no `resumeAfter` token.",
+    "feedback": {
+      "onCorrect": "Persist `resumeToken` (`ev._id`) for zero-gap Change Streams!",
+      "onWrong": "Use the `resume token` (`ev._id` + `resumeAfter`)."
+    },
+    "tags": ["change-streams", "reliability"],
+    "status": "approved"
+  }
+]

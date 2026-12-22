@@ -1,0 +1,94 @@
+[
+  {
+    "id": "stf-dep-001",
+    "level": "staff",
+    "category": "deploy",
+    "topic": "Disaster Recovery",
+    "subtopic": "RTO vs RPO",
+    "style": "match-nodes",
+    "difficulty": 4,
+    "prompt": "Match each Disaster Recovery (DR) metric or topology to its definition.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "RPO (Recovery Point Objective)" },
+        { "id": "l2", "label": "RTO (Recovery Time Objective)" },
+        { "id": "l3", "label": "Active-Active Multi-Region" },
+        { "id": "l4", "label": "Pilot Light DR" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Max acceptable downtime before service is restored" },
+        { "id": "r2", "label": "Both regions serve live traffic simultaneously with near-zero failover" },
+        { "id": "r3", "label": "Max acceptable data loss window (e.g. 5 minutes since last backup/replication)" },
+        { "id": "r4", "label": "Replicates data continuously to standby region; scales up compute only on failover" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r2" },
+        { "from": "l4", "to": "r4" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r2", "l4": "r4" },
+    "acceptedVariants": [],
+    "explanation": "RPO measures max data loss; RTO measures max recovery time; Pilot Light balances cost vs RTO; Active-Active minimizes RTO at higher complexity/cost.",
+    "trap": "Writing a DR plan on paper without ever running a failover game day.",
+    "feedback": {
+      "onCorrect": "RPO = data loss tolerance; RTO = downtime tolerance!",
+      "onWrong": "RPO = max data loss; RTO = max recovery time."
+    },
+    "tags": ["disaster-recovery", "multi-region"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-dep-002",
+    "level": "staff",
+    "category": "deploy",
+    "topic": "FinOps & Cost",
+    "subtopic": "Egress & Observability Cost Spikes",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "Why can cross-Availability-Zone (cross-AZ) chatty microservices and high-cardinality metric labels (`userId` in Prometheus) quietly explode cloud bills?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["egress", "cardinality", "cross-az", "bandwidth", "memory", "cost", "series"],
+      "sampleAnswer": "Cross-AZ traffic incurs per-GB network charges on every hop, and high-cardinality labels like userId create millions of time series that blow up observability RAM and billing."
+    },
+    "correctAnswer": "Cross-AZ traffic incurs per-GB network charges on every hop, and high-cardinality labels like userId create millions of time series that blow up observability RAM and billing.",
+    "acceptedVariants": [],
+    "explanation": "Keep high-throughput calls topology-aware (same AZ when possible) and never put unbounded IDs (`userId`, `requestId`) into metric labels.",
+    "trap": "Adding `userId` as a Prometheus/Datadog tag.",
+    "feedback": {
+      "onCorrect": "Keep `userId` in logs/traces, never in metric labels!",
+      "onWrong": "Think about cross-AZ bandwidth fees and metric cardinality explosion."
+    },
+    "tags": ["finops", "observability"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-dep-003",
+    "level": "staff",
+    "category": "deploy",
+    "topic": "Feature Flags",
+    "subtopic": "Kill Switches & Progressive Delivery",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Feature flags should be treated as permanent code forever rather than cleaned up once a rollout reaches 100%.",
+    "code": null,
+    "payload": {
+      "statement": "Feature flags should be treated as permanent code forever rather than cleaned up once a rollout reaches 100%.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Keep permanent operational kill-switches/entitlements minimal, and retire temporary rollout flags with an expiry/owner so dead code branches don't accumulate.",
+    "trap": "Leaving 200 stale `if (flags.newUi2024)` branches across the codebase.",
+    "feedback": {
+      "onCorrect": "Assign owners and retire rollout flags after 100%!",
+      "onWrong": "Temporary rollout flags should be cleaned up to avoid tech debt."
+    },
+    "tags": ["feature-flags", "governance"],
+    "status": "approved"
+  }
+]

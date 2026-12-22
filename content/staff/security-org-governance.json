@@ -1,0 +1,59 @@
+[
+  {
+    "id": "stf-sec-001",
+    "level": "staff",
+    "category": "security",
+    "topic": "Supply Chain & Governance",
+    "subtopic": "SBOM & Signed Artifacts",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "Which org-wide controls protect your CI/CD -> production artifact pipeline against SolarWinds-style supply-chain tampering? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Generate an SBOM (Software Bill of Materials) and scan for critical CVEs on every release" },
+        { "id": "b", "label": "Sign container/release artifacts (e.g. Sigstore/Cosign) and verify signatures before deploying" },
+        { "id": "c", "label": "Use short-lived OIDC workload identity in CI instead of static long-lived cloud keys" },
+        { "id": "d", "label": "Store production AWS root keys in a shared Slack channel" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "SBOMs, cryptographic artifact signing, and keyless OIDC CI federation secure the build-to-deploy supply chain.",
+    "trap": "Using static long-lived IAM keys in CI.",
+    "feedback": {
+      "onCorrect": "OIDC + SBOM + signed artifacts = modern supply-chain security!",
+      "onWrong": "Use SBOMs, artifact signing, and short-lived OIDC tokens."
+    },
+    "tags": ["supply-chain", "oidc", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-sec-002",
+    "level": "staff",
+    "category": "security",
+    "topic": "Multi-Tenant Isolation",
+    "subtopic": "Tenant Context Enforcement",
+    "style": "refactor-pick",
+    "difficulty": 4,
+    "prompt": "In a B2B SaaS platform, how do you prevent a developer from forgetting `tenantId` in one MongoDB query and leaking another customer's data?",
+    "code": null,
+    "payload": {
+      "versionA": "// Rely on every dev remembering `{ tenantId: req.tenantId }` in every controller",
+      "versionB": "// Enforce `tenantId` in a Mongoose plugin/AsyncLocalStorage query hook (or isolated DB/schema per tenant) + integration test",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Make tenant isolation a platform-level invariant (centralized query wrapper/plugin + automated cross-tenant tests) rather than hoping nobody ever forgets a filter.",
+    "trap": "Relying on manual developer discipline for multi-tenant isolation.",
+    "feedback": {
+      "onCorrect": "Enforce tenant isolation at the data-access layer!",
+      "onWrong": "Version A fails the moment one developer forgets `tenantId` in a query."
+    },
+    "tags": ["multi-tenancy", "security"],
+    "status": "approved"
+  }
+]

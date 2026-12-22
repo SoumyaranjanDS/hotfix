@@ -1,0 +1,79 @@
+[
+  {
+    "id": "snr-boss-001",
+    "level": "senior",
+    "category": "js",
+    "topic": "Senior Boss Gate",
+    "subtopic": "Production Incident Triage",
+    "style": "boss-post",
+    "difficulty": 5,
+    "isBoss": true,
+    "prompt": "BOSS GATE (Incident Commander): Stop the retry storm, fix the Kubernetes health probe crash-loop, and order the canary rollback.",
+    "code": null,
+    "payload": {
+      "steps": [
+        {
+          "stepIndex": 0,
+          "style": "spot-line",
+          "prompt": "Step 1/3: Payment retries are multiplying traffic 10x with zero delay. Tap the offending line.",
+          "payload": {
+            "lines": [
+              "async function chargeWithRetry(req) {",
+              "  for (let i = 0; i < 10; i++) {",
+              "    try { return await pay(req); } catch {}",
+              "  }",
+              "}"
+            ],
+            "buggyLineIndices": [2],
+            "language": "javascript"
+          },
+          "correctAnswer": 2,
+          "explanation": "Tight-loop retries without backoff, jitter, or idempotency keys cause retry storms."
+        },
+        {
+          "stepIndex": 1,
+          "style": "mcq",
+          "prompt": "Step 2/3: All API pods enter `CrashLoopBackOff` during a 15-second MongoDB failover. Why?",
+          "payload": {
+            "multiSelect": false,
+            "options": [
+              { "id": "a", "label": "`livenessProbe` checked MongoDB health, causing Kubernetes to kill and restart healthy pods" },
+              { "id": "b", "label": "`readinessProbe` removed pods from the Service temporarily" },
+              { "id": "c", "label": "Docker images lacked `package-lock.json`" },
+              { "id": "d", "label": "Bloom filter returned a false negative" }
+            ],
+            "correctOptionIds": ["a"]
+          },
+          "correctAnswer": "a",
+          "explanation": "Only `readinessProbe` should depend on external DBs; `livenessProbe` should stay local."
+        },
+        {
+          "stepIndex": 2,
+          "style": "workflow-design",
+          "prompt": "Step 3/3: Order the post-incident canary & error-budget response.",
+          "payload": {
+            "lines": [
+              { "id": "l1", "text": "Abort canary & shift 100% traffic back to v1" },
+              { "id": "l2", "text": "Freeze non-critical feature deploys while error budget is burned" },
+              { "id": "l3", "text": "Run blameless postmortem & add jittered backoff + circuit breaker" },
+              { "id": "l4", "text": "Re-deploy v2 at 5% canary gated on p99 & 5xx SLOs" }
+            ],
+            "correctOrder": ["l1", "l2", "l3", "l4"]
+          },
+          "correctAnswer": ["l1", "l2", "l3", "l4"],
+          "explanation": "Mitigate first (rollback), protect SLOs, fix root causes, then re-roll via canary."
+        }
+      ]
+    },
+    "correctAnswer": [2, "a", ["l1", "l2", "l3", "l4"]],
+    "acceptedVariants": [],
+    "explanation": "Incident mitigated! You stopped the retry storm, separated liveness from readiness, and executed a clean SLO-gated recovery.",
+    "trap": "Restarting pods or retrying blindly during a downstream outage.",
+    "feedback": {
+      "onCorrect": "Senior Boss Gate cleared! Final tier: Staff / Architect.",
+      "onWrong": "Check retry storm line, livenessProbe trap, and incident response order."
+    },
+    "tags": ["boss-post", "senior", "incident-response"],
+    "status": "approved"
+  }
+]

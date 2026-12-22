@@ -1,0 +1,74 @@
+[
+  {
+    "id": "stf-boss-001",
+    "level": "staff",
+    "category": "system-design",
+    "topic": "Staff / Architect Boss Gate",
+    "subtopic": "Zero-Downtime Migration & Platform Resilience",
+    "style": "boss-post",
+    "difficulty": 5,
+    "isBoss": true,
+    "prompt": "BOSS GATE (Principal / Staff): Design a zero-downtime schema migration, contain a cascading failure, and choose the right legacy extraction strategy.",
+    "code": null,
+    "payload": {
+      "steps": [
+        {
+          "stepIndex": 0,
+          "style": "workflow-design",
+          "prompt": "Step 1/3: Order the 5-step Expand-and-Contract migration for renaming a high-traffic field.",
+          "payload": {
+            "lines": [
+              { "id": "l1", "text": "Dual-write old & new fields; read `new ?? old`" },
+              { "id": "l2", "text": "Run throttled idempotent backfill on historical docs" },
+              { "id": "l3", "text": "Verify 100% backfill & drain old v1 app pods" },
+              { "id": "l4", "text": "Switch reads/writes to new field only" },
+              { "id": "l5", "text": "Drop legacy field & old index" }
+            ],
+            "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+          },
+          "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+          "explanation": "Expand-and-Contract keeps v1 and v2 compatible throughout the rolling deploy."
+        },
+        {
+          "stepIndex": 1,
+          "style": "mcq",
+          "prompt": "Step 2/3: A slow reporting service is exhausting shared DB pools and taking down checkout. Which architectural fix isolates blast radius?",
+          "payload": {
+            "multiSelect": false,
+            "options": [
+              { "id": "a", "label": "Bulkhead isolation: separate read-replica/worker pool & queue for reporting" },
+              { "id": "b", "label": "Increase checkout retries to 10x" },
+              { "id": "c", "label": "Remove all timeouts" },
+              { "id": "d", "label": "Run reporting inside `livenessProbe`" }
+            ],
+            "correctOptionIds": ["a"]
+          },
+          "correctAnswer": "a",
+          "explanation": "Bulkheads isolate heavy non-critical workloads from critical revenue/auth paths."
+        },
+        {
+          "stepIndex": 2,
+          "style": "refactor-pick",
+          "prompt": "Step 3/3: Pick the safer strategy to modernize a legacy 100k-line billing system.",
+          "payload": {
+            "versionA": "Freeze product for 8 months, rewrite from scratch, big-bang cutover",
+            "versionB": "Strangler-Fig: incrementally route endpoints behind a facade with shadow verification",
+            "correctVersion": "B"
+          },
+          "correctAnswer": "B",
+          "explanation": "Strangler-Fig delivers value incrementally and keeps rollback trivial."
+        }
+      ]
+    },
+    "correctAnswer": [["l1", "l2", "l3", "l4", "l5"], "a", "B"],
+    "acceptedVariants": [],
+    "explanation": "Staff / Architect Boss Gate cleared! You combined zero-downtime migrations, bulkhead isolation, and incremental Strangler-Fig modernization.",
+    "trap": "Big-bang rewrites or unthrottled schema/backfill changes in production.",
+    "feedback": {
+      "onCorrect": "Staff / Architect Boss Gate cleared — all 7 Hotfix career tiers mastered!",
+      "onWrong": "Review Expand-and-Contract, Bulkheads, and Strangler-Fig."
+    },
+    "tags": ["boss-post", "staff", "architecture"],
+    "status": "approved"
+  }
+]

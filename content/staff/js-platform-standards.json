@@ -1,0 +1,109 @@
+[
+  {
+    "id": "stf-js-001",
+    "level": "staff",
+    "category": "js",
+    "topic": "Platform Standards",
+    "subtopic": "API Contract & Breaking Changes",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "You govern shared TypeScript/JS SDKs consumed by 25 internal teams. Which change is a BREAKING major-version change under SemVer? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Making a previously optional parameter required" },
+        { "id": "b", "label": "Renaming or removing an exported function or JSON field" },
+        { "id": "c", "label": "Adding a new optional property to a response object" },
+        { "id": "d", "label": "Tightening an input validation rule that rejects previously accepted inputs" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Anything that rejects previously valid callers or removes/renames existing outputs breaks consumers and requires a SemVer major bump + migration path.",
+    "trap": "Tightening validation in a patch release and breaking 25 downstream callers.",
+    "feedback": {
+      "onCorrect": "Clean SemVer governance!",
+      "onWrong": "Adding an optional output field is backward-compatible; tightening inputs or removing fields is breaking."
+    },
+    "tags": ["semver", "platform"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-js-002",
+    "level": "staff",
+    "category": "js",
+    "topic": "Legacy Migration",
+    "subtopic": "Strangler-Fig Pattern in Code",
+    "style": "refactor-pick",
+    "difficulty": 4,
+    "prompt": "Replacing a critical 80k-line legacy billing module: which migration strategy minimizes blast radius?",
+    "code": null,
+    "payload": {
+      "versionA": "// Freeze all features for 6 months, rewrite 80k lines from scratch, cut over in 1 night",
+      "versionB": "// Put a facade/router in front, shadow-test & migrate 1 endpoint/domain at a time (Strangler-Fig)",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Big-bang rewrites stall product delivery and fail catastrophically at cutover. Strangler-Fig incrementally routes slices to the new implementation with shadow traffic verification.",
+    "trap": "Approving a 6-month 'big-bang' rewrite.",
+    "feedback": {
+      "onCorrect": "Incremental Strangler-Fig wins every time!",
+      "onWrong": "Big-bang rewrites carry huge cutover risk."
+    },
+    "tags": ["strangler-fig", "migrations"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-js-003",
+    "level": "staff",
+    "category": "js",
+    "topic": "Build vs Buy",
+    "subtopic": "Core Competency vs Commodity",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "What is the key architectural rule for deciding whether to build a capability in-house (e.g. auth/payments/video transcoding) vs buying a managed SaaS?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["core", "differentiator", "commodity", "tco", "maintenance", "competitor", "advantage"],
+      "sampleAnswer": "Build what differentiates your core product advantage; buy/adopt managed services for undifferentiated commodities where TCO and maintenance outweigh control."
+    },
+    "correctAnswer": "Build what differentiates your core product advantage; buy/adopt managed services for undifferentiated commodities where TCO and maintenance outweigh control.",
+    "acceptedVariants": [],
+    "explanation": "Evaluate Total Cost of Ownership (engineering maintenance, on-call, compliance) vs strategic differentiation.",
+    "trap": "Building custom video transcoding or email deliverability in-house instead of focusing on core product.",
+    "feedback": {
+      "onCorrect": "Build core differentiators, buy commodities!",
+      "onWrong": "Think about core product differentiation vs undifferentiated maintenance cost."
+    },
+    "tags": ["strategy", "build-vs-buy"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-js-004",
+    "level": "staff",
+    "category": "js",
+    "topic": "Supply Chain",
+    "subtopic": "Runtime Polyfills & Edge Compatibility",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Writing shared core libraries against Web Standard APIs (`fetch`, `Request`, `Response`, `crypto.subtle`, `ReadableStream`) lets the exact same code run on Node 22, Cloudflare Workers, Deno, and browsers.",
+    "code": null,
+    "payload": {
+      "statement": "Writing shared core libraries against Web Standard APIs (`fetch`, `Request`, `Response`, `crypto.subtle`, `ReadableStream`) lets the exact same code run on Node 22, Cloudflare Workers, Deno, and browsers.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! WinterCG / Web Standard APIs maximize portability across edge runtimes, Node, and browsers without vendor lock-in.",
+    "trap": "Coupling shared SDKs to Node-only `fs` or `Buffer` when Web `Uint8Array` + `fetch` works everywhere.",
+    "feedback": {
+      "onCorrect": "Web Standards = maximum runtime portability!",
+      "onWrong": "Standard Web APIs run across Node, Workers, Deno, and browsers."
+    },
+    "tags": ["standards", "architecture"],
+    "status": "approved"
+  }
+]

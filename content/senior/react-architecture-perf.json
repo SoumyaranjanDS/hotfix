@@ -1,0 +1,172 @@
+[
+  {
+    "id": "snr-react-001",
+    "level": "senior",
+    "category": "react",
+    "topic": "Data Fetching",
+    "subtopic": "Eliminating Render Waterfalls",
+    "style": "refactor-pick",
+    "difficulty": 4,
+    "prompt": "`<Parent />` awaits `user`, then mounts `<Orders />` which fetches `orders`, doubling page load time! Which pattern eliminates the waterfall?",
+    "code": null,
+    "payload": {
+      "versionA": "if (!user) return <Spinner />;\nreturn <Orders userId={user.id} />; // Orders fetches inside its own useEffect",
+      "versionB": "// Preload both user + orders in parallel at route loader / Promise.all before render",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Fetch-on-render creates sequential waterfalls (`user` -> mount -> `orders`). Hoist fetches to route loaders or start both requests in parallel before rendering.",
+    "trap": "Gating child component mounting behind parent loading spinners when child fetches don't strictly need parent output.",
+    "feedback": {
+      "onCorrect": "Render-as-you-fetch / route loaders kill network waterfalls!",
+      "onWrong": "Version A serializes `user` and `orders` fetches."
+    },
+    "tags": ["waterfalls", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-react-002",
+    "level": "senior",
+    "category": "react",
+    "topic": "Interaction to Next Paint (INP)",
+    "subtopic": "Diagnosing Slow Tap Interactions",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "Your React app has a `480ms` INP when users tap a filter pill. What are the 3 phases of INP and how do you cut them? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Input Delay: keep main thread free of >50ms long tasks before the tap" },
+        { "id": "b", "label": "Processing Time: move non-urgent list re-renders into `startTransition` and avoid heavy synchronous work in `onClick`" },
+        { "id": "c", "label": "Presentation Delay: simplify massive DOM trees (virtualize) and avoid forced synchronous layout (`offsetHeight` reads after writes)" },
+        { "id": "d", "label": "Adding `console.log` inside every component speeds up Presentation Delay" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "INP = Input Delay + Event Processing + Presentation Delay. Virtualizing, `startTransition`, and avoiding layout thrashing keep INP <200ms.",
+    "trap": "Only optimizing `onClick` JS while ignoring 5,000 DOM nodes slowing down browser paint.",
+    "feedback": {
+      "onCorrect": "All 3 INP phases covered!",
+      "onWrong": "INP = Input Delay + Processing + Presentation Delay."
+    },
+    "tags": ["inp", "web-vitals"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-react-003",
+    "level": "senior",
+    "category": "react",
+    "topic": "Server vs Client Components",
+    "subtopic": "RSC Boundary Rules",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "In a React Server Component (RSC), this file fails to build! Tap the line that requires `'use client'`.",
+    "code": "// ProfileCard.jsx (Server Component)\nimport { useState } from 'react';\nexport default async function ProfileCard({ id }) {\n  const user = await db.users.findById(id);\n  return <div>{user.name}</div>;\n}",
+    "payload": {
+      "lines": [
+        "// ProfileCard.jsx (Server Component)",
+        "import { useState } from 'react';",
+        "export default async function ProfileCard({ id }) {",
+        "  const user = await db.users.findById(id);",
+        "  return <div>{user.name}</div>;",
+        "}"
+      ],
+      "buggyLineIndices": [1],
+      "language": "jsx"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Server Components cannot use interactive client hooks (`useState`, `useEffect`) or browser APIs. Push state down into a small `'use client'` leaf component.",
+    "trap": "Putting `'use client'` at the top of the whole page instead of just the interactive leaf.",
+    "feedback": {
+      "onCorrect": "Keep Server Components pure and push `'use client'` to small leaves!",
+      "onWrong": "Line 2 imports `useState` inside a Server Component."
+    },
+    "tags": ["rsc", "architecture"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-react-004",
+    "level": "senior",
+    "category": "react",
+    "topic": "Layout Thrashing",
+    "subtopic": "Forced Reflows in Effects",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Alternating DOM style writes (`el.style.width = ...`) and layout reads (`el.getBoundingClientRect()`) inside a loop forces the browser into synchronous layout thrashing.",
+    "code": null,
+    "payload": {
+      "statement": "Alternating DOM style writes (`el.style.width = ...`) and layout reads (`el.getBoundingClientRect()`) inside a loop forces the browser into synchronous layout thrashing.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Batch all DOM reads first, then batch all DOM writes (or animate with `transform`) to avoid forced synchronous reflows.",
+    "trap": "Reading `offsetHeight` right after setting `style.height` inside `.forEach()`.",
+    "feedback": {
+      "onCorrect": "Read first, write second — zero layout thrashing!",
+      "onWrong": "Interleaving DOM writes and layout reads forces synchronous reflows."
+    },
+    "tags": ["dom", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-react-005",
+    "level": "senior",
+    "category": "react",
+    "topic": "PWA & Caching",
+    "subtopic": "Service Worker Update Flow",
+    "style": "workflow-design",
+    "difficulty": 3,
+    "prompt": "Order the safe PWA Service Worker update lifecycle so users don't get stuck on stale JS chunks.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Browser fetches updated `sw.js` in background on navigation" },
+        { "id": "l2", "text": "New SW precaches new hashed assets in `install` phase" },
+        { "id": "l3", "text": "`skipWaiting()` + `clients.claim()` activates new SW cleanly" },
+        { "id": "l4", "text": "`activate` deletes old precaches and `controllerchange` reloads if needed" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Cache `sw.js` and `index.html` with `no-cache`, precache new assets, activate cleanly, and purge old cache versions.",
+    "trap": "Caching `sw.js` for 1 year so browsers never see updates.",
+    "feedback": {
+      "onCorrect": "Clean PWA update lifecycle!",
+      "onWrong": "Fetch `sw.js` -> install & precache -> skipWaiting/claim -> purge old caches."
+    },
+    "tags": ["pwa", "service-worker"],
+    "status": "approved"
+  },
+  {
+    "id": "snr-react-006",
+    "level": "senior",
+    "category": "react",
+    "topic": "Architecture",
+    "subtopic": "Micro-Frontend Trade-Offs",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "When should a 6-person team AVOID splitting a React app into independently deployed Micro-Frontends?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["overhead", "bundle", "duplication", "small", "monolith", "complexity", "version"],
+      "sampleAnswer": "For a small team, micro-frontends add duplicate bundle overhead, shared-dependency version skew, and deployment complexity that outweigh independent-team benefits."
+    },
+    "correctAnswer": "For a small team, micro-frontends add duplicate bundle overhead, shared-dependency version skew, and deployment complexity that outweigh independent-team benefits.",
+    "acceptedVariants": [],
+    "explanation": "Micro-frontends solve organizational scaling across many autonomous teams — for small teams, a modular monorepo/SPA with route-based code splitting is faster and simpler.",
+    "trap": "Adopting micro-frontends for a 6-person startup.",
+    "feedback": {
+      "onCorrect": "Match architecture to team size — modular SPA beats premature micro-frontends!",
+      "onWrong": "Think about bundle duplication, dependency skew, and ops overhead for a small team."
+    },
+    "tags": ["architecture", "tradeoffs"],
+    "status": "approved"
+  }
+]

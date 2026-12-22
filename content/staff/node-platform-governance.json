@@ -1,0 +1,86 @@
+[
+  {
+    "id": "stf-node-001",
+    "level": "staff",
+    "category": "node",
+    "topic": "Multi-Service Contracts",
+    "subtopic": "Schema Registry & Consumer-Driven Contracts",
+    "style": "short-answer",
+    "difficulty": 4,
+    "prompt": "How do Consumer-Driven Contract Tests (e.g. Pact) or a versioned Schema Registry prevent breaking deployments across 15 independent backend services?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["contract", "breaking", "ci", "before", "deploy", "schema", "consumer"],
+      "sampleAnswer": "They verify in CI that producer API/event changes still satisfy every consumer's expectations before deploying, without slow brittle end-to-end staging environments."
+    },
+    "correctAnswer": "They verify in CI that producer API/event changes still satisfy every consumer's expectations before deploying, without slow brittle end-to-end staging environments.",
+    "acceptedVariants": [],
+    "explanation": "Contract tests catch breaking schema/API changes at PR time without requiring all 15 services spun up together.",
+    "trap": "Relying on a giant shared staging environment that is always broken.",
+    "feedback": {
+      "onCorrect": "Contracts let teams deploy independently with confidence!",
+      "onWrong": "Think about catching breaking producer changes in CI before deploy."
+    },
+    "tags": ["contracts", "microservices"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-node-002",
+    "level": "staff",
+    "category": "node",
+    "topic": "Cascading Failures",
+    "subtopic": "Bulkhead Isolation Pattern",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "A slow third-party PDF generator exhausts your API's shared HTTP worker/DB pool and takes down `/api/login` too! Which resilience pattern isolates failure domains?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Bulkhead isolation (separate pools, queues, or dedicated worker/service deployments per critical tier)" },
+        { "id": "b", "label": "Increase retry count from 3 to 20" },
+        { "id": "c", "label": "Share one global timeout of 120 seconds across all endpoints" },
+        { "id": "d", "label": "Disable health checks" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Just like ship bulkheads contain flooding to one compartment, isolating pools/workers prevents a slow non-critical dependency from sinking critical auth/checkout paths.",
+    "trap": "Sharing one unbounded pool across critical and best-effort workloads.",
+    "feedback": {
+      "onCorrect": "Bulkheads contain blast radius!",
+      "onWrong": "Use Bulkhead isolation to separate critical and heavy/slow resource pools."
+    },
+    "tags": ["bulkhead", "resilience"],
+    "status": "approved"
+  },
+  {
+    "id": "stf-node-003",
+    "level": "staff",
+    "category": "node",
+    "topic": "API Standards",
+    "subtopic": "RFC 9457 Problem Details",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Standardize error payloads across all org APIs using RFC 9457 (`application/problem+json`) with `type`, `title`, `status`, and `detail`.",
+    "code": "res.status(422).type('application/{{0}}+json').json({ title: 'Validation failed', status: 422 });",
+    "payload": {
+      "template": "res.status(422).type('application/{{0}}+json').json({ title: 'Validation failed', status: 422 });",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["problem"], "caseSensitive": true }],
+      "wordBank": ["problem", "error", "fault", "json"]
+    },
+    "correctAnswer": "problem",
+    "acceptedVariants": [],
+    "explanation": "RFC 9457 (`application/problem+json`) gives every team and client SDK a consistent machine-readable error envelope.",
+    "trap": "Every microservice inventing its own incompatible `{ err }`, `{ message }`, or `{ errors: [] }` shape.",
+    "feedback": {
+      "onCorrect": "Consistent `application/problem+json` across teams!",
+      "onWrong": "The standard media type is `application/problem+json`."
+    },
+    "tags": ["api-standards", "http"],
+    "status": "approved"
+  }
+]
