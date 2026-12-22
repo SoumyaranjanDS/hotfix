@@ -8,6 +8,7 @@ import { Lanyard } from '../components/common/Lanyard';
 import { LevelEmblem } from '../components/common/LevelEmblem';
 import { LevelSlider } from '../components/common/LevelSlider';
 import { SlideCommit } from '../components/common/SlideCommit';
+import { SolvedRing } from '../components/common/SolvedRing';
 import { CodeCard } from '../components/post-types/CodeCard';
 import { useAuth } from '../context/AuthContext';
 import { usePushNotifications } from '../hooks/usePushNotifications';
@@ -347,6 +348,8 @@ export function HomePlaceholder() {
 
         {/* Solved Questions History & Breakdown */}
         <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
+          <SolvedRing categories={categoryStats} activeLevelKey={selectedLevel} />
+
           <div className="al-tile rounded-[14px] px-4 py-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
