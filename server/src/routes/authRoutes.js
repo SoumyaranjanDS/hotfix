@@ -251,25 +251,6 @@ authRouter.patch('/profile', requireAuth, validateBody(updateProfileSchema), asy
 
     if (req.body.startingLevel) {
       const categories = await Category.find({ isActive: true }).lean();
-      const existingProgress = await UserLevelProgress.find({ userId: req.user.sub }).lean();
-      let maxUnlockedIdx = 0;
-      for (const p of existingProgress) {
-        const idx = Math.max(
-          getLevelOrder(p.highestUnlockedLevelKey || 'learner'),
-          getLevelOrder(p.currentLevelKey || 'learner')
-        );
-        if (idx > maxUnlockedIdx) maxUnlockedIdx = idx;
-      }
-
-      const requestedIdx = getLevelOrder(req.body.startingLevel);
-      if (requestedIdx > maxUnlockedIdx) {
-        throw new AppError(
-          'Solve at least 45% of questions in your current level to unlock the next level',
-          403,
-          'LEVEL_LOCKED'
-        );
-      }
-
       await Promise.all(
         categories.map((cat) =>
           UserLevelProgress.updateOne(
@@ -277,6 +258,7 @@ authRouter.patch('/profile', requireAuth, validateBody(updateProfileSchema), asy
             {
               $set: {
                 currentLevelKey: req.body.startingLevel,
+                highestUnlockedLevelKey: req.body.startingLevel,
                 recentWindow: [],
                 inPracticeMode: false,
               },

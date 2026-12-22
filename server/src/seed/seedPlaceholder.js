@@ -9,6 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIRS = [
   path.resolve(__dirname, '../../../content/learner'),
   path.resolve(__dirname, '../../../content/intern'),
+  path.resolve(__dirname, '../../../content/junior'),
 ];
 
 const LEVELS = [
@@ -43,7 +44,12 @@ const LEVELS = [
     name: 'Junior Dev',
     order: 3,
     description: 'Async/await, React state/effects, Express, Mongo CRUD, CORS, hash maps & stacks.',
-    allowedPostTypes: ['mcq', 'what-prints', 'type-the-fix', 'bug-hunt', 'order-the-steps'],
+    allowedPostTypes: [
+      'mcq', 'predict-output', 'fill-blank', 'short-answer', 'fix-bug',
+      'arrange-code', 'spot-line', 'match-nodes', 'true-or-myth', 'read-error',
+      'refactor-pick', 'command-type', 'edge-case-hunt', 'workflow-design',
+      'complexity-call', 'add-component', 'query-builder', 'boss-post',
+    ],
     levelUpConfig: { targetAccuracy: 0.8, windowSize: 10, requireBossPost: true },
   },
   {

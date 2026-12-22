@@ -1,0 +1,156 @@
+[
+  {
+    "id": "jun-dsa-001",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Binary Search",
+    "subtopic": "Midpoint & Loop Condition",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "This binary search misses the target when it sits at the last remaining element (`lo === hi`). Tap the buggy line.",
+    "code": "function binarySearch(nums, target) {\n  let lo = 0, hi = nums.length - 1;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;\n}",
+    "payload": {
+      "prompt": "Tap the line that exits too early when `lo === hi`.",
+      "language": "javascript",
+      "lines": [
+        "function binarySearch(nums, target) {",
+        "  let lo = 0, hi = nums.length - 1;",
+        "  while (lo < hi) {",
+        "    const mid = Math.floor((lo + hi) / 2);",
+        "    if (nums[mid] === target) return mid;",
+        "    if (nums[mid] < target) lo = mid + 1;",
+        "    else hi = mid - 1;",
+        "  }",
+        "  return -1;",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "With `hi = nums.length - 1` (inclusive bounds), the search space `[lo, hi]` still has 1 element when `lo === hi`, so the loop must be `while (lo <= hi)`.",
+    "trap": "Using `lo < hi` with `hi = mid - 1`.",
+    "feedback": {
+      "onCorrect": "Clean! Inclusive bounds require `while (lo <= hi)`.",
+      "onWrong": "When `lo === hi`, one element remains unchecked if you use `lo < hi`."
+    },
+    "tags": ["binary-search", "dsa"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-002",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Stack & Queue",
+    "subtopic": "Valid Parentheses",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "When validating balanced brackets `\"({[]})\"` with a stack, which conditions immediately mean the string is INVALID? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Encountering a closing bracket when the stack is empty" },
+        { "id": "b", "label": "The popped opening bracket does not match the current closing bracket" },
+        { "id": "c", "label": "The stack is still non-empty after the loop finishes" },
+        { "id": "d", "label": "Encountering two opening brackets in a row like `( (`" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Nested opening brackets like `( (` are valid; invalid cases are: closing with empty stack, mismatched pair on pop, or leftover unclosed openers at the end.",
+    "trap": "Forgetting to check `stack.length === 0` after the loop.",
+    "feedback": {
+      "onCorrect": "Exact stack invariants!",
+      "onWrong": "Multiple openers in a row like `((` are normal — the 3 failure cases are empty-on-close, mismatch, or non-empty at end."
+    },
+    "tags": ["stack", "brackets"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-003",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Hash Maps",
+    "subtopic": "Two Sum Lookup",
+    "style": "complexity-call",
+    "difficulty": 3,
+    "prompt": "Using a `Map` to store `{ value -> index }` while scanning `nums` once gives what time complexity for Two Sum?",
+    "code": "const seen = new Map();\nfor (let i = 0; i < nums.length; i++) {\n  const need = target - nums[i];\n  if (seen.has(need)) return [seen.get(need), i];\n  seen.set(nums[i], i);\n}",
+    "payload": {
+      "prompt": "Pick the time complexity of the Map-based Two Sum.",
+      "code": "const seen = new Map();\nfor (let i = 0; i < nums.length; i++) {\n  const need = target - nums[i];\n  if (seen.has(need)) return [seen.get(need), i];\n  seen.set(nums[i], i);\n}",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n^2)"],
+      "correctTime": "O(n)"
+    },
+    "correctAnswer": "O(n)",
+    "acceptedVariants": [],
+    "explanation": "Each element is visited once and `Map.has` / `Map.get` / `Map.set` are `O(1)` average, yielding `O(n)` time and `O(n)` space.",
+    "trap": "Assuming Two Sum always requires `O(n^2)` or `O(n log n)` sorting.",
+    "feedback": {
+      "onCorrect": "O(n) single-pass hash map!",
+      "onWrong": "One loop (`n`) with `O(1)` Map lookups = `O(n)`."
+    },
+    "tags": ["hash-map", "two-sum", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-004",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Sorting",
+    "subtopic": "JS Numeric Sort Trap",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `[10, 2, 1].sort()` print without a comparator?",
+    "code": "console.log(JSON.stringify([10, 2, 1].sort()));",
+    "payload": {
+      "prompt": "What does `console.log` print?",
+      "code": "console.log(JSON.stringify([10, 2, 1].sort()));",
+      "language": "javascript",
+      "acceptedAnswers": ["[1,10,2]", "[1, 10, 2]"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "[1,10,2]",
+    "acceptedVariants": ["[1, 10, 2]"],
+    "explanation": "`Array.prototype.sort()` converts elements to strings by default (`'1' < '10' < '2'`). Always pass `(a, b) => a - b` for numbers.",
+    "trap": "Assuming `.sort()` sorts numbers numerically by default.",
+    "feedback": {
+      "onCorrect": "Lexicographical sort trap caught!",
+      "onWrong": "Default `.sort()` compares as strings: `'1'`, `'10'`, `'2'`."
+    },
+    "tags": ["sorting", "arrays"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dsa-005",
+    "level": "junior",
+    "category": "dsa",
+    "topic": "Recursion",
+    "subtopic": "Base Case & Stack Overflow",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Add the base case so `sumTo(n)` stops at `n <= 0` instead of overflowing the call stack.",
+    "code": "function sumTo(n) {\n  if ({{0}}) return 0;\n  return n + sumTo(n - 1);\n}",
+    "payload": {
+      "prompt": "Fill in the base case condition.",
+      "template": "function sumTo(n) {\n  if ({{0}}) return 0;\n  return n + sumTo(n - 1);\n}",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["n <= 0", "n<=0", "n === 0", "n <= 0"], "caseSensitive": true }],
+      "wordBank": ["n <= 0", "n > 0", "n === 1"]
+    },
+    "correctAnswer": ["n <= 0"],
+    "acceptedVariants": [],
+    "explanation": "Using `n <= 0` handles both `0` and accidental negative inputs safely without infinite recursion (`RangeError: Maximum call stack size exceeded`).",
+    "trap": "Checking only `n === 0`, which still stack-overflows if called with `sumTo(-1)`.",
+    "feedback": {
+      "onCorrect": "Safe base case!",
+      "onWrong": "`n <= 0` protects against both `0` and negative inputs."
+    },
+    "tags": ["recursion", "base-case"],
+    "status": "approved"
+  }
+]

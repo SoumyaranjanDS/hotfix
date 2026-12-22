@@ -1,0 +1,196 @@
+[
+  {
+    "id": "jun-js-001",
+    "level": "junior",
+    "category": "js",
+    "topic": "Async / Await",
+    "subtopic": "Missing await Trap",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `console.log(result)` print when `await` is forgotten?",
+    "code": "async function getUser() {\n  return { name: 'Riya' };\n}\nasync function main() {\n  const result = getUser();\n  console.log(typeof result, result instanceof Promise);\n}\nmain();",
+    "payload": {
+      "prompt": "What does `console.log` print?",
+      "code": "async function getUser() {\n  return { name: 'Riya' };\n}\nasync function main() {\n  const result = getUser();\n  console.log(typeof result, result instanceof Promise);\n}\nmain();",
+      "language": "javascript",
+      "acceptedAnswers": ["object true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "object true",
+    "acceptedVariants": [],
+    "explanation": "An `async` function always returns a `Promise`. Calling `getUser()` without `await` gives you the pending/resolved `Promise` object (`typeof` is `'object'`, `instanceof Promise` is `true`).",
+    "trap": "Assuming `getUser()` returns `{ name: 'Riya' }` synchronously just because it has no `await` inside.",
+    "feedback": {
+      "onCorrect": "Clean catch! Every `async` function wraps its return value in a `Promise`.",
+      "onWrong": "Without `await`, `result` is still a `Promise` object!"
+    },
+    "tags": ["async-await", "promises"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-002",
+    "level": "junior",
+    "category": "js",
+    "topic": "Promises",
+    "subtopic": "Promise.all vs Promise.allSettled",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "You are fetching 3 independent dashboard widgets and still want to render the 2 that succeed if 1 fails. Which statements are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Promise.allSettled() waits for all 3 and returns { status: 'fulfilled' | 'rejected' } for each" },
+        { "id": "b", "label": "Promise.all() rejects immediately as soon as any one promise rejects" },
+        { "id": "c", "label": "Promise.all() returns partial results for the 2 fulfilled promises inside catch(err)" },
+        { "id": "d", "label": "Promise.allSettled() never rejects even if all 3 promises reject" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "`Promise.all` fails fast on the first rejection without giving you the other resolved values. `Promise.allSettled` always resolves with an array of outcome objects (`fulfilled` or `rejected`).",
+    "trap": "Thinking `Promise.all` returns partial results in `catch`.",
+    "feedback": {
+      "onCorrect": "Spot on — use `Promise.allSettled` for independent widgets!",
+      "onWrong": "`Promise.all` rejects on the first error and discards the other results."
+    },
+    "tags": ["promises", "concurrency"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-003",
+    "level": "junior",
+    "category": "js",
+    "topic": "Async / Await",
+    "subtopic": "Sequential vs Parallel Awaits",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Both `fetchProfile()` and `fetchPosts()` take 300ms and don't depend on each other. Which version finishes in ~300ms instead of ~600ms?",
+    "code": null,
+    "payload": {
+      "versionA": "const profile = await fetchProfile();\nconst posts = await fetchPosts();",
+      "versionB": "const [profile, posts] = await Promise.all([\n  fetchProfile(),\n  fetchPosts(),\n]);",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Awaiting one after another runs them sequentially (600ms). Starting both and awaiting `Promise.all` runs them concurrently (~300ms).",
+    "trap": "Writing sequential `await`s for independent network requests.",
+    "feedback": {
+      "onCorrect": "Cut latency in half with `Promise.all`!",
+      "onWrong": "Version A waits for `fetchProfile` to finish before starting `fetchPosts`."
+    },
+    "tags": ["async-await", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-004",
+    "level": "junior",
+    "category": "js",
+    "topic": "Error Handling",
+    "subtopic": "try/catch with async/await",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "The `try/catch` block fails to catch errors from `saveOrder()`. Tap the buggy line.",
+    "code": "async function submitOrder(order) {\n  try {\n    return saveOrder(order);\n  } catch (err) {\n    return { ok: false, error: err.message };\n  }\n}",
+    "payload": {
+      "prompt": "Tap the line that bypasses the `try/catch` block when `saveOrder` rejects.",
+      "language": "javascript",
+      "lines": [
+        "async function submitOrder(order) {",
+        "  try {",
+        "    return saveOrder(order);",
+        "  } catch (err) {",
+        "    return { ok: false, error: err.message };",
+        "  }",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`return saveOrder(order)` returns the rejected Promise directly without awaiting it inside `try`. You must write `return await saveOrder(order);` so `catch` intercepts rejections.",
+    "trap": "Thinking `return promise` inside `try` catches async rejections without `await`.",
+    "feedback": {
+      "onCorrect": "Classic `return await` inside `try/catch` catch!",
+      "onWrong": "Without `await`, `try` exits immediately before `saveOrder` settles."
+    },
+    "tags": ["try-catch", "async-await"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-005",
+    "level": "junior",
+    "category": "js",
+    "topic": "Null / Undefined Guards",
+    "subtopic": "Safe Property & Array Access",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Given `const res = await fetchUser()` which may return `{ data: null }` or `undefined`, which expressions will NOT throw a `TypeError`? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "res?.data?.tags?.[0] ?? 'none'" },
+        { "id": "b", "label": "res && res.data && res.data.tags && res.data.tags[0]" },
+        { "id": "c", "label": "(res?.data.tags || [])[0]" },
+        { "id": "d", "label": "Array.isArray(res?.data?.tags) ? res.data.tags[0] : 'none'" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "In option C, `res?.data.tags` only guards `res`, NOT `res.data`! When `res.data` is `null`, `.tags` throws `TypeError: Cannot read properties of null`.",
+    "trap": "Stopping optional chaining halfway (`res?.data.tags` instead of `res?.data?.tags`).",
+    "feedback": {
+      "onCorrect": "Sharp eye on `res?.data.tags`!",
+      "onWrong": "Look closely at option C: `res?.data` can be `null`, and `.tags` has no `?.`."
+    },
+    "tags": ["optional-chaining", "guards"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-js-006",
+    "level": "junior",
+    "category": "js",
+    "topic": "Testing Basics",
+    "subtopic": "Mocking & Assertions",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each Vitest/Jest matcher to what it checks.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "toEqual({ a: 1 })" },
+        { "id": "l2", "label": "toBe(3)" },
+        { "id": "l3", "label": "toThrow()" },
+        { "id": "l4", "label": "rejects.toThrow()" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Asserts an async Promise rejects with an error" },
+        { "id": "r2", "label": "Deep-compares object/array values" },
+        { "id": "r3", "label": "Asserts a synchronous function call throws" },
+        { "id": "r4", "label": "Checks strict primitive/reference equality (Object.is)" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r3" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "Use `toBe` for primitives/same-reference, `toEqual` for deep object equality, `toThrow` for sync throws, and `expect(promise).rejects.toThrow()` for async rejections.",
+    "trap": "Using `toBe({ a: 1 })` on a new object literal, which fails because the references differ.",
+    "feedback": {
+      "onCorrect": "Unit test matchers nailed!",
+      "onWrong": "Remember `toBe` checks reference identity (`Object.is`), while `toEqual` checks deep values."
+    },
+    "tags": ["testing", "vitest"],
+    "status": "approved"
+  }
+]

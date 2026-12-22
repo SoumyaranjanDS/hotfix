@@ -1,0 +1,131 @@
+[
+  {
+    "id": "jun-node-001",
+    "level": "junior",
+    "category": "node",
+    "topic": "Express Architecture",
+    "subtopic": "Error Middleware Signature",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does Express require 4 parameters `(err, req, res, next)` on a global error-handling middleware? (Select all that apply)",
+    "code": "app.use((err, req, res, next) => {\n  res.status(err.statusCode || 500).json({ error: err.message });\n});",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Express checks `fn.length === 4` to distinguish error middleware from normal middleware" },
+        { "id": "b", "label": "Omitting `next` (leaving 3 args) causes Express to treat it as normal middleware and skip it on `next(err)`" },
+        { "id": "c", "label": "It must be registered AFTER routes so route `next(err)` calls flow into it" },
+        { "id": "d", "label": "Express automatically logs the stack trace to MongoDB when 4 parameters are present" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Express inspects `fn.length`: 3 args = normal middleware, 4 args = error middleware. Even if `next` is unused, you must declare it and mount the handler after all routes.",
+    "trap": "Deleting the unused `next` parameter and wondering why `next(err)` never reaches the handler.",
+    "feedback": {
+      "onCorrect": "Exact! Never remove the 4th parameter `next` from an Express error handler.",
+      "onWrong": "Express literally checks `fn.length === 4` — removing `next` breaks error routing!"
+    },
+    "tags": ["express", "error-handling", "middleware"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-node-002",
+    "level": "junior",
+    "category": "node",
+    "topic": "Express & CORS",
+    "subtopic": "Cross-Origin Credentials",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "Fix the CORS config so `http://localhost:5173` can send cookies (`credentials: true`) without browser rejection.",
+    "code": "app.use(cors({ origin: '*', credentials: true }));",
+    "payload": {
+      "prompt": "Fix line 1 so `credentials: true` works with `http://localhost:5173`.",
+      "code": "app.use(cors({ origin: '*', credentials: true }));",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "acceptedLineFixes": [
+        "app.use(cors({ origin: 'http://localhost:5173', credentials: true }));",
+        "app.use(cors({ origin: \"http://localhost:5173\", credentials: true }));"
+      ]
+    },
+    "correctAnswer": "app.use(cors({ origin: 'http://localhost:5173', credentials: true }));",
+    "acceptedVariants": [
+      "app.use(cors({ origin: \"http://localhost:5173\", credentials: true }));"
+    ],
+    "explanation": "Browsers forbid `Access-Control-Allow-Origin: *` when `Access-Control-Allow-Credentials: true` is set. You must specify an explicit origin (or allowlist function).",
+    "trap": "Using `origin: '*'` alongside `credentials: true`.",
+    "feedback": {
+      "onCorrect": "CORS + cookies fixed! Explicit origin required with `credentials: true`.",
+      "onWrong": "Replace `'*'` with `'http://localhost:5173'` — wildcard origin cannot be used with credentials."
+    },
+    "tags": ["cors", "express", "cookies"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-node-003",
+    "level": "junior",
+    "category": "node",
+    "topic": "REST Layers",
+    "subtopic": "Route -> Controller -> Service",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Arrange the request lifecycle through Express layers from incoming HTTP request to database query.",
+    "code": null,
+    "payload": {
+      "prompt": "Order the layers from entry point to business/DB logic.",
+      "language": "text",
+      "lines": [
+        { "id": "l3", "text": "Service (business logic + Mongoose queries)" },
+        { "id": "l1", "text": "Router + Auth/Validation Middleware" },
+        { "id": "l4", "text": "HTTP JSON Response / next(err)" },
+        { "id": "l2", "text": "Controller (extracts req.body/params, calls service)" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"],
+      "equivalentOrders": []
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Clean separation: Router/Middleware authenticates & validates -> Controller maps HTTP input -> Service runs business/DB logic -> Response or `next(err)`.",
+    "trap": "Putting Mongoose queries directly inside route files mixed with cookie/status code logic.",
+    "feedback": {
+      "onCorrect": "Clean layered backend architecture!",
+      "onWrong": "Flow goes: Router/Middleware -> Controller -> Service -> Response."
+    },
+    "tags": ["architecture", "express"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-node-004",
+    "level": "junior",
+    "category": "node",
+    "topic": "Express Validation",
+    "subtopic": "400 vs 500 on Bad Input",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why should an Express endpoint validate `req.body` with Zod/Joi before calling `User.create()`? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Returns clean 400 Bad Request errors instead of crashing with 500" },
+        { "id": "b", "label": "Strips unexpected fields (like `role: 'admin'`) from user input" },
+        { "id": "c", "label": "Prevents type confusion (e.g. an object `{ $ne: '' }` passed instead of a string)" },
+        { "id": "d", "label": "Eliminates the need for HTTPS in production" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Schema validation ensures clean 400 responses, blocks mass-assignment (`role: 'admin'`), and stops NoSQL operator objects (`{ $ne: '' }`) from reaching queries.",
+    "trap": "Passing `req.body` straight into `Model.create(req.body)`.",
+    "feedback": {
+      "onCorrect": "Validation protects against both bad UX and NoSQL injection!",
+      "onWrong": "Schema validation handles 400s, mass assignment, and type safety — not transport encryption."
+    },
+    "tags": ["validation", "zod", "security"],
+    "status": "approved"
+  }
+]

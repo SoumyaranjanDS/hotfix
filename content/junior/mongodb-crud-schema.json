@@ -1,0 +1,116 @@
+[
+  {
+    "id": "jun-mongo-001",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Mongoose Updates",
+    "subtopic": "new: true & runValidators",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "What is TRUE about `User.findByIdAndUpdate(id, { $set: { username: 'a' } })` with NO options object? (Select all that apply)",
+    "code": "const updated = await User.findByIdAndUpdate(id, {\n  $set: { username: 'a' }\n});",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "By default it returns the OLD document before the update (`new: false`)" },
+        { "id": "b", "label": "Schema validators like `minlength: 3` do NOT run unless `runValidators: true` is passed" },
+        { "id": "c", "label": "Passing `{ new: true, runValidators: true }` returns the updated doc and enforces schema rules" },
+        { "id": "d", "label": "It automatically triggers `.pre('save')` middleware hooks" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "In Mongoose, `findByIdAndUpdate` defaults to `new: false` and `runValidators: false`, and it does NOT trigger `save` hooks (it triggers `findOneAndUpdate` hooks).",
+    "trap": "Assuming `minlength: 3` on a schema runs automatically on `findByIdAndUpdate`.",
+    "feedback": {
+      "onCorrect": "Spot on! Always pass `{ new: true, runValidators: true }` when returning updated docs.",
+      "onWrong": "`findByIdAndUpdate` skips `save` hooks and skips validators unless `runValidators: true` is set."
+    },
+    "tags": ["mongoose", "crud", "validators"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-002",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "ObjectId Comparison",
+    "subtopic": "Comparing _id Values",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "Two Mongoose queries return the same user's `ObjectId`. What does `===` print?",
+    "code": "const a = new Types.ObjectId('65f0a1b2c3d4e5f60718293a');\nconst b = new Types.ObjectId('65f0a1b2c3d4e5f60718293a');\nconsole.log(a === b, a.equals(b));",
+    "payload": {
+      "prompt": "What does `console.log` print?",
+      "code": "const a = new Types.ObjectId('65f0a1b2c3d4e5f60718293a');\nconst b = new Types.ObjectId('65f0a1b2c3d4e5f60718293a');\nconsole.log(a === b, a.equals(b));",
+      "language": "javascript",
+      "acceptedAnswers": ["false true"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false true",
+    "acceptedVariants": [],
+    "explanation": "`ObjectId` instances are JS objects, so `a === b` compares references (`false`). Always use `a.equals(b)` or `a.toString() === b.toString()`.",
+    "trap": "Comparing `doc.userId === req.user.sub` without `.toString()` or `.equals()`.",
+    "feedback": {
+      "onCorrect": "Saved yourself from a classic ownership-check bug!",
+      "onWrong": "`a` and `b` are different `ObjectId` instances (`a === b` is `false`, `a.equals(b)` is `true`)."
+    },
+    "tags": ["objectid", "mongoose"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-003",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Atomic Updates",
+    "subtopic": "$inc and $addToSet",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Fill in the MongoDB update operator that appends `'first_fix'` to `badges` ONLY if it isn't already in the array.",
+    "code": "await User.updateOne(\n  { _id: userId },\n  { {{0}}: { 'gamification.badges': { id: 'first_fix' } } }\n);",
+    "payload": {
+      "prompt": "Fill in the operator that avoids duplicate array entries.",
+      "template": "await User.updateOne(\n  { _id: userId },\n  { {{0}}: { 'gamification.badges': { id: 'first_fix' } } }\n);",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["$addToSet"], "caseSensitive": true }],
+      "wordBank": ["$addToSet", "$push", "$set", "$inc"]
+    },
+    "correctAnswer": ["$addToSet"],
+    "acceptedVariants": [],
+    "explanation": "`$addToSet` inserts an element into an array only if it does not already exist; `$push` would append duplicates.",
+    "trap": "Using `$push` for unique tags/badges.",
+    "feedback": {
+      "onCorrect": "`$addToSet` keeps array items unique atomically!",
+      "onWrong": "`$push` allows duplicates — `$addToSet` prevents them."
+    },
+    "tags": ["mongodb", "$addToSet", "arrays"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-mongo-004",
+    "level": "junior",
+    "category": "mongo",
+    "topic": "Schema & Populate",
+    "subtopic": "Referencing Collections",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Mongoose `.populate('categoryId')` runs a single native SQL-style `JOIN` inside MongoDB.",
+    "code": null,
+    "payload": {
+      "statement": "Mongoose `.populate('categoryId')` runs a single native SQL-style `JOIN` inside MongoDB.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! `.populate()` executes a second `find({ _id: { $in: [...] } })` query under the hood and stitches the results in Node.js (unlike `$lookup` aggregation).",
+    "trap": "Thinking `.populate()` is a single DB query.",
+    "feedback": {
+      "onCorrect": "Right — `.populate()` is a second round-trip query in Mongoose!",
+      "onWrong": "Mongoose `.populate()` runs a second `$in` query and merges in JS."
+    },
+    "tags": ["mongoose", "populate"],
+    "status": "approved"
+  }
+]

@@ -101,35 +101,20 @@ feedRouter.get('/', requireAuth, async (req, res, next) => {
     }
 
     const progressDocs = await UserLevelProgress.find({ userId: req.user.sub }).lean();
-    let maxUnlockedIdx = 0;
-    if (activeCategoryDoc) {
+    if (level && level !== 'all') {
+      filter.levelKey = String(level);
+    } else if (activeCategoryDoc) {
       const catProg = progressDocs.find(
         (p) => p.categoryId.toString() === activeCategoryDoc._id.toString()
       );
-      maxUnlockedIdx = Math.max(
-        getLevelOrder(catProg?.highestUnlockedLevelKey || 'learner'),
-        getLevelOrder(catProg?.currentLevelKey || 'learner')
-      );
+      filter.levelKey = catProg?.currentLevelKey || 'learner';
     } else {
-      for (const p of progressDocs) {
-        const idx = Math.max(
-          getLevelOrder(p.highestUnlockedLevelKey || 'learner'),
-          getLevelOrder(p.currentLevelKey || 'learner')
-        );
-        if (idx > maxUnlockedIdx) maxUnlockedIdx = idx;
-      }
-    }
-
-    const unlockedLevels = LEVEL_ORDER.slice(0, maxUnlockedIdx + 1);
-    if (level && level !== 'all') {
-      const reqLevel = String(level);
-      if (getLevelOrder(reqLevel) > maxUnlockedIdx) {
-        filter.levelKey = '__locked__';
-      } else {
-        filter.levelKey = reqLevel;
-      }
-    } else {
-      filter.levelKey = { $in: unlockedLevels };
+      const activeLevels = [
+        ...new Set(
+          progressDocs.map((p) => p.currentLevelKey).filter(Boolean)
+        ),
+      ];
+      filter.levelKey = activeLevels.length > 0 ? { $in: activeLevels } : 'learner';
     }
 
     const excludeIds = String(exclude || '')

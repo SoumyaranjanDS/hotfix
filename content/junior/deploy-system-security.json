@@ -1,0 +1,184 @@
+[
+  {
+    "id": "jun-dep-001",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "Production Deploys",
+    "subtopic": "SPA 404 on Refresh",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "After deploying a React Router SPA to a static host, `/` works, but refreshing `/profile` returns 404. Why, and how do you fix it? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "The static host looks for a physical `/profile/index.html` file that doesn't exist" },
+        { "id": "b", "label": "Configure a fallback rewrite so unknown routes serve `/index.html` with status 200" },
+        { "id": "c", "label": "React Router only works when `NODE_ENV=development`" },
+        { "id": "d", "label": "BrowserRouter relies on client-side History API after `index.html` loads" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "SPAs have one `index.html` entry point. Static hosts need an SPA fallback (like Cloudflare Pages' default or `_redirects`: `/* /index.html 200`) so deep links boot React.",
+    "trap": "Thinking React Router is broken in production builds.",
+    "feedback": {
+      "onCorrect": "Classic SPA deploy fix!",
+      "onWrong": "Static hosts need a rewrite to `/index.html` so React Router can handle `/profile`."
+    },
+    "tags": ["deploy", "spa", "routing"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-dep-002",
+    "level": "junior",
+    "category": "deploy",
+    "topic": "Git Collaboration",
+    "subtopic": "Resolving Merge Conflicts",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "During `git merge main`, Git pauses with conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`). What are the correct steps to finish the merge? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Edit the conflicted files to keep the desired code and remove all `<<<<<<< / ======= / >>>>>>>` markers" },
+        { "id": "b", "label": "Run `git add <file>` to mark each resolved file" },
+        { "id": "c", "label": "Run `git commit` to finalize the merge commit" },
+        { "id": "d", "label": "Run `git push --force` immediately without committing" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Resolve the file and remove conflict markers, stage with `git add`, then `git commit` to complete the merge.",
+    "trap": "Leaving `=======` markers inside a JS/JSON file or forgetting `git add` before committing.",
+    "feedback": {
+      "onCorrect": "Clean merge resolution!",
+      "onWrong": "Edit markers -> `git add` -> `git commit`."
+    },
+    "tags": ["git", "merge-conflict"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sys-001",
+    "level": "junior",
+    "category": "system-design",
+    "topic": "Auth & Scaling",
+    "subtopic": "Stateless vs Stateful",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does storing user login state ONLY in a Node.js `new Map()` in RAM break when you scale to 2 backend instances? (Select all that apply)",
+    "code": "const activeSessions = new Map(); // in-memory only",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Instance B does not share Instance A's RAM, so users hit 401 when load-balanced to B" },
+        { "id": "b", "label": "Every server restart or deploy wipes all active sessions" },
+        { "id": "c", "label": "Using signed JWTs or a shared store like Redis/Mongo fixes cross-instance auth" },
+        { "id": "d", "label": "Node.js `Map` automatically syncs across servers over HTTP" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "In-memory state is local to one process. Multi-instance backends need stateless JWTs or a shared external session store (Redis/DB).",
+    "trap": "Assuming an in-memory `Map` works fine once deployed behind a load balancer.",
+    "feedback": {
+      "onCorrect": "Stateless vs stateful scaling understood!",
+      "onWrong": "Process RAM is never shared across instances or restarts."
+    },
+    "tags": ["system-design", "stateless", "scaling"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sys-002",
+    "level": "junior",
+    "category": "system-design",
+    "topic": "Caching Basics",
+    "subtopic": "DB vs Cache",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "A cache like Redis should be treated as the primary durable source of truth instead of MongoDB/Postgres.",
+    "code": null,
+    "payload": {
+      "statement": "A cache like Redis should be treated as the primary durable source of truth instead of MongoDB/Postgres.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! A cache speeds up hot reads and can be evicted or restarted; your primary database remains the durable source of truth.",
+    "trap": "Writing critical data only to cache without persisting to the DB.",
+    "feedback": {
+      "onCorrect": "Right — cache is for speed, DB is for durability.",
+      "onWrong": "Caches can evict keys or flush on restart; always persist source-of-truth data in the DB."
+    },
+    "tags": ["caching", "database", "system-design"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sec-001",
+    "level": "junior",
+    "category": "security",
+    "topic": "Auth Cookies",
+    "subtopic": "httpOnly & SameSite",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why store auth tokens in an `httpOnly` cookie rather than `localStorage`? (Select all that apply)",
+    "code": "res.cookie('token', jwt, {\n  httpOnly: true,\n  secure: true,\n  sameSite: 'lax',\n});",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "JavaScript (including injected XSS scripts) cannot read `httpOnly` cookies via `document.cookie`" },
+        { "id": "b", "label": "`secure: true` ensures the cookie is only sent over HTTPS" },
+        { "id": "c", "label": "`sameSite` helps mitigate CSRF attacks from third-party sites" },
+        { "id": "d", "label": "`httpOnly` cookies are encrypted so even the backend cannot read them" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "`httpOnly` blocks JS access (`document.cookie`) against XSS token theft, `secure` enforces HTTPS, and `sameSite` limits cross-site cookie sending.",
+    "trap": "Thinking `httpOnly` hides the cookie from your own backend server.",
+    "feedback": {
+      "onCorrect": "Solid cookie security!",
+      "onWrong": "The backend still receives `httpOnly` cookies normally — it only blocks client JS from reading them."
+    },
+    "tags": ["security", "cookies", "xss"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-sec-002",
+    "level": "junior",
+    "category": "security",
+    "topic": "Authorization",
+    "subtopic": "IDOR Ownership Check",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Any logged-in user can delete ANY other user's note by guessing its `:id` (IDOR vulnerability). Tap the vulnerable line.",
+    "code": "app.delete('/api/notes/:id', requireAuth, async (req, res) => {\n  const note = await Note.findByIdAndDelete(req.params.id);\n  if (!note) return res.status(404).json({ error: 'Not found' });\n  res.json({ deleted: true });\n});",
+    "payload": {
+      "prompt": "Tap the line that deletes the note without checking if `req.user.sub` owns it.",
+      "language": "javascript",
+      "lines": [
+        "app.delete('/api/notes/:id', requireAuth, async (req, res) => {",
+        "  const note = await Note.findByIdAndDelete(req.params.id);",
+        "  if (!note) return res.status(404).json({ error: 'Not found' });",
+        "  res.json({ deleted: true });",
+        "});"
+      ],
+      "buggyLineIndices": [1]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`findByIdAndDelete(req.params.id)` never checks ownership! Use `Note.findOneAndDelete({ _id: req.params.id, userId: req.user.sub })`.",
+    "trap": "Assuming `requireAuth` alone prevents users from modifying each other's records.",
+    "feedback": {
+      "onCorrect": "IDOR blocked! Always scope queries by `userId: req.user.sub`.",
+      "onWrong": "`requireAuth` proves who they are, not that they own `req.params.id`."
+    },
+    "tags": ["security", "idor", "authorization"],
+    "status": "approved"
+  }
+]

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "jun-react-001",
+    "level": "junior",
+    "category": "react",
+    "topic": "React State",
+    "subtopic": "State Batching & Functional Updaters",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "The user clicks the button once. What number renders on screen?",
+    "code": "function Counter() {\n  const [n, setN] = useState(0);\n  const addTwo = () => {\n    setN(n + 1);\n    setN(n + 1);\n  };\n  return <button onClick={addTwo}>{n}</button>;\n}",
+    "payload": {
+      "prompt": "After one click, what does `{n}` display?",
+      "code": "function Counter() {\n  const [n, setN] = useState(0);\n  const addTwo = () => {\n    setN(n + 1);\n    setN(n + 1);\n  };\n  return <button onClick={addTwo}>{n}</button>;\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "Both `setN(n + 1)` calls read the same `n` (`0`) from the current render snapshot. To apply both increments, use `setN((prev) => prev + 1)`.",
+    "trap": "Assuming the second `setN(n + 1)` reads the updated value `1`.",
+    "feedback": {
+      "onCorrect": "Exact! Functional updaters `prev => prev + 1` queue on the latest state.",
+      "onWrong": "`n` stays `0` throughout `addTwo`, so both calls schedule `setN(1)`."
+    },
+    "tags": ["useState", "batching"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-002",
+    "level": "junior",
+    "category": "react",
+    "topic": "useEffect & Fetch",
+    "subtopic": "Cleanup & Race Conditions",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "When fetching `/api/search?q=${query}` inside `useEffect`, why should you return a cleanup function using `AbortController`? (Select all that apply)",
+    "code": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/search?q=${query}`, { signal: controller.signal })\n    .then((r) => r.json())\n    .then(setResults)\n    .catch(() => {});\n  return () => controller.abort();\n}, [query]);",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Cancels stale in-flight requests if `query` changes quickly" },
+        { "id": "b", "label": "Prevents an older slow response from overwriting newer search results" },
+        { "id": "c", "label": "Stops work cleanly if the component unmounts mid-request" },
+        { "id": "d", "label": "Makes `fetch` automatically retry failed requests 3 times" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Aborting previous requests in `useEffect` cleanup prevents out-of-order race conditions and avoids updating state after unmount.",
+    "trap": "Thinking `AbortController` retries failed requests.",
+    "feedback": {
+      "onCorrect": "Clean async effect hygiene!",
+      "onWrong": "`AbortController` cancels stale/unmounted fetches — it doesn't retry them."
+    },
+    "tags": ["useEffect", "abort-controller", "race-condition"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-003",
+    "level": "junior",
+    "category": "react",
+    "topic": "React Effects",
+    "subtopic": "Async Callback in useEffect",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "React warns: `Effect callbacks are synchronous to prevent race conditions.` Tap the buggy line.",
+    "code": "function Profile({ id }) {\n  const [user, setUser] = useState(null);\n  useEffect(async () => {\n    const res = await fetch(`/api/users/${id}`);\n    setUser(await res.json());\n  }, [id]);\n  return <div>{user?.name}</div>;\n}",
+    "payload": {
+      "prompt": "Tap the line that breaks `useEffect`'s return value contract.",
+      "language": "jsx",
+      "lines": [
+        "function Profile({ id }) {",
+        "  const [user, setUser] = useState(null);",
+        "  useEffect(async () => {",
+        "    const res = await fetch(`/api/users/${id}`);",
+        "    setUser(await res.json());",
+        "  }, [id]);",
+        "  return <div>{user?.name}</div>;",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`useEffect` expects either `undefined` or a cleanup function, whereas an `async` callback returns a `Promise`. Define an `async function load()` inside the effect and call it.",
+    "trap": "Making the `useEffect` callback itself `async`.",
+    "feedback": {
+      "onCorrect": "Define the `async` helper inside `useEffect` and invoke it!",
+      "onWrong": "`useEffect(async () => ...)` returns a Promise instead of a cleanup function."
+    },
+    "tags": ["useEffect", "async-await"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-004",
+    "level": "junior",
+    "category": "react",
+    "topic": "Derived State",
+    "subtopic": "Avoiding Redundant State",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Which component avoids an extra render cycle and stale-sync bugs when `items` changes?",
+    "code": null,
+    "payload": {
+      "versionA": "const [total, setTotal] = useState(0);\nuseEffect(() => {\n  setTotal(items.reduce((s, x) => s + x.price, 0));\n}, [items]);",
+      "versionB": "const total = items.reduce((s, x) => s + x.price, 0);",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "If a value can be computed directly from props or state during render, compute it inline instead of mirroring it with `useState` + `useEffect`.",
+    "trap": "Reaching for `useEffect` to derive values from existing state.",
+    "feedback": {
+      "onCorrect": "You might not need an Effect! Computing during render is simpler and faster.",
+      "onWrong": "Version A causes an extra render pass just to sync derived `total`."
+    },
+    "tags": ["derived-state", "useEffect"],
+    "status": "approved"
+  },
+  {
+    "id": "jun-react-005",
+    "level": "junior",
+    "category": "react",
+    "topic": "Lists & Keys",
+    "subtopic": "Resetting Component State with Key",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Passing a changing `key={selectedUserId}` to `<ProfileEditor key={selectedUserId} />` causes React to unmount the old instance and reset its local state cleanly.",
+    "code": null,
+    "payload": {
+      "statement": "Passing a changing `key={selectedUserId}` to `<ProfileEditor key={selectedUserId} />` causes React to unmount the old instance and reset its local state cleanly.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Changing a component's `key` tells React it's a brand-new instance, resetting all internal `useState` values without needing manual `useEffect` resets.",
+    "trap": "Thinking `key` only works inside `.map()`.",
+    "feedback": {
+      "onCorrect": "Great React pattern for resetting forms/editors when the target ID changes!",
+      "onWrong": "Changing `key` works on any component to reset its local state cleanly."
+    },
+    "tags": ["keys", "state", "patterns"],
+    "status": "approved"
+  }
+]

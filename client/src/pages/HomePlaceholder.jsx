@@ -86,17 +86,11 @@ export function HomePlaceholder() {
       .catch(() => {});
   }, [solvedFilter]);
 
-  const highestUnlockedIdx = Math.max(
+  const currentLevelIdx = Math.max(
     0,
     LEVELS.findIndex((l) => l.key === highestUnlockedLevel)
   );
-  const selectedLevelIdx = Math.max(
-    0,
-    LEVELS.findIndex((l) => l.key === selectedLevel)
-  );
-  const isSelectedLevelLocked = selectedLevelIdx > highestUnlockedIdx;
-  const selectedLevelLabel = LEVELS[selectedLevelIdx]?.label || selectedLevel;
-  const unlockedLevelLabel = LEVELS[highestUnlockedIdx]?.label || highestUnlockedLevel;
+  const currentLevelLabel = LEVELS[currentLevelIdx]?.label || highestUnlockedLevel;
 
   const updateAvatar = async (nextUrl) => {
     setUpdatingAvatar(true);
@@ -379,23 +373,16 @@ export function HomePlaceholder() {
                 value={selectedLevel}
                 onChange={setSelectedLevel}
               />
-              <p
-                className={`text-[11px] leading-relaxed ${
-                  isSelectedLevelLocked ? 'text-amber-300' : 'text-[#f4f4f5]/55'
-                }`}
-              >
-                {isSelectedLevelLocked
-                  ? `Locked: Solve at least 45% of ${unlockedLevelLabel} questions to unlock ${selectedLevelLabel} (${overallProgress?.solvedPct ?? 0}% / 45% solved).`
-                  : `Minimum 45% questions solved required to unlock the next level (${overallProgress?.solvedPct ?? 0}% / 45% solved in ${unlockedLevelLabel}).`}
+              <p className="text-[11px] leading-relaxed text-[#f4f4f5]/55">
+                Auto-level up requires 45% solved + 80% accuracy ({overallProgress?.solvedPct ?? 0}% / 45% solved in {currentLevelLabel}). You can switch levels anytime.
               </p>
             </div>
 
             <div className="pt-1 flex justify-center">
               <SlideCommit
-                label={isSelectedLevelLocked ? 'Level locked (45%)' : 'Slide to save'}
+                label="Slide to save"
                 doneLabel="Saved"
                 errorLabel="Save failed"
-                disabled={isSelectedLevelLocked}
                 onConfirm={saveProfileChanges}
                 trackColor="#181a20"
                 handleColor="#f4f4f5"

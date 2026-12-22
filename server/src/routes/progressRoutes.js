@@ -73,7 +73,7 @@ progressRouter.get('/overview', requireAuth, async (req, res, next) => {
           name: lvl.name,
           order: lvl.order,
           description: lvl.description,
-          unlocked: lvl.order <= unlockedOrder,
+          unlocked: true,
           isCurrent: lvl.key === currentLevelKey,
           questionCount,
           solvedCount,
