@@ -33,8 +33,8 @@ export function BottomNav() {
     morphPhase === 'squeeze' ? 'scaleX(1.24) scaleY(0.8)' : 'scaleX(1) scaleY(1)';
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-30 flex justify-center px-4 safe-bottom pt-1 pointer-events-none">
-      <div className="pointer-events-auto al-frame w-full max-w-[420px] rounded-[22px] p-1.5">
+    <nav className="fixed bottom-0 inset-x-0 z-30 flex justify-center px-4 safe-bottom pt-3 pointer-events-none bg-gradient-to-t from-[#06090F]/95 via-[#06090F]/70 to-transparent backdrop-blur-[8px]">
+      <div className="pointer-events-auto al-frame !bg-[#141720]/88 !backdrop-blur-2xl w-full max-w-[420px] rounded-[22px] p-1.5">
         <div className="relative grid grid-cols-5">
           {/* Shared morphing squeeze-slide-squash highlight button */}
           <div

@@ -70,7 +70,7 @@ export function LiquidBackdrop({ state = 'idle' }) {
       )}
 
       {/* Top Aurora capped at dpr=1 on mobile for 60fps performance */}
-      <div className="absolute -top-10 inset-x-0 h-[56vh] sm:h-[620px]">
+      <div className="absolute top-0 inset-x-0 h-[56vh] sm:h-[620px]">
         <Aurora
           colorStops={STOPS[state] || STOPS.idle}
           amplitude={1.45}
