@@ -3,13 +3,13 @@ import { Aurora } from './Aurora';
 import { Plasma } from './Plasma';
 
 const STOPS = {
-  idle: ['#059669', '#7cff67', '#10b981'],
+  idle: ['#1F4FFF', '#60A5FA', '#2563EB'],
   correct: ['#10B981', '#7cff67', '#34d399'],
   wrong: ['#F43F5E', '#FB923C', '#E11D48'],
 };
 
 const PLASMA_COLOR = {
-  idle: '#34d399',
+  idle: '#3b82f6',
   correct: '#10b981',
   wrong: '#f43f5e',
 };
