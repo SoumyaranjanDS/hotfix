@@ -48,7 +48,7 @@ export function LeaderboardPage() {
   }, []);
 
   return (
-    <div className="min-h-dvh w-full text-[#f4f4f5] px-4 pt-4 pb-28 relative overflow-x-hidden">
+    <div className="min-h-dvh w-full text-[#f4f4f5] px-4 safe-top pb-28 relative overflow-x-hidden">
       <div className="max-w-[420px] mx-auto space-y-4 relative z-10">
         <div className="relative z-30">
           <HotfixCardNav maxWidth={420} />

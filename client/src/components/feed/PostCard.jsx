@@ -281,7 +281,7 @@ export function PostCard({
     <section
       ref={sectionRef}
       onClick={handleDoubleTap}
-      className="h-dvh w-full snap-start shrink-0 flex flex-col items-center justify-center px-4 sm:px-6 pt-36 pb-24 relative select-none"
+      className="h-dvh w-full snap-start shrink-0 flex flex-col items-center justify-center px-4 sm:px-6 pt-[calc(8.75rem+env(safe-area-inset-top,0px))] pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] relative select-none"
     >
       {savedFlash && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-20">

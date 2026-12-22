@@ -138,7 +138,7 @@ export function FeedPage() {
   return (
     <div className="h-dvh w-full text-[#F5F0DE] relative overflow-hidden">
       {/* Top CardNav + category bar + level progress bar */}
-      <header className="fixed top-0 inset-x-0 z-30 px-4 pt-3 pb-1 flex flex-col items-center gap-2 pointer-events-none">
+      <header className="fixed top-0 inset-x-0 z-30 px-4 safe-top pb-1 flex flex-col items-center gap-2 pointer-events-none">
         <div className="w-full max-w-[420px] pointer-events-auto relative z-30">
           <HotfixCardNav maxWidth={420} />
         </div>

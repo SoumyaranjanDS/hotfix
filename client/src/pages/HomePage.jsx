@@ -110,7 +110,7 @@ export function HomePage() {
 
   return (
     <div className="min-h-dvh w-full text-[#F5F0DE] relative overflow-x-hidden pb-28">
-      <div className="relative z-10 max-w-[420px] mx-auto px-4 pt-4 space-y-5">
+      <div className="relative z-10 max-w-[420px] mx-auto px-4 safe-top space-y-4">
         <div className="relative z-30">
           <HotfixCardNav maxWidth={420} />
         </div>
