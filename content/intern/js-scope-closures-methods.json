@@ -1,0 +1,464 @@
+[
+  {
+    "id": "int-js-001",
+    "level": "intern",
+    "category": "js",
+    "topic": "Scope & Closures",
+    "subtopic": "Block vs Function Scope",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this snippet log to the console?",
+    "code": "let x = 10;\nfunction test() {\n  let x = 20;\n  if (true) {\n    let x = 30;\n    console.log(x);\n  }\n  console.log(x);\n}\ntest();",
+    "payload": {
+      "prompt": "What does this snippet log to the console?",
+      "code": "let x = 10;\nfunction test() {\n  let x = 20;\n  if (true) {\n    let x = 30;\n    console.log(x);\n  }\n  console.log(x);\n}\ntest();",
+      "language": "javascript",
+      "acceptedAnswers": ["30\n20", "30 20"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "30\n20",
+    "acceptedVariants": ["30 20"],
+    "explanation": "Each `let x` creates a separate block-scoped binding. Inside the `if` block `x` is 30, and outside it in `test()` `x` remains 20.",
+    "trap": "Confusing `let` block scoping with `var` function scoping, which would log 30 twice.",
+    "feedback": {
+      "onCorrect": "Clean scope trace! Each `let` lives strictly inside its `{}` block.",
+      "onWrong": "Remember `let` is block-scoped, so the inner `if` block does not overwrite `test()`'s `x`."
+    },
+    "tags": ["scope", "let", "shadowing"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-002",
+    "level": "intern",
+    "category": "js",
+    "topic": "Array Methods",
+    "subtopic": "Non-mutating vs Mutating",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which of these array methods DO NOT mutate the original array in place? (Select all that apply)",
+    "code": "const nums = [3, 1, 4, 2];",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "nums.filter((n) => n > 2)" },
+        { "id": "b", "label": "nums.sort((a, b) => a - b)" },
+        { "id": "c", "label": "nums.map((n) => n * 2)" },
+        { "id": "d", "label": "nums.slice(1, 3)" },
+        { "id": "e", "label": "nums.reverse()" }
+      ],
+      "correctOptionIds": ["a", "c", "d"]
+    },
+    "correctAnswer": ["a", "c", "d"],
+    "acceptedVariants": [],
+    "explanation": "`filter`, `map`, and `slice` always return a new array without modifying `nums`. `sort` and `reverse` mutate the array in place (use `toSorted`/`toReversed` for copies).",
+    "trap": "Assuming `sort()` returns a sorted copy like `filter()` does.",
+    "feedback": {
+      "onCorrect": "Spot on — `filter`, `map`, and `slice` leave the source array untouched.",
+      "onWrong": "`sort()` and `reverse()` both mutate the array in place!"
+    },
+    "tags": ["arrays", "immutability", "methods"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-003",
+    "level": "intern",
+    "category": "js",
+    "topic": "Array Methods",
+    "subtopic": "Forgetting return in map",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `prices` evaluate to?",
+    "code": "const items = [{ price: 10 }, { price: 25 }];\nconst prices = items.map((item) => {\n  item.price * 2;\n});\nconsole.log(JSON.stringify(prices));",
+    "payload": {
+      "prompt": "What does `prices` evaluate to?",
+      "code": "const items = [{ price: 10 }, { price: 25 }];\nconst prices = items.map((item) => {\n  item.price * 2;\n});\nconsole.log(JSON.stringify(prices));",
+      "language": "javascript",
+      "acceptedAnswers": ["[null,null]", "[null, null]"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "[null,null]",
+    "acceptedVariants": ["[null, null]"],
+    "explanation": "Because the arrow function uses curly braces `{}` without a `return` statement, it returns `undefined` for each item, which `JSON.stringify` serializes as `null` in an array.",
+    "trap": "Assuming `{ item.price * 2 }` has an implicit return.",
+    "feedback": {
+      "onCorrect": "Nice catch! Curly braces require an explicit `return`.",
+      "onWrong": "When `{}` is used in an arrow function, `return` is required — otherwise it returns `undefined`."
+    },
+    "tags": ["arrow-functions", "map", "json"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-004",
+    "level": "intern",
+    "category": "js",
+    "topic": "Objects & References",
+    "subtopic": "Shallow Copy Trap",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `user.profile.role` log after updating `copy`?",
+    "code": "const user = { name: 'Ava', profile: { role: 'intern' } };\nconst copy = { ...user };\ncopy.name = 'Sam';\ncopy.profile.role = 'junior';\nconsole.log(user.name, user.profile.role);",
+    "payload": {
+      "prompt": "What does `user.profile.role` log after updating `copy`?",
+      "code": "const user = { name: 'Ava', profile: { role: 'intern' } };\nconst copy = { ...user };\ncopy.name = 'Sam';\ncopy.profile.role = 'junior';\nconsole.log(user.name, user.profile.role);",
+      "language": "javascript",
+      "acceptedAnswers": ["Ava junior"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Ava junior",
+    "acceptedVariants": [],
+    "explanation": "Object spread `{ ...user }` makes a shallow copy: `name` is a new primitive property, but `profile` still points to the same nested object in memory.",
+    "trap": "Assuming `{ ...user }` deep-clones nested objects.",
+    "feedback": {
+      "onCorrect": "Exact! Top-level primitives are copied, nested objects share references.",
+      "onWrong": "Spread `{ ...user }` is shallow — `copy.profile` and `user.profile` point to the same object."
+    },
+    "tags": ["objects", "spread", "references"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-005",
+    "level": "intern",
+    "category": "js",
+    "topic": "Array Methods",
+    "subtopic": "reduce accumulator",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "This `reduce` helper crashes with `TypeError: Cannot read properties of undefined`. Tap the buggy line.",
+    "code": "const cart = [{ qty: 2 }, { qty: 3 }];\nconst totalQty = cart.reduce((acc, item) => {\n  acc + item.qty;\n}, 0);\nconsole.log(totalQty);",
+    "payload": {
+      "prompt": "This `reduce` helper fails to return the running total. Tap the buggy line.",
+      "language": "javascript",
+      "lines": [
+        "const cart = [{ qty: 2 }, { qty: 3 }];",
+        "const totalQty = cart.reduce((acc, item) => {",
+        "  acc + item.qty;",
+        "}, 0);",
+        "console.log(totalQty);"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Line 3 computes `acc + item.qty` without returning it, so `acc` becomes `undefined` on the next iteration (`undefined + 3 = NaN`).",
+    "trap": "Forgetting `return` inside a block-body `reduce` callback.",
+    "feedback": {
+      "onCorrect": "Good eye — `reduce` needs `return acc + item.qty;`.",
+      "onWrong": "Look inside the callback body: what becomes `acc` on the next step?"
+    },
+    "tags": ["reduce", "arrays", "return"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-006",
+    "level": "intern",
+    "category": "js",
+    "topic": "Async & Fetch",
+    "subtopic": "fetch Error Handling",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which statements about `fetch('/api/users/999')` returning HTTP 404 are TRUE? (Select all that apply)",
+    "code": "try {\n  const res = await fetch('/api/users/999');\n  const data = await res.json();\n} catch (err) {\n  console.error('Failed:', err);\n}",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "The Promise returned by fetch() resolves instead of rejecting" },
+        { "id": "b", "label": "res.ok is false and res.status is 404" },
+        { "id": "c", "label": "Execution jumps directly into the catch block on 404" },
+        { "id": "d", "label": "You must check if (!res.ok) and throw manually to trigger catch" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "`fetch()` only rejects on network failures (DNS/offline/CORS block), NOT on HTTP 4xx/5xx responses. On a 404, `res.ok` is `false` and you should throw manually.",
+    "trap": "Assuming `fetch` behaves like `axios` and rejects on 404/500.",
+    "feedback": {
+      "onCorrect": "Nailed it! Always check `if (!res.ok)` before parsing JSON.",
+      "onWrong": "`fetch` resolves on 404/500! `catch` only runs on network errors unless you throw when `!res.ok`."
+    },
+    "tags": ["fetch", "async", "error-handling"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-007",
+    "level": "intern",
+    "category": "js",
+    "topic": "JSON & Parsing",
+    "subtopic": "Safe JSON.parse",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix the fallback so invalid JSON in `localStorage` does not crash the app.",
+    "code": "let prefs;\ntry {\n  prefs = JSON.parse(raw);\n} catch {\n  prefs = {};\n}",
+    "payload": {
+      "prompt": "Rewrite line 1 so `JSON.parse` safely handles `undefined` or invalid JSON by returning `{}`.",
+      "code": "const prefs = JSON.parse(raw || '{}');",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "acceptedLineFixes": [
+        "let prefs = {}; try { prefs = JSON.parse(raw); } catch { prefs = {}; }",
+        "let prefs = {}; try { prefs = JSON.parse(raw || '{}'); } catch {}"
+      ]
+    },
+    "correctAnswer": "let prefs = {}; try { prefs = JSON.parse(raw); } catch { prefs = {}; }",
+    "acceptedVariants": [
+      "let prefs = {}; try { prefs = JSON.parse(raw || '{}'); } catch {}"
+    ],
+    "explanation": "`raw || '{}'` alone still throws `SyntaxError` if `raw` is corrupted non-JSON like `'{bad'`. Wrapping `JSON.parse` in `try/catch` prevents runtime crashes.",
+    "trap": "Using `raw || '{}'` and thinking `JSON.parse` can never throw.",
+    "feedback": {
+      "onCorrect": "Safe! `try/catch` guards against both empty and malformed JSON strings.",
+      "onWrong": "`raw || '{}'` only handles empty/null values — corrupted strings still need `try/catch`."
+    },
+    "tags": ["json", "try-catch", "defensive"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-008",
+    "level": "intern",
+    "category": "js",
+    "topic": "Error Reading",
+    "subtopic": "Common Runtime Errors",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each JavaScript runtime error message to its root cause.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "TypeError: items.map is not a function" },
+        { "id": "l2", "label": "ReferenceError: Cannot access 'x' before initialization" },
+        { "id": "l3", "label": "SyntaxError: Unexpected token '<' in JSON" },
+        { "id": "l4", "label": "TypeError: Assignment to constant variable" }
+      ],
+      "right": [
+        { "id": "r1", "label": "API returned an HTML error page instead of JSON" },
+        { "id": "r2", "label": "Reassigning a `const` binding" },
+        { "id": "r3", "label": "Reading a `let`/`const` variable inside its TDZ" },
+        { "id": "r4", "label": "Calling an array method on an object, null, or string" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r4" },
+        { "from": "l2", "to": "r3" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r4", "l2": "r3", "l3": "r1", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Recognizing error signatures quickly saves minutes in DevTools: `<` in JSON almost always means an HTML 404/500 page was returned.",
+    "trap": "Thinking `Unexpected token '<'` is a JSX syntax error when it happens inside `res.json()`.",
+    "feedback": {
+      "onCorrect": "Clean triage! Those 4 errors cover half of everyday intern debugging.",
+      "onWrong": "Check each error type: `JSON` `<` comes from HTML responses, `TDZ` triggers `ReferenceError`."
+    },
+    "tags": ["debugging", "errors", "devtools"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-009",
+    "level": "intern",
+    "category": "js",
+    "topic": "Closures",
+    "subtopic": "Stateful Counter",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this closure snippet print?",
+    "code": "function makeCounter(start = 1) {\n  let count = start;\n  return () => count++;\n}\nconst a = makeCounter(5);\nconst b = makeCounter(10);\nconsole.log(a(), a(), b());",
+    "payload": {
+      "prompt": "What does this closure snippet print?",
+      "code": "function makeCounter(start = 1) {\n  let count = start;\n  return () => count++;\n}\nconst a = makeCounter(5);\nconst b = makeCounter(10);\nconsole.log(a(), a(), b());",
+      "language": "javascript",
+      "acceptedAnswers": ["5 6 10"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "5 6 10",
+    "acceptedVariants": [],
+    "explanation": "Each call to `makeCounter` creates its own lexical environment with an independent `count`. Postfix `count++` returns the current value before incrementing.",
+    "trap": "Thinking `a` and `b` share `count` or confusing `count++` with `++count`.",
+    "feedback": {
+      "onCorrect": "Spot on — independent closures + postfix increment.",
+      "onWrong": "Remember `a` and `b` each have their own `count`, and `count++` returns before adding 1."
+    },
+    "tags": ["closures", "functions"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-010",
+    "level": "intern",
+    "category": "js",
+    "topic": "Array & Object Methods",
+    "subtopic": "find vs filter",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "You need the first active admin user, or `undefined` if none exists. Which snippets work reliably? (Select all that apply)",
+    "code": "const users = [\n  { id: 1, role: 'user', active: true },\n  { id: 2, role: 'admin', active: true }\n];",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "users.find((u) => u.role === 'admin' && u.active)" },
+        { "id": "b", "label": "users.filter((u) => u.role === 'admin' && u.active)[0]" },
+        { "id": "c", "label": "users.some((u) => u.role === 'admin' && u.active)" },
+        { "id": "d", "label": "users.findIndex((u) => u.role === 'admin' && u.active)" }
+      ],
+      "correctOptionIds": ["a", "b"]
+    },
+    "correctAnswer": ["a", "b"],
+    "acceptedVariants": [],
+    "explanation": "`find()` returns the matching object or `undefined` (and short-circuits). `filter(...)[0]` also evaluates to the first match or `undefined`, though `find()` is cleaner. `some()` returns a boolean and `findIndex()` returns a number (`-1` if missing).",
+    "trap": "Picking `some()` or `findIndex()` when you actually need the user object.",
+    "feedback": {
+      "onCorrect": "Both `find(...)` and `filter(...)[0]` yield the object or `undefined` (with `find` preferred).",
+      "onWrong": "Check return types: `some` returns boolean, `findIndex` returns a number."
+    },
+    "tags": ["arrays", "find", "filter"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-011",
+    "level": "intern",
+    "category": "js",
+    "topic": "Destructuring & Defaults",
+    "subtopic": "Default Parameter Trap",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `greet` log for these two calls?",
+    "code": "function greet(name = 'Guest') {\n  return `Hi ${name}`;\n}\nconsole.log(greet(undefined), '|', greet(null));",
+    "payload": {
+      "prompt": "What does `greet` log for these two calls?",
+      "code": "function greet(name = 'Guest') {\n  return `Hi ${name}`;\n}\nconsole.log(greet(undefined), '|', greet(null));",
+      "language": "javascript",
+      "acceptedAnswers": ["Hi Guest | Hi null"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hi Guest | Hi null",
+    "acceptedVariants": [],
+    "explanation": "Default parameters only trigger when the argument is `undefined` (or omitted). Passing `null` counts as an explicit value, so `name` becomes `null`.",
+    "trap": "Thinking `null` also falls back to the default parameter `'Guest'`.",
+    "feedback": {
+      "onCorrect": "Sharp! Only `undefined` triggers JS default parameters.",
+      "onWrong": "`null` is a valid passed value — default params only activate on `undefined`."
+    },
+    "tags": ["functions", "defaults", "null"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-012",
+    "level": "intern",
+    "category": "js",
+    "topic": "Async & Promises",
+    "subtopic": "Execution Order",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "In what order do the numbers print?",
+    "code": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);",
+    "payload": {
+      "prompt": "In what order do the numbers print?",
+      "code": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);",
+      "language": "javascript",
+      "acceptedAnswers": ["1\n4\n3\n2", "1 4 3 2", "1432"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1\n4\n3\n2",
+    "acceptedVariants": ["1 4 3 2", "1432"],
+    "explanation": "Synchronous code runs first (`1`, `4`), then the microtask queue (`Promise.then` -> `3`), then the macrotask queue (`setTimeout` -> `2`).",
+    "trap": "Assuming `setTimeout(..., 0)` runs before `Promise.resolve().then(...)`.",
+    "feedback": {
+      "onCorrect": "Event loop mastery! Microtasks always drain before the next timer task.",
+      "onWrong": "Sync (`1`, `4`) runs first, then Promise microtasks (`3`), then `setTimeout` (`2`)."
+    },
+    "tags": ["event-loop", "promises", "microtasks"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-013",
+    "level": "intern",
+    "category": "js",
+    "topic": "Object Methods",
+    "subtopic": "Transforming Objects",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the snippet to double every numeric value in `scores` and return a new object.",
+    "code": "const scores = { a: 2, b: 5 };\nconst doubled = Object.{{0}}(\n  Object.entries(scores).map(([k, v]) => [k, v * 2])\n);",
+    "payload": {
+      "prompt": "Complete the snippet to double every numeric value in `scores` and return a new object.",
+      "template": "const scores = { a: 2, b: 5 };\nconst doubled = Object.{{0}}(\n  Object.entries(scores).map(([k, v]) => [k, v * 2])\n);",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["fromEntries"], "caseSensitive": true }],
+      "wordBank": ["fromEntries", "assign", "keys", "values"]
+    },
+    "correctAnswer": ["fromEntries"],
+    "acceptedVariants": [],
+    "explanation": "`Object.fromEntries()` converts an array of `[key, value]` pairs back into a plain object.",
+    "trap": "Confusing `Object.fromEntries` with `Object.assign`.",
+    "feedback": {
+      "onCorrect": "Clean `entries` -> `map` -> `fromEntries` pipeline!",
+      "onWrong": "We need the inverse of `Object.entries()`."
+    },
+    "tags": ["objects", "fromEntries"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-014",
+    "level": "intern",
+    "category": "js",
+    "topic": "Array & String Patterns",
+    "subtopic": "Optional Chaining & Nullish",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which expressions safely evaluate to `0` when `config.retries` is `0`? (Select all that apply)",
+    "code": "const config = { retries: 0 };",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "config?.retries ?? 3" },
+        { "id": "b", "label": "config?.retries || 3" },
+        { "id": "c", "label": "config.retries !== undefined ? config.retries : 3" },
+        { "id": "d", "label": "Boolean(config?.retries) && config.retries" }
+      ],
+      "correctOptionIds": ["a", "c"]
+    },
+    "correctAnswer": ["a", "c"],
+    "acceptedVariants": [],
+    "explanation": "`??` only falls back on `null` or `undefined`, preserving `0`. `||` treats `0` as falsy and returns `3`.",
+    "trap": "Using `|| 3` for numeric defaults where `0` is a valid setting.",
+    "feedback": {
+      "onCorrect": "Right! `??` preserves `0` and `''`, while `||` overwrites them.",
+      "onWrong": "Careful: `0 || 3` evaluates to `3` because `0` is falsy."
+    },
+    "tags": ["nullish", "operators", "bugs"],
+    "status": "approved"
+  },
+  {
+    "id": "int-js-015",
+    "level": "intern",
+    "category": "js",
+    "topic": "ES Modules",
+    "subtopic": "Named vs Default Exports",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A single ES module file can have multiple `export default` statements as long as they have different names.",
+    "code": null,
+    "payload": {
+      "statement": "A single ES module file can have multiple `export default` statements as long as they have different names.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Each ES module can have at most ONE `export default`, though it can have any number of named `export`s.",
+    "trap": "Confusing named exports with default exports.",
+    "feedback": {
+      "onCorrect": "True! Only one `export default` per file; use named exports for the rest.",
+      "onWrong": "Actually it's a SyntaxError — a module can only have a single `export default`."
+    },
+    "tags": ["esm", "modules"],
+    "status": "approved"
+  }
+]

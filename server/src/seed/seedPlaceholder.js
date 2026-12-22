@@ -6,7 +6,10 @@ import { Level } from '../models/Level.js';
 import { Question } from '../models/Question.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const LEARNER_CONTENT_DIR = path.resolve(__dirname, '../../../content/learner');
+const CONTENT_DIRS = [
+  path.resolve(__dirname, '../../../content/learner'),
+  path.resolve(__dirname, '../../../content/intern'),
+];
 
 const LEVELS = [
   {
@@ -27,7 +30,12 @@ const LEVELS = [
     name: 'Intern',
     order: 2,
     description: 'Functions, scope, array/object methods, JSON, fetch, HTTP codes, Git & .env.',
-    allowedPostTypes: ['mcq', 'what-prints', 'type-the-fix', 'bug-hunt'],
+    allowedPostTypes: [
+      'mcq', 'predict-output', 'fill-blank', 'short-answer', 'fix-bug',
+      'arrange-code', 'spot-line', 'match-nodes', 'true-or-myth', 'read-error',
+      'refactor-pick', 'command-type', 'edge-case-hunt', 'workflow-design',
+      'complexity-call', 'add-component', 'query-builder', 'boss-post',
+    ],
     levelUpConfig: { targetAccuracy: 0.8, windowSize: 10, requireBossPost: true },
   },
   {
@@ -89,8 +97,11 @@ function resolveCategorySlug(rawCategory, tags = []) {
     return 'react';
   }
   if (rawCategory === 'node' || rawCategory === 'express') return 'node';
-  if (rawCategory === 'mongo') return 'mongo';
-  if (rawCategory === 'dsa-lite') return 'dsa';
+  if (rawCategory === 'mongo' || rawCategory === 'mongodb') return 'mongo';
+  if (rawCategory === 'dsa-lite' || rawCategory === 'dsa') return 'dsa';
+  if (rawCategory === 'deploy') return 'deploy';
+  if (rawCategory === 'system-design') return 'system-design';
+  if (rawCategory === 'security') return 'security';
   if (rawCategory === 'deploy-system-security') {
     if (tags.includes('security') || tags.includes('https')) return 'security';
     if (tags.includes('system-design') || tags.includes('client-server') || tags.includes('request-response')) {
@@ -101,56 +112,59 @@ function resolveCategorySlug(rawCategory, tags = []) {
   return 'js';
 }
 
-async function seedLearnerBank(catBySlug) {
-  if (!fs.existsSync(LEARNER_CONTENT_DIR)) return;
-  const files = fs.readdirSync(LEARNER_CONTENT_DIR).filter((f) => f.endsWith('.json'));
+async function seedContentBanks(catBySlug) {
   const ops = [];
 
-  for (const file of files) {
-    const raw = JSON.parse(fs.readFileSync(path.join(LEARNER_CONTENT_DIR, file), 'utf8'));
-    if (!Array.isArray(raw)) continue;
+  for (const dir of CONTENT_DIRS) {
+    if (!fs.existsSync(dir)) continue;
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
 
-    for (const q of raw) {
-      const slug = resolveCategorySlug(q.category, q.tags || []);
-      const catDoc = catBySlug[slug] || catBySlug.js;
-      if (!catDoc) continue;
+    for (const file of files) {
+      const raw = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+      if (!Array.isArray(raw)) continue;
 
-      const doc = {
-        externalId: q.id,
-        categoryId: catDoc._id,
-        levelKey: q.level || 'learner',
-        postType: q.style,
-        ticketTitle: `${q.topic || 'Practice'} · ${q.subtopic || q.category}`.slice(0, 90),
-        prompt: q.prompt,
-        code: q.code ?? null,
-        payload: q.payload,
-        correctAnswer: q.correctAnswer,
-        acceptedVariants: q.acceptedVariants || [],
-        explanation: q.explanation,
-        trap: q.trap || '',
-        difficulty: q.difficulty || 1,
-        coverageMapItem: q.coverage_map_item || '',
-        reactions: q.feedback
-          ? [
-              {
-                persona: 'hype_intern',
-                onCorrect: q.feedback.onCorrect || 'Clean fix!',
-                onWrong: q.feedback.onWrong || 'Check the clue and try again.',
-              },
-            ]
-          : [],
-        tags: [...new Set([...(q.tags || []), q.category].filter(Boolean))],
-        isBoss: Boolean(q.isBoss || q.style === 'boss-post'),
-        status: 'approved',
-      };
+      for (const q of raw) {
+        const slug = resolveCategorySlug(q.category, q.tags || []);
+        const catDoc = catBySlug[slug] || catBySlug.js;
+        if (!catDoc) continue;
 
-      ops.push({
-        updateOne: {
-          filter: { externalId: q.id },
-          update: { $set: doc },
-          upsert: true,
-        },
-      });
+        const doc = {
+          externalId: q.id,
+          categoryId: catDoc._id,
+          levelKey: q.level || 'learner',
+          postType: q.style,
+          ticketTitle: `${q.topic || 'Practice'} · ${q.subtopic || q.category}`.slice(0, 90),
+          prompt: q.prompt,
+          code: q.code ?? null,
+          payload: q.payload,
+          correctAnswer: q.correctAnswer,
+          acceptedVariants: q.acceptedVariants || [],
+          explanation: q.explanation,
+          trap: q.trap || '',
+          difficulty: q.difficulty || 1,
+          coverageMapItem: q.coverage_map_item || '',
+          reactions: q.feedback
+            ? [
+                {
+                  persona: 'hype_intern',
+                  onCorrect: q.feedback.onCorrect || 'Clean fix!',
+                  onWrong: q.feedback.onWrong || 'Check the clue and try again.',
+                },
+              ]
+            : [],
+          tags: [...new Set([...(q.tags || []), q.category].filter(Boolean))],
+          isBoss: Boolean(q.isBoss || q.style === 'boss-post'),
+          status: 'approved',
+        };
+
+        ops.push({
+          updateOne: {
+            filter: { externalId: q.id },
+            update: { $set: doc },
+            upsert: true,
+          },
+        });
+      }
     }
   }
 
@@ -174,7 +188,7 @@ export async function seedIfEmpty() {
     catBySlug[cat.slug] = doc;
   }
 
-  await seedLearnerBank(catBySlug);
+  await seedContentBanks(catBySlug);
 
   const existingHigher = await Question.countDocuments({ levelKey: { $ne: 'learner' } });
   if (existingHigher > 0) return;

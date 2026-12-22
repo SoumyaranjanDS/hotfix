@@ -1,0 +1,180 @@
+[
+  {
+    "id": "int-dep-001",
+    "level": "intern",
+    "category": "deploy",
+    "topic": "Git Basics",
+    "subtopic": "Undo Last Commit Keep Changes",
+    "style": "command-type",
+    "difficulty": 2,
+    "prompt": "Type the Git command to undo the most recent commit while keeping all edited files staged in your working tree.",
+    "code": null,
+    "payload": {
+      "prompt": "Undo the last commit, keeping changes staged.",
+      "acceptedAnswers": [
+        "git reset --soft HEAD~1",
+        "git reset --soft HEAD^"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "git reset --soft HEAD~1",
+    "acceptedVariants": ["git reset --soft HEAD^"],
+    "explanation": "`git reset --soft HEAD~1` moves HEAD back one commit while keeping your changes staged. `--hard` would discard your edits!",
+    "trap": "Running `git reset --hard HEAD~1` and losing uncommitted work.",
+    "feedback": {
+      "onCorrect": "Saved your work! `--soft` keeps changes staged.",
+      "onWrong": "Use `git reset --soft HEAD~1` (`--hard` deletes changes!)."
+    },
+    "tags": ["git", "cli"],
+    "status": "approved"
+  },
+  {
+    "id": "int-dep-002",
+    "level": "intern",
+    "category": "deploy",
+    "topic": "npm Scripts",
+    "subtopic": "dev vs build",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which statements accurately compare `npm run dev` and `npm run build` in a Vite React app? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "`npm run dev` starts a local HMR dev server for fast iteration" },
+        { "id": "b", "label": "`npm run build` outputs minified static assets into `dist/` for production" },
+        { "id": "c", "label": "`npm run dev` should be used to serve production traffic on Cloudflare Pages" },
+        { "id": "d", "label": "`VITE_*` environment variables are baked into the bundle at `npm run build` time" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "`dev` runs Vite's local dev server; `build` compiles static files into `dist/` and inlines `VITE_*` env vars at build time.",
+    "trap": "Forgetting that `VITE_*` env vars must be present during `npm run build`, not just on the API server.",
+    "feedback": {
+      "onCorrect": "Spot on! Static hosts serve `dist/` from `npm run build`.",
+      "onWrong": "Production static hosts serve `npm run build` output, never `npm run dev`."
+    },
+    "tags": ["vite", "npm", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "int-sys-001",
+    "level": "intern",
+    "category": "system-design",
+    "topic": "REST APIs",
+    "subtopic": "Resource & Method Design",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which REST endpoint designs follow standard conventions? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "GET /api/posts?category=js (fetch filtered posts)" },
+        { "id": "b", "label": "POST /api/posts (create a new post)" },
+        { "id": "c", "label": "GET /api/deletePost?id=12 (delete a post)" },
+        { "id": "d", "label": "DELETE /api/posts/12 (delete post 12)" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "REST uses nouns for resources (`/posts`) and HTTP verbs (`GET`, `POST`, `PATCH`, `DELETE`) for actions. Never mutate/delete state on a `GET` request.",
+    "trap": "Putting verbs like `/deletePost` in a `GET` endpoint.",
+    "feedback": {
+      "onCorrect": "Clean REST design!",
+      "onWrong": "Never use `GET` to delete or mutate data — use `DELETE /api/posts/:id`."
+    },
+    "tags": ["rest", "api", "system-design"],
+    "status": "approved"
+  },
+  {
+    "id": "int-sys-002",
+    "level": "intern",
+    "category": "system-design",
+    "topic": "HTTP Methods",
+    "subtopic": "Idempotency Basics",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Repeating the same `PUT /api/profile` request twice with the same payload should leave the resource in the same state, unlike `POST /api/orders`.",
+    "code": null,
+    "payload": {
+      "statement": "Repeating the same `PUT /api/profile` request twice with the same payload should leave the resource in the same state, unlike `POST /api/orders`.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! `GET`, `PUT`, and `DELETE` are idempotent by design; `POST` is not idempotent unless protected by an idempotency key.",
+    "trap": "Assuming `POST` and `PUT` behave identically on retries.",
+    "feedback": {
+      "onCorrect": "Right! That's why browsers warn before re-submitting a `POST` form.",
+      "onWrong": "`PUT` replaces the target state idempotently, whereas `POST` can create duplicates."
+    },
+    "tags": ["http", "idempotency", "system-design"],
+    "status": "approved"
+  },
+  {
+    "id": "int-sec-001",
+    "level": "intern",
+    "category": "security",
+    "topic": "Frontend Secrets",
+    "subtopic": "VITE_ Env Variables",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which values are SAFE to put in a `VITE_*` frontend environment variable? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "VITE_API_URL=https://api.example.com" },
+        { "id": "b", "label": "VITE_VAPID_PUBLIC_KEY (public push key)" },
+        { "id": "c", "label": "VITE_MONGO_URI (database connection string with password)" },
+        { "id": "d", "label": "VITE_JWT_SECRET (token signing secret)" }
+      ],
+      "correctOptionIds": ["a", "b"]
+    },
+    "correctAnswer": ["a", "b"],
+    "acceptedVariants": [],
+    "explanation": "Any `VITE_*` variable is embedded into public browser JavaScript where anyone can inspect it in DevTools. Only public URLs and public keys belong there; DB URIs and signing secrets must stay on the backend.",
+    "trap": "Thinking `.env` files keep `VITE_*` variables hidden from browser users.",
+    "feedback": {
+      "onCorrect": "Critical rule mastered! Never ship private secrets in `VITE_*`.",
+      "onWrong": "Everything in `VITE_*` is visible in the browser bundle! Keep DB URIs and JWT secrets server-only."
+    },
+    "tags": ["security", "env", "vite"],
+    "status": "approved"
+  },
+  {
+    "id": "int-sec-002",
+    "level": "intern",
+    "category": "security",
+    "topic": "Git & Secrets",
+    "subtopic": "Leaked API Key",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "You accidentally committed and pushed `JWT_SECRET` and `CLOUDINARY_API_SECRET` to a public GitHub repo, then deleted them in a second commit. What must you do?",
+    "code": null,
+    "payload": {
+      "options": [
+        { "id": "a", "label": "Rotate/revoke both secrets immediately because they remain in Git history" },
+        { "id": "b", "label": "Nothing else — the second commit removed the `.env` file from main" },
+        { "id": "c", "label": "Rename the variables in `.env` without changing the values" },
+        { "id": "d", "label": "Run `npm audit fix`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Deleting a secret in a later commit does NOT remove it from Git history or scrapers that already cloned the commit. Always revoke and rotate leaked credentials immediately.",
+    "trap": "Thinking a follow-up commit deleting the line makes a pushed secret safe.",
+    "feedback": {
+      "onCorrect": "100% — once pushed, consider it compromised and rotate immediately.",
+      "onWrong": "Git history keeps old commits! Always rotate/revoke leaked secrets."
+    },
+    "tags": ["security", "git", "secrets"],
+    "status": "approved"
+  }
+]

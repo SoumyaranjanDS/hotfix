@@ -1,0 +1,163 @@
+[
+  {
+    "id": "int-mongo-001",
+    "level": "intern",
+    "category": "mongo",
+    "topic": "MongoDB Updates",
+    "subtopic": "$set vs Replacement",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which Mongoose/MongoDB update calls safely update ONLY the user's `username` without wiping out `email` and `gamification`? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "db.users.updateOne({ _id }, { $set: { username: 'ava' } })" },
+        { "id": "b", "label": "db.users.replaceOne({ _id }, { username: 'ava' })" },
+        { "id": "c", "label": "User.findByIdAndUpdate(_id, { $set: { username: 'ava' } })" },
+        { "id": "d", "label": "db.users.updateOne({ _id }, { $inc: { xp: 10 }, $set: { username: 'ava' } })" }
+      ],
+      "correctOptionIds": ["a", "c", "d"]
+    },
+    "correctAnswer": ["a", "c", "d"],
+    "acceptedVariants": [],
+    "explanation": "Update operators like `$set` and `$inc` modify only the specified fields. `replaceOne` replaces the entire document except `_id`, wiping all other fields.",
+    "trap": "Using `replaceOne` or passing a raw object without `$set` in native Mongo drivers.",
+    "feedback": {
+      "onCorrect": "Clean! `$set` and `$inc` preserve the rest of the document.",
+      "onWrong": "`replaceOne` overwrites the whole document and drops omitted fields!"
+    },
+    "tags": ["mongodb", "updateOne", "$set"],
+    "status": "approved"
+  },
+  {
+    "id": "int-mongo-002",
+    "level": "intern",
+    "category": "mongo",
+    "topic": "MongoDB Queries",
+    "subtopic": "find vs findOne",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "When NO user matches `email`, what do `findOne` and `find` return respectively?",
+    "code": "const one = await User.findOne({ email: 'missing@dev.io' });\nconst many = await User.find({ email: 'missing@dev.io' });\nconsole.log(one, Array.isArray(many), many.length);",
+    "payload": {
+      "prompt": "What does `console.log` print?",
+      "code": "const one = await User.findOne({ email: 'missing@dev.io' });\nconst many = await User.find({ email: 'missing@dev.io' });\nconsole.log(one, Array.isArray(many), many.length);",
+      "language": "javascript",
+      "acceptedAnswers": ["null true 0"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "null true 0",
+    "acceptedVariants": [],
+    "explanation": "`findOne()` returns `null` when nothing matches (truthy check `if (!user)` works), whereas `find()` always returns an array (`[]`, which is truthy!).",
+    "trap": "Writing `if (!users)` after `User.find(...)` — an empty array `[]` is truthy!",
+    "feedback": {
+      "onCorrect": "Spot on! Always check `users.length === 0` for `find()`, and `!user` for `findOne()`.",
+      "onWrong": "`findOne()` returns `null`, while `find()` returns an empty array `[]` (length `0`)."
+    },
+    "tags": ["mongoose", "queries"],
+    "status": "approved"
+  },
+  {
+    "id": "int-mongo-003",
+    "level": "intern",
+    "category": "mongo",
+    "topic": "Mongoose Performance",
+    "subtopic": "lean() Queries",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "When you only need to read documents and send them as JSON in `GET /api/feed`, why add `.lean()` to a Mongoose query? (Select all that apply)",
+    "code": "const posts = await Question.find({ status: 'approved' }).lean();",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Returns plain JS objects instead of heavy Mongoose Document instances" },
+        { "id": "b", "label": "Uses less memory and is faster for read-only endpoints" },
+        { "id": "c", "label": "Automatically saves changes back to MongoDB when you mutate the returned object" },
+        { "id": "d", "label": "Removes the need for `.save()` because `.lean()` objects don't have `.save()`" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "`.lean()` skips Mongoose hydration (getters, change tracking, `.save()`), returning plain JS objects that serialize faster and use less RAM.",
+    "trap": "Calling `.save()` on a `.lean()` result.",
+    "feedback": {
+      "onCorrect": "Exact! Use `.lean()` on read-only routes, omit it when you need `.save()`.",
+      "onWrong": "`.lean()` returns plain objects with no `.save()` or change-tracking!"
+    },
+    "tags": ["mongoose", "lean", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "int-mongo-004",
+    "level": "intern",
+    "category": "mongo",
+    "topic": "Query Operators",
+    "subtopic": "Filtering Arrays & Ranges",
+    "style": "query-builder",
+    "difficulty": 2,
+    "prompt": "Assemble the MongoDB filter to find approved questions whose `levelKey` is either `'learner'` or `'intern'`.",
+    "code": null,
+    "payload": {
+      "tokens": [
+        "{ status: 'approved',",
+        "levelKey:",
+        "{ $in:",
+        "['learner', 'intern']",
+        "} }"
+      ],
+      "acceptedSequences": [
+        [
+          "{ status: 'approved',",
+          "levelKey:",
+          "{ $in:",
+          "['learner', 'intern']",
+          "} }"
+        ]
+      ]
+    },
+    "correctAnswer": [
+      "{ status: 'approved',",
+      "levelKey:",
+      "{ $in:",
+      "['learner', 'intern']",
+      "} }"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`$in` matches any document where `levelKey` equals any value in the given array.",
+    "trap": "Passing an array directly (`levelKey: ['learner', 'intern']`) without `$in`.",
+    "feedback": {
+      "onCorrect": "Clean `$in` query!",
+      "onWrong": "Use `{ $in: [...] }` to match any value from a list."
+    },
+    "tags": ["mongodb", "queries", "$in"],
+    "status": "approved"
+  },
+  {
+    "id": "int-mongo-005",
+    "level": "intern",
+    "category": "mongo",
+    "topic": "Schemas & Indexes",
+    "subtopic": "unique: true",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "In Mongoose, setting `unique: true` on a schema field is a validator that runs in JavaScript before hitting MongoDB.",
+    "code": null,
+    "payload": {
+      "statement": "In Mongoose, setting `unique: true` on a schema field is a validator that runs in JavaScript before hitting MongoDB.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! `unique: true` tells MongoDB to create a unique index in the database. Duplicates fail at the DB level with Mongo error code `E11000`.",
+    "trap": "Expecting Mongoose `ValidationError` instead of Mongo `E11000` on duplicate inserts.",
+    "feedback": {
+      "onCorrect": "Right! `unique: true` builds a MongoDB index, not a JS pre-check.",
+      "onWrong": "`unique: true` is a database index option — duplicates throw `E11000` from MongoDB."
+    },
+    "tags": ["mongoose", "indexes", "unique"],
+    "status": "approved"
+  }
+]

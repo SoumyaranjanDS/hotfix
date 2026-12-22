@@ -1,0 +1,78 @@
+[
+  {
+    "id": "int-boss-001",
+    "level": "intern",
+    "category": "js",
+    "topic": "Intern Level-Up Gate",
+    "subtopic": "Fix 3 bugs in a small API helper",
+    "style": "boss-post",
+    "isBoss": true,
+    "difficulty": 3,
+    "prompt": "BOSS GATE: Triage this Intern PR — spot the fetch status bug, fix the missing array return, and confirm the output.",
+    "code": "async function getActiveNames(url) {\n  const res = await fetch(url);\n  const users = await res.json();\n  return users\n    .filter((u) => u.active)\n    .map((u) => { u.name.toUpperCase(); });\n}",
+    "payload": {
+      "prompt": "BOSS GATE: Triage this Intern PR — spot the bug, fix the map callback, and trace the output.",
+      "passRule": "all-steps",
+      "minScore": 1.0,
+      "steps": [
+        {
+          "stepNumber": 1,
+          "styleId": "spot-line",
+          "payload": {
+            "prompt": "Step 1/3: Tap the line that causes `.map()` to return `[undefined, ...]`.",
+            "language": "javascript",
+            "lines": [
+              "async function getActiveNames(url) {",
+              "  const res = await fetch(url);",
+              "  if (!res.ok) throw new Error('Request failed');",
+              "  const users = await res.json();",
+              "  return users",
+              "    .filter((u) => u.active)",
+              "    .map((u) => { u.name.toUpperCase(); });",
+              "}"
+            ],
+            "buggyLineIndices": [6]
+          }
+        },
+        {
+          "stepNumber": 2,
+          "styleId": "fix-bug",
+          "payload": {
+            "prompt": "Step 2/3: Fix that `.map()` line so it returns the uppercased name.",
+            "code": "    .map((u) => { u.name.toUpperCase(); });",
+            "language": "javascript",
+            "editableLineIndices": [0],
+            "validationMode": "normalized-line",
+            "testCases": [],
+            "acceptedLineFixes": [
+              ".map((u) => u.name.toUpperCase());",
+              ".map((u) => { return u.name.toUpperCase(); });"
+            ]
+          }
+        },
+        {
+          "stepNumber": 3,
+          "styleId": "predict-output",
+          "payload": {
+            "prompt": "Step 3/3: For `[{ name: 'ava', active: true }, { name: 'sam', active: false }]`, what does `JSON.stringify(result)` return?",
+            "code": "const users = [{ name: 'ava', active: true }, { name: 'sam', active: false }];\nconst result = users.filter((u) => u.active).map((u) => u.name.toUpperCase());\nconsole.log(JSON.stringify(result));",
+            "language": "javascript",
+            "acceptedAnswers": ["[\"AVA\"]"],
+            "caseSensitive": true,
+            "ignoreWhitespace": true
+          }
+        }
+      ]
+    },
+    "correctAnswer": [6, ".map((u) => u.name.toUpperCase());", "[\"AVA\"]"],
+    "acceptedVariants": [],
+    "explanation": "In block-body arrow functions `{ ... }`, `return` is mandatory. Removing `{}` gives an implicit return of `u.name.toUpperCase()`, producing `[\"AVA\"]`.",
+    "trap": "Forgetting `return` inside `{}` in `.map()`.",
+    "feedback": {
+      "onCorrect": "Intern Boss Gate cleared! Ready for Junior Dev!",
+      "onWrong": "Check step 2: either drop `{}` or add `return` inside `.map()`."
+    },
+    "tags": ["boss", "arrays", "fetch", "intern"],
+    "status": "approved"
+  }
+]

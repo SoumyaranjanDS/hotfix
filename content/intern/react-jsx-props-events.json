@@ -1,0 +1,254 @@
+[
+  {
+    "id": "int-react-001",
+    "level": "intern",
+    "category": "react",
+    "topic": "JSX & Rendering",
+    "subtopic": "Falsy 0 && Trap",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "When `unreadCount` is `0`, what renders inside the `<div>`?",
+    "code": "function Badge({ unreadCount }) {\n  return (\n    <div>\n      {unreadCount && <span>{unreadCount} new</span>}\n    </div>\n  );\n}",
+    "payload": {
+      "prompt": "When `unreadCount` is `0`, what text appears inside the `<div>`?",
+      "code": "function Badge({ unreadCount }) {\n  return (\n    <div>\n      {unreadCount && <span>{unreadCount} new</span>}\n    </div>\n  );\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["0"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "0",
+    "acceptedVariants": [],
+    "explanation": "In React JSX, `false`, `null`, and `undefined` render nothing, but the number `0` renders as the text `\"0\"`! Use `unreadCount > 0 && ...` instead.",
+    "trap": "Assuming `0 && <Comp />` renders nothing just like `false && <Comp />`.",
+    "feedback": {
+      "onCorrect": "Classic React trap avoided! Always coerce `count > 0` before `&&`.",
+      "onWrong": "`0 && ...` evaluates to `0`, and React renders numbers as visible text."
+    },
+    "tags": ["jsx", "conditional-rendering"],
+    "status": "approved"
+  },
+  {
+    "id": "int-react-002",
+    "level": "intern",
+    "category": "react",
+    "topic": "Lists & Keys",
+    "subtopic": "Why Index Keys Break",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "When is using the array `index` as a React `key` likely to cause subtle UI bugs? (Select all that apply)",
+    "code": "{todos.map((todo, index) => (\n  <TodoRow key={index} todo={todo} />\n))}",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Items can be reordered, sorted, or filtered" },
+        { "id": "b", "label": "New items are prepended to the top of the list" },
+        { "id": "c", "label": "Rows hold local state like uncontrolled inputs or checkboxes" },
+        { "id": "d", "label": "The list is completely static and never changes order" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "React ties component state and DOM nodes to `key`. If items shift indices (prepend, sort, delete, filter), index keys attach old state to the wrong item.",
+    "trap": "Thinking `key={index}` is only a console warning and never breaks real UI.",
+    "feedback": {
+      "onCorrect": "Spot on! Use stable unique IDs whenever lists can change or hold state.",
+      "onWrong": "Any reorder, prepend, or stateful row breaks when `key={index}` shifts!"
+    },
+    "tags": ["keys", "lists", "reconciliation"],
+    "status": "approved"
+  },
+  {
+    "id": "int-react-003",
+    "level": "intern",
+    "category": "react",
+    "topic": "Event Handlers",
+    "subtopic": "Immediate Invocation Bug",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Clicking nothing still fires `deleteItem` on every render and triggers an infinite loop. Tap the buggy line.",
+    "code": "function ItemRow({ item, deleteItem }) {\n  return (\n    <button onClick={deleteItem(item.id)}>\n      Remove\n    </button>\n  );\n}",
+    "payload": {
+      "prompt": "Tap the line that invokes `deleteItem` immediately during render instead of on click.",
+      "language": "jsx",
+      "lines": [
+        "function ItemRow({ item, deleteItem }) {",
+        "  return (",
+        "    <button onClick={deleteItem(item.id)}>",
+        "      Remove",
+        "    </button>",
+        "  );",
+        "}"
+      ],
+      "buggyLineIndices": [2]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`onClick={deleteItem(item.id)}` calls the function immediately during render. Wrap it in an arrow function: `onClick={() => deleteItem(item.id)}`.",
+    "trap": "Passing the return value of a function call instead of a function reference.",
+    "feedback": {
+      "onCorrect": "Fixed! Pass `() => deleteItem(item.id)` so it only runs on click.",
+      "onWrong": "Look at `onClick={...}` — is it passing a function or calling it?"
+    },
+    "tags": ["events", "jsx"],
+    "status": "approved"
+  },
+  {
+    "id": "int-react-004",
+    "level": "intern",
+    "category": "react",
+    "topic": "State & Immutability",
+    "subtopic": "Updating Array State",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which updates correctly add `'deploy'` to React `tags` state and trigger a re-render? (Select all that apply)",
+    "code": "const [tags, setTags] = useState(['js', 'react']);",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "setTags([...tags, 'deploy'])" },
+        { "id": "b", "label": "setTags((prev) => [...prev, 'deploy'])" },
+        { "id": "c", "label": "tags.push('deploy'); setTags(tags);" },
+        { "id": "d", "label": "setTags(tags.concat('deploy'))" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Spread (`[...tags, 'deploy']`), functional updater (`prev => [...prev, 'deploy']`), and `concat()` all create a new array reference so React detects the change. `tags.push()` mutates the same reference, so `Object.is(prev, next)` is `true` and React skips re-rendering.",
+    "trap": "Mutating `tags` with `push()` and passing the same reference to `setTags`.",
+    "feedback": {
+      "onCorrect": "Clean! Always pass a new array reference to `setTags`.",
+      "onWrong": "`tags.push()` mutates in place — React won't see a new reference!"
+    },
+    "tags": ["state", "immutability"],
+    "status": "approved"
+  },
+  {
+    "id": "int-react-005",
+    "level": "intern",
+    "category": "react",
+    "topic": "Components & Props",
+    "subtopic": "Props are Read-Only",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A child component can safely reassign `props.title = 'New'` to update the parent's UI.",
+    "code": null,
+    "payload": {
+      "statement": "A child component can safely reassign `props.title = 'New'` to update the parent's UI.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Props are read-only in React. To change parent data, the parent passes a callback function (e.g. `onChangeTitle`) down to the child.",
+    "trap": "Trying to mutate props directly instead of lifting state up.",
+    "feedback": {
+      "onCorrect": "Right — data flows down via props, events flow up via callbacks.",
+      "onWrong": "Props are immutable! Mutating them throws in strict mode and never triggers parent state updates."
+    },
+    "tags": ["props", "data-flow"],
+    "status": "approved"
+  },
+  {
+    "id": "int-react-006",
+    "level": "intern",
+    "category": "react",
+    "topic": "Forms",
+    "subtopic": "Controlled Input",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Make this `<input>` a controlled React component.",
+    "code": "const [email, setEmail] = useState('');\nreturn (\n  <input\n    value={email}\n    {{0}}={(e) => setEmail(e.target.value)}\n  />\n);",
+    "payload": {
+      "prompt": "Fill in the event prop that keeps `email` in sync as the user types.",
+      "template": "const [email, setEmail] = useState('');\nreturn (\n  <input\n    value={email}\n    {{0}}={(e) => setEmail(e.target.value)}\n  />\n);",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["onChange"], "caseSensitive": true }],
+      "wordBank": ["onChange", "onInput", "onValue", "onBlur"]
+    },
+    "correctAnswer": ["onChange"],
+    "acceptedVariants": [],
+    "explanation": "In React, `onChange` fires on every keystroke for controlled `<input>` elements (paired with `value={email}`).",
+    "trap": "Providing `value` without `onChange`, which locks the input read-only.",
+    "feedback": {
+      "onCorrect": "Controlled and synced!",
+      "onWrong": "React uses `onChange` (camelCase) for controlled input updates."
+    },
+    "tags": ["forms", "controlled-components"],
+    "status": "approved"
+  },
+  {
+    "id": "int-react-007",
+    "level": "intern",
+    "category": "react",
+    "topic": "JSX & Attributes",
+    "subtopic": "HTML vs JSX",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each HTML attribute to its React JSX equivalent.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "class" },
+        { "id": "l2", "label": "for" },
+        { "id": "l3", "label": "tabindex" },
+        { "id": "l4", "label": "onclick" }
+      ],
+      "right": [
+        { "id": "r1", "label": "onClick" },
+        { "id": "r2", "label": "htmlFor" },
+        { "id": "r3", "label": "className" },
+        { "id": "r4", "label": "tabIndex" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r2" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r2", "l3": "r4", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "JSX compiles to JavaScript, so reserved JS words (`class`, `for`) become `className` and `htmlFor`, and DOM attributes use camelCase (`tabIndex`, `onClick`).",
+    "trap": "Writing `<label for='email'>` in JSX.",
+    "feedback": {
+      "onCorrect": "All 4 matched!",
+      "onWrong": "Remember `class` -> `className` and `for` -> `htmlFor` because `class` and `for` are JS keywords."
+    },
+    "tags": ["jsx", "attributes"],
+    "status": "approved"
+  },
+  {
+    "id": "int-react-008",
+    "level": "intern",
+    "category": "react",
+    "topic": "useEffect Basics",
+    "subtopic": "Dependency Array",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens when `useEffect` has NO dependency array at all (`useEffect(() => { ... })`)?",
+    "code": "useEffect(() => {\n  setCount(count + 1);\n});",
+    "payload": {
+      "options": [
+        { "id": "a", "label": "It runs after every single render, causing an infinite loop if it calls setState" },
+        { "id": "b", "label": "It runs only once when the component mounts" },
+        { "id": "c", "label": "It never runs because no dependencies were listed" },
+        { "id": "d", "label": "It runs only when props change" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Omitting the dependency array tells React to run the effect after every render. Calling `setCount` inside it triggers another render, creating an infinite loop. Pass `[]` for mount-only.",
+    "trap": "Confusing omitted dependency array with `[]` (empty dependency array).",
+    "feedback": {
+      "onCorrect": "Exactly right — `[]` is mount-only, omitting it runs on every render.",
+      "onWrong": "No dependency array means 'run after every render', not 'run once'!"
+    },
+    "tags": ["useEffect", "hooks"],
+    "status": "approved"
+  }
+]

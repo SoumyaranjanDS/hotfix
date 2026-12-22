@@ -1,0 +1,204 @@
+[
+  {
+    "id": "int-node-001",
+    "level": "intern",
+    "category": "node",
+    "topic": "HTTP Status Codes",
+    "subtopic": "Matching API Bugs",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each API scenario to the most accurate HTTP status code.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Missing or invalid JWT token" },
+        { "id": "l2", "label": "Logged-in user lacks admin role for this route" },
+        { "id": "l3", "label": "New resource successfully created on POST" },
+        { "id": "l4", "label": "Duplicate email on signup" }
+      ],
+      "right": [
+        { "id": "r1", "label": "409 Conflict" },
+        { "id": "r2", "label": "401 Unauthorized" },
+        { "id": "r3", "label": "201 Created" },
+        { "id": "r4", "label": "403 Forbidden" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r3" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "401 = unauthenticated (who are you?), 403 = authenticated but forbidden (not allowed), 201 = created, 409 = conflict with existing state (e.g. duplicate email).",
+    "trap": "Swapping 401 and 403.",
+    "feedback": {
+      "onCorrect": "Clean HTTP semantics!",
+      "onWrong": "Remember: 401 = not logged in, 403 = logged in but no permission."
+    },
+    "tags": ["http", "rest", "status-codes"],
+    "status": "approved"
+  },
+  {
+    "id": "int-node-002",
+    "level": "intern",
+    "category": "node",
+    "topic": "Express Middleware",
+    "subtopic": "Headers Already Sent",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so this route does not crash with `ERR_HTTP_HEADERS_SENT` when `req.user` is missing.",
+    "code": "app.get('/me', (req, res) => {\n  if (!req.user) res.status(401).json({ error: 'Login required' });\n  res.json({ user: req.user });\n});",
+    "payload": {
+      "prompt": "Fix line 2 so execution stops after sending the 401 response.",
+      "code": "  if (!req.user) res.status(401).json({ error: 'Login required' });",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "validationMode": "normalized-line",
+      "acceptedLineFixes": [
+        "if (!req.user) return res.status(401).json({ error: 'Login required' });",
+        "if (!req.user) { res.status(401).json({ error: 'Login required' }); return; }"
+      ]
+    },
+    "correctAnswer": "if (!req.user) return res.status(401).json({ error: 'Login required' });",
+    "acceptedVariants": [
+      "if (!req.user) { res.status(401).json({ error: 'Login required' }); return; }"
+    ],
+    "explanation": "`res.json()` sends the HTTP response, but JavaScript keeps executing the next line unless you `return`.",
+    "trap": "Assuming `res.status(401).json(...)` exits the route handler automatically.",
+    "feedback": {
+      "onCorrect": "Early return prevents `ERR_HTTP_HEADERS_SENT` every time.",
+      "onWrong": "Add `return` so `res.json({ user: req.user })` does not run after the 401."
+    },
+    "tags": ["express", "middleware", "bugs"],
+    "status": "approved"
+  },
+  {
+    "id": "int-node-003",
+    "level": "intern",
+    "category": "node",
+    "topic": "Express Request Data",
+    "subtopic": "params vs query vs body",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "For `POST /api/users/42/notes?draft=true` with JSON `{ \"text\": \"hello\" }`, which Express lookups are accurate? (Select all that apply)",
+    "code": "app.post('/api/users/:id/notes', (req, res) => { ... });",
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "req.params.id === '42'" },
+        { "id": "b", "label": "req.query.draft === 'true'" },
+        { "id": "c", "label": "req.body.text === 'hello' (with express.json())" },
+        { "id": "d", "label": "req.query.draft === true (boolean)" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "URL path params and query string values are always strings in Express (`'42'`, `'true'`), while `express.json()` parses JSON body fields into their JS types.",
+    "trap": "Assuming `?draft=true` parses into a boolean `true` automatically.",
+    "feedback": {
+      "onCorrect": "Spot on! Query and route params arrive as strings.",
+      "onWrong": "Remember `req.query.draft` is the string `'true'`, not boolean `true`."
+    },
+    "tags": ["express", "req"],
+    "status": "approved"
+  },
+  {
+    "id": "int-node-004",
+    "level": "intern",
+    "category": "node",
+    "topic": "Express Setup",
+    "subtopic": "Middleware Order",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange these lines so JSON request bodies are parsed before `/api/login` runs and errors are caught at the end.",
+    "code": null,
+    "payload": {
+      "prompt": "Order the Express app setup correctly.",
+      "language": "javascript",
+      "lines": [
+        { "id": "l3", "text": "app.post('/api/login', loginHandler);" },
+        { "id": "l1", "text": "const app = express();" },
+        { "id": "l4", "text": "app.use(errorHandler);" },
+        { "id": "l2", "text": "app.use(express.json());" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"],
+      "equivalentOrders": []
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Body-parsing middleware (`express.json()`) must be registered BEFORE routes that read `req.body`, and the 4-arg `errorHandler` must be registered AFTER routes.",
+    "trap": "Putting `app.use(express.json())` after `app.post(...)`, leaving `req.body` as `undefined`.",
+    "feedback": {
+      "onCorrect": "Express executes middleware in exact registration order!",
+      "onWrong": "Parsers go before routes; error handlers go after routes."
+    },
+    "tags": ["express", "middleware"],
+    "status": "approved"
+  },
+  {
+    "id": "int-node-005",
+    "level": "intern",
+    "category": "node",
+    "topic": "Environment & Secrets",
+    "subtopic": "process.env",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which practices are safe and standard for `.env` files in a Node/Express repo? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Add `.env` to `.gitignore` so secrets never enter Git history" },
+        { "id": "b", "label": "Commit `.env.example` with placeholder keys (no real secrets)" },
+        { "id": "c", "label": "Commit `.env` only to private GitHub repositories" },
+        { "id": "d", "label": "Validate required env vars at server startup and fail fast" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Never commit real `.env` files even in private repos. Commit `.env.example` with blank/placeholder keys and validate `process.env` on startup.",
+    "trap": "Thinking `.env` is safe to commit if the repo is private.",
+    "feedback": {
+      "onCorrect": "Solid ops hygiene!",
+      "onWrong": "Even private repos shouldn't hold real `.env` secrets."
+    },
+    "tags": ["env", "secrets", "node"],
+    "status": "approved"
+  },
+  {
+    "id": "int-node-006",
+    "level": "intern",
+    "category": "node",
+    "topic": "Async Express",
+    "subtopic": "Unhandled Promise Rejection",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "A POST route calls `await User.create(...)` without `try/catch` in Express 4. When Mongo throws a duplicate key error, what happens to the client?",
+    "code": "app.post('/register', async (req, res) => {\n  const user = await User.create(req.body);\n  res.status(201).json({ user });\n});",
+    "payload": {
+      "errorText": "UnhandledPromiseRejection: MongoServerError: E11000 duplicate key error",
+      "options": [
+        { "id": "a", "label": "The request hangs until timeout because Express 4 doesn't catch async rejections" },
+        { "id": "b", "label": "Express 4 automatically converts it to a 409 JSON response" },
+        { "id": "c", "label": "Express 4 automatically forwards it to app.use(errorHandler)" },
+        { "id": "d", "label": "req.body is cleared and the handler retries once" }
+      ],
+      "correctAnswer": "a"
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "In Express 4, rejected promises inside `async` route handlers are NOT forwarded to `next(err)` automatically — wrap in `try/catch` and call `next(err)` (or upgrade to Express 5).",
+    "trap": "Assuming Express 4 catches `async` throws the same way it catches synchronous `throw`.",
+    "feedback": {
+      "onCorrect": "Great catch! Always wrap Express 4 async handlers in `try { ... } catch (err) { next(err); }`.",
+      "onWrong": "Express 4 ignores rejected promises unless you call `next(err)` in `catch`."
+    },
+    "tags": ["express", "async", "errors"],
+    "status": "approved"
+  }
+]

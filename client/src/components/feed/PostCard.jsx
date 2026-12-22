@@ -13,6 +13,11 @@ function evaluateLocal(post, answer) {
     return normCode(answer) === normCode(correctAnswer);
   }
   if (postType === 'mcq') {
+    if (payload.multiSelect) {
+      const exp = [...(payload.correctOptionIds || (Array.isArray(correctAnswer) ? correctAnswer : [correctAnswer]))].map(String).sort();
+      const got = [...(Array.isArray(answer) ? answer : [answer])].map(String).sort();
+      return exp.length === got.length && exp.every((v, i) => v === got[i]);
+    }
     const exp = payload.correctOptionIds?.[0] ?? (Array.isArray(correctAnswer) ? correctAnswer[0] : correctAnswer);
     return String(answer) === String(exp);
   }

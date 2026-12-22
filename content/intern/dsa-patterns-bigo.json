@@ -1,0 +1,147 @@
+[
+  {
+    "id": "int-dsa-001",
+    "level": "intern",
+    "category": "dsa",
+    "topic": "Big-O Basics",
+    "subtopic": "Nested Loop Complexity",
+    "style": "complexity-call",
+    "difficulty": 2,
+    "prompt": "What is the worst-case time complexity of checking for duplicates with a nested loop?",
+    "code": "function hasDup(arr) {\n  for (let i = 0; i < arr.length; i++) {\n    for (let j = i + 1; j < arr.length; j++) {\n      if (arr[i] === arr[j]) return true;\n    }\n  }\n  return false;\n}",
+    "payload": {
+      "prompt": "Pick the worst-case time complexity.",
+      "code": "function hasDup(arr) {\n  for (let i = 0; i < arr.length; i++) {\n    for (let j = i + 1; j < arr.length; j++) {\n      if (arr[i] === arr[j]) return true;\n    }\n  }\n  return false;\n}",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n^2)"],
+      "correctTime": "O(n^2)"
+    },
+    "correctAnswer": "O(n^2)",
+    "acceptedVariants": [],
+    "explanation": "The inner loop runs `(n-1) + (n-2) + ... + 1 = n(n-1)/2` times, which simplifies to `O(n^2)`. Using a `Set` reduces this to `O(n)`.",
+    "trap": "Thinking `j = i + 1` makes it `O(n log n)` instead of `O(n^2)`.",
+    "feedback": {
+      "onCorrect": "Exact! Triangular pairs still grow quadratically (`O(n^2)`).",
+      "onWrong": "`n(n-1)/2` drops constants and lower terms, leaving `O(n^2)`."
+    },
+    "tags": ["big-o", "time-complexity"],
+    "status": "approved"
+  },
+  {
+    "id": "int-dsa-002",
+    "level": "intern",
+    "category": "dsa",
+    "topic": "Frequency Counter",
+    "subtopic": "Character Counting",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this frequency-counter snippet print?",
+    "code": "const counts = {};\nfor (const ch of 'aba') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(counts.a, counts.b, counts.c ?? 0);",
+    "payload": {
+      "prompt": "What does this frequency-counter snippet print?",
+      "code": "const counts = {};\nfor (const ch of 'aba') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(counts.a, counts.b, counts.c ?? 0);",
+      "language": "javascript",
+      "acceptedAnswers": ["2 1 0"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2 1 0",
+    "acceptedVariants": [],
+    "explanation": "`'a'` appears twice, `'b'` appears once, and `counts.c` is `undefined` so `counts.c ?? 0` evaluates to `0`.",
+    "trap": "Forgetting `|| 0` when incrementing a missing key, which produces `NaN`.",
+    "feedback": {
+      "onCorrect": "Classic frequency-map pattern!",
+      "onWrong": "Count `'a'` and `'b'` in `'aba'`; `'c'` is missing so `?? 0` gives `0`."
+    },
+    "tags": ["frequency-counter", "strings", "maps"],
+    "status": "approved"
+  },
+  {
+    "id": "int-dsa-003",
+    "level": "intern",
+    "category": "dsa",
+    "topic": "Sets & Lookups",
+    "subtopic": "O(1) Membership",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which operations are average `O(1)` in JavaScript? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "set.has(value) on a Set" },
+        { "id": "b", "label": "map.get(key) on a Map" },
+        { "id": "c", "label": "arr.includes(value) on an Array" },
+        { "id": "d", "label": "arr[0] indexed access on an Array" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "`Set.has`, `Map.get`, and direct array indexing `arr[i]` are `O(1)`. `Array.includes` scans linearly from index 0, taking `O(n)`.",
+    "trap": "Assuming `arr.includes()` is `O(1)` like `set.has()`.",
+    "feedback": {
+      "onCorrect": "Sharp! Use `Set` instead of `Array.includes` inside loops.",
+      "onWrong": "`arr.includes()` scans up to `n` elements (`O(n)`)."
+    },
+    "tags": ["set", "map", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "int-dsa-004",
+    "level": "intern",
+    "category": "dsa",
+    "topic": "Array Patterns",
+    "subtopic": "Two-Pointer Palindrome",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the two-pointer palindrome check so the pointers move inward.",
+    "code": "function isPalindrome(s) {\n  let l = 0, r = s.length - 1;\n  while (l < r) {\n    if (s[l] !== s[r]) return false;\n    {{0}};\n    {{1}};\n  }\n  return true;\n}",
+    "payload": {
+      "prompt": "Advance the left pointer and step back the right pointer.",
+      "template": "function isPalindrome(s) {\n  let l = 0, r = s.length - 1;\n  while (l < r) {\n    if (s[l] !== s[r]) return false;\n    {{0}};\n    {{1}};\n  }\n  return true;\n}",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        { "index": 0, "acceptedAnswers": ["l++", "l += 1", "++l"], "caseSensitive": true },
+        { "index": 1, "acceptedAnswers": ["r--", "r -= 1", "--r"], "caseSensitive": true }
+      ],
+      "wordBank": ["l++", "r--", "l--", "r++"]
+    },
+    "correctAnswer": ["l++", "r--"],
+    "acceptedVariants": [],
+    "explanation": "Two pointers start at `0` and `s.length - 1`, moving inward (`l++`, `r--`) until they meet in the middle.",
+    "trap": "Forgetting to move `l` and `r`, causing an infinite loop.",
+    "feedback": {
+      "onCorrect": "O(n) time, O(1) extra space!",
+      "onWrong": "Left moves right (`l++`), right moves left (`r--`)."
+    },
+    "tags": ["two-pointers", "strings"],
+    "status": "approved"
+  },
+  {
+    "id": "int-dsa-005",
+    "level": "intern",
+    "category": "dsa",
+    "topic": "String & Array Methods",
+    "subtopic": "Deduplicating an Array",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which version deduplicates `ids` in `O(n)` instead of `O(n^2)`?",
+    "code": null,
+    "payload": {
+      "versionA": "const unique = [];\nfor (const id of ids) {\n  if (!unique.includes(id)) unique.push(id);\n}",
+      "versionB": "const unique = [...new Set(ids)];",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`unique.includes(id)` inside a `for` loop is `O(n^2)`. `[...new Set(ids)]` runs in `O(n)` and preserves insertion order.",
+    "trap": "Not noticing `.includes()` inside a loop turns into quadratic time.",
+    "feedback": {
+      "onCorrect": "Clean and `O(n)`!",
+      "onWrong": "Version A calls `.includes()` on every iteration -> `O(n^2)`."
+    },
+    "tags": ["set", "optimization"],
+    "status": "approved"
+  }
+]
