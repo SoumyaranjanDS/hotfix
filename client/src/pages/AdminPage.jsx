@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, BellRing, LogOut, Send, Shield, Sparkles } from 'lucide-react';
+import { BellRing, LogOut, Send, Shield, Sparkles } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -73,23 +72,15 @@ export function AdminPage() {
                 <p className="text-[11px] font-mono text-[#f4f4f5]/55">@{user?.username}</p>
               </div>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Link
-                to="/"
-                className="al-well px-3 py-1.5 rounded-[10px] text-xs font-semibold inline-flex items-center gap-1 hover:brightness-115 transition"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>App</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => void logout()}
-                aria-label="Sign out"
-                className="al-well w-8 h-8 rounded-[10px] flex items-center justify-center text-rose-400 hover:brightness-115 transition"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => void logout()}
+              aria-label="Sign out"
+              className="al-well px-3 py-1.5 rounded-[10px] text-xs font-semibold text-rose-400 inline-flex items-center gap-1.5 hover:brightness-115 transition"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign out</span>
+            </button>
           </div>
 
           <div className="grid grid-cols-2 gap-2">

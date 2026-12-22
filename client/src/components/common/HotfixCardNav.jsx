@@ -56,11 +56,14 @@ export function HotfixCardNav({ maxWidth = 420 }) {
       : { label: 'Open Feed', href: '/feed' };
 
   const logoElement = (
-    <span className="inline-flex items-center gap-2 font-bold text-base tracking-tight">
-      <span className="w-7 h-7 rounded-lg bg-[#0B1120] border border-white/15 p-1 flex items-center justify-center">
-        <img src="/logo.svg" alt="" className="w-full h-full object-contain" />
+    <span className="inline-flex items-center">
+      <span className="h-8 w-8 rounded-xl overflow-hidden bg-[#0B1120] ring-1 ring-white/20 shadow-[0_2px_10px_rgba(0,0,0,0.45)] flex items-center justify-center">
+        <img
+          src="/hotfix-logo.jpg"
+          alt="hotfix"
+          className="w-full h-full object-cover scale-105"
+        />
       </span>
-      <span>hotfix</span>
     </span>
   );
 

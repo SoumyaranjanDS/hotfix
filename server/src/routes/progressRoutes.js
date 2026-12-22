@@ -114,8 +114,12 @@ progressRouter.get('/overview', requireAuth, async (req, res, next) => {
 
     const userTotalXp = userDoc?.gamification?.totalXp ?? 0;
     const [higherXpCount, totalActiveUsers] = await Promise.all([
-      User.countDocuments({ isBanned: { $ne: true }, 'gamification.totalXp': { $gt: userTotalXp } }),
-      User.countDocuments({ isBanned: { $ne: true } }),
+      User.countDocuments({
+        isBanned: { $ne: true },
+        role: { $ne: 'admin' },
+        'gamification.totalXp': { $gt: userTotalXp },
+      }),
+      User.countDocuments({ isBanned: { $ne: true }, role: { $ne: 'admin' } }),
     ]);
 
     res.json({
@@ -142,8 +146,9 @@ progressRouter.get('/overview', requireAuth, async (req, res, next) => {
 
 progressRouter.get('/leaderboard', requireAuth, async (req, res, next) => {
   try {
+    const normalUserFilter = { isBanned: { $ne: true }, role: { $ne: 'admin' } };
     const [topUsers, solvedAgg, currentUser, totalUsers] = await Promise.all([
-      User.find({ isBanned: { $ne: true } })
+      User.find(normalUserFilter)
         .sort({ 'gamification.totalXp': -1, 'gamification.currentStreak': -1, createdAt: 1 })
         .limit(50)
         .select('username fullName avatarUrl gamification')
@@ -153,8 +158,8 @@ progressRouter.get('/leaderboard', requireAuth, async (req, res, next) => {
         { $group: { _id: { userId: '$userId', questionId: '$questionId' } } },
         { $group: { _id: '$_id.userId', solvedCount: { $sum: 1 } } },
       ]),
-      User.findById(req.user.sub).select('username fullName avatarUrl gamification').lean(),
-      User.countDocuments({ isBanned: { $ne: true } }),
+      User.findById(req.user.sub).select('username fullName avatarUrl role gamification').lean(),
+      User.countDocuments(normalUserFilter),
     ]);
 
     const solvedByUser = new Map(solvedAgg.map((s) => [s._id.toString(), s.solvedCount]));
@@ -182,7 +187,7 @@ progressRouter.get('/leaderboard', requireAuth, async (req, res, next) => {
     const higherCount =
       myRankIdx !== -1
         ? myRankIdx
-        : await User.countDocuments({ isBanned: { $ne: true }, 'gamification.totalXp': { $gt: myXp } });
+        : await User.countDocuments({ ...normalUserFilter, 'gamification.totalXp': { $gt: myXp } });
 
     res.json({
       entries,
