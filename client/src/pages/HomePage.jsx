@@ -5,6 +5,7 @@ import { apiFetch } from '../api/client';
 import { Carousel } from '../components/common/Carousel';
 import { CategoryIcon } from '../components/common/CategoryIcon';
 import { HotfixCardNav } from '../components/common/HotfixCardNav';
+import { HotfixLogoAnimation } from '../components/common/HotfixLogoAnimation';
 import { LevelEmblem } from '../components/common/LevelEmblem';
 import { useAuth } from '../context/AuthContext';
 
@@ -131,31 +132,26 @@ export function HomePage() {
           </div>
         </div>
 
+        <div className="py-1">
+          <HotfixLogoAnimation />
+        </div>
+
         <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
-          <div className="al-tile rounded-[14px] overflow-hidden">
-            <div className="w-full bg-[#06090F]">
-              <img
-                src="/hotfix-banner.jpg"
-                alt="hotfix"
-                className="w-full h-auto block object-cover"
-              />
+          <div className="al-tile rounded-[14px] px-4 py-3 space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/65">
+              <span>XP Level {xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}</span>
+              <span>
+                {xpInfo?.xpInLevel ?? user?.gamification?.xpInLevel ?? 0}/
+                {xpInfo?.xpForNextLevel ?? user?.gamification?.xpForNextLevel ?? 100} XP
+              </span>
             </div>
-            <div className="px-4 py-3 space-y-1.5 border-t border-white/10">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/65">
-                <span>XP Level {xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}</span>
-                <span>
-                  {xpInfo?.xpInLevel ?? user?.gamification?.xpInLevel ?? 0}/
-                  {xpInfo?.xpForNextLevel ?? user?.gamification?.xpForNextLevel ?? 100} XP
-                </span>
-              </div>
-              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-emerald-400 transition-all duration-500"
-                  style={{
-                    width: `${Math.max(4, xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0)}%`,
-                  }}
-                />
-              </div>
+            <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                style={{
+                  width: `${Math.max(4, xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0)}%`,
+                }}
+              />
             </div>
           </div>
 
