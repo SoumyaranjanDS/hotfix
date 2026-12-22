@@ -1,0 +1,469 @@
+[
+  {
+    "id": "sde2-react-001",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Concurrent UI",
+    "subtopic": "useTransition for Heavy Filtering",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Typing in a filter input lags because rendering 5,000 filtered rows blocks keystrokes. Which approach keeps typing responsive?",
+    "code": null,
+    "payload": {
+      "versionA": "function onChange(e) {\n  setQuery(e.target.value);\n  setFiltered(filter5000(e.target.value));\n}",
+      "versionB": "function onChange(e) {\n  const next = e.target.value;\n  setQuery(next);\n  startTransition(() => setFiltered(filter5000(next)));\n}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Keeping `setQuery(next)` urgent while wrapping `setFiltered(...)` in `startTransition` lets React interrupt heavy list re-renders so keystrokes never stutter.",
+    "trap": "Wrapping the controlled input `setQuery` itself inside `startTransition`, which breaks typing.",
+    "feedback": {
+      "onCorrect": "Urgent input + transitioned list keeps UI at 60fps!",
+      "onWrong": "Version A blocks every keystroke behind filtering 5,000 rows."
+    },
+    "tags": ["concurrency", "useTransition"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-002",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Optimistic UI",
+    "subtopic": "Rollback on Network Error",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Order the lines to implement an optimistic Like toggle with safe rollback if the API fails.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "const prevLiked = liked; setLiked(!prevLiked);" },
+        { "id": "l2", "text": "try { await api.toggleLike(postId); }" },
+        { "id": "l3", "text": "catch (err) {" },
+        { "id": "l4", "text": "  setLiked(prevLiked); toast.error('Could not save'); }" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Snapshot `prevLiked`, update UI immediately, await the API, and restore `prevLiked` in `catch` if the request fails.",
+    "trap": "Doing `setLiked(l => !l)` inside `catch` — if the user clicked again meanwhile, toggling blindly can invert the wrong state.",
+    "feedback": {
+      "onCorrect": "Snapshot + optimistic update + rollback!",
+      "onWrong": "Snapshot & update optimistically -> await API -> restore snapshot in `catch`."
+    },
+    "tags": ["optimistic-ui", "state"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-003",
+    "level": "sde2",
+    "category": "react",
+    "topic": "SSR & Hydration",
+    "subtopic": "Hydration Mismatch",
+    "style": "read-error",
+    "difficulty": 3,
+    "prompt": "Next.js/SSR logs this hydration error on load. What caused it?",
+    "code": "Error: Hydration failed because the server rendered HTML didn't match the client. Text content did not match. Server: \"14:22:01\" Client: \"14:22:02\"",
+    "payload": {
+      "logOutput": "Hydration failed: Server: \"14:22:01\" Client: \"14:22:02\"",
+      "options": [
+        { "id": "a", "label": "Rendering non-deterministic values like `new Date().toLocaleTimeString()` or `Math.random()` directly during render" },
+        { "id": "b", "label": "Using `useEffect` to fetch data after mount" },
+        { "id": "c", "label": "Passing `className` props to a `<div>`" },
+        { "id": "d", "label": "Using `React.memo` on a leaf component" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "SSR renders at time `T1` and client hydrates at `T2`; rendering `Date.now()`/`Math.random()`/`window.innerWidth` inline produces mismatched HTML. Defer client-only values to `useEffect` or pass a timestamp prop from the server.",
+    "trap": "Calling `new Date().toLocaleString()` directly inside JSX in an SSR app.",
+    "feedback": {
+      "onCorrect": "Keep initial render deterministic across server and client!",
+      "onWrong": "Time/random/window-dependent values during render break SSR hydration."
+    },
+    "tags": ["ssr", "hydration"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-004",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Portals & Events",
+    "subtopic": "Event Bubbling Through React Tree",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Even when a `<Modal />` is rendered into `document.body` via `createPortal()`, a click inside `<Modal />` still bubbles up to parent React components (like `<div onClick={...}>`) in the JSX tree.",
+    "code": null,
+    "payload": {
+      "statement": "Even when a `<Modal />` is rendered into `document.body` via `createPortal()`, a click inside `<Modal />` still bubbles up to parent React components (like `<div onClick={...}>`) in the JSX tree.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! React synthetic events bubble along the React component tree, NOT the physical DOM tree. Call `e.stopPropagation()` on the portal container if needed.",
+    "trap": "Assuming `createPortal(modal, document.body)` isolates clicks from parent JSX handlers.",
+    "feedback": {
+      "onCorrect": "React portals still bubble events up the React tree!",
+      "onWrong": "Synthetic events follow the React tree, not `document.body`."
+    },
+    "tags": ["portals", "events"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-005",
+    "level": "sde2",
+    "category": "react",
+    "topic": "External Stores",
+    "subtopic": "useSyncExternalStore",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Subscribe to `window.navigator.onLine` safely without tearing in React 18 concurrent rendering.",
+    "code": "const online = {{0}}(subscribe, () => navigator.onLine, () => true);",
+    "payload": {
+      "template": "const online = {{0}}(subscribe, () => navigator.onLine, () => true);",
+      "language": "jsx",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["useSyncExternalStore"], "caseSensitive": true }],
+      "wordBank": ["useSyncExternalStore", "useEffect", "useExternal", "useMemo"]
+    },
+    "correctAnswer": "useSyncExternalStore",
+    "acceptedVariants": [],
+    "explanation": "`useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)` is React 18's tear-free hook for browser APIs and external state stores.",
+    "trap": "Writing manual `useState` + `useEffect` subscriptions that can tear or mismatch SSR.",
+    "feedback": {
+      "onCorrect": "`useSyncExternalStore` handles concurrent renders and SSR cleanly!",
+      "onWrong": "Use `useSyncExternalStore`."
+    },
+    "tags": ["hooks", "react18"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-006",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Context Architecture",
+    "subtopic": "Splitting State & Dispatch Contexts",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "A `Toolbar` only needs `dispatch` (to trigger actions), while `Counter` reads `state.count`. How do you stop `Toolbar` from re-rendering every time `state.count` changes?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Split into `StateContext` and `DispatchContext` so `Toolbar` subscribes only to `DispatchContext`" },
+        { "id": "b", "label": "Wrap `Toolbar` in `useEffect`" },
+        { "id": "c", "label": "Pass `state` and `dispatch` in one `{ state, dispatch }` object" },
+        { "id": "d", "label": "Use `useLayoutEffect` instead of `useContext`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Since `dispatch` from `useReducer` is referentially stable forever, putting `dispatch` in its own context prevents write-only consumers from re-rendering on state changes.",
+    "trap": "Combining `state` and `dispatch` in one Context, forcing every button to re-render on state updates.",
+    "feedback": {
+      "onCorrect": "Split read (`StateContext`) and write (`DispatchContext`)!",
+      "onWrong": "Separating `StateContext` and `DispatchContext` keeps `Toolbar` from re-rendering."
+    },
+    "tags": ["context", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-007",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Bundle Optimization",
+    "subtopic": "Barrel File Tree-Shaking Trap",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Importing a single small helper pulls 400KB of heavy chart components into the login page bundle! Tap the problematic import pattern.",
+    "code": "// components/index.js re-exports 40 heavy components\nimport { Button } from '../components';",
+    "payload": {
+      "lines": [
+        "// components/index.js re-exports 40 heavy components",
+        "import { Button } from '../components';"
+      ],
+      "buggyLineIndices": [1],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Barrel files (`index.js` re-exporting everything) often defeat tree-shaking if any module has side effects, slowing Vite/dev startup and bloating bundles. Import directly (`../components/Button`).",
+    "trap": "Putting dozens of heavy modules behind one `index.js` barrel file.",
+    "feedback": {
+      "onCorrect": "Direct imports keep bundles lean and Vite HMR snappy!",
+      "onWrong": "Line 2 imports from a barrel `index.js`."
+    },
+    "tags": ["bundling", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-008",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Memory Leaks",
+    "subtopic": "Event Listener Cleanup",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "`removeEventListener` on line 4 fails to remove the listener because a new arrow function is created! Fix lines 2–4 or pass the same `onKey` reference.",
+    "code": "useEffect(() => {\n  window.addEventListener('keydown', (e) => handleKey(e));\n  return () => window.removeEventListener('keydown', (e) => handleKey(e));\n}, []);",
+    "payload": {
+      "code": "useEffect(() => {\n  window.addEventListener('keydown', (e) => handleKey(e));\n  return () => window.removeEventListener('keydown', (e) => handleKey(e));\n}, []);",
+      "language": "jsx",
+      "editableLineIndices": [2],
+      "acceptedAnswers": [
+        "return () => window.removeEventListener('keydown', handleKey);",
+        "  return () => window.removeEventListener('keydown', handleKey);"
+      ]
+    },
+    "correctAnswer": "return () => window.removeEventListener('keydown', handleKey);",
+    "acceptedVariants": ["  return () => window.removeEventListener('keydown', handleKey);"],
+    "explanation": "`(e) => handleKey(e)` creates two different function references, so `removeEventListener` never removes the listener! Always pass the exact same function reference.",
+    "trap": "Passing inline arrow functions to `addEventListener` and `removeEventListener`.",
+    "feedback": {
+      "onCorrect": "Same function reference = real listener cleanup!",
+      "onWrong": "Pass the exact same `handleKey` reference (not a new inline arrow function)."
+    },
+    "tags": ["useEffect", "memory-leak"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-009",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Core Web Vitals",
+    "subtopic": "Preventing CLS (Layout Shift)",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "How do you prevent Cumulative Layout Shift (CLS) when images and async banners load in a React feed? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Reserve explicit `width`/`height` or CSS `aspect-ratio` on image containers" },
+        { "id": "b", "label": "Render fixed-height skeleton placeholders while feed data loads" },
+        { "id": "c", "label": "Inject promotional banners ABOVE already-read content without reserving space" },
+        { "id": "d", "label": "Use `transform`/`opacity` animations instead of animating `top`/`height`" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Reserving space (`aspect-ratio`, skeletons) and animating compositor-only properties (`transform`, `opacity`) keeps CLS near `0`.",
+    "trap": "Rendering `<img src={url} />` with no dimensions or `aspect-ratio`.",
+    "feedback": {
+      "onCorrect": "Reserve layout space early to eliminate CLS!",
+      "onWrong": "Injecting banners above existing content causes severe CLS."
+    },
+    "tags": ["web-vitals", "cls"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-010",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Performance Hooks",
+    "subtopic": "Profiling & DevTools",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each React performance tool/hook to what it solves.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "React Profiler" },
+        { "id": "l2", "label": "useDeferredValue" },
+        { "id": "l3", "label": "Windowing / Virtualization" },
+        { "id": "l4", "label": "Suspense" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Renders only visible rows in a 10,000-item list" },
+        { "id": "r2", "label": "Shows a fallback while a lazy chunk or async child resolves" },
+        { "id": "r3", "label": "Measures which components re-rendered and why" },
+        { "id": "r4", "label": "Defers re-rendering a slow child with a stale prop value while urgent updates finish" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Profile before optimizing; virtualize huge lists; use `Suspense` for code-split boundaries; use `useDeferredValue` to keep UI responsive.",
+    "trap": "Rendering 10,000 DOM nodes at once instead of virtualizing.",
+    "feedback": {
+      "onCorrect": "All 4 React perf tools matched!",
+      "onWrong": "Virtualization = 10k-row lists; Profiler = flamegraphs."
+    },
+    "tags": ["performance", "devtools"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-011",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Imperative Handles",
+    "subtopic": "forwardRef / useImperativeHandle",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Why should `useImperativeHandle` be used sparingly compared to declarative props (`isOpen`, `value`)?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["declarative", "data flow", "imperative", "state", "props", "unidirectional"],
+      "sampleAnswer": "Declarative props keep React's unidirectional data flow predictable, whereas imperative refs bypass state-driven rendering."
+    },
+    "correctAnswer": "Declarative props keep React's unidirectional data flow predictable, whereas imperative refs bypass state-driven rendering.",
+    "acceptedVariants": [],
+    "explanation": "Reserve imperative handles for actions that cannot be expressed declaratively (like `.focus()`, `.scrollTo()`, or `.play()`).",
+    "trap": "Exposing `modalRef.current.open()` instead of `<Modal open={isOpen} />`.",
+    "feedback": {
+      "onCorrect": "Declarative props first; imperative refs only for DOM actions like focus/scroll!",
+      "onWrong": "Think about declarative data flow vs imperative DOM control."
+    },
+    "tags": ["architecture", "refs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-012",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Reconciliation",
+    "subtopic": "Component Type Identity",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "Typing one character inside `<Input />` causes the `<input>` to lose focus on every keystroke! Why?",
+    "code": "function Parent() {\n  const [text, setText] = useState('');\n  function Input() {\n    return <input value={text} onChange={e => setText(e.target.value)} />;\n  }\n  return <Input />;\n}",
+    "payload": {
+      "code": "function Parent() {\n  const [text, setText] = useState('');\n  function Input() {\n    return <input value={text} onChange={e => setText(e.target.value)} />;\n  }\n  return <Input />;\n}",
+      "acceptedAnswers": ["nested component", "recreated", "unmounts", "remounts", "function Input"],
+      "hint": "Look at where `function Input()` is defined!"
+    },
+    "correctAnswer": "nested component",
+    "acceptedVariants": ["recreated", "unmounts", "remounts", "function Input"],
+    "explanation": "Defining `function Input()` INSIDE `Parent` creates a brand-new component function identity on every render, forcing React to unmount and remount the DOM `<input>` (losing focus & state) on every keystroke!",
+    "trap": "Declaring child components inside another component's render body.",
+    "feedback": {
+      "onCorrect": "Always define components at module top-level, never nested inside render!",
+      "onWrong": "`Input` is redefined inside `Parent`, so React unmounts/remounts it on every render."
+    },
+    "tags": ["reconciliation", "bugs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-013",
+    "level": "sde2",
+    "category": "react",
+    "topic": "StrictMode & Effects",
+    "subtopic": "Ignoring Stale Promises",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "`fetchUser(1)` takes 500ms, `fetchUser(2)` takes 100ms. `id` changes from `1` to `2` at 50ms. With the `ignore` flag below, which user ID's data is committed to state?",
+    "code": "useEffect(() => {\n  let ignore = false;\n  fetchUser(id).then(data => {\n    if (!ignore) setUser(data);\n  });\n  return () => { ignore = true; };\n}, [id]);",
+    "payload": {
+      "prompt": "Type `1` or `2`.",
+      "code": "useEffect(() => {\n  let ignore = false;\n  fetchUser(id).then(data => {\n    if (!ignore) setUser(data);\n  });\n  return () => { ignore = true; };\n}, [id]);",
+      "language": "jsx",
+      "acceptedAnswers": ["2"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2",
+    "acceptedVariants": [],
+    "explanation": "When `id` changes to `2`, cleanup sets `ignore = true` for effect `1`, so when `fetchUser(1)` resolves late at 500ms, `setUser` is skipped and user `2` stays.",
+    "trap": "Thinking `fetchUser(1)` still overwrites user `2` because it resolves last.",
+    "feedback": {
+      "onCorrect": "Cleanup `ignore = true` prevents stale responses from overwriting state!",
+      "onWrong": "Effect 1's `ignore` becomes `true` on cleanup, so only `2` commits."
+    },
+    "tags": ["useEffect", "race-condition"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-014",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Accessibility",
+    "subtopic": "Live Regions for Async Status",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Make screen readers announce `'Saved!'` automatically when it appears without stealing keyboard focus.",
+    "code": "<div role=\"status\" {{0}}=\"polite\">{statusMessage}</div>",
+    "payload": {
+      "template": "<div role=\"status\" {{0}}=\"polite\">{statusMessage}</div>",
+      "language": "jsx",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["aria-live"], "caseSensitive": true }],
+      "wordBank": ["aria-live", "aria-label", "aria-hidden", "tabIndex"]
+    },
+    "correctAnswer": "aria-live",
+    "acceptedVariants": [],
+    "explanation": "`aria-live=\"polite\"` announces dynamic toast/status updates when the user pauses without interrupting them.",
+    "trap": "Rendering toast notifications with no `role=\"status\"` or `aria-live`.",
+    "feedback": {
+      "onCorrect": "Accessible status announcements with `aria-live=\"polite\"`!",
+      "onWrong": "Use `aria-live=\"polite\"`."
+    },
+    "tags": ["accessibility", "aria"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-015",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Testing React",
+    "subtopic": "Testing Library User-Centric Queries",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which React Testing Library query is resilient to CSS/DOM refactors and verifies accessibility?",
+    "code": null,
+    "payload": {
+      "versionA": "const btn = container.querySelector('.btn-primary-v2 > span');\nfireEvent.click(btn);",
+      "versionB": "const btn = screen.getByRole('button', { name: /save profile/i });\nawait user.click(btn);",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Querying by `getByRole` + accessible name tests what real users and screen readers see and doesn't break when Tailwind classes change.",
+    "trap": "Coupling tests to internal CSS classes or `data-testid` everywhere.",
+    "feedback": {
+      "onCorrect": "`getByRole` + `userEvent` tests real user behavior!",
+      "onWrong": "Version A breaks on any CSS class rename."
+    },
+    "tags": ["testing", "accessibility"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-react-016",
+    "level": "sde2",
+    "category": "react",
+    "topic": "Custom Hooks",
+    "subtopic": "Splitting Large Feature Hooks",
+    "style": "add-component",
+    "difficulty": 3,
+    "prompt": "Your `<FeedPage />` has 200 lines of infinite-scroll IntersectionObserver logic mixed with UI. What should wrap that reusable logic?",
+    "code": "function FeedPage() {\n  /* slot_1 */\n  return <FeedList sentinelRef={sentinelRef} />;\n}",
+    "payload": {
+      "treeOrCode": "function FeedPage() {\n  /* slot_1 */\n  return <FeedList sentinelRef={sentinelRef} />;\n}",
+      "slots": ["slot_1"],
+      "candidates": [
+        { "id": "a", "label": "const { sentinelRef } = useInfiniteScroll(loadMore, hasMore);" },
+        { "id": "b", "label": "Move `IntersectionObserver` into `index.html` script tag" },
+        { "id": "c", "label": "Store the DOM ref inside Redux global state" },
+        { "id": "d", "label": "Call `setInterval` every 100ms to poll `window.scrollY`" }
+      ]
+    },
+    "correctAnswer": { "slotId": "slot_1", "candidateId": "a" },
+    "acceptedVariants": [],
+    "explanation": "Extracting `useInfiniteScroll` isolates observer setup/cleanup, makes `FeedPage` readable, and lets other lists reuse it.",
+    "trap": "Polling `scrollY` on a timer or stuffing DOM refs into global state.",
+    "feedback": {
+      "onCorrect": "Clean custom hook abstraction!",
+      "onWrong": "Extract `useInfiniteScroll` as a custom hook."
+    },
+    "tags": ["custom-hooks", "architecture"],
+    "status": "approved"
+  }
+]

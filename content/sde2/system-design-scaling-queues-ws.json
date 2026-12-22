@@ -1,0 +1,298 @@
+[
+  {
+    "id": "sde2-sys-001",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "Real-Time Communication",
+    "subtopic": "WebSockets vs SSE vs Polling",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each real-time pattern to the best fit.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "WebSockets" },
+        { "id": "l2", "label": "Server-Sent Events (SSE)" },
+        { "id": "l3", "label": "Long Polling" },
+        { "id": "l4", "label": "Short Polling" }
+      ],
+      "right": [
+        { "id": "r1", "label": "One-way server->client stream over standard HTTP (AI token streaming, live feed)" },
+        { "id": "r2", "label": "Full-duplex bidirectional low-latency channel (chat, multiplayer)" },
+        { "id": "r3", "label": "Simple periodic `setInterval` fetch every 30s for low-urgency dashboards" },
+        { "id": "r4", "label": "Client holds HTTP request open until server has new data or times out" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r3" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r1", "l3": "r4", "l4": "r3" },
+    "acceptedVariants": [],
+    "explanation": "Use SSE for one-way server->client streams (works cleanly over HTTP/2 + auto-reconnects); reserve WebSockets for true bidirectional messaging.",
+    "trap": "Standing up full WebSocket infrastructure when one-way SSE over HTTP is simpler.",
+    "feedback": {
+      "onCorrect": "Real-time transport trade-offs matched!",
+      "onWrong": "SSE = one-way server->client; WebSockets = full-duplex bidirectional."
+    },
+    "tags": ["websockets", "sse", "system-design"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-002",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "Scaling Databases",
+    "subtopic": "Indexing & Replicas Before Sharding",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Your MongoDB primary hits 85% CPU on read-heavy feed endpoints (1M docs). What should you try BEFORE sharding? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Audit slow queries with `.explain()` and add missing ESR indexes" },
+        { "id": "b", "label": "Add Redis cache-aside in front of hot read endpoints (leaderboard, public stats)" },
+        { "id": "c", "label": "Route analytics/non-critical reads to read replicas" },
+        { "id": "d", "label": "Immediately shard the 1M-doc collection across 12 shards" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Sharding adds massive operational complexity (cross-shard scatter-gather queries, shard key immutability). Fix indexes, cache hot reads, and offload reads to replicas first!",
+    "trap": "Jumping straight to sharding when a missing index or Redis cache solves the bottleneck.",
+    "feedback": {
+      "onCorrect": "Index -> Cache -> Read Replicas -> Shard only when needed!",
+      "onWrong": "1M docs easily fits on one primary with proper indexes and caching."
+    },
+    "tags": ["scaling", "mongodb"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-003",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "API Evolution",
+    "subtopic": "Backward-Compatible Changes",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Mobile PWA clients are still running yesterday's cached JS bundle. Which API response change avoids breaking old clients?",
+    "code": null,
+    "payload": {
+      "versionA": "// Rename `username` -> `handle` in `/api/auth/me` immediately",
+      "versionB": "// Add `handle` alongside `username`, deprecate `username` later after clients upgrade",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Use additive (expand-and-contract) API changes: add the new field alongside the old one so cached PWAs and older mobile apps keep working.",
+    "trap": "Renaming or deleting JSON response fields in place without a deprecation window.",
+    "feedback": {
+      "onCorrect": "Expand-and-contract keeps old PWA clients from crashing!",
+      "onWrong": "Version A immediately breaks cached clients reading `user.username`."
+    },
+    "tags": ["api-versioning", "pwa"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-004",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "CDN Caching",
+    "subtopic": "stale-while-revalidate",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Serve a cached response for 60s, and allow the CDN to serve stale content for 5 minutes while refreshing asynchronously in the background.",
+    "code": "Cache-Control: public, max-age=60, {{0}}=300",
+    "payload": {
+      "template": "Cache-Control: public, max-age=60, {{0}}=300",
+      "language": "text",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["stale-while-revalidate"], "caseSensitive": true }],
+      "wordBank": ["stale-while-revalidate", "no-store", "must-revalidate", "immutable"]
+    },
+    "correctAnswer": "stale-while-revalidate",
+    "acceptedVariants": [],
+    "explanation": "`stale-while-revalidate=300` returns the cached response in <10ms while asynchronously refreshing the edge cache in the background.",
+    "trap": "Letting users wait synchronously on origin recomputation every time `max-age` expires.",
+    "feedback": {
+      "onCorrect": "`stale-while-revalidate` gives instant edge reads + fresh data!",
+      "onWrong": "The directive is `stale-while-revalidate`."
+    },
+    "tags": ["cdn", "caching"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-005",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "Background Jobs",
+    "subtopic": "At-Least-Once Delivery",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Most message queues (SQS, BullMQ, RabbitMQ) guarantee at-least-once delivery, meaning a job handler MUST be idempotent in case the same job runs twice.",
+    "code": null,
+    "payload": {
+      "statement": "Most message queues (SQS, BullMQ, RabbitMQ) guarantee at-least-once delivery, meaning a job handler MUST be idempotent in case the same job runs twice.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! If a worker crashes after processing a job but before acknowledging (`ack`), the queue redelivers it. Idempotent handlers prevent duplicate emails or double charges.",
+    "trap": "Assuming queue workers execute each job strictly once.",
+    "feedback": {
+      "onCorrect": "At-least-once delivery = design idempotent workers!",
+      "onWrong": "Queues can redeliver un-acked jobs, so workers must be idempotent."
+    },
+    "tags": ["queues", "idempotency"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-006",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "Fanout & Feeds",
+    "subtopic": "Fanout-on-Write vs Fanout-on-Read",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Why do social feeds use Fanout-on-Read (querying at read time) for celebrity accounts with 10M followers instead of Fanout-on-Write?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["10m", "followers", "write", "amplify", "fanout", "celebrity", "slow", "millions"],
+      "sampleAnswer": "Fanout-on-write on a 10M-follower post would trigger 10M timeline writes per post, overloading queues and DBs."
+    },
+    "correctAnswer": "Fanout-on-write on a 10M-follower post would trigger 10M timeline writes per post, overloading queues and DBs.",
+    "acceptedVariants": [],
+    "explanation": "Hybrid feeds push normal users' posts to follower timelines (fast reads) and merge celebrity posts at read time to avoid massive write amplification.",
+    "trap": "Using pure fanout-on-write for high-fanout celebrity accounts.",
+    "feedback": {
+      "onCorrect": "Hybrid fanout avoids 10M-write amplification!",
+      "onWrong": "Think about 10M writes per post (write amplification)."
+    },
+    "tags": ["feeds", "fanout"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-007",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "CDN Caching",
+    "subtopic": "Cache Poisoning via Missing Vary",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "Your CDN caches `/api/posts` by URL only. A logged-in admin hits `/api/posts` (with `Authorization` or `Accept-Encoding: br`) and the CDN serves that response to unauthenticated users! What HTTP response header tells caches which request headers change the response?",
+    "code": null,
+    "payload": {
+      "code": "// CDN cached personalized response without separating by request header",
+      "acceptedAnswers": ["Vary", "vary"],
+      "hint": "4-letter HTTP response header (`____: Accept-Encoding`)."
+    },
+    "correctAnswer": "Vary",
+    "acceptedVariants": ["vary"],
+    "explanation": "`Vary` tells CDNs which request headers (`Accept-Encoding`, `Origin`) form part of the cache key — and never cache authenticated/personalized endpoints publicly (`Cache-Control: private, no-store`).",
+    "trap": "Returning personalized JSON with `Cache-Control: public`.",
+    "feedback": {
+      "onCorrect": "`Vary` + `Cache-Control: private, no-store` for auth routes!",
+      "onWrong": "The header is `Vary`."
+    },
+    "tags": ["cdn", "http", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-008",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "Data Consistency",
+    "subtopic": "Transactional Outbox Motivation",
+    "style": "spot-line",
+    "difficulty": 4,
+    "prompt": "If `await Order.create(...)` succeeds in MongoDB and then `await queue.publish('order.created')` fails, the order exists with NO confirmation email! Tap the dual-write boundary.",
+    "code": "async function placeOrder(data) {\n  const order = await Order.create(data);\n  await queue.publish('order.created', { orderId: order._id });\n  return order;\n}",
+    "payload": {
+      "lines": [
+        "async function placeOrder(data) {",
+        "  const order = await Order.create(data);",
+        "  await queue.publish('order.created', { orderId: order._id });",
+        "  return order;",
+        "}"
+      ],
+      "buggyLineIndices": [2],
+      "language": "javascript"
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Writing to two separate systems (MongoDB + Queue) without a single atomic boundary can leave them out of sync! Write an `Outbox` event inside the same MongoDB transaction and publish asynchronously.",
+    "trap": "Assuming DB write + Queue publish is atomic.",
+    "feedback": {
+      "onCorrect": "Dual-write hazard! Use the Outbox pattern to keep DB + Queue consistent.",
+      "onWrong": "Line 3 publishes to a separate queue after MongoDB already committed."
+    },
+    "tags": ["outbox", "distributed-systems"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-009",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "Load Balancing",
+    "subtopic": "Least Connections vs Round Robin",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does 'Least Connections' load balancing outperform 'Round Robin' when some API requests take 5ms and others take 3 seconds?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Round Robin keeps sending traffic to a slow/overloaded instance, while Least Connections routes to instances with fewer active requests" },
+        { "id": "b", "label": "Least Connections compresses JSON automatically" },
+        { "id": "c", "label": "Round Robin only works with UDP" },
+        { "id": "d", "label": "Least Connections eliminates the need for health checks" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "When request durations vary widely, Round Robin can pile heavy requests onto one node; Least Connections balances active concurrency.",
+    "trap": "Using Round Robin blindly on heterogeneous workloads.",
+    "feedback": {
+      "onCorrect": "Least Connections prevents slow-request pileups!",
+      "onWrong": "Least Connections avoids overloading busy nodes."
+    },
+    "tags": ["load-balancer", "scaling"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sys-010",
+    "level": "sde2",
+    "category": "system-design",
+    "topic": "WebSockets",
+    "subtopic": "Pub/Sub Across Multiple Instances",
+    "style": "workflow-design",
+    "difficulty": 3,
+    "prompt": "User A is connected via WebSocket to Server 1, User B to Server 2. Order the flow so User A's chat message reaches User B.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "User A sends message over WebSocket to Server 1" },
+        { "id": "l2", "text": "Server 1 persists message to DB and publishes to Redis Pub/Sub channel `room:42`" },
+        { "id": "l3", "text": "Server 2 (subscribed to `room:42`) receives the Redis event" },
+        { "id": "l4", "text": "Server 2 pushes the message down User B's local WebSocket" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Because WebSocket connections are pinned in-memory to individual servers, Redis Pub/Sub (or a broker) bridges broadcasts across all API instances.",
+    "trap": "Keeping an in-memory `io.to('room:42').emit(...)` without a Redis adapter across multiple servers.",
+    "feedback": {
+      "onCorrect": "Redis Pub/Sub bridges WebSockets across horizontal instances!",
+      "onWrong": "Server 1 -> Redis Pub/Sub -> Server 2 -> User B socket."
+    },
+    "tags": ["websockets", "redis", "scaling"],
+    "status": "approved"
+  }
+]

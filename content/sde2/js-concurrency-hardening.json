@@ -1,0 +1,527 @@
+[
+  {
+    "id": "sde2-js-001",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Concurrency & Races",
+    "subtopic": "Read-Modify-Write Race",
+    "style": "spot-line",
+    "difficulty": 4,
+    "prompt": "Two concurrent requests call `debit(userId, 40)` when balance is `50`, and BOTH succeed leaving `-30`! Tap the root-cause line.",
+    "code": "async function debit(userId, amount) {\n  const user = await User.findById(userId);\n  if (user.balance < amount) throw new Error('Insufficient');\n  user.balance -= amount;\n  await user.save();\n}",
+    "payload": {
+      "lines": [
+        "async function debit(userId, amount) {",
+        "  const user = await User.findById(userId);",
+        "  if (user.balance < amount) throw new Error('Insufficient');",
+        "  user.balance -= amount;",
+        "  await user.save();",
+        "}"
+      ],
+      "buggyLineIndices": [1, 3, 4],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [3, 4],
+    "explanation": "Both concurrent calls read `balance = 50` before either writes. Use an atomic conditional update: `User.findOneAndUpdate({ _id: userId, balance: { $gte: amount } }, { $inc: { balance: -amount } })`.",
+    "trap": "Checking balance in JS memory before saving separately.",
+    "feedback": {
+      "onCorrect": "Atomic conditional DB update eliminates the TOCTOU race!",
+      "onWrong": "Both requests read `balance = 50` concurrently before either saves."
+    },
+    "tags": ["concurrency", "race-condition"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-002",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Concurrency Control",
+    "subtopic": "Bounded Concurrency Pool",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "You need to process 5,000 image URLs without opening 5,000 sockets at once (`Promise.all`) OR running strictly 1-by-1 (`for...of await`). Which statements are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "A bounded worker pool (e.g. `p-limit(10)`) keeps at most 10 promises in flight concurrently" },
+        { "id": "b", "label": "Opening 5,000 parallel `fetch()` calls can hit OS file-descriptor limits (`EMFILE`) and downstream rate limits" },
+        { "id": "c", "label": "`Promise.race` runs all 5,000 tasks in batches of 1 automatically" },
+        { "id": "d", "label": "Chunking into sequential batches of 10 (`Promise.all(chunk)`) works, though a sliding worker pool avoids waiting on the slowest item in each batch" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "A bounded concurrency pool (`p-limit` or `N` async workers pulling from a shared index) caps open sockets while avoiding batch-tail straggler delays.",
+    "trap": "Calling `Promise.all(items.map(...))` on thousands of network tasks.",
+    "feedback": {
+      "onCorrect": "Bounded concurrency keeps throughput high and sockets safe!",
+      "onWrong": "`Promise.race` does NOT batch tasks — use a bounded worker pool."
+    },
+    "tags": ["concurrency", "promises"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-003",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Event Loop Starvation",
+    "subtopic": "Microtask Queue Starvation",
+    "style": "edge-case-hunt",
+    "difficulty": 4,
+    "prompt": "This server stops responding to HTTP requests and `setTimeout` timers never fire! What queue is being starved by `loop()`?",
+    "code": "function loop() {\n  Promise.resolve().then(loop);\n}\nloop();",
+    "payload": {
+      "code": "function loop() {\n  Promise.resolve().then(loop);\n}\nloop();",
+      "acceptedAnswers": ["macrotask", "macrotasks", "timers", "i/o", "io", "event loop"],
+      "hint": "Node drains ALL microtasks before moving to timers/I/O..."
+    },
+    "correctAnswer": "macrotask",
+    "acceptedVariants": ["macrotasks", "timers", "i/o", "io", "event loop"],
+    "explanation": "Because Node drains the entire microtask queue (`Promise.then` / `queueMicrotask`) before advancing to the next event-loop phase, a recursive microtask loop starves all I/O and timers forever.",
+    "trap": "Assuming `Promise.resolve().then(...)` yields to I/O like `setImmediate()`.",
+    "feedback": {
+      "onCorrect": "Use `setImmediate()` if you want to yield to I/O!",
+      "onWrong": "Recursive microtasks starve the macrotask / I/O / timer queues."
+    },
+    "tags": ["event-loop", "starvation"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-004",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Memory Leaks",
+    "subtopic": "Unbounded In-Memory Cache",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Which module-level cache avoids crashing Node with `JavaScript heap out of memory` after a week in production?",
+    "code": null,
+    "payload": {
+      "versionA": "const userCache = new Map();\nexport async function getUser(id) {\n  if (!userCache.has(id)) userCache.set(id, await db.find(id));\n  return userCache.get(id);\n}",
+      "versionB": "const userCache = new LRUCache({ max: 5000, ttl: 60_000 });\nexport async function getUser(id) {\n  let u = userCache.get(id);\n  if (!u) { u = await db.find(id); userCache.set(id, u); }\n  return u;\n}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "A raw `Map` cache grows without bound until OOM. Always bound in-memory caches by max entries (LRU) and TTL.",
+    "trap": "Creating a `new Map()` cache with no eviction policy.",
+    "feedback": {
+      "onCorrect": "Bounded LRU + TTL prevents slow OOM crashes!",
+      "onWrong": "Version A leaks memory indefinitely as unique IDs grow."
+    },
+    "tags": ["memory-leak", "caching"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-005",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Testing & Flakiness",
+    "subtopic": "Clock-Dependent Test",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "`isExpired` passes locally at 2pm but fails around midnight UTC in CI because it calls `Date.now()` directly! Fix line 2 to accept an injectable `now = Date.now()` parameter.",
+    "code": "export function isExpired(expiresAt) {\n  return Date.now() > expiresAt;\n}",
+    "payload": {
+      "code": "export function isExpired(expiresAt) {\n  return Date.now() > expiresAt;\n}",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "acceptedAnswers": [
+        "export function isExpired(expiresAt, now = Date.now()) {",
+        "export function isExpired(expiresAt, now = Date.now())"
+      ]
+    },
+    "correctAnswer": "export function isExpired(expiresAt, now = Date.now()) {",
+    "acceptedVariants": [],
+    "explanation": "Injecting `now = Date.now()` makes time-based functions deterministic and effortless to unit test without global clock hacks.",
+    "trap": "Hardcoding `Date.now()` or `new Date()` deep inside pure business logic.",
+    "feedback": {
+      "onCorrect": "Dependency-injected time kills flaky tests!",
+      "onWrong": "Add `now = Date.now()` as a default parameter."
+    },
+    "tags": ["testing", "clean-code"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-006",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Async Patterns",
+    "subtopic": "Single-Flight Request Coalescing",
+    "style": "arrange-code",
+    "difficulty": 4,
+    "prompt": "Order the lines to coalesce concurrent identical `getConfig()` calls onto a single in-flight Promise (preventing cache stampedes).",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "let inflight = null;" },
+        { "id": "l2", "text": "export function getConfig() {" },
+        { "id": "l3", "text": "  if (inflight) return inflight;" },
+        { "id": "l4", "text": "  inflight = fetchConfig().finally(() => { inflight = null; });" },
+        { "id": "l5", "text": "  return inflight; }" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "Caching the in-flight Promise and clearing it in `.finally()` ensures 100 concurrent callers share 1 network/DB call, and future calls after settlement can refresh cleanly.",
+    "trap": "Only clearing `inflight` in `.then()` — if `fetchConfig()` rejects once, `inflight` stays stuck on the rejected Promise forever!",
+    "feedback": {
+      "onCorrect": "`.finally(() => { inflight = null; })` keeps error recovery safe!",
+      "onWrong": "Return existing `inflight` if set, otherwise create it with `.finally()` cleanup."
+    },
+    "tags": ["concurrency", "caching"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-007",
+    "level": "sde2",
+    "category": "js",
+    "topic": "JS Runtime",
+    "subtopic": "Proxy & Invariants",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `console.log(safe.missing, safe.port)` print?",
+    "code": "const safe = new Proxy({ port: 3000 }, {\n  get(target, prop) {\n    if (!(prop in target)) throw new Error(`Missing ${String(prop)}`);\n    return target[prop];\n  }\n});\ntry { console.log(safe.missing, safe.port); }\ncatch (e) { console.log(e.message); }",
+    "payload": {
+      "prompt": "Type the exact output.",
+      "code": "const safe = new Proxy({ port: 3000 }, {\n  get(target, prop) {\n    if (!(prop in target)) throw new Error(`Missing ${String(prop)}`);\n    return target[prop];\n  }\n});\ntry { console.log(safe.missing, safe.port); }\ncatch (e) { console.log(e.message); }",
+      "language": "javascript",
+      "acceptedAnswers": ["Missing missing"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Missing missing",
+    "acceptedVariants": [],
+    "explanation": "Evaluating `safe.missing` triggers the Proxy `get` trap, sees `'missing' in target` is false, and throws `Error('Missing missing')` before `safe.port` is evaluated.",
+    "trap": "Assuming `safe.missing` silently returns `undefined`.",
+    "feedback": {
+      "onCorrect": "Proxy `get` trap caught the missing config key!",
+      "onWrong": "`safe.missing` throws `'Missing missing'`."
+    },
+    "tags": ["proxy", "runtime"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-008",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Performance",
+    "subtopic": "JSON.parse Blocking & Size",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "`JSON.parse()` and `JSON.stringify()` are asynchronous when called inside an `async` function and will not block the event loop on a 40MB string.",
+    "code": null,
+    "payload": {
+      "statement": "`JSON.parse()` and `JSON.stringify()` are asynchronous when called inside an `async` function and will not block the event loop on a 40MB string.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! `JSON.parse`/`JSON.stringify` are always 100% synchronous and block the event loop proportionally to payload size.",
+    "trap": "Assuming wrapping synchronous CPU work in `async` makes it non-blocking.",
+    "feedback": {
+      "onCorrect": "Stream large JSON or cap payload sizes!",
+      "onWrong": "`JSON.parse`/`stringify` are always synchronous."
+    },
+    "tags": ["json", "event-loop"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-009",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Code Review",
+    "subtopic": "Silent Catch Swallowing",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "In a PR review, why should you flag `try { await chargeCard(); } catch {}` (an empty catch block)?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["silent", "swallow", "log", "debug", "fail", "observability", "false"],
+      "sampleAnswer": "It silently swallows failures, hides bugs/outages from logs and monitoring, and lets execution proceed as if charging succeeded."
+    },
+    "correctAnswer": "It silently swallows failures, hides bugs/outages from logs and monitoring, and lets execution proceed as if charging succeeded.",
+    "acceptedVariants": [],
+    "explanation": "Silent `catch {}` blocks mask production incidents and corrupt state. At minimum, log structured context or rethrow domain errors.",
+    "trap": "Adding empty `catch {}` blocks to 'stop crashes'.",
+    "feedback": {
+      "onCorrect": "Never swallow errors silently in critical paths!",
+      "onWrong": "Think about silent failures and lost observability."
+    },
+    "tags": ["code-review", "errors"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-010",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Testing",
+    "subtopic": "Test Doubles",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each testing concept to its role.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Spy" },
+        { "id": "l2", "label": "Stub" },
+        { "id": "l3", "label": "Fake" },
+        { "id": "l4", "label": "Contract / Integration Test" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Lightweight working implementation (e.g. in-memory DB)" },
+        { "id": "r2", "label": "Records calls/args while optionally running real code" },
+        { "id": "r3", "label": "Verifies real HTTP/DB wiring across module boundaries" },
+        { "id": "r4", "label": "Returns canned answers for specific inputs" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r3" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r4", "l3": "r1", "l4": "r3" },
+    "acceptedVariants": [],
+    "explanation": "Spies observe calls, stubs return canned responses, fakes provide lightweight working implementations, and integration tests verify real wiring.",
+    "trap": "Mocking so much in unit tests that you only test your mocks.",
+    "feedback": {
+      "onCorrect": "Test doubles matched!",
+      "onWrong": "Fake = working lightweight impl; Stub = canned return; Spy = call recorder."
+    },
+    "tags": ["testing", "architecture"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-011",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Concurrency",
+    "subtopic": "AbortSignal.any Composition",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Combine a user-cancel `controller.signal` and a 5-second timeout signal so EITHER aborts the fetch.",
+    "code": "const signal = AbortSignal.{{0}}([controller.signal, AbortSignal.timeout(5000)]);",
+    "payload": {
+      "template": "const signal = AbortSignal.{{0}}([controller.signal, AbortSignal.timeout(5000)]);",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["any"], "caseSensitive": true }],
+      "wordBank": ["any", "all", "race", "merge"]
+    },
+    "correctAnswer": "any",
+    "acceptedVariants": [],
+    "explanation": "`AbortSignal.any([...signals])` creates a composite signal that aborts as soon as any input signal aborts.",
+    "trap": "Only wiring `AbortSignal.timeout()` and losing user-initiated cancellation.",
+    "feedback": {
+      "onCorrect": "`AbortSignal.any` composes cancel + timeout cleanly!",
+      "onWrong": "Use `AbortSignal.any([...])`."
+    },
+    "tags": ["fetch", "abort-controller"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-012",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Numbers & Currency",
+    "subtopic": "Floating Point Cents Trap",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `(0.1 + 0.2) === 0.3` print?",
+    "code": "console.log((0.1 + 0.2) === 0.3);",
+    "payload": {
+      "prompt": "Type `true` or `false`.",
+      "code": "console.log((0.1 + 0.2) === 0.3);",
+      "language": "javascript",
+      "acceptedAnswers": ["false"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false",
+    "acceptedVariants": [],
+    "explanation": "Binary IEEE 754 floats represent `0.1 + 0.2` as `0.30000000000000004`. Store money in integer minor units (cents/paise) instead of floats.",
+    "trap": "Comparing dollar/rupee floats with `===` in checkout logic.",
+    "feedback": {
+      "onCorrect": "Always store money in integer cents/paise!",
+      "onWrong": "`0.1 + 0.2` is `0.30000000000000004` -> `false`."
+    },
+    "tags": ["numbers", "payments"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-013",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Async Generators",
+    "subtopic": "Paginating with for await...of",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why is an `async function*` generator great for streaming paginated DB/API results?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Consumers pull pages lazily with `for await (const page of fetchPages())` and can `break` early without fetching remaining pages" },
+        { "id": "b", "label": "It preloads all pages into RAM before the first loop iteration" },
+        { "id": "c", "label": "It bypasses HTTP rate limits automatically" },
+        { "id": "d", "label": "It runs inside a Web Worker automatically" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Async generators fetch one page per `next()` demand and stop immediately if the caller `break`s, keeping memory and API calls minimal.",
+    "trap": "Loading 100 pages into one giant array before processing.",
+    "feedback": {
+      "onCorrect": "Lazy async iteration scales cleanly!",
+      "onWrong": "`async function*` yields pages on demand and stops on `break`."
+    },
+    "tags": ["async-generators", "pagination"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-014",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Error Diagnostics",
+    "subtopic": "Circular JSON Serialization",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "Logging `JSON.stringify(req)` in Express throws this error. Why?",
+    "code": "TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'IncomingMessage'\n    |     property 'socket' -> object with constructor 'Socket'\n    --- property '_httpMessage' closes the circle",
+    "payload": {
+      "logOutput": "TypeError: Converting circular structure to JSON (IncomingMessage -> socket -> _httpMessage)",
+      "options": [
+        { "id": "a", "label": "`req` contains circular references (`req.socket._httpMessage`), which `JSON.stringify` cannot serialize" },
+        { "id": "b", "label": "The JSON payload exceeded 100MB" },
+        { "id": "c", "label": "`req.body` contained `undefined`" },
+        { "id": "d", "label": "Express 4 does not support `JSON.stringify`" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Node's `IncomingMessage` (`req`) has circular pointers to `Socket`. Log only explicit safe fields (`{ method: req.method, path: req.path, requestId: req.id }`).",
+    "trap": "Passing the entire `req` or `err` Axios object straight into `JSON.stringify`.",
+    "feedback": {
+      "onCorrect": "Pick explicit log fields instead of serializing raw `req`!",
+      "onWrong": "`req` has circular references between `IncomingMessage` and `Socket`."
+    },
+    "tags": ["json", "logging"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-015",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Determinism",
+    "subtopic": "Object Key Ordering in JSON",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "In JS, `JSON.stringify({ a: 1, b: 2 }) === JSON.stringify({ b: 2, a: 1 })` is always `true`.",
+    "code": null,
+    "payload": {
+      "statement": "In JS, `JSON.stringify({ a: 1, b: 2 }) === JSON.stringify({ b: 2, a: 1 })` is always `true`.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! `JSON.stringify` preserves insertion order for string keys, so `{ a: 1, b: 2 }` and `{ b: 2, a: 1 }` produce different strings — which breaks naive cache-key or HMAC comparisons unless keys are sorted canonically.",
+    "trap": "Using `JSON.stringify(filterObj)` as a cache key when key insertion order varies.",
+    "feedback": {
+      "onCorrect": "Sort keys canonically before hashing or building cache keys!",
+      "onWrong": "`JSON.stringify` preserves key insertion order."
+    },
+    "tags": ["json", "caching"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-016",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Regex",
+    "subtopic": "Stateful /g Flag Bug",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "`isSlug('react')` returns `true` on the first call, then `false` on the SECOND identical call! Tap the buggy line.",
+    "code": "const SLUG_RE = /^[a-z0-9-]+$/g;\nfunction isSlug(s) {\n  return SLUG_RE.test(s);\n}",
+    "payload": {
+      "lines": [
+        "const SLUG_RE = /^[a-z0-9-]+$/g;",
+        "function isSlug(s) {",
+        "  return SLUG_RE.test(s);",
+        "}"
+      ],
+      "buggyLineIndices": [0],
+      "language": "javascript"
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [],
+    "explanation": "A global (`/g`) regex is stateful via `lastIndex`! Calling `.test()` advances `lastIndex` to the end, making the next `.test('react')` fail. Remove `/g` for validation regexes.",
+    "trap": "Adding `/g` to a shared validation regex.",
+    "feedback": {
+      "onCorrect": "Never put `/g` on `.test()` validation regexes!",
+      "onWrong": "Line 1's `/g` flag makes `SLUG_RE.lastIndex` stateful across calls."
+    },
+    "tags": ["regex", "bugs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-017",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Timers & Cleanup",
+    "subtopic": "unref() Background Timers",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Call `.unref()` on a background metrics `setInterval` so it doesn't keep the Node process alive during graceful shutdown.",
+    "code": "const metricsTimer = setInterval(flushMetrics, 10_000);\nmetricsTimer.{{0}}();",
+    "payload": {
+      "template": "const metricsTimer = setInterval(flushMetrics, 10_000);\nmetricsTimer.{{0}}();",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["unref"], "caseSensitive": true }]
+    },
+    "correctAnswer": "unref",
+    "acceptedVariants": [],
+    "explanation": "`timer.unref()` tells Node's event loop not to wait for that timer if nothing else (like an open HTTP server) is keeping the process alive.",
+    "trap": "Leaving background `setInterval`s active and hanging Jest/Vitest or shutdown.",
+    "feedback": {
+      "onCorrect": "`timer.unref()` keeps shutdowns clean!",
+      "onWrong": "Use `metricsTimer.unref()`."
+    },
+    "tags": ["node", "timers"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-js-018",
+    "level": "sde2",
+    "category": "js",
+    "topic": "Promises",
+    "subtopic": "Timeout Wrapper Cleanup",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Which `withTimeout(promise, ms)` helper avoids leaking dangling `setTimeout` handles when `promise` resolves fast?",
+    "code": null,
+    "payload": {
+      "versionA": "function withTimeout(p, ms) {\n  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('Timeout')), ms))]);\n}",
+      "versionB": "function withTimeout(p, ms) {\n  let id;\n  const timeout = new Promise((_, rej) => { id = setTimeout(() => rej(new Error('Timeout')), ms); });\n  return Promise.race([p, timeout]).finally(() => clearTimeout(id));\n}",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Version B clears the timer in `.finally()` as soon as `p` settles, preventing leaked timers in tests and high-throughput APIs.",
+    "trap": "Leaving `setTimeout` running after `Promise.race` finishes.",
+    "feedback": {
+      "onCorrect": "Always `clearTimeout` in `.finally()`!",
+      "onWrong": "Version A leaks the timer even when `p` resolves in 5ms."
+    },
+    "tags": ["promises", "timers"],
+    "status": "approved"
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "id": "sde2-dep-001",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Docker Optimization",
+    "subtopic": "Multi-Stage Builds",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why use a multi-stage `Dockerfile` (`FROM node:22 AS builder` -> `FROM node:22-alpine AS runner`)? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Strips build tools, TypeScript compiler, and `devDependencies` from the final production image" },
+        { "id": "b", "label": "Shrinks image size dramatically (faster deploys and smaller attack surface)" },
+        { "id": "c", "label": "Prevents source `.ts` files or `.git` history from shipping into the runtime container" },
+        { "id": "d", "label": "Allows a single container to run without a Linux kernel" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Multi-stage builds compile in `builder` and copy only `dist/` + production dependencies into a minimal `runner` image.",
+    "trap": "Shipping build compilers, `devDependencies`, and source tests in production images.",
+    "feedback": {
+      "onCorrect": "Lean, fast, minimal-attack-surface images with multi-stage builds!",
+      "onWrong": "Multi-stage builds strip dev tools and shrink runtime images."
+    },
+    "tags": ["docker", "ci-cd"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-002",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Docker Compose",
+    "subtopic": "Service Startup Ordering",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "The API container starts before MongoDB finishes booting and crashes on `connect()`! Fix line 3 so `api` waits for `mongo`'s healthcheck.",
+    "code": "api:\n  depends_on:\n    - mongo",
+    "payload": {
+      "code": "api:\n  depends_on:\n    mongo:\n      condition: service_started",
+      "language": "yaml",
+      "editableLineIndices": [3],
+      "acceptedAnswers": [
+        "condition: service_healthy",
+        "      condition: service_healthy"
+      ]
+    },
+    "correctAnswer": "condition: service_healthy",
+    "acceptedVariants": ["      condition: service_healthy"],
+    "explanation": "`service_started` only waits for the container PID to start, NOT for MongoDB to accept connections. Use `condition: service_healthy` alongside a `healthcheck` on `mongo`.",
+    "trap": "Assuming `depends_on: [mongo]` waits until MongoDB is ready for queries.",
+    "feedback": {
+      "onCorrect": "`condition: service_healthy` + DB healthcheck fixes boot races!",
+      "onWrong": "Change `service_started` to `service_healthy`."
+    },
+    "tags": ["docker-compose", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-003",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Zero-Downtime Deploys",
+    "subtopic": "Blue-Green Deploy & Rollback",
+    "style": "workflow-design",
+    "difficulty": 3,
+    "prompt": "Order the Blue-Green deployment flow so rollback takes <1 second if smoke checks fail.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Provision Green environment with v2 while Blue (v1) still serves 100% traffic" },
+        { "id": "l2", "text": "Run `/api/health` readiness and synthetic smoke tests against Green" },
+        { "id": "l3", "text": "Switch load balancer / router from Blue to Green" },
+        { "id": "l4", "text": "Keep Blue warm briefly; if error rate spikes, flip traffic back to Blue" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Blue-Green runs v2 in parallel, verifies health before shifting traffic, and keeps v1 warm for instant rollback.",
+    "trap": "Destroying v1 immediately before verifying v2 under live traffic.",
+    "feedback": {
+      "onCorrect": "Instant rollback with Blue-Green!",
+      "onWrong": "Boot Green -> verify health -> switch LB -> keep Blue warm for instant rollback."
+    },
+    "tags": ["blue-green", "rollback"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-004",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Secrets Management",
+    "subtopic": "Runtime Secrets vs Image Layers",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Passing `ARG JWT_SECRET` and deleting `.env` in a later `RUN rm .env` Dockerfile step completely removes the secret from the Docker image.",
+    "code": null,
+    "payload": {
+      "statement": "Passing `ARG JWT_SECRET` and deleting `.env` in a later `RUN rm .env` Dockerfile step completely removes the secret from the Docker image.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Docker image layers are append-only: any file or `ARG` written in an earlier layer stays readable in image history (`docker history`). Inject secrets at runtime via env vars or secret mounts.",
+    "trap": "Thinking `RUN rm .env` erases a secret from earlier Docker layers.",
+    "feedback": {
+      "onCorrect": "Inject runtime secrets via platform env / secret managers, never in Docker layers!",
+      "onWrong": "Earlier Docker layers remain inspectable even after `rm` in a later layer."
+    },
+    "tags": ["docker", "secrets"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-005",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Monitoring & Alerting",
+    "subtopic": "p99 Latency vs Average",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Why do production alerts track `p95` / `p99` latency instead of average (`mean`) response time?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["outliers", "tail", "skew", "percent", "hide", "average", "slow"],
+      "sampleAnswer": "Averages hide tail latency — 95% fast 20ms responses mask 5% of users suffering 8-second timeouts."
+    },
+    "correctAnswer": "Averages hide tail latency — 95% fast 20ms responses mask 5% of users suffering 8-second timeouts.",
+    "acceptedVariants": [],
+    "explanation": "Means smooth away tail spikes. `p95` and `p99` expose worst-case latency experienced by real users.",
+    "trap": "Celebrating a 40ms mean while `p99` is 6 seconds.",
+    "feedback": {
+      "onCorrect": "Monitor tail latency (`p95`/`p99`) to catch real user pain!",
+      "onWrong": "Think about how averages mask slow tail outliers."
+    },
+    "tags": ["monitoring", "observability"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-006",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Docker Security",
+    "subtopic": "Non-Root Container User",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Switch away from `root` inside the `node:22-alpine` runtime stage for least privilege.",
+    "code": "USER {{0}}\nCMD [\"node\", \"src/index.js\"]",
+    "payload": {
+      "template": "USER {{0}}\nCMD [\"node\", \"src/index.js\"]",
+      "language": "dockerfile",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["node"], "caseSensitive": true }],
+      "wordBank": ["node", "root", "sudo", "admin"]
+    },
+    "correctAnswer": "node",
+    "acceptedVariants": [],
+    "explanation": "Official Node images include a built-in unprivileged `node` user (`USER node`), reducing container-escape blast radius.",
+    "trap": "Running Node containers as `root` by default.",
+    "feedback": {
+      "onCorrect": "`USER node` applies least privilege cleanly!",
+      "onWrong": "Official Node images provide the `node` non-root user."
+    },
+    "tags": ["docker", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-007",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Release Strategies",
+    "subtopic": "Deployment Patterns",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each release strategy to its mechanism.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Blue-Green" },
+        { "id": "l2", "label": "Rolling Update" },
+        { "id": "l3", "label": "Canary Release" },
+        { "id": "l4", "label": "Feature Flag" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Routes 1%–5% of live traffic to v2 before full rollout" },
+        { "id": "r2", "label": "Decouples code deploy from feature activation at runtime" },
+        { "id": "r3", "label": "Maintains two full environments and switches LB atomically" },
+        { "id": "r4", "label": "Replaces old instances incrementally in batches" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Blue-Green swaps two full environments; Rolling updates batch by batch; Canary shifts small traffic %; Feature flags toggle behavior without redeploying.",
+    "trap": "Using a full redeploy just to disable one broken UI feature.",
+    "feedback": {
+      "onCorrect": "All 4 release strategies matched!",
+      "onWrong": "Canary = small % traffic; Feature Flag = runtime toggle."
+    },
+    "tags": ["deploy", "releases"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-008",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "CI/CD Security",
+    "subtopic": "GitHub Actions Pull Request Risks",
+    "style": "read-error",
+    "difficulty": 3,
+    "prompt": "Why is running `pull_request_target` with `actions/checkout` on a fork PR's head SHA dangerous?",
+    "code": "on: pull_request_target\nsteps:\n  - uses: actions/checkout@v4\n    with: { ref: ${{ github.event.pull_request.head.sha }} }\n  - run: npm test",
+    "payload": {
+      "logOutput": "pull_request_target + checkout of PR head SHA + npm test",
+      "options": [
+        { "id": "a", "label": "Untrusted fork code runs with access to your repository's production CI secrets and write token" },
+        { "id": "b", "label": "`npm test` cannot run inside GitHub Actions" },
+        { "id": "c", "label": "`actions/checkout@v4` deletes the `main` branch" },
+        { "id": "d", "label": "Fork PRs always bypass ESLint" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`pull_request_target` runs in the base repo's privileged context with secrets! Checking out untrusted fork code and running `npm test` lets an attacker exfiltrate secrets.",
+    "trap": "Using `pull_request_target` when `pull_request` (no secrets) was intended.",
+    "feedback": {
+      "onCorrect": "Never run untrusted fork code inside `pull_request_target`!",
+      "onWrong": "`pull_request_target` grants base-repo secrets to the workflow."
+    },
+    "tags": ["ci-cd", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-009",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Container Debugging",
+    "subtopic": "OOMKilled Exit Code 137",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "Your container suddenly exits with status `137` (`128 + 9` SIGKILL) under a traffic spike. What happened?",
+    "code": "// Kubernetes / Docker container status: OOMKilled (Exit Code 137)",
+    "payload": {
+      "prompt": "Type `OOM` (or `Out of Memory`).",
+      "code": "// Container exceeded cgroup memory limit -> SIGKILL (137)",
+      "language": "text",
+      "acceptedAnswers": ["OOM", "Out of Memory", "OOMKilled", "memory"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "OOM",
+    "acceptedVariants": ["Out of Memory", "OOMKilled", "memory"],
+    "explanation": "Exit code `137` (`128 + SIGKILL`) in Docker/K8s almost always means the Linux kernel OOM-killer terminated the process for exceeding its memory limit.",
+    "trap": "Assuming `137` is a Node syntax error or uncaught JS exception (which exits with `1`).",
+    "feedback": {
+      "onCorrect": "Exit 137 = `SIGKILL` (usually OOMKilled)!",
+      "onWrong": "Exit 137 means the container hit its memory limit (`OOM`)."
+    },
+    "tags": ["docker", "debugging"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dep-010",
+    "level": "sde2",
+    "category": "deploy",
+    "topic": "Docker CLI",
+    "subtopic": "Debugging Inside Running Container",
+    "style": "command-type",
+    "difficulty": 2,
+    "prompt": "Type the Docker command to open an interactive `/bin/sh` shell inside a running container named `hotfix-api`.",
+    "code": null,
+    "payload": {
+      "acceptedAnswers": ["docker exec -it hotfix-api /bin/sh", "docker exec -it hotfix-api sh"],
+      "caseSensitive": true,
+      "placeholder": "docker exec ..."
+    },
+    "correctAnswer": "docker exec -it hotfix-api sh",
+    "acceptedVariants": ["docker exec -it hotfix-api /bin/sh"],
+    "explanation": "`docker exec -it <container> sh` attaches an interactive terminal to inspect env, files, or network connectivity inside a running Alpine container.",
+    "trap": "Using `docker run` (which starts a brand-new container) instead of `docker exec`.",
+    "feedback": {
+      "onCorrect": "`docker exec -it` inspects live containers!",
+      "onWrong": "Use `docker exec -it hotfix-api sh`."
+    },
+    "tags": ["docker", "cli"],
+    "status": "approved"
+  }
+]

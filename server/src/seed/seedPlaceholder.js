@@ -11,6 +11,7 @@ const CONTENT_DIRS = [
   path.resolve(__dirname, '../../../content/intern'),
   path.resolve(__dirname, '../../../content/junior'),
   path.resolve(__dirname, '../../../content/sde1'),
+  path.resolve(__dirname, '../../../content/sde2'),
 ];
 
 const LEVELS = [
@@ -71,7 +72,12 @@ const LEVELS = [
     name: 'SDE-2',
     order: 5,
     description: 'Race conditions, N+1, XSS/CSRF/injection, graphs/DP, CI/CD, scaling & CDNs.',
-    allowedPostTypes: ['mcq', 'what-prints', 'type-the-fix', 'bug-hunt', 'order-the-steps', 'edge-case', 'pr-review'],
+    allowedPostTypes: [
+      'mcq', 'predict-output', 'fill-blank', 'short-answer', 'fix-bug',
+      'arrange-code', 'spot-line', 'match-nodes', 'true-or-myth', 'read-error',
+      'refactor-pick', 'command-type', 'edge-case-hunt', 'workflow-design',
+      'complexity-call', 'add-component', 'query-builder', 'boss-post',
+    ],
     levelUpConfig: { targetAccuracy: 0.8, windowSize: 12, requireBossPost: true },
   },
   {

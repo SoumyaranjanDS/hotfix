@@ -1,0 +1,78 @@
+[
+  {
+    "id": "sde2-boss-001",
+    "level": "sde2",
+    "category": "js",
+    "topic": "SDE-2 Boss Gate",
+    "subtopic": "PR Review: Races, N+1 & Rollback",
+    "style": "boss-post",
+    "difficulty": 4,
+    "isBoss": true,
+    "prompt": "BOSS GATE (PR Review): Catch the N+1 query, fix the wallet double-spend race condition, and order the safe Blue-Green deploy.",
+    "code": null,
+    "payload": {
+      "steps": [
+        {
+          "stepIndex": 0,
+          "style": "spot-line",
+          "prompt": "Step 1/3: This PR triggers an N+1 query on 100 orders. Tap the offending line.",
+          "payload": {
+            "lines": [
+              "const orders = await Order.find({ userId }).limit(100).lean();",
+              "for (const o of orders) {",
+              "  o.item = await Item.findById(o.itemId).lean();",
+              "}",
+              "res.json({ orders });"
+            ],
+            "buggyLineIndices": [2],
+            "language": "javascript"
+          },
+          "correctAnswer": 2,
+          "explanation": "Awaiting `Item.findById` inside a `for` loop triggers 100 extra DB round-trips. Batch with `$in`."
+        },
+        {
+          "stepIndex": 1,
+          "style": "fix-bug",
+          "prompt": "Step 2/3: Fix the race condition by adding `balance: { $gte: amount }` to the `findOneAndUpdate` filter on line 2.",
+          "payload": {
+            "code": "const updated = await Wallet.findOneAndUpdate(\n  { _id: userId },\n  { $inc: { balance: -amount } },\n  { new: true }\n);",
+            "language": "javascript",
+            "editableLineIndices": [1],
+            "acceptedAnswers": [
+              "{ _id: userId, balance: { $gte: amount } },",
+              "  { _id: userId, balance: { $gte: amount } },"
+            ]
+          },
+          "correctAnswer": "  { _id: userId, balance: { $gte: amount } },",
+          "explanation": "Conditional atomic `findOneAndUpdate` prevents negative balances under concurrent double-taps."
+        },
+        {
+          "stepIndex": 2,
+          "style": "workflow-design",
+          "prompt": "Step 3/3: Order the safe Blue-Green release & rollback flow.",
+          "payload": {
+            "lines": [
+              { "id": "l1", "text": "Deploy Green (v2) in parallel while Blue (v1) serves live traffic" },
+              { "id": "l2", "text": "Verify `/api/health` readiness & smoke tests on Green" },
+              { "id": "l3", "text": "Switch load balancer to Green" },
+              { "id": "l4", "text": "Monitor p99 & error rate; flip back to Blue if alerts fire" }
+            ],
+            "correctOrder": ["l1", "l2", "l3", "l4"]
+          },
+          "correctAnswer": ["l1", "l2", "l3", "l4"],
+          "explanation": "Verify Green before shifting traffic, and keep Blue warm for instant rollback."
+        }
+      ]
+    },
+    "correctAnswer": [2, "  { _id: userId, balance: { $gte: amount } },", ["l1", "l2", "l3", "l4"]],
+    "acceptedVariants": [],
+    "explanation": "PR approved! You eliminated the N+1 query, prevented concurrent double-spends, and shipped with a safe rollback plan.",
+    "trap": "Approving a PR with `await findById()` inside loops or non-atomic balance checks.",
+    "feedback": {
+      "onCorrect": "SDE-2 Boss Gate cleared! Welcome to Senior-level systems.",
+      "onWrong": "Check each step: N+1 line, atomic `$gte` filter, and Blue-Green order."
+    },
+    "tags": ["boss-post", "sde2", "pr-review"],
+    "status": "approved"
+  }
+]

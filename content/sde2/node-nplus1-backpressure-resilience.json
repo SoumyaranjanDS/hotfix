@@ -1,0 +1,478 @@
+[
+  {
+    "id": "sde2-node-001",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Streams & Error Handling",
+    "subtopic": "pipeline() vs .pipe()",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why should production Node services use `await pipeline(src, transform, res)` from `node:stream/promises` instead of `src.pipe(transform).pipe(res)`? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "`.pipe()` does NOT forward stream errors or destroy upstream streams on client disconnect, leaking file descriptors" },
+        { "id": "b", "label": "`pipeline()` automatically destroys all streams in the chain when any stream errors or closes" },
+        { "id": "c", "label": "`pipeline()` returns a Promise that works cleanly with `try/catch`" },
+        { "id": "d", "label": "`pipeline()` loads the entire file into a Buffer first" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "`.pipe()` leaks open file descriptors if a downstream stream errors or the HTTP client aborts. `stream/promises` `pipeline()` tears down every stream and surfaces errors via `await`.",
+    "trap": "Chaining `.pipe()` without error/close cleanup.",
+    "feedback": {
+      "onCorrect": "`stream/promises` `pipeline()` prevents stream FD leaks!",
+      "onWrong": "`pipeline()` streams chunks cleanly without buffering the whole file."
+    },
+    "tags": ["streams", "node"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-002",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Idempotency",
+    "subtopic": "Double-Tap Payment Prevention",
+    "style": "workflow-design",
+    "difficulty": 4,
+    "prompt": "Order the steps for an idempotent `POST /api/orders` endpoint using an `Idempotency-Key` header.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Read `Idempotency-Key` header from request" },
+        { "id": "l2", "text": "Atomically check/insert key in Redis/Mongo (`in_progress` lock)" },
+        { "id": "l3", "text": "If completed entry exists, return cached status & body immediately" },
+        { "id": "l4", "text": "Otherwise execute charge + save order, store final response under key, return 201" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Atomic lock/lookup on `(userId, idempotencyKey)` guarantees that retries or double-taps return the same outcome without charging twice.",
+    "trap": "Checking `if (await Key.findOne())` non-atomically, which lets two simultaneous double-tap requests both pass.",
+    "feedback": {
+      "onCorrect": "Idempotency keys make payment retries safe!",
+      "onWrong": "Read key -> atomic lock/check -> return cached if done -> else execute & store."
+    },
+    "tags": ["idempotency", "payments"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-003",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Security & Performance",
+    "subtopic": "ReDoS (Catastrophic Backtracking)",
+    "style": "spot-line",
+    "difficulty": 4,
+    "prompt": "A malicious 40-character input freezes the entire Node server at 100% CPU for minutes! Tap the line causing ReDoS.",
+    "code": "const EMAIL_RE = /^([a-zA-Z0-9]+)+@example\\.com$/;\napp.post('/check', (req, res) => {\n  res.json({ ok: EMAIL_RE.test(String(req.body.email || '')) });\n});",
+    "payload": {
+      "lines": [
+        "const EMAIL_RE = /^([a-zA-Z0-9]+)+@example\\.com$/;",
+        "app.post('/check', (req, res) => {",
+        "  res.json({ ok: EMAIL_RE.test(String(req.body.email || '')) });",
+        "});"
+      ],
+      "buggyLineIndices": [0],
+      "language": "javascript"
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [],
+    "explanation": "Nested quantifiers `([a-zA-Z0-9]+)+` cause exponential backtracking (`O(2^n)`) on non-matching inputs like `'aaaaaaaaaaaaaaaaaaaaaaaa!'` (ReDoS), freezing Node's single JS thread!",
+    "trap": "Writing nested `+`/`*` regex quantifiers without length caps or linear regexes.",
+    "feedback": {
+      "onCorrect": "Avoid nested quantifiers like `(...+)+` and cap input length!",
+      "onWrong": "Line 1 has nested quantifiers `([a-zA-Z0-9]+)+` causing catastrophic backtracking."
+    },
+    "tags": ["redos", "regex", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-004",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Resilience",
+    "subtopic": "Circuit Breaker States",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each Circuit Breaker state to what it does.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Closed" },
+        { "id": "l2", "label": "Open" },
+        { "id": "l3", "label": "Half-Open" },
+        { "id": "l4", "label": "Retry + Jitter" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Fails fast immediately without calling the struggling downstream service" },
+        { "id": "r2", "label": "Spreads retry timestamps randomly to avoid synchronized retry storms" },
+        { "id": "r3", "label": "Normal operation — requests pass through while tracking failure rate" },
+        { "id": "r4", "label": "Lets a few probe requests through after cooldown to test recovery" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Circuit breakers fail fast when Open, probe recovery in Half-Open, and resume in Closed; jittered backoff stops retry storms.",
+    "trap": "Retrying failed downstream calls immediately in tight loops when the downstream DB/API is already overloaded.",
+    "feedback": {
+      "onCorrect": "Circuit breaker states matched!",
+      "onWrong": "Closed = normal, Open = fail-fast, Half-Open = probe recovery."
+    },
+    "tags": ["resilience", "circuit-breaker"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-005",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Graceful Shutdown",
+    "subtopic": "Draining Connections on SIGTERM",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Order the graceful shutdown sequence when Kubernetes/Render sends `SIGTERM`.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Mark readiness probe `/api/health` as 503 so load balancer stops sending new traffic" },
+        { "id": "l2", "text": "Call `server.close(...)` to stop accepting new TCP connections while finishing active requests" },
+        { "id": "l3", "text": "Close MongoDB & Redis connection pools cleanly" },
+        { "id": "l4", "text": "Exit process with code 0 (with a hard force-exit timeout guard)" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Fail readiness first, drain active HTTP requests via `server.close()`, close DB/Redis clients, then exit `0`.",
+    "trap": "Closing MongoDB BEFORE `server.close()` finishes in-flight requests, causing 500s.",
+    "feedback": {
+      "onCorrect": "Zero-downtime graceful shutdown sequence!",
+      "onWrong": "Mark unhealthy -> drain HTTP server -> close DB/Redis -> exit 0."
+    },
+    "tags": ["shutdown", "deployment"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-006",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Backpressure",
+    "subtopic": "Respecting writable.write() Return Value",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "In a custom stream loop, ignoring `const ok = res.write(chunk)` when `ok` is `false` can buffer gigabytes in RAM if the client is on a slow 3G connection.",
+    "code": null,
+    "payload": {
+      "statement": "In a custom stream loop, ignoring `const ok = res.write(chunk)` when `ok` is `false` can buffer gigabytes in RAM if the client is on a slow 3G connection.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! When `stream.write()` returns `false`, its internal buffer reached `highWaterMark`; pause producing until `'drain'` fires (or use `pipeline()`).",
+    "trap": "Pushing chunks in a tight loop without checking `write()`'s boolean return value.",
+    "feedback": {
+      "onCorrect": "Backpressure protects server RAM against slow clients!",
+      "onWrong": "`write()` returning `false` signals you to pause until `'drain'`."
+    },
+    "tags": ["streams", "backpressure"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-007",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Observability",
+    "subtopic": "Event Loop Lag Monitoring",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Import Node's built-in helper from `node:perf_hooks` to measure event loop delay percentiles.",
+    "code": "import { {{0}} } from 'node:perf_hooks';\nconst h = monitorEventLoopDelay({ resolution: 20 });\nh.enable();",
+    "payload": {
+      "template": "import { {{0}} } from 'node:perf_hooks';\nconst h = monitorEventLoopDelay({ resolution: 20 });\nh.enable();",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["monitorEventLoopDelay"], "caseSensitive": true }]
+    },
+    "correctAnswer": "monitorEventLoopDelay",
+    "acceptedVariants": [],
+    "explanation": "`monitorEventLoopDelay` tracks p50/p95/p99 event-loop lag in nanoseconds so you detect CPU blocking before users see timeouts.",
+    "trap": "Looking only at CPU % instead of event loop lag in single-threaded Node.",
+    "feedback": {
+      "onCorrect": "`monitorEventLoopDelay` surfaces event-loop stalls early!",
+      "onWrong": "The helper name is `monitorEventLoopDelay`."
+    },
+    "tags": ["observability", "node"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-008",
+    "level": "sde2",
+    "category": "node",
+    "topic": "HTTP Keep-Alive",
+    "subtopic": "Proxy Idle Timeout Race (502)",
+    "style": "read-error",
+    "difficulty": 4,
+    "prompt": "Users intermittently get `502 Bad Gateway` from your ALB/Nginx proxy while Node logs no errors. Why?",
+    "code": "ALB/Nginx: upstream prematurely closed connection while reading response header from upstream (502)",
+    "payload": {
+      "logOutput": "upstream prematurely closed connection while reading response header (502)",
+      "options": [
+        { "id": "a", "label": "Node's default `server.keepAliveTimeout` (5s) is shorter than the load balancer's idle timeout (60s), causing a race when reusing a closing socket" },
+        { "id": "b", "label": "Express `helmet()` blocks keep-alive headers" },
+        { "id": "c", "label": "Node cannot serve HTTPS behind Nginx" },
+        { "id": "d", "label": "MongoDB closed the socket" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "If Node closes an idle keep-alive socket at 5s right as the LB sends a new request over it, the LB gets a reset and returns `502`. Set `server.keepAliveTimeout` > LB timeout (e.g. `65000`) and `headersTimeout` slightly higher.",
+    "trap": "Leaving `server.keepAliveTimeout` at Node's 5s default behind AWS ALB (60s).",
+    "feedback": {
+      "onCorrect": "Set `server.keepAliveTimeout = 65_000` and `headersTimeout = 66_000`!",
+      "onWrong": "Node's 5s keep-alive timeout races with the LB's 60s pool."
+    },
+    "tags": ["networking", "502", "node"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-009",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Express Middleware",
+    "subtopic": "AsyncLocalStorage Request Context",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "How does `AsyncLocalStorage` (from `node:async_hooks`) help in Express services?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Automatically propagates `requestId` and `userId` across all `await` calls for logging without threading `req` into every function" },
+        { "id": "b", "label": "Replaces Redis for distributed cross-server caching" },
+        { "id": "c", "label": "Persists request bodies to `localStorage` in the browser" },
+        { "id": "d", "label": "Compiles JavaScript to native C++ addons" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`AsyncLocalStorage` provides async-safe per-request context across Promises, so your logger and DB hooks always know the current `requestId`.",
+    "trap": "Storing `currentRequestId` in a module-level `let` variable (which corrupts under concurrent requests!).",
+    "feedback": {
+      "onCorrect": "`AsyncLocalStorage` = clean per-request context across `await`s!",
+      "onWrong": "Never use a module-global `let`; `AsyncLocalStorage` isolates context per async chain."
+    },
+    "tags": ["observability", "node"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-010",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Concurrency",
+    "subtopic": "Global Variable Request Contamination",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "When User A and User B hit `/api/report` at the same time, User A occasionally receives User B's data! Tap the root-cause line.",
+    "code": "let activeUserId = null;\napp.get('/api/report', async (req, res) => {\n  activeUserId = req.user.sub;\n  const data = await loadReport(activeUserId);\n  res.json({ userId: activeUserId, data });\n});",
+    "payload": {
+      "lines": [
+        "let activeUserId = null;",
+        "app.get('/api/report', async (req, res) => {",
+        "  activeUserId = req.user.sub;",
+        "  const data = await loadReport(activeUserId);",
+        "  res.json({ userId: activeUserId, data });",
+        "});"
+      ],
+      "buggyLineIndices": [0, 2],
+      "language": "javascript"
+    },
+    "correctAnswer": 0,
+    "acceptedVariants": [2],
+    "explanation": "A module-level `let activeUserId` is shared across ALL concurrent requests! While `await loadReport()` is paused for User A, User B overwrites `activeUserId`.",
+    "trap": "Storing per-request state in module-scope variables.",
+    "feedback": {
+      "onCorrect": "Keep all request state scoped inside the handler (`const`) or `AsyncLocalStorage`!",
+      "onWrong": "Line 1's module-level `let activeUserId` is shared by every concurrent request."
+    },
+    "tags": ["concurrency", "bugs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-011",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Rate Limiting",
+    "subtopic": "Distributed Redis Store",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Why does default in-memory `express-rate-limit` become inaccurate when you run 4 Express replicas behind a load balancer?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["memory", "local", "shared", "redis", "separate", "4x", "replica", "instance"],
+      "sampleAnswer": "Each replica keeps its own local counter in RAM, so an attacker gets 4x the limit across 4 instances unless backed by a shared Redis store."
+    },
+    "correctAnswer": "Each replica keeps its own local counter in RAM, so an attacker gets 4x the limit across 4 instances unless backed by a shared Redis store.",
+    "acceptedVariants": [],
+    "explanation": "In-memory counters are per-process. Use a shared store (like `rate-limit-redis`) so all instances enforce a single global quota.",
+    "trap": "Scaling to 4 containers and accidentally multiplying rate limits by 4.",
+    "feedback": {
+      "onCorrect": "Shared Redis store keeps rate limits accurate across replicas!",
+      "onWrong": "Think about each container having its own isolated RAM counter."
+    },
+    "tags": ["rate-limiting", "scaling"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-012",
+    "level": "sde2",
+    "category": "node",
+    "topic": "HTTP Clients",
+    "subtopic": "Connection Pooling (Undici / Agent)",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Reusing an HTTP keep-alive Agent / Undici pool for internal service-to-service calls avoids repeated TCP + TLS handshake overhead on every request.",
+    "code": null,
+    "payload": {
+      "statement": "Reusing an HTTP keep-alive Agent / Undici pool for internal service-to-service calls avoids repeated TCP + TLS handshake overhead on every request.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Persistent connection pooling eliminates 3-way TCP + TLS handshakes per call, cutting p95 latency dramatically.",
+    "trap": "Creating a fresh `new https.Agent({ keepAlive: false })` on every request.",
+    "feedback": {
+      "onCorrect": "Connection pooling saves TCP+TLS round trips!",
+      "onWrong": "Keep-alive pools reuse warm TCP/TLS sockets."
+    },
+    "tags": ["networking", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-013",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Compression",
+    "subtopic": "Skip Compression on Small/Pre-Compressed Payloads",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which response setup avoids wasting CPU compressing already-compressed PNG/WebP images?",
+    "code": null,
+    "payload": {
+      "versionA": "app.use(compression({ threshold: 0 }));",
+      "versionB": "// Let CDN/Nginx compress JSON/text >= 1KB; skip images/SSE streams",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Compressing <1KB responses, SSE streams, or binary PNG/WebP images wastes Node CPU and can even buffer SSE chunks; offload gzip/brotli for JSON/HTML to Nginx/Cloudflare or set a sensible `threshold` + `filter`.",
+    "trap": "Enabling `compression({ threshold: 0 })` globally on SSE and binary streams.",
+    "feedback": {
+      "onCorrect": "Offload compression to edge/proxy and skip binary/SSE!",
+      "onWrong": "`threshold: 0` wastes CPU on tiny and already-compressed responses."
+    },
+    "tags": ["performance", "http"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-014",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Testing",
+    "subtopic": "Timeouts & Unhandled Rejections in Tests",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What happens if an `async` test forgets `await` before `expect(save()).rejects.toThrow()`?",
+    "code": "it('rejects empty email', () => {\n  expect(save('')).rejects.toThrow();\n});",
+    "payload": {
+      "prompt": "Type `false positive` (test passes early) or `fails immediately`.",
+      "code": "it('rejects empty email', () => {\n  expect(save('')).rejects.toThrow();\n});",
+      "language": "javascript",
+      "acceptedAnswers": ["false positive", "passes", "test passes"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "false positive",
+    "acceptedVariants": ["passes", "test passes"],
+    "explanation": "Without `return` or `await`, the test function finishes synchronously and reports PASS before the assertion promise even settles!",
+    "trap": "Missing `await` on `expect(...).rejects` in Vitest/Jest.",
+    "feedback": {
+      "onCorrect": "Always `await expect(...).rejects...`!",
+      "onWrong": "Without `await`, the test finishes early as a `false positive`."
+    },
+    "tags": ["testing", "promises"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-015",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Process Health",
+    "subtopic": "Uncaught Exception Policy",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "In Node.js, what is the recommended action inside `process.on('uncaughtException', err => ...)`?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Log the error synchronously, attempt a fast cleanup, and exit (`process.exit(1)`) so the supervisor restarts a clean process" },
+        { "id": "b", "label": "Ignore it and keep serving traffic forever" },
+        { "id": "c", "label": "Clear `require.cache` and continue" },
+        { "id": "d", "label": "Call `res.sendStatus(200)`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "After an `uncaughtException`, the process is in an undefined state (leaked locks, half-mutated memory). Log, exit `1`, and let PM2/Kubernetes/Render restart cleanly.",
+    "trap": "Adding `process.on('uncaughtException', () => {})` to 'keep the server alive'.",
+    "feedback": {
+      "onCorrect": "Log and `process.exit(1)` — never limp along in corrupted state!",
+      "onWrong": "After `uncaughtException`, log and exit `1` so the orchestrator restarts cleanly."
+    },
+    "tags": ["reliability", "node"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-node-016",
+    "level": "sde2",
+    "category": "node",
+    "topic": "Memory Profiling",
+    "subtopic": "Heap Snapshot Comparison",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "You want Node to expose the inspector only on localhost or generate a heap snapshot programmatically using `node:v8`. Fill in the `v8` method name.",
+    "code": "import v8 from 'node:v8';\nconst file = v8.writeHeapSnapshot();",
+    "payload": {
+      "code": "import v8 from 'node:v8';\nconst file = v8.getHeapSnapshot();",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "acceptedAnswers": [
+        "const file = v8.writeHeapSnapshot();",
+        "v8.writeHeapSnapshot();"
+      ]
+    },
+    "correctAnswer": "const file = v8.writeHeapSnapshot();",
+    "acceptedVariants": ["v8.writeHeapSnapshot();"],
+    "explanation": "`v8.writeHeapSnapshot()` writes a `.heapsnapshot` file directly to disk for inspection in Chrome DevTools Memory tab.",
+    "trap": "Guessing memory leaks by eyeballing code instead of comparing two heap snapshots.",
+    "feedback": {
+      "onCorrect": "`v8.writeHeapSnapshot()` lets you diff retained objects in DevTools!",
+      "onWrong": "Use `v8.writeHeapSnapshot()` to write a `.heapsnapshot` file."
+    },
+    "tags": ["profiling", "memory"],
+    "status": "approved"
+  }
+]

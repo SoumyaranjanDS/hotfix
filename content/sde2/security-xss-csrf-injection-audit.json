@@ -1,0 +1,227 @@
+[
+  {
+    "id": "sde2-sec-001",
+    "level": "sde2",
+    "category": "security",
+    "topic": "Prototype Pollution",
+    "subtopic": "__proto__ / constructor Merge",
+    "style": "spot-line",
+    "difficulty": 4,
+    "prompt": "Sending `{\"__proto__\": {\"isAdmin\": true}}` in JSON pollutes `Object.prototype` across the Node process! Tap the vulnerable merge line.",
+    "code": "function deepMerge(target, src) {\n  for (const key of Object.keys(src)) {\n    if (typeof src[key] === 'object' && src[key] !== null) {\n      target[key] = deepMerge(target[key] || {}, src[key]);\n    } else target[key] = src[key];\n  }\n  return target;\n}",
+    "payload": {
+      "lines": [
+        "function deepMerge(target, src) {",
+        "  for (const key of Object.keys(src)) {",
+        "    if (typeof src[key] === 'object' && src[key] !== null) {",
+        "      target[key] = deepMerge(target[key] || {}, src[key]);",
+        "    } else target[key] = src[key];",
+        "  }",
+        "  return target;",
+        "}"
+      ],
+      "buggyLineIndices": [1, 3],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [3],
+    "explanation": "Recursive merges without rejecting `'__proto__'`, `'constructor'`, and `'prototype'` keys can mutate `Object.prototype` globally! Validate with Zod or skip forbidden keys.",
+    "trap": "Writing custom `deepMerge(target, req.body)` without blocking `__proto__` / `constructor`.",
+    "feedback": {
+      "onCorrect": "Block `__proto__`, `constructor`, and `prototype` in recursive merges!",
+      "onWrong": "Line 2 iterates `Object.keys(src)` including `__proto__` / `constructor`."
+    },
+    "tags": ["prototype-pollution", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sec-002",
+    "level": "sde2",
+    "category": "security",
+    "topic": "File System Security",
+    "subtopic": "Path Traversal Prevention",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "An attacker requests `GET /files?name=../../.env` and reads your secrets! Fix line 2 using `path.basename(String(req.query.name))`.",
+    "code": "app.get('/files', (req, res) => {\n  const file = path.join(SAFE_DIR, String(req.query.name));\n  res.sendFile(file);\n});",
+    "payload": {
+      "code": "app.get('/files', (req, res) => {\n  const file = path.join(SAFE_DIR, String(req.query.name));\n  res.sendFile(file);\n});",
+      "language": "javascript",
+      "editableLineIndices": [1],
+      "acceptedAnswers": [
+        "const file = path.join(SAFE_DIR, path.basename(String(req.query.name)));",
+        "  const file = path.join(SAFE_DIR, path.basename(String(req.query.name)));"
+      ]
+    },
+    "correctAnswer": "const file = path.join(SAFE_DIR, path.basename(String(req.query.name)));",
+    "acceptedVariants": ["  const file = path.join(SAFE_DIR, path.basename(String(req.query.name)));"],
+    "explanation": "`path.basename()` strips `../` directory segments, and you should also verify `path.resolve(file).startsWith(path.resolve(SAFE_DIR) + path.sep)`.",
+    "trap": "Assuming `path.join(SAFE_DIR, userInput)` stays inside `SAFE_DIR`.",
+    "feedback": {
+      "onCorrect": "Path traversal blocked with `path.basename` + prefix verification!",
+      "onWrong": "Wrap `String(req.query.name)` in `path.basename(...)`."
+    },
+    "tags": ["path-traversal", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sec-003",
+    "level": "sde2",
+    "category": "security",
+    "topic": "XSS via Uploads",
+    "subtopic": "SVG File Upload XSS",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Allowing users to upload raw `.svg` files and serving them directly on your app's origin with `Content-Type: image/svg+xml` can execute stored XSS JavaScript.",
+    "code": null,
+    "payload": {
+      "statement": "Allowing users to upload raw `.svg` files and serving them directly on your app's origin with `Content-Type: image/svg+xml` can execute stored XSS JavaScript.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! SVG is an XML document that supports `<script>` and `onload` handlers. Convert avatars to PNG/WebP, serve from an isolated CDN domain, or sanitize/force `Content-Disposition: attachment`.",
+    "trap": "Treating `.svg` like `.png`/`.jpg` in upload validators.",
+    "feedback": {
+      "onCorrect": "SVGs can execute `<script>` — rasterize or isolate on a separate CDN origin!",
+      "onWrong": "Raw `.svg` files served on your origin can run embedded `<script>` tags."
+    },
+    "tags": ["xss", "uploads", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sec-004",
+    "level": "sde2",
+    "category": "security",
+    "topic": "CSRF Defense",
+    "subtopic": "Defense-in-Depth Layers",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which layers protect cookie-authenticated API endpoints against CSRF? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Setting `sameSite: 'lax'` (or `'strict'`) on auth cookies" },
+        { "id": "b", "label": "Validating `Origin` / `Referer` on state-changing `POST`/`PUT`/`DELETE` requests" },
+        { "id": "c", "label": "Requiring a custom header or CSRF token verified on the server" },
+        { "id": "d", "label": "Storing the JWT in `localStorage` automatically stops all XSS and CSRF" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "`SameSite`, `Origin` verification, and CSRF tokens/custom headers defend against CSRF; `localStorage` is actually vulnerable to XSS token theft.",
+    "trap": "Putting JWTs in `localStorage` thinking it has zero security downsides.",
+    "feedback": {
+      "onCorrect": "Multi-layered CSRF defense nailed!",
+      "onWrong": "`localStorage` tokens are readable by any XSS script."
+    },
+    "tags": ["csrf", "cookies", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sec-005",
+    "level": "sde2",
+    "category": "security",
+    "topic": "JWT Hardening",
+    "subtopic": "Algorithm Pinning (alg: none)",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Pin the allowed signing algorithm in `jwt.verify` so `alg: 'none'` or HMAC/RSA confusion attacks are rejected.",
+    "code": "const payload = jwt.verify(token, SECRET, { {{0}}: ['HS256'] });",
+    "payload": {
+      "template": "const payload = jwt.verify(token, SECRET, { {{0}}: ['HS256'] });",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["algorithms"], "caseSensitive": true }]
+    },
+    "correctAnswer": "algorithms",
+    "acceptedVariants": [],
+    "explanation": "Explicitly passing `{ algorithms: ['HS256'] }` (or `['RS256']`) prevents algorithm-confusion and `alg: none` downgrade attacks.",
+    "trap": "Calling `jwt.verify(token, key)` without pinning `algorithms`.",
+    "feedback": {
+      "onCorrect": "Explicit `algorithms` pinning hardens JWT verification!",
+      "onWrong": "The `jsonwebtoken` option is `algorithms`."
+    },
+    "tags": ["jwt", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sec-006",
+    "level": "sde2",
+    "category": "security",
+    "topic": "Log Hygiene",
+    "subtopic": "Secret Redaction",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which error logger avoids leaking `Authorization` headers, cookies, or `MONGO_URI` passwords into log aggregators?",
+    "code": null,
+    "payload": {
+      "versionA": "logger.error({ err, headers: req.headers, body: req.body });",
+      "versionB": "logger.error({ requestId: req.id, method: req.method, path: req.path, msg: err.message });",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Never dump raw `req.headers` (contains `cookie` / `authorization`) or raw `req.body` (contains `password`) into logs.",
+    "trap": "Logging `req.headers` or `req.body` during 500 error debugging.",
+    "feedback": {
+      "onCorrect": "Keep tokens and passwords out of logs!",
+      "onWrong": "Version A leaks `req.headers.cookie`, `authorization`, and passwords."
+    },
+    "tags": ["logging", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sec-007",
+    "level": "sde2",
+    "category": "security",
+    "topic": "Cloud & Supply Chain",
+    "subtopic": "Dependency Pinning & Audit",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Why should production builds commit `package-lock.json` and run `npm ci` + `npm audit` instead of floating `^` installs?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["reproducible", "lock", "supply chain", "compromised", "exact", "version"],
+      "sampleAnswer": "Lockfiles guarantee exact reproducible versions and protect against compromised or breaking upstream dependency updates."
+    },
+    "correctAnswer": "Lockfiles guarantee exact reproducible versions and protect against compromised or breaking upstream dependency updates.",
+    "acceptedVariants": [],
+    "explanation": "Pinning exact hashes/versions in `package-lock.json` ensures CI/production installs match tested dependencies and limits supply-chain surprises.",
+    "trap": "Adding `package-lock.json` to `.gitignore`.",
+    "feedback": {
+      "onCorrect": "Always commit `package-lock.json` for apps!",
+      "onWrong": "Think about reproducible builds and supply-chain safety."
+    },
+    "tags": ["supply-chain", "npm"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-sec-008",
+    "level": "sde2",
+    "category": "security",
+    "topic": "Injection",
+    "subtopic": "DOM-Based XSS via href",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "React escapes text `{url}`, yet `<a href={userWebsite}>Visit</a>` STILL executes JavaScript when clicked! What `userWebsite` protocol triggers XSS?",
+    "code": "<a href={userWebsite}>Visit</a>",
+    "payload": {
+      "code": "<a href={userWebsite}>Visit</a>",
+      "acceptedAnswers": ["javascript:", "javascript:alert(1)", "javascript:void(0)", "data:"],
+      "hint": "URLs starting with `java...:` execute code when clicked."
+    },
+    "correctAnswer": "javascript:alert(1)",
+    "acceptedVariants": ["javascript:", "javascript:void(0)", "data:"],
+    "explanation": "React renders `href=\"javascript:alert(1)\"` unless you validate the URL scheme! Always enforce `https://` or `http://` via `new URL(str).protocol` before rendering user links.",
+    "trap": "Assuming React auto-escapes `javascript:` URLs in `<a href>`.",
+    "feedback": {
+      "onCorrect": "Validate URLs with `new URL()` to allow only `http:` / `https:`!",
+      "onWrong": "`javascript:alert(1)` runs JS when clicked in `<a href>`."
+    },
+    "tags": ["xss", "react", "security"],
+    "status": "approved"
+  }
+]

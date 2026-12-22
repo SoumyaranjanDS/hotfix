@@ -1,0 +1,477 @@
+[
+  {
+    "id": "sde2-dsa-001",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Graphs",
+    "subtopic": "Topological Sort (Kahn's Algorithm)",
+    "style": "arrange-code",
+    "difficulty": 4,
+    "prompt": "Order the steps of Kahn's BFS algorithm to topologically sort build dependencies and detect cycles.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Compute `inDegree[node]` for every node in the directed graph" },
+        { "id": "l2", "text": "Push all nodes with `inDegree === 0` into a queue" },
+        { "id": "l3", "text": "Pop `u`, append to `order`, decrement `inDegree[v]` for each neighbor `v` (push if 0)" },
+        { "id": "l4", "text": "If `order.length < numNodes`, a cycle exists!" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Kahn's algorithm runs in `O(V + E)` and naturally detects cycles whenever fewer than `V` nodes reach in-degree `0`.",
+    "trap": "Forgetting to check `order.length === numNodes` to catch circular dependencies.",
+    "feedback": {
+      "onCorrect": "Kahn's topological sort + cycle detection nailed!",
+      "onWrong": "Compute in-degrees -> enqueue 0s -> peel & decrement -> check `order.length < V`."
+    },
+    "tags": ["graphs", "topological-sort"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-002",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Heaps",
+    "subtopic": "Top-K Frequent Elements",
+    "style": "complexity-call",
+    "difficulty": 3,
+    "prompt": "Using a frequency `Map` (`n` items) and a Min-Heap capped at size `k`, what is the time complexity of finding the Top `k` elements?",
+    "code": "// 1. Count frequencies in Map: O(n)\n// 2. Push each unique entry into MinHeap of max size k (pop if size > k)",
+    "payload": {
+      "code": "// MinHeap capped at size k",
+      "options": [
+        { "id": "a", "label": "O(n log k)" },
+        { "id": "b", "label": "O(n log n)" },
+        { "id": "c", "label": "O(n * k)" },
+        { "id": "d", "label": "O(k log n)" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Each of at most `n` heap operations takes `O(log k)` because the heap never exceeds size `k`, giving `O(n log k)` (much faster than `O(n log n)` when `k << n`).",
+    "trap": "Sorting all `n` entries (`O(n log n)`) or using a Max-Heap of size `n`.",
+    "feedback": {
+      "onCorrect": "Size-k Min-Heap gives `O(n log k)`!",
+      "onWrong": "Heap size is capped at `k`, so `n` push/pops = `O(n log k)`."
+    },
+    "tags": ["heaps", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-003",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Shortest Path",
+    "subtopic": "Dijkstra Negative Weight Trap",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Dijkstra's algorithm works correctly even if the graph contains negative edge weights.",
+    "code": null,
+    "payload": {
+      "statement": "Dijkstra's algorithm works correctly even if the graph contains negative edge weights.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Dijkstra greedily finalizes the closest unvisited node assuming future edges can only add non-negative cost. Negative edges break that invariant (use Bellman-Ford instead).",
+    "trap": "Applying Dijkstra to graphs with negative weights.",
+    "feedback": {
+      "onCorrect": "Non-negative weights only for Dijkstra — Bellman-Ford for negatives!",
+      "onWrong": "Negative edge weights break Dijkstra's greedy finality assumption."
+    },
+    "tags": ["graphs", "dijkstra"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-004",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Tries",
+    "subtopic": "Prefix Autocomplete",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why is a Trie (prefix tree) ideal for autocomplete over 500,000 command names?",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Prefix lookup `startsWith(prefix)` takes `O(L)` where `L` is prefix length, independent of dictionary size" },
+        { "id": "b", "label": "Shared prefixes (like `git st...`) share the same tree nodes, saving memory" },
+        { "id": "c", "label": "A Trie always uses less memory than a sorted array of 10 strings" },
+        { "id": "d", "label": "You can walk directly to the prefix node and DFS its subtree for suggestions" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Tries look up prefixes in `O(L)` time and share prefix nodes, though small dictionaries have pointer overhead.",
+    "trap": "Scanning all 500,000 strings with `.startsWith()` on every keystroke.",
+    "feedback": {
+      "onCorrect": "`O(L)` prefix lookup makes autocomplete instant!",
+      "onWrong": "Tries have per-node pointer overhead on tiny lists, but excel at large prefix dictionaries."
+    },
+    "tags": ["trie", "strings"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-005",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Dynamic Programming",
+    "subtopic": "House Robber Transition",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the `O(1)`-space DP recurrence for House Robber (cannot rob two adjacent houses).",
+    "code": "for (const n of nums) {\n  const next = Math.max(prev1, {{0}} + n);\n  prev2 = prev1;\n  prev1 = next;\n}",
+    "payload": {
+      "template": "for (const n of nums) {\n  const next = Math.max(prev1, {{0}} + n);\n  prev2 = prev1;\n  prev1 = next;\n}",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["prev2"], "caseSensitive": true }]
+    },
+    "correctAnswer": "prev2",
+    "acceptedVariants": [],
+    "explanation": "Either skip house `i` (`prev1`) or rob house `i` + best up to `i - 2` (`prev2 + n`). Rolling two variables gives `O(n)` time and `O(1)` space.",
+    "trap": "Adding `prev1 + n`, which robs two adjacent houses.",
+    "feedback": {
+      "onCorrect": "Rolling DP variables in `O(1)` space!",
+      "onWrong": "To rob house `i`, add `n` to `prev2` (best up to `i - 2`)."
+    },
+    "tags": ["dp", "algorithms"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-006",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Dynamic Programming",
+    "subtopic": "Coin Change Minimum Coins",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "For `coins = [1, 3, 4]` and `amount = 6`, why does greedy (`4 + 1 + 1 = 3` coins) fail, and what is the true DP minimum number of coins?",
+    "code": "// Greedy picks 4 -> 1 -> 1 (3 coins)\n// Optimal DP picks ?",
+    "payload": {
+      "prompt": "Type the minimum number of coins.",
+      "code": "const coins = [1, 3, 4], amount = 6;",
+      "language": "javascript",
+      "acceptedAnswers": ["2"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "2",
+    "acceptedVariants": [],
+    "explanation": "DP finds `3 + 3 = 6` using only `2` coins! Greedy fails on non-canonical coin systems.",
+    "trap": "Assuming greedy largest-coin-first always gives the minimum coin count.",
+    "feedback": {
+      "onCorrect": "`3 + 3 = 2` coins beats greedy!",
+      "onWrong": "Two `3`-value coins make `6` (`2` coins)."
+    },
+    "tags": ["dp", "greedy"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-007",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Union-Find (DSU)",
+    "subtopic": "Path Compression",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "Without path compression, `find(x)` can degrade to `O(n)` on skewed chains. Fix line 3 to compress the path on return.",
+    "code": "function find(parent, x) {\n  if (parent[x] === x) return x;\n  return find(parent, parent[x]);\n}",
+    "payload": {
+      "code": "function find(parent, x) {\n  if (parent[x] === x) return x;\n  return find(parent, parent[x]);\n}",
+      "language": "javascript",
+      "editableLineIndices": [2],
+      "acceptedAnswers": [
+        "return (parent[x] = find(parent, parent[x]));",
+        "return parent[x] = find(parent, parent[x]);",
+        "  return (parent[x] = find(parent, parent[x]));",
+        "  return parent[x] = find(parent, parent[x]);"
+      ]
+    },
+    "correctAnswer": "return (parent[x] = find(parent, parent[x]));",
+    "acceptedVariants": ["return parent[x] = find(parent, parent[x]);"],
+    "explanation": "Assigning `parent[x] = find(parent, parent[x])` flattens the tree directly toward the root, giving nearly `O(1)` (`O(α(n))`) amortized lookups.",
+    "trap": "Implementing Union-Find without path compression or union-by-rank.",
+    "feedback": {
+      "onCorrect": "Path compression makes DSU near-`O(1)`!",
+      "onWrong": "Assign `parent[x] = find(parent, parent[x])` before returning."
+    },
+    "tags": ["union-find", "graphs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-008",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Structure Selection",
+    "subtopic": "Choosing Under Constraints",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each constraint to the optimal data structure.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Dynamic connected components / cycle in undirected graph" },
+        { "id": "l2", "label": "Continuous median of a streaming number feed" },
+        { "id": "l3", "label": "Autocomplete prefix queries over strings" },
+        { "id": "l4", "label": "Build order of tasks with prerequisites" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Two Heaps (MaxHeap + MinHeap)" },
+        { "id": "r2", "label": "Trie" },
+        { "id": "r3", "label": "Topological Sort (DAG)" },
+        { "id": "r4", "label": "Union-Find (DSU)" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r4" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r2" },
+        { "from": "l4", "to": "r3" }
+      ]
+    },
+    "correctAnswer": { "l1": "r4", "l2": "r1", "l3": "r2", "l4": "r3" },
+    "acceptedVariants": [],
+    "explanation": "DSU tracks dynamic connectivity; Two Heaps maintain running median in `O(log n)`; Tries handle prefixes; Topological Sort resolves DAG dependencies.",
+    "trap": "Re-sorting an entire stream on every insert to find the median.",
+    "feedback": {
+      "onCorrect": "All 4 SDE-2 structures matched!",
+      "onWrong": "Streaming median = Two Heaps; Connectivity = Union-Find."
+    },
+    "tags": ["architecture", "data-structures"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-009",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Graphs",
+    "subtopic": "Grid BFS Multi-Source",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "In 'Rotting Oranges' (or finding nearest distance from ANY exit in a maze), why do you push ALL starting sources into the BFS queue at `t = 0` instead of running a separate BFS from each source?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["multi-source", "o(r*c)", "simultaneous", "once", "level", "complexity", "visit"],
+      "sampleAnswer": "Multi-source BFS visits each cell once in O(R*C) total time instead of O((R*C)^2) from running separate BFS per source."
+    },
+    "correctAnswer": "Multi-source BFS visits each cell once in O(R*C) total time instead of O((R*C)^2) from running separate BFS per source.",
+    "acceptedVariants": [],
+    "explanation": "Seeding all sources at level `0` spreads waves simultaneously and visits every cell at most once in `O(R * C)`.",
+    "trap": "Running an `O(R*C)` BFS inside a loop over every source cell.",
+    "feedback": {
+      "onCorrect": "Multi-source BFS keeps grid problems `O(R * C)`!",
+      "onWrong": "Think about visiting every cell once vs `O((R*C)^2)` repeated traversals."
+    },
+    "tags": ["bfs", "graphs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-010",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Dynamic Programming",
+    "subtopic": "Memoization vs Tabulation",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "When might bottom-up tabulation beat top-down memoization?",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Avoids recursion call-stack overflow on deep inputs (e.g. `n = 100,000`)" },
+        { "id": "b", "label": "Enables `O(1)` space rolling-array optimization" },
+        { "id": "c", "label": "Tabulation always computes fewer subproblems than memoization even when states are sparse" },
+        { "id": "d", "label": "Eliminates function-call overhead in tight loops" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Bottom-up tabulation avoids stack overflow and allows rolling `O(1)` space, though top-down memoization can skip unreachable sparse states.",
+    "trap": "Using recursive memoization for `n = 10^5` in JS and hitting `Maximum call stack size exceeded`.",
+    "feedback": {
+      "onCorrect": "Bottom-up DP avoids JS stack limits and saves space!",
+      "onWrong": "Tabulation fills all table states; memoization can skip unreachable sparse states."
+    },
+    "tags": ["dp", "space-complexity"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-011",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Binary Search on Answer",
+    "subtopic": "Koko Eating Bananas",
+    "style": "spot-line",
+    "difficulty": 4,
+    "prompt": "Binary search on answer speed `k` fails when `piles` has max `10^9` because `right` was initialized to `piles.length`! Tap the buggy line.",
+    "code": "function minEatingSpeed(piles, h) {\n  let left = 1, right = piles.length;\n  while (left < right) {\n    const mid = left + Math.floor((right - left) / 2);\n    if (canFinish(piles, h, mid)) right = mid;\n    else left = mid + 1;\n  }\n  return left;\n}",
+    "payload": {
+      "lines": [
+        "function minEatingSpeed(piles, h) {",
+        "  let left = 1, right = piles.length;",
+        "  while (left < right) {",
+        "    const mid = left + Math.floor((right - left) / 2);",
+        "    if (canFinish(piles, h, mid)) right = mid;",
+        "    else left = mid + 1;",
+        "  }",
+        "  return left;",
+        "}"
+      ],
+      "buggyLineIndices": [1],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "The search space for eating speed `k` is `[1, Math.max(...piles)]`, NOT `piles.length`!",
+    "trap": "Confusing the answer search range (`max(piles)`) with the array length (`piles.length`).",
+    "feedback": {
+      "onCorrect": "Upper bound is `Math.max(...piles)`!",
+      "onWrong": "Line 2 sets `right = piles.length` instead of `Math.max(...piles)`."
+    },
+    "tags": ["binary-search", "algorithms"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-012",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Heaps",
+    "subtopic": "Heapify Build Time",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Building a binary heap bottom-up from an unsorted array of `n` elements takes `O(n)` time, NOT `O(n log n)`.",
+    "code": null,
+    "payload": {
+      "statement": "Building a binary heap bottom-up from an unsorted array of `n` elements takes `O(n)` time, NOT `O(n log n)`.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Most nodes are near the bottom with small sift-down distances (`n/2 * 0 + n/4 * 1 + n/8 * 2 + ... = O(n)`).",
+    "trap": "Assuming Floyd's bottom-up `heapify` is `O(n log n)`.",
+    "feedback": {
+      "onCorrect": "Bottom-up `heapify` is `O(n)`!",
+      "onWrong": "Bottom-up heap construction converges to `O(n)`."
+    },
+    "tags": ["heaps", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-013",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Backtracking",
+    "subtopic": "Subsets / Pruning Copy",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "All arrays inside `res` end up empty `[]` at the end of backtracking! Why?",
+    "code": "function subsets(nums) {\n  const res = [], path = [];\n  function dfs(i) {\n    if (i === nums.length) { res.push(path); return; }\n    dfs(i + 1);\n    path.push(nums[i]); dfs(i + 1); path.pop();\n  }\n  dfs(0); return res;\n}",
+    "payload": {
+      "code": "if (i === nums.length) { res.push(path); return; }",
+      "acceptedAnswers": ["reference", "res.push([...path])", "[...path]", "path.slice()", "shared reference"],
+      "hint": "`res.push(path)` pushes a reference to the mutable `path` array!"
+    },
+    "correctAnswer": "res.push([...path])",
+    "acceptedVariants": ["reference", "[...path]", "path.slice()", "shared reference"],
+    "explanation": "`res.push(path)` stores references to the SAME `path` array, which is popped back to `[]` by the end. Push a shallow copy: `res.push([...path])`.",
+    "trap": "Pushing `path` directly without `[...path]` in backtracking.",
+    "feedback": {
+      "onCorrect": "Always push `[...path]` in backtracking!",
+      "onWrong": "`res.push(path)` pushes a mutable reference — copy with `[...path]`."
+    },
+    "tags": ["backtracking", "references"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-014",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Strings",
+    "subtopic": "Rolling Hash / Rabin-Karp Idea",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does Rabin-Karp use a rolling hash instead of slicing `text.slice(i, i + m)` at every index?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Updating the hash in `O(1)` when sliding 1 char avoids `O(m)` work per position, achieving `O(n + m)` average time" },
+        { "id": "b", "label": "Hashes never collide so string equality verification is unnecessary" },
+        { "id": "c", "label": "JavaScript strings cannot be sliced inside loops" },
+        { "id": "d", "label": "Rolling hash uses `O(n * m)` extra space" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Rolling hashes slide in `O(1)` per character; only when hashes match do you verify the substring in `O(m)` to guard against hash collisions.",
+    "trap": "Skipping the exact substring check on a hash match.",
+    "feedback": {
+      "onCorrect": "O(1) hash slide + exact check on match!",
+      "onWrong": "Rolling hash avoids `O(m)` hashing per step, though collisions still require verification."
+    },
+    "tags": ["strings", "hashing"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-015",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Trees",
+    "subtopic": "Diameter of Binary Tree",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "Given `root = 1` with `left = 2` (and `2.left = 4`, `2.right = 5`) and `right = 3`, what is the diameter (number of EDGES in the longest path between any two nodes)?",
+    "code": "// Path: 4 -> 2 -> 1 -> 3 (or 5 -> 2 -> 1 -> 3)",
+    "payload": {
+      "prompt": "Type the number of edges.",
+      "code": "// 4 -> 2 -> 1 -> 3",
+      "language": "text",
+      "acceptedAnswers": ["3"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3",
+    "acceptedVariants": [],
+    "explanation": "The path `4 -> 2 -> 1 -> 3` has 4 nodes and `3` edges (`leftDepth + rightDepth = 2 + 1 = 3`).",
+    "trap": "Counting nodes (`4`) instead of edges (`3`), or forgetting the longest path might NOT pass through the root.",
+    "feedback": {
+      "onCorrect": "`3` edges (`leftDepth + rightDepth`)!",
+      "onWrong": "4 nodes = `3` edges."
+    },
+    "tags": ["trees", "dfs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-dsa-016",
+    "level": "sde2",
+    "category": "dsa",
+    "topic": "Optimization",
+    "subtopic": "Choosing Map vs Sort",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Finding the longest consecutive sequence in an unsorted array of `n` integers: which approach runs in `O(n)` instead of `O(n log n)`?",
+    "code": null,
+    "payload": {
+      "versionA": "nums.sort((a, b) => a - b);\n// scan consecutive runs: O(n log n)",
+      "versionB": "const set = new Set(nums);\n// only start counting when !set.has(n - 1): O(n)",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Only starting the `while (set.has(curr + 1))` walk when `!set.has(n - 1)` ensures each element is visited at most twice total (`O(n)` time).",
+    "trap": "Sorting first (`O(n log n)`) or walking from every element (`O(n^2)`).",
+    "feedback": {
+      "onCorrect": "`!set.has(n - 1)` makes it `O(n)`!",
+      "onWrong": "Version B avoids sorting and achieves `O(n)`."
+    },
+    "tags": ["sets", "big-o"],
+    "status": "approved"
+  }
+]

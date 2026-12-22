@@ -1,0 +1,446 @@
+[
+  {
+    "id": "sde2-mongo-001",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "N+1 Query Problem",
+    "subtopic": "Batching with $in",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Fetching 50 posts runs 51 separate MongoDB round-trips! Which version eliminates the N+1 query?",
+    "code": null,
+    "payload": {
+      "versionA": "const posts = await Post.find().limit(50).lean();\nfor (const p of posts) {\n  p.author = await User.findById(p.authorId).lean();\n}",
+      "versionB": "const posts = await Post.find().limit(50).lean();\nconst ids = [...new Set(posts.map(p => p.authorId))];\nconst users = await User.find({ _id: { $in: ids } }).lean();",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Batching author IDs into a single `{ _id: { $in: ids } }` query (or `.populate('authorId')`) reduces 51 DB round-trips down to 2.",
+    "trap": "Calling `await Model.findById()` inside a `for` or `Promise.all(posts.map(...))` loop.",
+    "feedback": {
+      "onCorrect": "2 queries instead of 51 — N+1 eliminated!",
+      "onWrong": "Version A executes 1 query per post inside the loop."
+    },
+    "tags": ["n+1", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-002",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Transactions",
+    "subtopic": "Multi-Document ACID Transfer",
+    "style": "arrange-code",
+    "difficulty": 4,
+    "prompt": "Order the Mongoose `session.withTransaction` flow to transfer `amount` atomically between two wallets.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "const session = await mongoose.startSession();" },
+        { "id": "l2", "text": "await session.withTransaction(async () => {" },
+        { "id": "l3", "text": "  const debited = await Wallet.findOneAndUpdate({ _id: from, balance: { $gte: amount } }, { $inc: { balance: -amount } }, { session });" },
+        { "id": "l4", "text": "  if (!debited) throw new Error('Insufficient funds'); await Wallet.updateOne({ _id: to }, { $inc: { balance: amount } }, { session });" },
+        { "id": "l5", "text": "}); await session.endSession();" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "`withTransaction` automatically retries transient `WriteConflict` errors and commits/aborts both updates atomically, as long as `{ session }` is passed to every query.",
+    "trap": "Starting a transaction but forgetting to pass `{ session }` into one of the `updateOne` calls!",
+    "feedback": {
+      "onCorrect": "Always pass `{ session }` to every operation inside `withTransaction`!",
+      "onWrong": "Start session -> `withTransaction` -> atomic debit + credit with `{ session }` -> `endSession`."
+    },
+    "tags": ["transactions", "acid"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-003",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Indexes",
+    "subtopic": "Partial Indexes",
+    "subtopic2": "partialFilterExpression",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Index ONLY `status: 'pending'` jobs so finished jobs take zero index space.",
+    "code": "jobSchema.index({ runAt: 1 }, { {{0}}: { status: 'pending' } });",
+    "payload": {
+      "template": "jobSchema.index({ runAt: 1 }, { {{0}}: { status: 'pending' } });",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["partialFilterExpression"], "caseSensitive": true }],
+      "wordBank": ["partialFilterExpression", "sparse", "unique", "expireAfterSeconds"]
+    },
+    "correctAnswer": "partialFilterExpression",
+    "acceptedVariants": [],
+    "explanation": "Partial indexes only index documents matching `partialFilterExpression`, keeping index RAM tiny and writes fast for completed records.",
+    "trap": "Indexing millions of historical `'completed'` rows when queries only scan `'pending'` rows.",
+    "feedback": {
+      "onCorrect": "Partial indexes keep working indexes small and hot in RAM!",
+      "onWrong": "The MongoDB option is `partialFilterExpression`."
+    },
+    "tags": ["indexes", "partial-index"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-004",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Replication",
+    "subtopic": "Read-Your-Own-Writes & Secondary Lag",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Right after a user creates a post, redirecting to `/posts/:id` sometimes returns `404`! Tap the line causing stale replica reads.",
+    "code": "await Post.create(doc);\nconst saved = await Post.findById(doc._id).read('secondaryPreferred');\nif (!saved) return res.status(404).json({ error: 'Not found' });",
+    "payload": {
+      "lines": [
+        "await Post.create(doc);",
+        "const saved = await Post.findById(doc._id).read('secondaryPreferred');",
+        "if (!saved) return res.status(404).json({ error: 'Not found' });"
+      ],
+      "buggyLineIndices": [1],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Secondaries replicate asynchronously! Reading from `secondaryPreferred` immediately after a primary write can miss the just-inserted document due to replication lag.",
+    "trap": "Setting `readPreference: 'secondaryPreferred'` globally and breaking read-your-own-writes.",
+    "feedback": {
+      "onCorrect": "Use `primary` reads when read-your-own-writes consistency matters!",
+      "onWrong": "Line 2 reads from `secondaryPreferred`, which lags behind the primary."
+    },
+    "tags": ["replication", "consistency"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-005",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Sharding",
+    "subtopic": "Choosing a Shard Key",
+    "style": "mcq",
+    "difficulty": 4,
+    "prompt": "You shard a 500M-doc `Events` collection. Why is `_id` (ObjectId, which starts with a timestamp) a POOR shard key for write-heavy workloads?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Monotonically increasing keys route ALL new writes to the single 'hot' shard at the upper range" },
+        { "id": "b", "label": "MongoDB forbids indexing `_id` on sharded collections" },
+        { "id": "c", "label": "ObjectIds cannot be compared across shards" },
+        { "id": "d", "label": "Sharding requires string-only keys" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Range-sharding on a monotonically increasing key sends 100% of inserts to one shard (hotspot). Use a high-cardinality key like `{ tenantId: 1, _id: 1 }` or hashed sharding.",
+    "trap": "Sharding by `createdAt` or `ObjectId` range and wondering why only 1 shard is at 100% CPU.",
+    "feedback": {
+      "onCorrect": "Avoid monotonic write hotspots — use compound or hashed shard keys!",
+      "onWrong": "Monotonic keys funnel all new writes onto a single shard."
+    },
+    "tags": ["sharding", "scaling"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-006",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Concurrency",
+    "subtopic": "Optimistic Concurrency (__v)",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Mongoose's `optimisticConcurrency: true` schema option uses the `__v` version key to reject `.save()` if another request modified the document in between read and write.",
+    "code": null,
+    "payload": {
+      "statement": "Mongoose's `optimisticConcurrency: true` schema option uses the `__v` version key to reject `.save()` if another request modified the document in between read and write.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! With `optimisticConcurrency: true`, Mongoose includes `__v` in the update filter and throws `VersionError` if a concurrent writer bumped `__v` first.",
+    "trap": "Thinking `__v` prevents races on `findByIdAndUpdate` automatically (it applies to `.save()`, or manual `__v` filter checks).",
+    "feedback": {
+      "onCorrect": "Optimistic locking catches lost updates via `VersionError`!",
+      "onWrong": "`optimisticConcurrency: true` checks `__v` on `.save()`."
+    },
+    "tags": ["concurrency", "mongoose"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-007",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Query Optimization",
+    "subtopic": "Regex Index Usage",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Which username prefix search can actually use a B-tree index `{ username: 1 }` instead of scanning every document?",
+    "code": null,
+    "payload": {
+      "versionA": "User.find({ username: { $regex: query, $options: 'i' } })",
+      "versionB": "User.find({ usernameLower: { $regex: '^' + escapeRegex(query.toLowerCase()) } })",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Only anchored case-sensitive prefix regexes (`^prefix`) can use a standard B-tree index range scan; unanchored or `$options: 'i'` regexes force full scans.",
+    "trap": "Using `{ $regex: q, $options: 'i' }` on a million-user collection.",
+    "feedback": {
+      "onCorrect": "Anchored `^prefix` on normalized lowercase field = fast `IXSCAN`!",
+      "onWrong": "Version A's unanchored `$options: 'i'` regex cannot use a standard B-tree index."
+    },
+    "tags": ["indexes", "regex"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-008",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Aggregation",
+    "subtopic": "$facet for Data + Total Count",
+    "style": "query-builder",
+    "difficulty": 3,
+    "prompt": "Combine `$match` and `$facet` to fetch paginated `items` AND `totalCount` in a single aggregation round-trip.",
+    "code": null,
+    "payload": {
+      "tokens": [
+        "{ $match: { status: 'approved' } }",
+        "{ $facet: { items: [{ $skip: 0 }, { $limit: 20 }], total: [{ $count: 'count' }] } }",
+        "{ $unwind: '$items' }",
+        "{ $out: 'archive' }"
+      ],
+      "correctSequence": [
+        "{ $match: { status: 'approved' } }",
+        "{ $facet: { items: [{ $skip: 0 }, { $limit: 20 }], total: [{ $count: 'count' }] } }"
+      ]
+    },
+    "correctAnswer": [
+      "{ $match: { status: 'approved' } }",
+      "{ $facet: { items: [{ $skip: 0 }, { $limit: 20 }], total: [{ $count: 'count' }] } }"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`$facet` runs multiple sub-pipelines (like paginated slice + `$count`) on the same filtered input in one DB call.",
+    "trap": "Running `$facet` before `$match`, counting unfiltered documents.",
+    "feedback": {
+      "onCorrect": "`$match` -> `$facet` gives page + count in 1 round-trip!",
+      "onWrong": "Filter with `$match` first, then split with `$facet`."
+    },
+    "tags": ["aggregation", "pagination"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-009",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Write Durability",
+    "subtopic": "Write Concern w: 'majority'",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Why is `w: 'majority'` important for financial/critical writes in a MongoDB replica set?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["majority", "rollback", "failover", "replica", "primary", "durable", "acknowledged"],
+      "sampleAnswer": "It waits until a majority of replica set nodes persist the write, preventing acknowledged data from being rolled back if the primary crashes."
+    },
+    "correctAnswer": "It waits until a majority of replica set nodes persist the write, preventing acknowledged data from being rolled back if the primary crashes.",
+    "acceptedVariants": [],
+    "explanation": "With `w: 1`, if the primary crashes before replicating to secondaries, an acknowledged write can be rolled back upon failover. `w: 'majority'` guarantees durability across failover.",
+    "trap": "Using `w: 0` (fire-and-forget) or `w: 1` for critical ledger writes.",
+    "feedback": {
+      "onCorrect": "`w: 'majority'` prevents acknowledged-write rollbacks on primary failover!",
+      "onWrong": "Think about primary crashes and preventing rollbacks across replica nodes."
+    },
+    "tags": ["replication", "durability"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-010",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Diagnostics",
+    "subtopic": "Sort Memory Limit Error",
+    "style": "read-error",
+    "difficulty": 3,
+    "prompt": "Your aggregation pipeline fails in production with this error. Why did it happen and what is the real fix?",
+    "code": "MongoServerError: Sort exceeded memory limit of 104857600 bytes, but did not opt in to external sorting.",
+    "payload": {
+      "logOutput": "Sort exceeded memory limit of 104857600 bytes (100MB)",
+      "options": [
+        { "id": "a", "label": "No index covers the `$sort` order, so MongoDB tried sorting >100MB in RAM — add a matching index (or ESR order)" },
+        { "id": "b", "label": "A single document exceeded 16MB" },
+        { "id": "c", "label": "MongoDB ran out of disk space" },
+        { "id": "d", "label": "Too many `$lookup` stages were used" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Unindexed in-memory sorts are capped at 100MB. Adding an index matching your `$match` + `$sort` order eliminates the RAM sort completely (and `allowDiskUse: true` is a fallback for batch jobs).",
+    "trap": "Slapping `allowDiskUse: true` on user-facing APIs instead of adding the missing index.",
+    "feedback": {
+      "onCorrect": "Fix the root cause with an index covering `$match` + `$sort`!",
+      "onWrong": "MongoDB had to sort >100MB in RAM because no index matched the sort order."
+    },
+    "tags": ["indexes", "errors"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-011",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Schema Design",
+    "subtopic": "Index Types",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each MongoDB index feature to its use case.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "TTL Index" },
+        { "id": "l2", "label": "Compound Index" },
+        { "id": "l3", "label": "Partial Index" },
+        { "id": "l4", "label": "Multikey Index" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Automatically created when indexing an array field like `tags`" },
+        { "id": "r2", "label": "Auto-deletes expired documents after N seconds" },
+        { "id": "r3", "label": "Indexes only a subset of docs matching a filter" },
+        { "id": "r4", "label": "Supports multi-field filters & sorts following ESR" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r3" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "Multikey indexes index array elements; TTL expires docs; Partial indexes filter indexed docs; Compound indexes follow ESR.",
+    "trap": "Creating a compound index on TWO array fields (MongoDB forbids parallel arrays in one compound index).",
+    "feedback": {
+      "onCorrect": "All 4 MongoDB index types matched!",
+      "onWrong": "Multikey = array field index; Partial = filtered subset."
+    },
+    "tags": ["indexes", "mongodb"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-012",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Bulk Operations",
+    "subtopic": "bulkWrite ordered: false",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "When importing 5,000 independent records via `Model.bulkWrite(ops, { ordered: false })`, what does `ordered: false` do?",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Allows MongoDB to execute operations in parallel" },
+        { "id": "b", "label": "Continues processing remaining valid ops even if one op fails (e.g. duplicate key)" },
+        { "id": "c", "label": "Skips schema & unique index checks" },
+        { "id": "d", "label": "Drastically reduces network round-trips compared to 5,000 `await updateOne()` calls" }
+      ],
+      "correctOptionIds": ["a", "b", "d"]
+    },
+    "correctAnswer": ["a", "b", "d"],
+    "acceptedVariants": [],
+    "explanation": "Unordered `bulkWrite` batches 5,000 ops into minimal round-trips, parallelizes execution, and doesn't abort the entire batch on a single duplicate key.",
+    "trap": "Using `ordered: true` (the default) when independent upserts don't depend on each other.",
+    "feedback": {
+      "onCorrect": "`bulkWrite(..., { ordered: false })` is fast and resilient!",
+      "onWrong": "Unique indexes are still enforced — `ordered: false` just parallelizes and continues past errors."
+    },
+    "tags": ["bulkwrite", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-013",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Connection Pools",
+    "subtopic": "Pool Exhaustion Under Slow Queries",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "Mongoose's `maxPoolSize` is `10`. A slow unindexed aggregation holds 10 connections for 15s, and even `/api/health` DB pings time out! What is exhausted?",
+    "code": null,
+    "payload": {
+      "code": "// 10 concurrent slow COLLSCANs -> all other DB queries wait in queue and time out",
+      "acceptedAnswers": ["connection pool", "pool", "maxPoolSize", "connections"],
+      "hint": "Look at `maxPoolSize: 10`..."
+    },
+    "correctAnswer": "connection pool",
+    "acceptedVariants": ["pool", "maxPoolSize", "connections"],
+    "explanation": "Every in-flight MongoDB operation borrows a socket from the driver's connection pool (`maxPoolSize`). Slow unindexed queries starve fast endpoints by exhausting the pool.",
+    "trap": "Raising `maxPoolSize` to 500 instead of indexing the slow query or setting `maxTimeMS()`.",
+    "feedback": {
+      "onCorrect": "Add `.maxTimeMS(3000)` + fix indexes so slow queries can't exhaust the pool!",
+      "onWrong": "The MongoDB `connection pool` is exhausted."
+    },
+    "tags": ["connection-pool", "reliability"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-014",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Safety Guards",
+    "subtopic": "maxTimeMS Query Timeout",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Abort a runaway Mongoose query on the MongoDB server after 2,000ms.",
+    "code": "const rows = await Report.find(filter).{{0}}(2000).lean();",
+    "payload": {
+      "template": "const rows = await Report.find(filter).{{0}}(2000).lean();",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["maxTimeMS"], "caseSensitive": true }]
+    },
+    "correctAnswer": "maxTimeMS",
+    "acceptedVariants": [],
+    "explanation": "`.maxTimeMS(2000)` instructs MongoDB itself to cancel the query if it exceeds 2 seconds, protecting both DB CPU and Node connection pools.",
+    "trap": "Relying only on client-side HTTP timeouts while the heavy query keeps burning MongoDB CPU.",
+    "feedback": {
+      "onCorrect": "`.maxTimeMS()` protects MongoDB from runaway queries!",
+      "onWrong": "The Mongoose/MongoDB method is `maxTimeMS`."
+    },
+    "tags": ["performance", "reliability"],
+    "status": "approved"
+  },
+  {
+    "id": "sde2-mongo-015",
+    "level": "sde2",
+    "category": "mongo",
+    "topic": "Data Integrity",
+    "subtopic": "Unique Index with Optional Field",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "You put `unique: true` (non-sparse) on optional `phone: String`. User 1 saves without `phone` (`null`), and User 2 saves without `phone` (`null`). What happens to User 2?",
+    "code": "// User 1: { email: 'a@x.com' } -> phone indexed as null\n// User 2: { email: 'b@x.com' }",
+    "payload": {
+      "prompt": "Type `E11000` (error) or `succeeds`.",
+      "code": "// unique: true without sparse: true or partialFilterExpression",
+      "language": "javascript",
+      "acceptedAnswers": ["E11000", "error", "duplicate key"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "E11000",
+    "acceptedVariants": ["error", "duplicate key"],
+    "explanation": "A standard `unique: true` index indexes missing fields as `null`, so the SECOND user without a phone number throws `E11000`! Use `sparse: true` or `partialFilterExpression: { phone: { $type: 'string' } }`.",
+    "trap": "Putting `unique: true` on an optional field without `sparse` or `partialFilterExpression`.",
+    "feedback": {
+      "onCorrect": "`E11000` on the second `null`! Use `partialFilterExpression` or `sparse: true`.",
+      "onWrong": "Without `sparse: true`, two `null` values collide with `E11000`."
+    },
+    "tags": ["indexes", "edge-cases"],
+    "status": "approved"
+  }
+]
