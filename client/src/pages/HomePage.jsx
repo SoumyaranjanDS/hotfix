@@ -33,13 +33,8 @@ function LiveTriageGraphic({ onStart }) {
       }}
       className="cursor-pointer group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0A0F1A]/85 p-5 transition-colors hover:border-[#60A5FA]/40"
     >
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400/75" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/75" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/75" />
-          <span className="ml-2 text-[11px] font-mono text-[#f4f4f5]/45">auth.js</span>
-        </div>
+      <div className="flex items-center justify-between mb-3.5">
+        <span className="text-[11px] font-mono text-[#f4f4f5]/50">auth.js</span>
         <motion.span
           key={fixed ? 'fixed' : 'bug'}
           initial={{ opacity: 0, y: -4 }}
@@ -50,7 +45,7 @@ function LiveTriageGraphic({ onStart }) {
         </motion.span>
       </div>
 
-      <div className="font-mono text-[13px] leading-7 space-y-0.5 select-none">
+      <div className="font-mono text-[13.5px] sm:text-[14px] leading-7 space-y-0.5 select-none">
         <div className="flex gap-4 text-[#f4f4f5]/45">
           <span className="w-5 text-right opacity-40">01</span>
           <span>async function verify(req) {'{'}</span>

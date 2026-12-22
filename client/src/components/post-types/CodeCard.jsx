@@ -12,15 +12,8 @@ export function CodeCard({
 
   return (
     <div className="rounded-[14px] bg-[#18181b] text-[#f4f4f5] overflow-hidden shadow-[0_4px_10px_-4px_rgba(0,0,0,0.45)] ring-1 ring-white/10">
-      <div className="flex items-center gap-1.5 px-3.5 py-2 border-b border-white/10 bg-white/5">
-        <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
-        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-        <span className="ml-2 text-[11px] font-mono text-white/55">{filename}</span>
-      </div>
-
-      <div className="p-3 overflow-x-auto no-scrollbar">
-        <div className="font-mono text-xs sm:text-[13px] leading-relaxed space-y-0.5">
+      <div className="px-4 py-3.5 sm:px-5 sm:py-4 overflow-x-auto no-scrollbar">
+        <div className="font-mono text-[13px] sm:text-[14px] leading-[1.65] space-y-0.5">
           {lines.map((line, i) => {
             const isWrong = wrongLines.includes(i);
             const isCorrect = correctLines.includes(i);
