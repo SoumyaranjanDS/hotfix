@@ -668,33 +668,73 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start justify-items-center">
-            <ContextMeter
-              title="By Category"
-              limit={Math.max(totalQuestionsCount, 1)}
-              segments={48}
-              defaultOpen={false}
-              showRemaining={false}
-              surfaceColor="#0B101B"
-              color="#F5F0DE"
-              duration={360}
-              width={360}
-              radius={22}
-              items={meterItems}
-            />
+            <div className="w-full max-w-[360px] flex flex-col items-center space-y-3">
+              <div className="w-full flex items-center justify-between px-1 text-xs font-mono">
+                <span className="text-[#F5F0DE]/85 font-semibold">By Category</span>
+                <span className="text-[#F5F0DE]/45">{meterItems.length} tracks</span>
+              </div>
 
-            <ContextMeter
-              title="By Level"
-              limit={Math.max(totalQuestionsCount, 1)}
-              segments={48}
-              defaultOpen={false}
-              showRemaining={false}
-              surfaceColor="#0B101B"
-              color="#F5F0DE"
-              duration={360}
-              width={360}
-              radius={22}
-              items={levelMeterItems}
-            />
+              <ContextMeter
+                title="By Category"
+                limit={Math.max(totalQuestionsCount, 1)}
+                segments={48}
+                defaultOpen={false}
+                showRemaining={false}
+                surfaceColor="#0B101B"
+                color="#F5F0DE"
+                duration={360}
+                width={360}
+                radius={22}
+                items={meterItems}
+              />
+
+              <div className="w-full flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 pt-1 text-[11px] font-mono text-[#F5F0DE]/65">
+                {meterItems.map((item) => (
+                  <span key={item.label} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span>{item.label}</span>
+                    <span className="text-[#F5F0DE]/40">{item.tokens}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="w-full max-w-[360px] flex flex-col items-center space-y-3">
+              <div className="w-full flex items-center justify-between px-1 text-xs font-mono">
+                <span className="text-[#F5F0DE]/85 font-semibold">By Level</span>
+                <span className="text-[#F5F0DE]/45">{levelMeterItems.length} tiers</span>
+              </div>
+
+              <ContextMeter
+                title="By Level"
+                limit={Math.max(totalQuestionsCount, 1)}
+                segments={48}
+                defaultOpen={false}
+                showRemaining={false}
+                surfaceColor="#0B101B"
+                color="#F5F0DE"
+                duration={360}
+                width={360}
+                radius={22}
+                items={levelMeterItems}
+              />
+
+              <div className="w-full flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 pt-1 text-[11px] font-mono text-[#F5F0DE]/65">
+                {levelMeterItems.map((item) => (
+                  <span key={item.label} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span>{item.label}</span>
+                    <span className="text-[#F5F0DE]/40">{item.tokens}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
