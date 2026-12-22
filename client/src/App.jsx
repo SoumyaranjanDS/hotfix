@@ -11,13 +11,11 @@ import { AdminLoginPage } from './pages/AdminLoginPage';
 import { AdminPage } from './pages/AdminPage';
 import { AuthPage } from './pages/AuthPage';
 import { FeedPage } from './pages/FeedPage';
-import { FormatsPage } from './pages/FormatsPage';
 import { HomePage } from './pages/HomePage';
 import { HomePlaceholder } from './pages/HomePlaceholder';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { PlacementPage } from './pages/PlacementPage';
-import { RoadmapPage } from './pages/RoadmapPage';
 import { StashPage } from './pages/StashPage';
 import { TracksPage } from './pages/TracksPage';
 
@@ -83,8 +81,6 @@ function AnimatedRoutes() {
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/tracks" element={<TracksPage />} />
-          <Route path="/formats" element={<FormatsPage />} />
-          <Route path="/roadmap" element={<RoadmapPage />} />
           <Route
             path="/feed"
             element={

@@ -16,13 +16,13 @@ export function HotfixCardNav({ maxWidth = 420 }) {
 
   const items = [
     {
-      label: 'Explore',
-      description: 'Tracks, interactive formats, and career progression.',
+      label: 'Practice',
+      description: 'Level-wise developer tickets from Learner to Staff.',
       links: [
-        { label: 'Engineering Tracks', href: '/tracks' },
-        { label: 'Interactive Formats', href: '/formats' },
-        { label: 'Career Roadmap', href: '/roadmap' },
+        { label: 'Quick Feed', href: user ? '/feed' : '/auth' },
+        { label: 'Tracks & Syllabus', href: '/tracks' },
         { label: 'Leaderboard', href: user ? '/leaderboard' : '/auth' },
+        { label: 'Saved Stash', href: user ? '/stash' : '/auth' },
       ],
     },
     {
