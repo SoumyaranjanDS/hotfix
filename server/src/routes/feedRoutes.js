@@ -15,7 +15,9 @@ import { calculateXp, getXpLevelInfo, updateStreakState } from '../services/gami
 import {
   computeNextReview,
   evaluateProgressUpdate,
+  getLevelOrder,
   getNextLevelKey,
+  LEVEL_ORDER,
   MIN_LEVEL_CUTOFF_PCT,
   MIN_LEVEL_CUTOFF_RATIO,
 } from '../services/levelService.js';
@@ -98,8 +100,36 @@ feedRouter.get('/', requireAuth, async (req, res, next) => {
       }
     }
 
+    const progressDocs = await UserLevelProgress.find({ userId: req.user.sub }).lean();
+    let maxUnlockedIdx = 0;
+    if (activeCategoryDoc) {
+      const catProg = progressDocs.find(
+        (p) => p.categoryId.toString() === activeCategoryDoc._id.toString()
+      );
+      maxUnlockedIdx = Math.max(
+        getLevelOrder(catProg?.highestUnlockedLevelKey || 'learner'),
+        getLevelOrder(catProg?.currentLevelKey || 'learner')
+      );
+    } else {
+      for (const p of progressDocs) {
+        const idx = Math.max(
+          getLevelOrder(p.highestUnlockedLevelKey || 'learner'),
+          getLevelOrder(p.currentLevelKey || 'learner')
+        );
+        if (idx > maxUnlockedIdx) maxUnlockedIdx = idx;
+      }
+    }
+
+    const unlockedLevels = LEVEL_ORDER.slice(0, maxUnlockedIdx + 1);
     if (level && level !== 'all') {
-      filter.levelKey = String(level);
+      const reqLevel = String(level);
+      if (getLevelOrder(reqLevel) > maxUnlockedIdx) {
+        filter.levelKey = '__locked__';
+      } else {
+        filter.levelKey = reqLevel;
+      }
+    } else {
+      filter.levelKey = { $in: unlockedLevels };
     }
 
     const excludeIds = String(exclude || '')

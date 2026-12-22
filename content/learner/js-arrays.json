@@ -230,7 +230,7 @@
         2
       ]
     },
-    "correctAnswer": 3,
+    "correctAnswer": 2,
     "acceptedVariants": [],
     "explanation": "Line 3 attempts to reassign a `const` variable (`list = ...`), which throws `TypeError: Assignment to constant variable`.",
     "trap": "Picking line 2 (`list[0] = 5`, which is valid).",
@@ -678,7 +678,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "`push` mutates in place and returns the new length `3`. Assigning `nums = nums.push(3)` overwrites `nums` with `3`!",
     "trap": "Thinking `push` returns the updated array.",
@@ -2071,7 +2071,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "`typeof` never returns `'array'` for any value in JS; it returns `'object'` for arrays.",
     "trap": "Assuming `typeof x === 'array'` works.",

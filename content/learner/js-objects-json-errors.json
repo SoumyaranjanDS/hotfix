@@ -193,7 +193,7 @@
         2
       ]
     },
-    "correctAnswer": 3,
+    "correctAnswer": 2,
     "acceptedVariants": [],
     "explanation": "`user[name]` without quotes looks for a variable named `name`, which isn't defined. It should be `user['name']` or `user.name`.",
     "trap": "Thinking `user[name]` automatically uses `'name'`.",
@@ -538,7 +538,7 @@
         2
       ]
     },
-    "correctAnswer": 3,
+    "correctAnswer": 2,
     "acceptedVariants": [],
     "explanation": "Arrow functions do NOT have their own `this`; `speak` inherits `this` from the outer scope instead of `cat`.",
     "trap": "Assuming arrow methods bind `this` to `cat`.",
@@ -956,7 +956,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "Plain objects don't have a `.keys()` method; use `Object.keys(user)`.",
     "trap": "Thinking `user.keys()` works like `Map.prototype.keys()`.",
@@ -1603,7 +1603,7 @@
         2
       ]
     },
-    "correctAnswer": 3,
+    "correctAnswer": 2,
     "acceptedVariants": [],
     "explanation": "Because `custom` aliases `defaults`, line 3 mutates `defaults.theme` to `'light'`.",
     "trap": "Missing the shared reference.",
@@ -2468,7 +2468,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "Line 2 uses single quotes `'x'` inside the JSON string, which is invalid JSON.",
     "trap": "Thinking single quotes are fine in JSON.",
@@ -3048,7 +3048,7 @@
         0
       ]
     },
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "acceptedVariants": [],
     "explanation": "Line 1 is missing the closing single quote `'` after `hello`.",
     "trap": "Blaming line 2.",

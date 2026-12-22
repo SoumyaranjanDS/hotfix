@@ -160,7 +160,7 @@
         0
       ]
     },
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "acceptedVariants": [],
     "explanation": "Line 1 calls `add` before `const add` is initialized on line 2.",
     "trap": "Thinking line 2 is invalid syntax.",
@@ -720,7 +720,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "Zero parameters (or 2+ parameters) must have parentheses: `() => 42`.",
     "trap": "Thinking `x =>` is invalid (1 parameter may omit parens).",
@@ -1365,7 +1365,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "Line 2 uses `console.log` instead of `return`, so `sum(2, 4)` returns `undefined`.",
     "trap": "Blaming line 4.",
@@ -1854,7 +1854,7 @@
         3
       ]
     },
-    "correctAnswer": 4,
+    "correctAnswer": 3,
     "acceptedVariants": [],
     "explanation": "Line 4 puts `...a` before `b`, which is a SyntaxError: Rest parameter must be last formal parameter.",
     "trap": "Picking line 1.",
@@ -2262,7 +2262,7 @@
         4
       ]
     },
-    "correctAnswer": 5,
+    "correctAnswer": 4,
     "acceptedVariants": [],
     "explanation": "Line 5 calls `double(5)` immediately, passing the number `10` as `cb` instead of the function `double`.",
     "trap": "Blaming line 2.",
@@ -2835,7 +2835,7 @@
         2
       ]
     },
-    "correctAnswer": 3,
+    "correctAnswer": 2,
     "acceptedVariants": [],
     "explanation": "Inside `{}` in `map`, forgetting `return` makes the callback return `undefined` for each item.",
     "trap": "Blaming `nums.map`.",
@@ -3176,7 +3176,7 @@
         3
       ]
     },
-    "correctAnswer": 4,
+    "correctAnswer": 3,
     "acceptedVariants": [],
     "explanation": "`ping()` calls `ping` right away and passes `undefined` to `setTimeout`. Pass `ping` without `()`.",
     "trap": "Thinking `ping()` schedules it for 500 ms later.",

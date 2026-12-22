@@ -64,7 +64,11 @@
         }
       ]
     },
-    "correctAnswer": [6, ".map((u) => u.name.toUpperCase());", "[\"AVA\"]"],
+    "correctAnswer": {
+      "1": 6,
+      "2": ".map((u) => u.name.toUpperCase());",
+      "3": "[\"AVA\"]"
+    },
     "acceptedVariants": [],
     "explanation": "In block-body arrow functions `{ ... }`, `return` is mandatory. Removing `{}` gives an implicit return of `u.name.toUpperCase()`, producing `[\"AVA\"]`.",
     "trap": "Forgetting `return` inside `{}` in `.map()`.",

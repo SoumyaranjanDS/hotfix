@@ -206,7 +206,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "`i + 2` computes a value without saving it back to `i`. It must be `i += 2`.",
     "trap": "Assuming `i + 2` updates `i` automatically.",
@@ -681,7 +681,7 @@
         3
       ]
     },
-    "correctAnswer": 4,
+    "correctAnswer": 3,
     "acceptedVariants": [],
     "explanation": "Starting at 3 and doing `count++` keeps `count > 0` forever; it should be `count--`.",
     "trap": "Blaming the condition instead of the update direction.",
@@ -1108,7 +1108,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "`user` is a plain object, not an iterable, so `for (const val of user)` throws `TypeError: user is not iterable`.",
     "trap": "Thinking `console.log(val)` is the problem.",
@@ -1743,7 +1743,7 @@
         2
       ]
     },
-    "correctAnswer": 3,
+    "correctAnswer": 2,
     "acceptedVariants": [],
     "explanation": "In a `while` loop, `continue` jumps straight to the condition, skipping `i++` on line 5, so `i` stays 2 forever.",
     "trap": "Thinking `while` auto-increments `i` like `for` does.",
@@ -2094,7 +2094,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "Line 2 omits `let` and resets the outer `i` back to 0, then leaves `i` at 2 -> `i++` makes it 3... wait: `i` becomes 2, outer `i++` makes 3, actually if inner bound were `< 1` it loops forever, and reusing `i` breaks the outer loop's count! Use a distinct name like `j`.",
     "trap": "Not noticing missing `let` and reused `i`.",
@@ -2299,7 +2299,7 @@
         1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
     "explanation": "Arrays are 0-indexed, so starting at `i = 1` skips `nums[0]` (10).",
     "trap": "Thinking arrays start at index 1.",

@@ -13,9 +13,14 @@ function evaluateStepLocal(step, answer) {
     return (payload.acceptedLineFixes || []).some((f) => norm(f) === norm(answer));
   }
   if (styleId === 'predict-output') {
-    return (payload.acceptedAnswers || []).some(
-      (a) => String(a).trim() === String(answer ?? '').trim()
-    );
+    const norm = (s) => {
+      let out = String(s ?? '').trim();
+      if (payload.caseSensitive === false) out = out.toLowerCase();
+      if (payload.ignoreWhitespace) out = out.replace(/\s+/g, '');
+      return out;
+    };
+    const got = norm(answer);
+    return (payload.acceptedAnswers || []).some((a) => norm(a) === got);
   }
   return false;
 }
