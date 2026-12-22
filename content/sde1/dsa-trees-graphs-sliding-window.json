@@ -1,0 +1,482 @@
+[
+  {
+    "id": "sde1-dsa-001",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Sliding Window",
+    "subtopic": "Longest Substring Without Repeating Chars",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "On `'abba'`, when `r = 3` (`'a'`), `left` jumps BACKWARDS from `2` to `1`! Tap the buggy line.",
+    "code": "function lengthOfLongestSubstring(s) {\n  const last = new Map();\n  let left = 0, best = 0;\n  for (let r = 0; r < s.length; r++) {\n    if (last.has(s[r])) left = last.get(s[r]) + 1;\n    last.set(s[r], r);\n    best = Math.max(best, r - left + 1);\n  }\n  return best;\n}",
+    "payload": {
+      "lines": [
+        "function lengthOfLongestSubstring(s) {",
+        "  const last = new Map();",
+        "  let left = 0, best = 0;",
+        "  for (let r = 0; r < s.length; r++) {",
+        "    if (last.has(s[r])) left = last.get(s[r]) + 1;",
+        "    last.set(s[r], r);",
+        "    best = Math.max(best, r - left + 1);",
+        "  }",
+        "  return best;",
+        "}"
+      ],
+      "buggyLineIndices": [4],
+      "language": "javascript"
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": "If `s[r]` was seen BEFORE `left`, `left` must never move backwards! Use `left = Math.max(left, last.get(s[r]) + 1)`.",
+    "trap": "Letting `left` move leftwards to an old duplicate outside the current window.",
+    "feedback": {
+      "onCorrect": "`Math.max(left, last.get(s[r]) + 1)` keeps `left` monotonic!",
+      "onWrong": "Line 5 can move `left` backwards on `'abba'`."
+    },
+    "tags": ["sliding-window", "hash-map"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-002",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Linked Lists",
+    "subtopic": "Cycle Detection (Floyd's Tortoise & Hare)",
+    "style": "complexity-call",
+    "difficulty": 2,
+    "prompt": "Using `slow = slow.next` and `fast = fast.next.next`, what are the time and extra space complexities for cycle detection?",
+    "code": "let slow = head, fast = head;\nwhile (fast && fast.next) {\n  slow = slow.next;\n  fast = fast.next.next;\n  if (slow === fast) return true;\n}\nreturn false;",
+    "payload": {
+      "code": "let slow = head, fast = head;\nwhile (fast && fast.next) {\n  slow = slow.next;\n  fast = fast.next.next;\n  if (slow === fast) return true;\n}\nreturn false;",
+      "options": [
+        { "id": "a", "label": "Time O(n), Space O(1)" },
+        { "id": "b", "label": "Time O(n), Space O(n)" },
+        { "id": "c", "label": "Time O(n log n), Space O(1)" },
+        { "id": "d", "label": "Time O(n^2), Space O(1)" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Fast gains 1 node per step on slow inside any cycle, so they meet in `O(n)` time using only two pointers (`O(1)` space).",
+    "trap": "Using a `Set` of visited nodes (`O(n)` space) when two pointers solve it in `O(1)` space.",
+    "feedback": {
+      "onCorrect": "Floyd's algorithm: `O(n)` time, `O(1)` space!",
+      "onWrong": "Two pointers need no extra memory (`O(1)` space) and finish in `O(n)` time."
+    },
+    "tags": ["linked-list", "two-pointers", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-003",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Trees",
+    "subtopic": "Level-Order BFS Traversal",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Order the lines to perform a Breadth-First (level-order) traversal on a binary tree.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "const queue = root ? [root] : []; const levels = [];" },
+        { "id": "l2", "text": "while (queue.length) { const size = queue.length; const level = [];" },
+        { "id": "l3", "text": "  for (let i = 0; i < size; i++) { const node = queue.shift(); level.push(node.val);" },
+        { "id": "l4", "text": "    if (node.left) queue.push(node.left); if (node.right) queue.push(node.right); }" },
+        { "id": "l5", "text": "  levels.push(level); } return levels;" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "Snapshot `const size = queue.length` at the start of each `while` iteration so you process exactly one tree level per inner loop.",
+    "trap": "Using `i < queue.length` in the inner `for` loop instead of caching `size`.",
+    "feedback": {
+      "onCorrect": "Caching `size` isolates each tree level cleanly!",
+      "onWrong": "Init queue -> loop `while (queue.length)` -> process `size` nodes -> enqueue children -> push `level`."
+    },
+    "tags": ["trees", "bfs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-004",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Binary Search Trees",
+    "subtopic": "Validating a BST",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does checking ONLY `node.left.val < node.val && node.right.val > node.val` at each node FAIL to validate a BST?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "A node deep in the left subtree could still be larger than the root (violating the ancestor's upper bound)" },
+        { "id": "b", "label": "BSTs allow duplicate values on both left and right" },
+        { "id": "c", "label": "DFS cannot visit leaf nodes" },
+        { "id": "d", "label": "You must check `height` balance at every node for BST validity" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Every node in the left subtree must be `< ancestor.val`, not just `< parent.val`. Pass `(min, max)` bounds down recursively!",
+    "trap": "Only comparing a node with its immediate children.",
+    "feedback": {
+      "onCorrect": "Pass `(min, max)` bounds down DFS!",
+      "onWrong": "A node in the left subtree can be `> root.val` while still being `< parent.val`."
+    },
+    "tags": ["bst", "trees"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-005",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Two Pointers",
+    "subtopic": "Container With Most Water",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "In Container With Most Water, advance the pointer pointing to the shorter wall so we might find a taller wall.",
+    "code": "if (height[left] < height[right]) {\n  {{0}};\n} else {\n  right--;\n}",
+    "payload": {
+      "template": "if (height[left] < height[right]) {\n  {{0}};\n} else {\n  right--;\n}",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["left++"], "caseSensitive": true }],
+      "wordBank": ["left++", "left--", "right++", "break"]
+    },
+    "correctAnswer": "left++",
+    "acceptedVariants": [],
+    "explanation": "Width shrinks no matter which pointer moves, so the only way to increase area (`min(h[l], h[r]) * width`) is to move the shorter wall inward (`left++`).",
+    "trap": "Moving the taller wall inward, which can never increase the bottleneck height.",
+    "feedback": {
+      "onCorrect": "Always move the shorter boundary inward!",
+      "onWrong": "When `height[left] < height[right]`, advance `left++`."
+    },
+    "tags": ["two-pointers", "greedy"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-006",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Monotonic Stack",
+    "subtopic": "Next Greater Element",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "For `nums = [2, 1, 5, 3]`, what is the Next Greater Element array (`-1` if none)?",
+    "code": "// Next greater element to the right for each index in [2, 1, 5, 3]",
+    "payload": {
+      "prompt": "Type the 4 values separated by spaces (e.g. `5 5 -1 -1`).",
+      "code": "const nums = [2, 1, 5, 3];",
+      "language": "javascript",
+      "acceptedAnswers": ["5 5 -1 -1", "[5, 5, -1, -1]", "[5,5,-1,-1]"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "5 5 -1 -1",
+    "acceptedVariants": ["[5, 5, -1, -1]", "[5,5,-1,-1]"],
+    "explanation": "Next greater to the right of `2` is `5`, of `1` is `5`, of `5` is `-1`, and of `3` is `-1`. A monotonic decreasing stack solves this in `O(n)`.",
+    "trap": "Looking for the maximum in the whole array instead of the FIRST greater element to the right.",
+    "feedback": {
+      "onCorrect": "Monotonic stack output `5 5 -1 -1`!",
+      "onWrong": "To the right of `2` -> `5`, `1` -> `5`, `5` -> `-1`, `3` -> `-1`."
+    },
+    "tags": ["monotonic-stack", "arrays"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-007",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Algorithm Selection",
+    "subtopic": "Choosing the Right Pattern",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each problem type to its optimal `O(n)` or `O(log n)` pattern.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Shortest path in unweighted graph" },
+        { "id": "l2", "label": "First/last occurrence in sorted array" },
+        { "id": "l3", "label": "Max sum subarray of size k" },
+        { "id": "l4", "label": "Detect cycle in linked list in O(1) space" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Sliding Window" },
+        { "id": "r2", "label": "Fast & Slow Pointers" },
+        { "id": "r3", "label": "Breadth-First Search (BFS)" },
+        { "id": "r4", "label": "Binary Search" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "BFS finds shortest unweighted paths; Binary Search finds sorted bounds in `O(log n)`; Sliding Window tracks contiguous subarrays; Fast/Slow detects cycles in `O(1)` space.",
+    "trap": "Using DFS for shortest path in an unweighted graph.",
+    "feedback": {
+      "onCorrect": "All 4 SDE-1 DSA patterns matched!",
+      "onWrong": "Unweighted shortest path = BFS, sorted search = Binary Search."
+    },
+    "tags": ["patterns", "algorithms"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-008",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Binary Search",
+    "subtopic": "Infinite Loop in Lower Bound",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "When `left = 0, right = 1` and `nums[mid] < target` is false, `right = mid` is `0`, or if `left = mid` when `mid = 0`, it loops forever. Fix line 4 (`left = mid` -> `left = mid + 1`).",
+    "code": "while (left < right) {\n  const mid = left + Math.floor((right - left) / 2);\n  if (nums[mid] < target) left = mid;\n  else right = mid;\n}",
+    "payload": {
+      "code": "while (left < right) {\n  const mid = left + Math.floor((right - left) / 2);\n  if (nums[mid] < target) left = mid;\n  else right = mid;\n}",
+      "language": "javascript",
+      "editableLineIndices": [2],
+      "acceptedAnswers": [
+        "if (nums[mid] < target) left = mid + 1;",
+        "  if (nums[mid] < target) left = mid + 1;"
+      ]
+    },
+    "correctAnswer": "if (nums[mid] < target) left = mid + 1;",
+    "acceptedVariants": ["  if (nums[mid] < target) left = mid + 1;"],
+    "explanation": "Since `Math.floor((right - left) / 2)` rounds DOWN, `mid` can equal `left`. Setting `left = mid` without `+ 1` stalls when `right === left + 1`.",
+    "trap": "Writing `left = mid` with floor-rounded `mid`.",
+    "feedback": {
+      "onCorrect": "`left = mid + 1` guarantees convergence!",
+      "onWrong": "When `nums[mid] < target`, `mid` cannot be the answer, so set `left = mid + 1`."
+    },
+    "tags": ["binary-search", "bugs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-009",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Trees",
+    "subtopic": "Max Depth Recursion",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `maxDepth(null)` return, and what does `maxDepth({ val: 1, left: null, right: null })` return (space-separated)?",
+    "code": "function maxDepth(root) {\n  if (!root) return 0;\n  return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n}",
+    "payload": {
+      "prompt": "Type the two numbers separated by a space.",
+      "code": "function maxDepth(root) {\n  if (!root) return 0;\n  return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n}",
+      "language": "javascript",
+      "acceptedAnswers": ["0 1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "0 1",
+    "acceptedVariants": [],
+    "explanation": "An empty tree (`null`) has depth `0`; a single root node has depth `1 + Math.max(0, 0) = 1`.",
+    "trap": "Returning `1` for `null` or `0` for a single-node tree.",
+    "feedback": {
+      "onCorrect": "`0 1` — clean tree base case!",
+      "onWrong": "`null` -> `0`, single node -> `1`."
+    },
+    "tags": ["trees", "recursion"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-010",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Graphs",
+    "subtopic": "BFS/DFS Visited Set",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "This graph DFS works on trees, but crashes with `Maximum call stack size exceeded` on a cyclic graph `0 <-> 1`. What data structure is missing?",
+    "code": "function dfs(graph, node) {\n  for (const nei of graph[node]) dfs(graph, nei);\n}",
+    "payload": {
+      "code": "function dfs(graph, node) {\n  for (const nei of graph[node]) dfs(graph, nei);\n}",
+      "acceptedAnswers": ["Set", "visited", "visited Set", "new Set()"],
+      "hint": "Track nodes you have already entered so you don't revisit `0 -> 1 -> 0`."
+    },
+    "correctAnswer": "visited Set",
+    "acceptedVariants": ["Set", "visited", "new Set()"],
+    "explanation": "Unlike trees, graphs can contain cycles. Maintain a `visited = new Set()` and skip any neighbor already in `visited`.",
+    "trap": "Treating a general graph like a tree without a `visited` set.",
+    "feedback": {
+      "onCorrect": "Always guard graph traversals with a `visited` Set!",
+      "onWrong": "A `visited` `Set` prevents cycling `0 -> 1 -> 0`."
+    },
+    "tags": ["graphs", "dfs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-011",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Graphs",
+    "subtopic": "Adjacency List Complexity",
+    "style": "complexity-call",
+    "difficulty": 2,
+    "prompt": "What is the time complexity of BFS over a graph with `V` vertices and `E` edges represented as an adjacency list?",
+    "code": "// Each vertex enqueued once; each edge inspected once (or twice if undirected)",
+    "payload": {
+      "code": "// Adjacency list BFS with visited Set",
+      "options": [
+        { "id": "a", "label": "O(V + E)" },
+        { "id": "b", "label": "O(V * E)" },
+        { "id": "c", "label": "O(V^2)" },
+        { "id": "d", "label": "O(E log V)" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Every vertex is visited at most once (`V`) and every edge in its adjacency list is traversed at most once/twice (`E`), giving `O(V + E)`.",
+    "trap": "Multiplying `V * E` instead of adding `V + E`.",
+    "feedback": {
+      "onCorrect": "Adjacency list BFS/DFS is `O(V + E)`!",
+      "onWrong": "Each vertex (`V`) and edge (`E`) is processed once: `O(V + E)`."
+    },
+    "tags": ["graphs", "bfs", "big-o"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-012",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Subarrays",
+    "subtopic": "Prefix Sum + HashMap",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does Subarray Sum Equals `k` (`nums` can contain negative numbers) use `Prefix Sum + Map` instead of a standard positive-only Sliding Window?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Negative numbers break monotonicity — shrinking the window might INCREASE the sum, so you can't greedily advance `left`" },
+        { "id": "b", "label": "Sliding window cannot run on arrays shorter than 10 elements" },
+        { "id": "c", "label": "Prefix sums always take `O(n^2)` space" },
+        { "id": "d", "label": "Maps cannot store negative numbers in JS" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Two-pointer sliding window requires monotonic window sums (non-negative numbers). With negatives, `prefixSum - k` lookups in a `Map` solve it in `O(n)`.",
+    "trap": "Applying a shrinking sliding window when the array contains negative numbers.",
+    "feedback": {
+      "onCorrect": "Negatives break monotonicity -> use Prefix Sum + Map!",
+      "onWrong": "With negative numbers, shrinking the window can actually increase the sum."
+    },
+    "tags": ["prefix-sum", "sliding-window"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-013",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Intervals",
+    "subtopic": "Merge Intervals Sort Key",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Before merging overlapping `[start, end]` intervals in a single pass, sort them by `start` ascending.",
+    "code": "intervals.sort((a, b) => {{0}});",
+    "payload": {
+      "template": "intervals.sort((a, b) => {{0}});",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["a[0] - b[0]", "a[0]-b[0]"], "caseSensitive": true }]
+    },
+    "correctAnswer": "a[0] - b[0]",
+    "acceptedVariants": ["a[0]-b[0]"],
+    "explanation": "Sorting by start time `a[0] - b[0]` guarantees any overlapping interval appears immediately next to the current merged interval.",
+    "trap": "Forgetting to sort intervals before checking `curr[0] <= prev[1]`.",
+    "feedback": {
+      "onCorrect": "Sort by start time `a[0] - b[0]` first!",
+      "onWrong": "Use `a[0] - b[0]` to sort intervals by start time."
+    },
+    "tags": ["intervals", "sorting"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-014",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Trees",
+    "subtopic": "Lowest Common Ancestor (BST)",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "In a Binary Search Tree, if both `p.val` and `q.val` are smaller than `root.val`, their Lowest Common Ancestor MUST lie in `root.left`.",
+    "code": null,
+    "payload": {
+      "statement": "In a Binary Search Tree, if both `p.val` and `q.val` are smaller than `root.val`, their Lowest Common Ancestor MUST lie in `root.left`.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! If both values are `< root.val`, both nodes are in the left subtree; the first node where `p` and `q` split (or one equals `root`) is the LCA in `O(h)` time.",
+    "trap": "Running an `O(n)` general binary tree LCA when BST ordering gives `O(h)`.",
+    "feedback": {
+      "onCorrect": "BST ordering lets you walk straight to the split point!",
+      "onWrong": "Since both are `< root.val`, both live in `root.left`."
+    },
+    "tags": ["bst", "trees"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-015",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Bit Manipulation / Math",
+    "subtopic": "Single Number via XOR",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Every number appears twice except one. What does `console.log(ans)` print?",
+    "code": "const nums = [4, 1, 2, 1, 2];\nlet ans = 0;\nfor (const n of nums) ans ^= n;\nconsole.log(ans);",
+    "payload": {
+      "prompt": "Type the single number.",
+      "code": "const nums = [4, 1, 2, 1, 2];\nlet ans = 0;\nfor (const n of nums) ans ^= n;\nconsole.log(ans);",
+      "language": "javascript",
+      "acceptedAnswers": ["4"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "4",
+    "acceptedVariants": [],
+    "explanation": "`x ^ x = 0` and `x ^ 0 = x`. XORing all elements cancels pairs in `O(n)` time and `O(1)` space, leaving `4`.",
+    "trap": "Using a `Map` (`O(n)` space) when XOR solves it in `O(1)` space.",
+    "feedback": {
+      "onCorrect": "XOR cancels duplicates cleanly!",
+      "onWrong": "`1 ^ 1 = 0`, `2 ^ 2 = 0`, leaving `4`."
+    },
+    "tags": ["xor", "bit-manipulation"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dsa-016",
+    "level": "sde1",
+    "category": "dsa",
+    "topic": "Space Complexity",
+    "subtopic": "Recursive Call Stack Space",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Why does recursive DFS on a skewed linked-list-like binary tree of `n` nodes take `O(n)` space even if you allocate no arrays or Maps?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["stack", "call stack", "recursion", "frames", "height"],
+      "sampleAnswer": "Each recursive call adds a frame to the call stack, reaching depth n on a skewed tree."
+    },
+    "correctAnswer": "Each recursive call adds a frame to the call stack, reaching depth n on a skewed tree.",
+    "acceptedVariants": [],
+    "explanation": "Recursion consumes `O(h)` call-stack space (`h` = tree height). A balanced tree is `O(log n)` stack space, while a skewed tree is `O(n)`.",
+    "trap": "Counting only explicit arrays/Maps and reporting `O(1)` space for recursive DFS.",
+    "feedback": {
+      "onCorrect": "Never forget implicit call-stack space in recursion!",
+      "onWrong": "Think about the call stack frames held during recursion."
+    },
+    "tags": ["space-complexity", "recursion"],
+    "status": "approved"
+  }
+]

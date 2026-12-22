@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sde1-boss-001",
+    "level": "sde1",
+    "category": "js",
+    "topic": "SDE-1 Boss Gate",
+    "subtopic": "Auth, Rate Limit & Cache-Aside Ticket",
+    "style": "boss-post",
+    "difficulty": 4,
+    "isBoss": true,
+    "prompt": "BOSS GATE: Ship this production feature ticket safely — spot the JWT bypass, fix the atomic cache/DB update, and order the middleware stack.",
+    "code": null,
+    "payload": {
+      "steps": [
+        {
+          "stepIndex": 0,
+          "style": "spot-line",
+          "prompt": "Step 1/3: Attackers forged an admin JWT without knowing `JWT_SECRET`. Tap the vulnerable line.",
+          "payload": {
+            "lines": [
+              "export function requireAuth(req, res, next) {",
+              "  const token = req.cookies?.token;",
+              "  if (!token) return res.status(401).json({ error: 'Unauthorized' });",
+              "  req.user = jwt.decode(token);",
+              "  next();",
+              "}"
+            ],
+            "buggyLineIndices": [3],
+            "language": "javascript"
+          },
+          "correctAnswer": 3,
+          "explanation": "`jwt.decode()` skips signature verification! Use `jwt.verify(token, env.JWT_SECRET)`."
+        },
+        {
+          "stepIndex": 1,
+          "style": "fix-bug",
+          "prompt": "Step 2/3: `findByIdAndUpdate` returns the OLD user doc and ignores schema validators. Fix line 3.",
+          "payload": {
+            "code": "const user = await User.findByIdAndUpdate(\n  req.user.sub,\n  { $set: { bio: parsed.data.bio } }\n);",
+            "language": "javascript",
+            "editableLineIndices": [2],
+            "acceptedAnswers": [
+              "{ $set: { bio: parsed.data.bio } }, { new: true, runValidators: true }",
+              "  { $set: { bio: parsed.data.bio } }, { new: true, runValidators: true }"
+            ]
+          },
+          "correctAnswer": "{ $set: { bio: parsed.data.bio } }, { new: true, runValidators: true }",
+          "explanation": "Pass `{ new: true, runValidators: true }` so Mongoose validates the update and returns the updated document."
+        },
+        {
+          "stepIndex": 2,
+          "style": "workflow-design",
+          "prompt": "Step 3/3: Order the production middleware & cache invalidation flow.",
+          "payload": {
+            "lines": [
+              { "id": "l1", "text": "rateLimit() & express.json({ limit: '100kb' })" },
+              { "id": "l2", "text": "requireAuth (jwt.verify)" },
+              { "id": "l3", "text": "Zod schema.safeParse(req.body)" },
+              { "id": "l4", "text": "MongoDB update + redis.del('user:' + id)" }
+            ],
+            "correctOrder": ["l1", "l2", "l3", "l4"]
+          },
+          "correctAnswer": ["l1", "l2", "l3", "l4"],
+          "explanation": "Rate-limit and parse -> verify JWT -> validate payload -> update DB & invalidate cache."
+        }
+      ]
+    },
+    "correctAnswer": [3, "{ $set: { bio: parsed.data.bio } }, { new: true, runValidators: true }", ["l1", "l2", "l3", "l4"]],
+    "acceptedVariants": [],
+    "explanation": "You verified JWT signatures properly, enforced Mongoose update validators, and ordered your middleware + cache invalidation cleanly!",
+    "trap": "Using `jwt.decode`, skipping `runValidators`, or forgetting cache invalidation.",
+    "feedback": {
+      "onCorrect": "SDE-1 Boss Gate cleared! Ready for SDE-2 production hardening.",
+      "onWrong": "Check each step: `jwt.verify`, `{ new: true, runValidators: true }`, and middleware order."
+    },
+    "tags": ["boss-post", "sde1", "auth", "mongodb"],
+    "status": "approved"
+  }
+]

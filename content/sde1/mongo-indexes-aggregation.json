@@ -1,0 +1,426 @@
+[
+  {
+    "id": "sde1-mongo-001",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Indexing",
+    "subtopic": "ESR Rule (Equality, Sort, Range)",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Your feed query runs `Question.find({ status: 'approved', xp: { $gte: 10 } }).sort({ createdAt: -1 })`. Which compound index follows the ESR rule best?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "{ status: 1, createdAt: -1, xp: 1 }" },
+        { "id": "b", "label": "{ xp: 1, createdAt: -1, status: 1 }" },
+        { "id": "c", "label": "{ createdAt: -1, xp: 1, status: 1 }" },
+        { "id": "d", "label": "{ _id: 1, status: 1 }" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "ESR = Equality (`status`), Sort (`createdAt`), Range (`xp`). Putting `status` first, `createdAt` second avoids an in-memory sort, and `xp` last handles the range filter.",
+    "trap": "Putting the `$gte` range field (`xp`) before the sort field (`createdAt`), forcing MongoDB to sort in RAM.",
+    "feedback": {
+      "onCorrect": "ESR rule nailed: Equality -> Sort -> Range!",
+      "onWrong": "Follow Equality (`status`) -> Sort (`createdAt`) -> Range (`xp`)."
+    },
+    "tags": ["indexes", "esr"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-002",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Query Diagnostics",
+    "subtopic": "COLLSCAN vs IXSCAN",
+    "style": "read-error",
+    "difficulty": 3,
+    "prompt": "Running `.explain('executionStats')` on your slow query shows this output. What does it tell you?",
+    "code": "winningPlan: { stage: 'COLLSCAN' }\ntotalDocsExamined: 185000, nReturned: 12, executionTimeMillis: 410",
+    "payload": {
+      "logOutput": "stage: 'COLLSCAN' | totalDocsExamined: 185000 | nReturned: 12",
+      "options": [
+        { "id": "a", "label": "No usable index exists, so MongoDB scanned all 185,000 documents to return 12" },
+        { "id": "b", "label": "The query used a compound index efficiently" },
+        { "id": "c", "label": "MongoDB's connection pool is exhausted" },
+        { "id": "d", "label": "12 documents failed schema validation" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`COLLSCAN` means a full collection scan (`185,000` docs read for `12` results). Adding an index turns it into an `IXSCAN` examining ~12 docs in <2ms.",
+    "trap": "Shipping queries without checking `.explain('executionStats')`.",
+    "feedback": {
+      "onCorrect": "Turn `COLLSCAN` into `IXSCAN` with a targeted index!",
+      "onWrong": "`COLLSCAN` = full collection scan across all 185k docs."
+    },
+    "tags": ["explain", "indexes"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-003",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "TTL Indexes",
+    "subtopic": "Auto-Expiring Sessions/OTPs",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Create a MongoDB TTL index so OTP docs expire automatically 600 seconds after `createdAt`.",
+    "code": "otpSchema.index({ createdAt: 1 }, { {{0}}: 600 });",
+    "payload": {
+      "template": "otpSchema.index({ createdAt: 1 }, { {{0}}: 600 });",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["expireAfterSeconds"], "caseSensitive": true }]
+    },
+    "correctAnswer": "expireAfterSeconds",
+    "acceptedVariants": [],
+    "explanation": "MongoDB's background TTL monitor automatically deletes documents once `Date` field + `expireAfterSeconds` is in the past.",
+    "trap": "Writing a manual cron job to delete expired OTPs or sessions when a TTL index does it natively.",
+    "feedback": {
+      "onCorrect": "`expireAfterSeconds` cleans up ephemeral docs automatically!",
+      "onWrong": "The MongoDB TTL index option is `expireAfterSeconds`."
+    },
+    "tags": ["ttl", "indexes"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-004",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Aggregation Pipeline",
+    "subtopic": "Counting by Category",
+    "style": "query-builder",
+    "difficulty": 3,
+    "prompt": "Build the aggregation pipeline to count approved questions per `categoryId`, sorted highest count first.",
+    "code": null,
+    "payload": {
+      "tokens": [
+        "{ $match: { status: 'approved' } }",
+        "{ $group: { _id: '$categoryId', count: { $sum: 1 } } }",
+        "{ $sort: { count: -1 } }",
+        "{ $sort: { count: 1 } }",
+        "{ $unwind: '$tags' }"
+      ],
+      "correctSequence": [
+        "{ $match: { status: 'approved' } }",
+        "{ $group: { _id: '$categoryId', count: { $sum: 1 } } }",
+        "{ $sort: { count: -1 } }"
+      ]
+    },
+    "correctAnswer": [
+      "{ $match: { status: 'approved' } }",
+      "{ $group: { _id: '$categoryId', count: { $sum: 1 } } }",
+      "{ $sort: { count: -1 } }"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Always `$match` as early as possible (so indexes can be used), then `$group` with `{ $sum: 1 }`, then `$sort` descending (`-1`).",
+    "trap": "Putting `$group` before `$match`, forcing MongoDB to group rejected/draft documents too.",
+    "feedback": {
+      "onCorrect": "`$match` -> `$group` -> `$sort` is optimal!",
+      "onWrong": "Filter with `$match` first, then `$group`, then `$sort: { count: -1 }`."
+    },
+    "tags": ["aggregation", "mongodb"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-005",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Pagination at Scale",
+    "subtopic": "Cursor vs Offset Pagination",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "At page 5,000 of a live feed (`100,000+` docs), which pagination query stays fast (`O(log n)`) without scanning 100,000 skipped documents?",
+    "code": null,
+    "payload": {
+      "versionA": "await Post.find({ status: 'approved' })\n  .sort({ _id: -1 })\n  .skip(99980)\n  .limit(20);",
+      "versionB": "await Post.find({ status: 'approved', _id: { $lt: lastSeenId } })\n  .sort({ _id: -1 })\n  .limit(20);",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`.skip(99980)` forces MongoDB to walk and discard 99,980 index entries. Keyset/cursor pagination (`_id: { $lt: lastSeenId }`) jumps straight to the cursor via the `_id` index.",
+    "trap": "Using `.skip(page * limit)` on infinite-scroll feeds.",
+    "feedback": {
+      "onCorrect": "Cursor pagination stays constant-speed at any depth!",
+      "onWrong": "Version A scans and discards 99,980 entries with `.skip()`."
+    },
+    "tags": ["pagination", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-006",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Schema & Validation",
+    "subtopic": "Compound Unique Index",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Each user can bookmark a `postId` only ONCE, but the schema prevents two DIFFERENT users from bookmarking the same `postId`! Tap the buggy line.",
+    "code": "const bookmarkSchema = new Schema({\n  userId: { type: Schema.Types.ObjectId, required: true },\n  postId: { type: Schema.Types.ObjectId, required: true, unique: true },\n});",
+    "payload": {
+      "lines": [
+        "const bookmarkSchema = new Schema({",
+        "  userId: { type: Schema.Types.ObjectId, required: true },",
+        "  postId: { type: Schema.Types.ObjectId, required: true, unique: true },",
+        "});"
+      ],
+      "buggyLineIndices": [2],
+      "language": "javascript"
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Putting `unique: true` on `postId` alone means only ONE user globally can bookmark that post! Use a compound unique index: `bookmarkSchema.index({ userId: 1, postId: 1 }, { unique: true })`.",
+    "trap": "Using single-field `unique: true` instead of a compound unique index on join tables.",
+    "feedback": {
+      "onCorrect": "Compound unique index `{ userId: 1, postId: 1 }` fixes it!",
+      "onWrong": "Line 3 makes `postId` globally unique across all users."
+    },
+    "tags": ["indexes", "schema"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-007",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Indexes",
+    "subtopic": "Write Amplification Trade-Off",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Adding 15 indexes to a write-heavy `Attempt` collection speeds up reads and has zero cost on `insertOne` / `updateOne` writes.",
+    "code": null,
+    "payload": {
+      "statement": "Adding 15 indexes to a write-heavy `Attempt` collection speeds up reads and has zero cost on `insertOne` / `updateOne` writes.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Every index must be updated on inserts, deletes, and indexed-field updates, increasing write latency, disk, and RAM usage.",
+    "trap": "Indexing every single field in a schema without checking actual query patterns.",
+    "feedback": {
+      "onCorrect": "Index intentionally based on real query shapes!",
+      "onWrong": "Every extra index slows down writes and consumes RAM."
+    },
+    "tags": ["indexes", "tradeoffs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-008",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Aggregation",
+    "subtopic": "Pipeline Stages",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each MongoDB aggregation stage to its purpose.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "$match" },
+        { "id": "l2", "label": "$project" },
+        { "id": "l3", "label": "$unwind" },
+        { "id": "l4", "label": "$lookup" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Left outer join with another collection" },
+        { "id": "r2", "label": "Filters documents before passing them downstream" },
+        { "id": "r3", "label": "Deconstructs an array field into one doc per element" },
+        { "id": "r4", "label": "Reshapes, includes, or computes output fields" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r3" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "`$match` filters, `$project` reshapes fields, `$unwind` flattens arrays, and `$lookup` joins across collections.",
+    "trap": "Using `$unwind` on huge arrays without filtering first.",
+    "feedback": {
+      "onCorrect": "All 4 aggregation stages matched!",
+      "onWrong": "`$lookup` joins, `$unwind` flattens arrays, `$project` reshapes."
+    },
+    "tags": ["aggregation", "mongodb"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-009",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Atomic Updates",
+    "subtopic": "Upsert Pattern",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "If no `UserLevelProgress` document exists yet for `(userId, categoryId)`, this update returns `null` instead of creating one. Fix line 4.",
+    "code": "await UserLevelProgress.findOneAndUpdate(\n  { userId, categoryId },\n  { $inc: { xp: 15 } },\n  { new: true }\n);",
+    "payload": {
+      "code": "await UserLevelProgress.findOneAndUpdate(\n  { userId, categoryId },\n  { $inc: { xp: 15 } },\n  { new: true }\n);",
+      "language": "javascript",
+      "editableLineIndices": [3],
+      "acceptedAnswers": [
+        "{ new: true, upsert: true }",
+        "  { new: true, upsert: true }",
+        "{ upsert: true, new: true }",
+        "  { upsert: true, new: true }"
+      ]
+    },
+    "correctAnswer": "{ new: true, upsert: true }",
+    "acceptedVariants": ["  { new: true, upsert: true }", "{ upsert: true, new: true }"],
+    "explanation": "Adding `upsert: true` tells MongoDB to atomically insert a new document matching the filter if none exists, avoiding find-then-create race conditions.",
+    "trap": "Doing `findOne()` then `create()`, which throws `E11000` when two requests arrive simultaneously.",
+    "feedback": {
+      "onCorrect": "Atomic `upsert: true` prevents duplicate-create races!",
+      "onWrong": "Add `upsert: true` to the options object."
+    },
+    "tags": ["upsert", "concurrency"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-010",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Query Projection",
+    "subtopic": "Excluding Sensitive Fields",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Given `select: false` on `passwordHash` in `userSchema`, what does `console.log(user.passwordHash)` print after `User.findById(id)`?",
+    "code": "const userSchema = new Schema({\n  email: String,\n  passwordHash: { type: String, select: false }\n});\nconst user = await User.findById(id);\nconsole.log(user.passwordHash);",
+    "payload": {
+      "prompt": "Type the exact output.",
+      "code": "const userSchema = new Schema({\n  email: String,\n  passwordHash: { type: String, select: false }\n});\nconst user = await User.findById(id);\nconsole.log(user.passwordHash);",
+      "language": "javascript",
+      "acceptedAnswers": ["undefined"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "undefined",
+    "acceptedVariants": [],
+    "explanation": "`select: false` omits `passwordHash` from queries by default (`undefined`), protecting it from accidental API leaks unless explicitly requested with `.select('+passwordHash')`.",
+    "trap": "Returning `res.json({ user })` without `select: false` or projection and leaking `passwordHash`.",
+    "feedback": {
+      "onCorrect": "`select: false` + `.select('+passwordHash')` on login is clean!",
+      "onWrong": "Because `select: false` is set, `user.passwordHash` is `undefined`."
+    },
+    "tags": ["mongoose", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-011",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Indexes",
+    "subtopic": "Covered Queries",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "What is a 'covered query' in MongoDB, and why is it faster than a regular `IXSCAN`?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["index", "only", "disk", "document", "fetch", "projection", "totalDocsExamined"],
+      "sampleAnswer": "A query satisfied entirely from index keys without fetching the full documents (`totalDocsExamined: 0`)."
+    },
+    "correctAnswer": "A query satisfied entirely from index keys without fetching the full documents (`totalDocsExamined: 0`).",
+    "acceptedVariants": [],
+    "explanation": "When both the filter and `.select()` projection only touch indexed fields (and exclude `_id` if not in the index), MongoDB skips reading the documents completely.",
+    "trap": "Forgetting `-_id` in `.select('username -_id')` when `_id` isn't part of the index.",
+    "feedback": {
+      "onCorrect": "Zero document fetches = ultra-fast covered query!",
+      "onWrong": "Think about serving the query purely from the index without reading documents."
+    },
+    "tags": ["indexes", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-012",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Transactions",
+    "subtopic": "When Multi-Doc Transactions Are Needed",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which statements about MongoDB multi-document transactions are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Single-document writes in MongoDB are already atomic without a transaction" },
+        { "id": "b", "label": "Multi-document transactions require a replica set (like MongoDB Atlas)" },
+        { "id": "c", "label": "Transactions add lock/latency overhead, so prefer atomic single-doc updates when possible" },
+        { "id": "d", "label": "Transactions are required even when updating one field via `$inc`" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Single-document operations are atomic in MongoDB. Use multi-document sessions only when two separate documents must succeed or roll back together (e.g. wallet transfer).",
+    "trap": "Wrapping single-document `$inc` updates in heavy multi-document transactions.",
+    "feedback": {
+      "onCorrect": "Atomic single-doc writes first; transactions only across multiple docs!",
+      "onWrong": "Single-doc `$inc` is already atomic without a transaction."
+    },
+    "tags": ["transactions", "mongodb"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-013",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Schema Indexes",
+    "subtopic": "Case-Insensitive Unique Usernames",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "`alice` signs up, then another user registers `Alice` and succeeds! Why didn't `unique: true` on `username` block `Alice`?",
+    "code": "username: { type: String, unique: true }",
+    "payload": {
+      "code": "username: { type: String, unique: true }",
+      "acceptedAnswers": ["case", "case-sensitive", "case sensitive", "lowercase", "collation"],
+      "hint": "Standard string indexes treat `'alice'` and `'Alice'` as different unless normalized or collated."
+    },
+    "correctAnswer": "case-sensitive",
+    "acceptedVariants": ["case", "case sensitive", "lowercase", "collation"],
+    "explanation": "Default MongoDB indexes are case-sensitive (`'alice' !== 'Alice'`). Store `lowercase: true` (or a `usernameLower` field) or use a case-insensitive collation.",
+    "trap": "Assuming `unique: true` is case-insensitive.",
+    "feedback": {
+      "onCorrect": "Normalize with `lowercase: true` or a case-insensitive collation!",
+      "onWrong": "Default string indexes are case-sensitive (`'alice'` != `'Alice'`)."
+    },
+    "tags": ["indexes", "edge-cases"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-mongo-014",
+    "level": "sde1",
+    "category": "mongo",
+    "topic": "Connection Management",
+    "subtopic": "Reusing Mongoose Connection Pool",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Order the server startup sequence so Express never accepts traffic before MongoDB is connected.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "await mongoose.connect(env.MONGO_URI);" },
+        { "id": "l2", "text": "await seedIfNeeded();" },
+        { "id": "l3", "text": "const server = app.listen(env.PORT);" },
+        { "id": "l4", "text": "process.on('SIGTERM', () => shutdown(server));" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Connect to MongoDB and run startup seeds before `app.listen()`, then register graceful shutdown handlers.",
+    "trap": "Calling `mongoose.connect()` inside every route handler or starting `app.listen()` before DB connects.",
+    "feedback": {
+      "onCorrect": "Connect DB -> seed -> listen -> handle SIGTERM!",
+      "onWrong": "Connect to MongoDB first before binding `app.listen()`."
+    },
+    "tags": ["mongoose", "startup"],
+    "status": "approved"
+  }
+]

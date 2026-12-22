@@ -1,0 +1,295 @@
+[
+  {
+    "id": "sde1-dep-001",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Docker Layer Caching",
+    "subtopic": "Optimizing Dockerfile Rebuild Speed",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Order the `Dockerfile` instructions so `npm ci` is cached across code-only edits.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "FROM node:22-alpine" },
+        { "id": "l2", "text": "WORKDIR /app" },
+        { "id": "l3", "text": "COPY package*.json ./" },
+        { "id": "l4", "text": "RUN npm ci --omit=dev" },
+        { "id": "l5", "text": "COPY . . && CMD [\"node\", \"src/index.js\"]" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "Copying `package*.json` and running `npm ci` BEFORE `COPY . .` ensures Docker reuses the dependency layer whenever only source files change.",
+    "trap": "Running `COPY . .` before `RUN npm ci`, invalidating the dependency cache on every single commit.",
+    "feedback": {
+      "onCorrect": "Layer caching keeps Docker builds fast!",
+      "onWrong": "Copy `package*.json` and run `npm ci` BEFORE `COPY . .`."
+    },
+    "tags": ["docker", "ci"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-002",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Docker Security & Size",
+    "subtopic": ".dockerignore",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why is a `.dockerignore` file containing `node_modules` and `.env` critical in a Node project? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Prevents baking local `.env` secrets into the Docker image" },
+        { "id": "b", "label": "Avoids copying OS-specific host `node_modules` over container binaries" },
+        { "id": "c", "label": "Shrinks the Docker build context sent to the daemon" },
+        { "id": "d", "label": "Automatically pushes the built image to Docker Hub" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "`.dockerignore` keeps `.env` secrets out of image layers, avoids copying host `node_modules` (which breaks native addons on Alpine/Linux), and speeds up build context upload.",
+    "trap": "Forgetting `.dockerignore` and leaking `.env` inside `COPY . .`.",
+    "feedback": {
+      "onCorrect": "Always pair `Dockerfile` with `.dockerignore`!",
+      "onWrong": "`.dockerignore` protects secrets, prevents `node_modules` collisions, and speeds builds."
+    },
+    "tags": ["docker", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-003",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Nginx Reverse Proxy",
+    "subtopic": "Forwarding Client IP & Host",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the Nginx `location /api` block to forward traffic to Express on port `5000`.",
+    "code": "location /api {\n  {{0}} http://127.0.0.1:5000;\n  proxy_set_header Host $host;\n  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}",
+    "payload": {
+      "template": "location /api {\n  {{0}} http://127.0.0.1:5000;\n  proxy_set_header Host $host;\n  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}",
+      "language": "nginx",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["proxy_pass"], "caseSensitive": true }]
+    },
+    "correctAnswer": "proxy_pass",
+    "acceptedVariants": [],
+    "explanation": "`proxy_pass` routes matching Nginx requests to the upstream Node server, while `X-Forwarded-For` preserves the original client IP.",
+    "trap": "Forgetting `X-Forwarded-For` or `app.set('trust proxy', 1)`, making every request look like `127.0.0.1`.",
+    "feedback": {
+      "onCorrect": "Nginx `proxy_pass` + forwarded headers nailed!",
+      "onWrong": "The Nginx directive is `proxy_pass`."
+    },
+    "tags": ["nginx", "reverse-proxy"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-004",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Docker CLI",
+    "subtopic": "Image vs Container",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each Docker concept or command to what it does.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Docker Image" },
+        { "id": "l2", "label": "Docker Container" },
+        { "id": "l3", "label": "docker build -t api ." },
+        { "id": "l4", "label": "docker logs -f api" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Streams live stdout/stderr from a running container" },
+        { "id": "r2", "label": "Read-only template built from a Dockerfile" },
+        { "id": "r3", "label": "Builds and tags an image from the current directory" },
+        { "id": "r4", "label": "Isolated running process instance of an image" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r2" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r3" },
+        { "from": "l4", "to": "r1" }
+      ]
+    },
+    "correctAnswer": { "l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1" },
+    "acceptedVariants": [],
+    "explanation": "An Image is the immutable blueprint; a Container is a running instance of that image.",
+    "trap": "Editing files inside a running container and expecting them to survive a container recreate.",
+    "feedback": {
+      "onCorrect": "Docker fundamentals matched!",
+      "onWrong": "Image = read-only blueprint; Container = running instance."
+    },
+    "tags": ["docker", "cli"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-005",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Health Checks",
+    "subtopic": "Readiness vs Shallow 200 OK",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which `/api/health` endpoint actually tells a load balancer whether the service is ready to serve DB-backed traffic?",
+    "code": null,
+    "payload": {
+      "versionA": "app.get('/api/health', (_req, res) => {\n  res.json({ ok: true });\n});",
+      "versionB": "app.get('/api/health', async (_req, res) => {\n  const dbReady = mongoose.connection.readyState === 1;\n  res.status(dbReady ? 200 : 503).json({ ok: dbReady });\n});",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Checking `mongoose.connection.readyState === 1` and returning `503` when disconnected prevents load balancers from routing traffic to an instance whose DB connection dropped.",
+    "trap": "Returning hardcoded `200 OK` even when MongoDB is down.",
+    "feedback": {
+      "onCorrect": "Readiness checks keep broken instances out of rotation!",
+      "onWrong": "Version A returns `200` even if MongoDB is completely disconnected."
+    },
+    "tags": ["health-check", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-006",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "CI Pipelines",
+    "subtopic": "PR Gate Sequence",
+    "style": "workflow-design",
+    "difficulty": 2,
+    "prompt": "Order the GitHub Actions CI stages from fastest feedback to deployment.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "Install dependencies cleanly (`npm ci`)" },
+        { "id": "l2", "text": "Run fast static checks (ESLint / typecheck)" },
+        { "id": "l3", "text": "Run unit & integration test suite (`npm test`)" },
+        { "id": "l4", "text": "Run production build (`npm run build`) & deploy" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Fail fast: install -> lint -> tests -> build & deploy so broken code never reaches production.",
+    "trap": "Deploying before running tests or building.",
+    "feedback": {
+      "onCorrect": "Fast-fail CI pipeline ordered cleanly!",
+      "onWrong": "Install -> Lint -> Test -> Build & Deploy."
+    },
+    "tags": ["ci", "github-actions"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-007",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Process Management",
+    "subtopic": "PM2 Cluster Mode",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Running a single Node.js process on a 4-vCPU server uses all 4 CPU cores automatically without clustering or multiple workers.",
+    "code": null,
+    "payload": {
+      "statement": "Running a single Node.js process on a 4-vCPU server uses all 4 CPU cores automatically without clustering or multiple workers.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! A single Node.js process runs its JS event loop on 1 CPU core. Use PM2 cluster mode (`-i max`) or multiple container replicas behind a load balancer to use all cores.",
+    "trap": "Upgrading to an 8-core VM without running multiple Node workers.",
+    "feedback": {
+      "onCorrect": "1 Node process = 1 JS thread; scale across cores with workers/replicas!",
+      "onWrong": "A single Node event loop only utilizes 1 core for JS execution."
+    },
+    "tags": ["pm2", "node", "scaling"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-008",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Docker CLI",
+    "subtopic": "Inspecting Running Containers",
+    "style": "command-type",
+    "difficulty": 1,
+    "prompt": "Type the Docker command to list currently running containers.",
+    "code": null,
+    "payload": {
+      "acceptedAnswers": ["docker ps", "docker container ls"],
+      "caseSensitive": true,
+      "placeholder": "docker ..."
+    },
+    "correctAnswer": "docker ps",
+    "acceptedVariants": ["docker container ls"],
+    "explanation": "`docker ps` lists active running containers (add `-a` to include stopped containers).",
+    "trap": "Confusing `docker images` (images) with `docker ps` (containers).",
+    "feedback": {
+      "onCorrect": "`docker ps` (add `-a` for stopped ones too)!",
+      "onWrong": "Use `docker ps`."
+    },
+    "tags": ["docker", "cli"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-009",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "HTTPS & Reverse Proxies",
+    "subtopic": "Mixed Content Error",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "Your frontend is on `https://hotfix.soumya.site`, and API calls fail in Chrome with this error. Why?",
+    "code": "Mixed Content: The page at 'https://hotfix.soumya.site/' was loaded over HTTPS, but requested an insecure resource 'http://api.hotfix.dev/me'. This request has been blocked.",
+    "payload": {
+      "logOutput": "Mixed Content: loaded over HTTPS, but requested insecure 'http://...'. Blocked.",
+      "options": [
+        { "id": "a", "label": "The frontend tried to call an `http://` API URL from an `https://` page" },
+        { "id": "b", "label": "The backend's CORS header is missing" },
+        { "id": "c", "label": "The JWT token expired" },
+        { "id": "d", "label": "Service Worker cached an old 404" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Browsers block insecure `http://` fetch/XHR requests from `https://` pages (Mixed Content). Always use an `https://` API endpoint in production.",
+    "trap": "Leaving `VITE_API_URL=http://...` in production builds.",
+    "feedback": {
+      "onCorrect": "HTTPS pages must call HTTPS APIs!",
+      "onWrong": "Mixed Content means an `https://` page tried to fetch an `http://` URL."
+    },
+    "tags": ["https", "deploy"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-dep-010",
+    "level": "sde1",
+    "category": "deploy",
+    "topic": "Git & Releases",
+    "subtopic": "Reverting a Bad Commit Safely",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Why is `git revert <sha>` preferred over `git reset --hard && git push --force` to undo a bad commit already pushed to `main`?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["history", "rewrite", "shared", "teammates", "safe", "new commit"],
+      "sampleAnswer": "git revert creates a new inverse commit without rewriting shared git history on main."
+    },
+    "correctAnswer": "git revert creates a new inverse commit without rewriting shared git history on main.",
+    "acceptedVariants": [],
+    "explanation": "`git revert` preserves history by appending a new undo commit, avoiding force-push conflicts for teammates and CI.",
+    "trap": "Force-pushing `main` and breaking everyone else's local branches.",
+    "feedback": {
+      "onCorrect": "Never rewrite shared `main` history — use `git revert`!",
+      "onWrong": "Think about preserving shared commit history instead of force-pushing."
+    },
+    "tags": ["git", "deploy"],
+    "status": "approved"
+  }
+]

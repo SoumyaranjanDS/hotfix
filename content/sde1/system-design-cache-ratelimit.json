@@ -1,0 +1,269 @@
+[
+  {
+    "id": "sde1-sys-001",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "Caching",
+    "subtopic": "Cache Invalidation on Write",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Users update their profile bio, yet `/api/profile` keeps showing the OLD bio for 10 minutes! Tap the line missing cache invalidation.",
+    "code": "async function updateBio(userId, bio) {\n  const user = await User.findByIdAndUpdate(userId, { $set: { bio } }, { new: true });\n  return user;\n}",
+    "payload": {
+      "lines": [
+        "async function updateBio(userId, bio) {",
+        "  const user = await User.findByIdAndUpdate(userId, { $set: { bio } }, { new: true });",
+        "  return user;",
+        "}"
+      ],
+      "buggyLineIndices": [1, 2],
+      "language": "javascript"
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [2],
+    "explanation": "When using Cache-Aside, writes must invalidate (`await redis.del('user:' + userId)`) or update the cached key after updating MongoDB.",
+    "trap": "Updating the database and waiting passively for a 10-minute Redis TTL to expire.",
+    "feedback": {
+      "onCorrect": "Invalidate `redis.del(...)` right after DB write!",
+      "onWrong": "Line 2 updates MongoDB without deleting/updating the cached profile key."
+    },
+    "tags": ["caching", "invalidation"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-002",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "Rate Limiting",
+    "subtopic": "Algorithm Comparison",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each rate-limiting algorithm to its behavior.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Fixed Window Counter" },
+        { "id": "l2", "label": "Sliding Window Log" },
+        { "id": "l3", "label": "Token Bucket" },
+        { "id": "l4", "label": "429 + Retry-After" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Allows controlled short bursts while enforcing a steady average refill rate" },
+        { "id": "r2", "label": "Standard HTTP response telling clients when to retry" },
+        { "id": "r3", "label": "Simple per-minute bucket, but allows 2x burst right across the minute boundary" },
+        { "id": "r4", "label": "Accurate across rolling time windows by tracking timestamps" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Fixed windows can spike 2x at boundary edges; Token Bucket allows controlled bursts; Sliding Window smooths boundaries; `429` + `Retry-After` signals backoff.",
+    "trap": "Returning `500` or `403` instead of `429 Too Many Requests`.",
+    "feedback": {
+      "onCorrect": "Rate-limiting algorithms matched!",
+      "onWrong": "Token Bucket = bursts + steady refill; Fixed Window = boundary spike risk."
+    },
+    "tags": ["rate-limiting", "system-design"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-003",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "Pagination",
+    "subtopic": "Offset vs Cursor Duplicate Bug",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does offset pagination (`?page=2&limit=10`) show duplicate items or skip items on an active social feed?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "New posts inserted at the top shift existing rows down, so items from page 1 reappear on page 2" },
+        { "id": "b", "label": "MongoDB randomizes `.skip()` results on every request" },
+        { "id": "c", "label": "HTTP GET requests cannot pass `page` above 1" },
+        { "id": "d", "label": "JSON arrays reverse their order above 10 items" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "When new items arrive at the top while a user reads page 1, `skip(10)` shifts into items they already saw. Cursor pagination (`_id < lastId`) anchors cleanly to the last seen item.",
+    "trap": "Using `skip/limit` on real-time feeds.",
+    "feedback": {
+      "onCorrect": "Cursor pagination eliminates both shift-duplicates AND deep-skip scans!",
+      "onWrong": "New inserts shift offsets down, causing page 1's bottom item to appear again on page 2."
+    },
+    "tags": ["pagination", "feeds"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-004",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "Load Balancing",
+    "subtopic": "Stateless Horizontal Scaling",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Keeping API servers stateless (auth in JWT/Redis, uploads in S3/Cloudinary, data in MongoDB) lets a load balancer route any user request to any healthy instance.",
+    "code": null,
+    "payload": {
+      "statement": "Keeping API servers stateless (auth in JWT/Redis, uploads in S3/Cloudinary, data in MongoDB) lets a load balancer route any user request to any healthy instance.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! Stateless app instances can autoscale up/down or restart behind a load balancer without sticky sessions or lost state.",
+    "trap": "Storing user sessions or uploaded files in local server RAM/disk.",
+    "feedback": {
+      "onCorrect": "Stateless app tier = effortless horizontal scaling!",
+      "onWrong": "Stateless instances let any load-balanced node handle any request."
+    },
+    "tags": ["load-balancer", "scaling"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-005",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "Sessions vs JWT",
+    "subtopic": "Instant Session Revocation",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "What is the biggest drawback of pure stateless JWTs when a user's account is compromised and you must log them out immediately?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["revoke", "revocation", "valid", "expire", "blacklist", "blocklist", "cannot"],
+      "sampleAnswer": "Stateless JWTs remain valid until they expire unless you maintain a server-side blocklist or short expiry + refresh tokens."
+    },
+    "correctAnswer": "Stateless JWTs remain valid until they expire unless you maintain a server-side blocklist or short expiry + refresh tokens.",
+    "acceptedVariants": [],
+    "explanation": "Because no DB lookup occurs on stateless JWT verification, you cannot revoke a leaked token before its `exp` without adding a Redis blocklist or rotating short-lived access + DB-backed refresh tokens.",
+    "trap": "Thinking clearing the cookie in one browser invalidates a stolen JWT copied elsewhere.",
+    "feedback": {
+      "onCorrect": "Short-lived access JWT + revocable refresh token gives the best of both worlds!",
+      "onWrong": "Think about revoking an already-signed stateless JWT before it expires."
+    },
+    "tags": ["jwt", "sessions", "tradeoffs"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-006",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "Caching",
+    "subtopic": "Cache Stampede / Thundering Herd",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "A popular homepage key expires in Redis at 12:00:00, and 500 concurrent requests hit MongoDB simultaneously to recompute it. What is this failure mode called?",
+    "code": null,
+    "payload": {
+      "code": "// Hot key expires -> 500 requests miss cache at once -> DB CPU hits 100%",
+      "acceptedAnswers": ["cache stampede", "thundering herd", "stampede"],
+      "hint": "Two-word term: 'cache ____' or '____ herd'."
+    },
+    "correctAnswer": "cache stampede",
+    "acceptedVariants": ["thundering herd", "stampede"],
+    "explanation": "A Cache Stampede (Thundering Herd) happens when a hot cached key expires and many concurrent misses hammer the DB at once. Mitigate with request coalescing/locking or stale-while-revalidate.",
+    "trap": "Setting identical TTLs on hot keys without coalescing or jitter.",
+    "feedback": {
+      "onCorrect": "Prevent stampedes with single-flight coalescing or jittered TTLs!",
+      "onWrong": "This is called a `cache stampede` (or `thundering herd`)."
+    },
+    "tags": ["caching", "reliability"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-007",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "API Resilience",
+    "subtopic": "Outbound HTTP Timeouts",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "If the third-party payment API hangs forever, Node's connection pool fills up. Fix line 1 by adding a `signal: AbortSignal.timeout(3000)` option to `fetch`.",
+    "code": "const res = await fetch('https://payments.example.com/charge', {\n  method: 'POST',\n  body: JSON.stringify(payload),\n});",
+    "payload": {
+      "code": "const res = await fetch('https://payments.example.com/charge', {\n  method: 'POST',\n  body: JSON.stringify(payload),\n});",
+      "language": "javascript",
+      "editableLineIndices": [2],
+      "acceptedAnswers": [
+        "  body: JSON.stringify(payload), signal: AbortSignal.timeout(3000),",
+        "body: JSON.stringify(payload), signal: AbortSignal.timeout(3000),"
+      ]
+    },
+    "correctAnswer": "  body: JSON.stringify(payload), signal: AbortSignal.timeout(3000),",
+    "acceptedVariants": ["body: JSON.stringify(payload), signal: AbortSignal.timeout(3000),"],
+    "explanation": "`fetch()` has no default short timeout; always pass `signal: AbortSignal.timeout(ms)` on outbound service calls so hung dependencies can't cascade.",
+    "trap": "Calling external APIs without any timeout.",
+    "feedback": {
+      "onCorrect": "Explicit timeouts stop cascading hangs!",
+      "onWrong": "Add `signal: AbortSignal.timeout(3000)` to the `fetch` options."
+    },
+    "tags": ["timeouts", "resilience"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-008",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "Async Processing",
+    "subtopic": "Offloading Slow Work to a Queue",
+    "style": "workflow-design",
+    "difficulty": 2,
+    "prompt": "Order the steps when a user exports a heavy 2-minute PDF report without timing out the HTTP request.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "POST /api/exports validates request and enqueues job in Redis/BullMQ" },
+        { "id": "l2", "text": "API immediately returns 202 Accepted with { jobId }" },
+        { "id": "l3", "text": "Background worker generates PDF & uploads to S3/R2" },
+        { "id": "l4", "text": "Client polls GET /api/exports/:jobId (or receives push) for download URL" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Return `202 Accepted` immediately with a `jobId` and let a background worker handle slow PDF/video/email work.",
+    "trap": "Holding an HTTP connection open for 2 minutes until the proxy returns `504 Gateway Timeout`.",
+    "feedback": {
+      "onCorrect": "`202 Accepted` + background queue avoids `504` timeouts!",
+      "onWrong": "Enqueue job -> return 202 with `jobId` -> worker builds PDF -> client gets URL."
+    },
+    "tags": ["queues", "async"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-sys-009",
+    "level": "sde1",
+    "category": "system-design",
+    "topic": "CDN & Edge Caching",
+    "subtopic": "Cache-Busting Static Assets",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Vite outputs `assets/index-B12AHBqh.js` with a content hash in the filename so CDNs can cache it for 1 year (`immutable`). What filename should NEVER be cached `immutable`?",
+    "code": "// Cache for 1 year: /assets/index-[hash].js\n// Always revalidate (no-cache): /{{0}}",
+    "payload": {
+      "template": "// Cache for 1 year: /assets/index-[hash].js\n// Always revalidate (no-cache): /{{0}}",
+      "language": "text",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["index.html"], "caseSensitive": true }]
+    },
+    "correctAnswer": "index.html",
+    "acceptedVariants": [],
+    "explanation": "`index.html` has no content hash and points to the latest hashed JS/CSS bundles — caching `index.html` aggressively traps users on old app versions.",
+    "trap": "Setting `max-age=31536000` on `index.html`.",
+    "feedback": {
+      "onCorrect": "Hashed assets = `immutable`; `index.html` = `no-cache`!",
+      "onWrong": "`index.html` must always revalidate so users see new deployments."
+    },
+    "tags": ["cdn", "caching", "pwa"],
+    "status": "approved"
+  }
+]

@@ -10,6 +10,7 @@ const CONTENT_DIRS = [
   path.resolve(__dirname, '../../../content/learner'),
   path.resolve(__dirname, '../../../content/intern'),
   path.resolve(__dirname, '../../../content/junior'),
+  path.resolve(__dirname, '../../../content/sde1'),
 ];
 
 const LEVELS = [
@@ -57,7 +58,12 @@ const LEVELS = [
     name: 'SDE-1',
     order: 4,
     description: 'Closures, hooks, middleware, JWT/bcrypt, indexes, trees/BFS, Docker & CI.',
-    allowedPostTypes: ['mcq', 'what-prints', 'type-the-fix', 'bug-hunt', 'order-the-steps', 'edge-case'],
+    allowedPostTypes: [
+      'mcq', 'predict-output', 'fill-blank', 'short-answer', 'fix-bug',
+      'arrange-code', 'spot-line', 'match-nodes', 'true-or-myth', 'read-error',
+      'refactor-pick', 'command-type', 'edge-case-hunt', 'workflow-design',
+      'complexity-call', 'add-component', 'query-builder', 'boss-post',
+    ],
     levelUpConfig: { targetAccuracy: 0.8, windowSize: 10, requireBossPost: true },
   },
   {

@@ -1,0 +1,537 @@
+[
+  {
+    "id": "sde1-react-001",
+    "level": "sde1",
+    "category": "react",
+    "topic": "useEffect Race Conditions",
+    "subtopic": "Stale Async Search Response",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "Typing `'re'` then `'react'` fast can let the slower `'re'` response overwrite `'react'` results. Fix line 4 by passing `controller.signal` to `fetch`.",
+    "code": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/search?q=${query}`)\n    .then(r => r.json())\n    .then(setResults);\n  return () => controller.abort();\n}, [query]);",
+    "payload": {
+      "code": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/search?q=${query}`)\n    .then(r => r.json())\n    .then(setResults);\n  return () => controller.abort();\n}, [query]);",
+      "language": "jsx",
+      "editableLineIndices": [2],
+      "acceptedAnswers": [
+        "fetch(`/api/search?q=${query}`, { signal: controller.signal })",
+        "  fetch(`/api/search?q=${query}`, { signal: controller.signal })"
+      ]
+    },
+    "correctAnswer": "fetch(`/api/search?q=${query}`, { signal: controller.signal })",
+    "acceptedVariants": ["  fetch(`/api/search?q=${query}`, { signal: controller.signal })"],
+    "explanation": "Creating `AbortController` without passing `{ signal: controller.signal }` to `fetch` never aborts stale in-flight requests.",
+    "trap": "Writing `controller.abort()` in cleanup without wiring `signal` into `fetch`.",
+    "feedback": {
+      "onCorrect": "Stale responses aborted cleanly!",
+      "onWrong": "Pass `{ signal: controller.signal }` as the second argument to `fetch`."
+    },
+    "tags": ["useEffect", "race-condition"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-002",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Custom Hooks",
+    "subtopic": "useDebounce Hook",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Arrange the lines inside `useDebounce(value, delay)` so it returns the debounced value and cleans up timers.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "const [debounced, setDebounced] = useState(value);" },
+        { "id": "l2", "text": "useEffect(() => {" },
+        { "id": "l3", "text": "  const id = setTimeout(() => setDebounced(value), delay);" },
+        { "id": "l4", "text": "  return () => clearTimeout(id);" },
+        { "id": "l5", "text": "}, [value, delay]); return debounced;" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "Track `debounced` in state, schedule `setTimeout` when `value` or `delay` changes, and clear the previous timer in cleanup.",
+    "trap": "Omitting `[value, delay]` from dependencies or forgetting `clearTimeout(id)`.",
+    "feedback": {
+      "onCorrect": "Clean reusable `useDebounce` hook!",
+      "onWrong": "Initialize state -> `useEffect` with `setTimeout` -> `clearTimeout` cleanup -> return `debounced`."
+    },
+    "tags": ["custom-hooks", "useEffect"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-003",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Memoization",
+    "subtopic": "Why React.memo Fails with Inline Callbacks",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "`HeavyChart` is wrapped in `React.memo`, yet it still re-renders every time `Parent` increments `count`. Tap the line breaking memoization.",
+    "code": "function Parent() {\n  const [count, setCount] = useState(0);\n  const onExport = () => exportCsv();\n  return (\n    <>\n      <button onClick={() => setCount(c => c + 1)}>{count}</button>\n      <HeavyChart data={STATIC_DATA} onExport={onExport} />\n    </>\n  );\n}",
+    "payload": {
+      "lines": [
+        "function Parent() {",
+        "  const [count, setCount] = useState(0);",
+        "  const onExport = () => exportCsv();",
+        "  return (",
+        "    <>",
+        "      <button onClick={() => setCount(c => c + 1)}>{count}</button>",
+        "      <HeavyChart data={STATIC_DATA} onExport={onExport} />",
+        "    </>",
+        "  );",
+        "}"
+      ],
+      "buggyLineIndices": [2],
+      "language": "jsx"
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "`onExport` is recreated as a new function reference on every `Parent` render, causing `React.memo`'s shallow prop comparison to fail. Wrap it in `useCallback`.",
+    "trap": "Wrapping a child in `React.memo` while passing inline functions or objects from the parent.",
+    "feedback": {
+      "onCorrect": "Wrap `onExport` in `useCallback(..., [])`!",
+      "onWrong": "Line 3 creates a new `onExport` function reference on every render."
+    },
+    "tags": ["memo", "useCallback", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-004",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Context Performance",
+    "subtopic": "Context Value Object Reference",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Every consumer of `AuthContext` re-renders whenever `AuthProvider` re-renders, even when `user` and `logout` didn't change. Which provider fixes this?",
+    "code": null,
+    "payload": {
+      "versionA": "<AuthContext.Provider value={{ user, logout }}>\n  {children}\n</AuthContext.Provider>",
+      "versionB": "const value = useMemo(() => ({ user, logout }), [user, logout]);\nreturn (\n  <AuthContext.Provider value={value}>\n    {children}\n  </AuthContext.Provider>\n);",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Passing an inline `{ user, logout }` literal creates a new object reference on every provider render, forcing all `useContext(AuthContext)` consumers to re-render.",
+    "trap": "Forgetting `useMemo` on a Context provider's `value` object.",
+    "feedback": {
+      "onCorrect": "Memoizing Context `value` prevents unnecessary consumer re-renders!",
+      "onWrong": "Version A passes a fresh `{ user, logout }` object on every render."
+    },
+    "tags": ["context", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-005",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Hooks Rules",
+    "subtopic": "Conditional Hook Call",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "React crashes in production with this error. What rule was violated?",
+    "code": "Error: Rendered more hooks than during the previous render.",
+    "payload": {
+      "logOutput": "Error: Rendered more hooks than during the previous render.",
+      "options": [
+        { "id": "a", "label": "A hook (`useEffect` / `useState`) was called conditionally after an early `return` or inside an `if`" },
+        { "id": "b", "label": "Too many `useState` calls (>10) were used in one component" },
+        { "id": "c", "label": "`useEffect` ran twice in React StrictMode" },
+        { "id": "d", "label": "A component returned `null` instead of JSX" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "React tracks hooks by call order across renders. Calling a hook inside an `if` or after an early `return` shifts hook indices and crashes.",
+    "trap": "Putting `if (!user) return null;` ABOVE a `useEffect` or `useMemo` call.",
+    "feedback": {
+      "onCorrect": "Always call all hooks unconditionally at the top of the component!",
+      "onWrong": "Hook call order changed between renders due to conditional execution."
+    },
+    "tags": ["hooks", "rules-of-hooks"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-006",
+    "level": "sde1",
+    "category": "react",
+    "topic": "useReducer",
+    "subtopic": "State Transitions",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "When is `useReducer` a better fit than multiple `useState` calls? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Multiple sub-values (`status`, `data`, `error`) always transition together on events" },
+        { "id": "b", "label": "You want pure, unit-testable state transition logic outside the component" },
+        { "id": "c", "label": "You can pass a stable `dispatch` function down without `useCallback`" },
+        { "id": "d", "label": "You want state to automatically persist to `localStorage`" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "`useReducer` centralizes coupled state transitions into a pure `(state, action) => nextState` function and gives you a stable `dispatch` identity.",
+    "trap": "Managing `isLoading`, `isError`, `isSuccess` with 3 separate `useState` flags that can drift out of sync.",
+    "feedback": {
+      "onCorrect": "`useReducer` prevents impossible UI states!",
+      "onWrong": "`useReducer` doesn't persist to `localStorage`, but it nails coupled transitions, testability, and stable `dispatch`."
+    },
+    "tags": ["useReducer", "state"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-007",
+    "level": "sde1",
+    "category": "react",
+    "topic": "React 18+ Concurrency",
+    "subtopic": "Automatic Batching",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "In React 18+, how many times does `App` re-render when `fetchDone()` runs after `await`?",
+    "code": "async function handleSave() {\n  await api.save();\n  setSaved(true);\n  setCount(c => c + 1);\n}",
+    "payload": {
+      "prompt": "Type the number of re-renders (`1` or `2`).",
+      "code": "async function handleSave() {\n  await api.save();\n  setSaved(true);\n  setCount(c => c + 1);\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["1"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [],
+    "explanation": "React 18+ automatically batches state updates even inside async callbacks, `setTimeout`, and native event listeners — resulting in a single re-render.",
+    "trap": "Assuming async updates still trigger separate renders like React 17.",
+    "feedback": {
+      "onCorrect": "React 18+ batches async state updates automatically!",
+      "onWrong": "React 18+ batches both `setSaved` and `setCount` into `1` render."
+    },
+    "tags": ["react18", "batching"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-008",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Error Boundaries",
+    "subtopic": "What Error Boundaries Catch",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "A React Error Boundary catches errors thrown inside `onClick` event handlers and `async` `setTimeout` callbacks.",
+    "code": null,
+    "payload": {
+      "statement": "A React Error Boundary catches errors thrown inside `onClick` event handlers and `async` `setTimeout` callbacks.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Error Boundaries catch errors during rendering, lifecycle methods, and constructors — NOT inside event handlers or async callbacks (handle those with `try/catch`).",
+    "trap": "Assuming `<ErrorBoundary>` prevents unhandled rejections in `onClick`.",
+    "feedback": {
+      "onCorrect": "Use `try/catch` in event handlers and async functions!",
+      "onWrong": "Error Boundaries only catch render/lifecycle errors, not event handlers or async callbacks."
+    },
+    "tags": ["error-boundary", "errors"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-009",
+    "level": "sde1",
+    "category": "react",
+    "topic": "DOM Refs",
+    "subtopic": "useRef Callback Cleanup / Null Check",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Focus the input safely on mount without crashing if the ref isn't attached yet.",
+    "code": "useEffect(() => {\n  inputRef.{{0}}?.focus();\n}, []);",
+    "payload": {
+      "template": "useEffect(() => {\n  inputRef.{{0}}?.focus();\n}, []);",
+      "language": "jsx",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["current"], "caseSensitive": true }]
+    },
+    "correctAnswer": "current",
+    "acceptedVariants": [],
+    "explanation": "`useRef` returns `{ current: null }` initially and attaches the DOM node to `.current` after commit.",
+    "trap": "Calling `inputRef.focus()` directly instead of `inputRef.current?.focus()`.",
+    "feedback": {
+      "onCorrect": "`inputRef.current?.focus()`!",
+      "onWrong": "DOM nodes live on `ref.current`."
+    },
+    "tags": ["useRef", "dom"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-010",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Component Composition",
+    "subtopic": "Children Prop Optimization",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "Why does passing `<ExpensiveTree />` as `children` to a wrapper `<ScrollTracker>{children}</ScrollTracker>` prevent `<ExpensiveTree />` from re-rendering when `ScrollTracker`'s `scrollY` state changes?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["parent", "reference", "same", "element", "prop", "children"],
+      "sampleAnswer": "The parent creates the children React element, so its reference stays the same when ScrollTracker updates its own state."
+    },
+    "correctAnswer": "The parent creates the children React element, so its reference stays the same when ScrollTracker updates its own state.",
+    "acceptedVariants": [],
+    "explanation": "`children` is created in the parent's render, not `ScrollTracker`'s render. When `ScrollTracker` updates `scrollY`, `children` is the exact same element object, so React bails out.",
+    "trap": "Wrapping everything in `React.memo` before trying simple `children` composition.",
+    "feedback": {
+      "onCorrect": "Composition beats premature `React.memo`!",
+      "onWrong": "Think about which component owns the `children` element reference."
+    },
+    "tags": ["composition", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-011",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Effects",
+    "subtopic": "useEffect vs useLayoutEffect",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each React API to when it runs or what it solves.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "useEffect" },
+        { "id": "l2", "label": "useLayoutEffect" },
+        { "id": "l3", "label": "useTransition" },
+        { "id": "l4", "label": "useId" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Runs synchronously after DOM mutation before browser paint (prevents tooltip flicker)" },
+        { "id": "r2", "label": "Generates stable accessible IDs across SSR and client hydration" },
+        { "id": "r3", "label": "Runs asynchronously after paint (fetching, subscriptions)" },
+        { "id": "r4", "label": "Marks a state update as non-urgent so typing stays responsive" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "`useLayoutEffect` blocks paint to measure DOM geometry cleanly; `useEffect` runs after paint; `useTransition` keeps urgent inputs snappy; `useId` avoids hydration ID mismatches.",
+    "trap": "Using `useLayoutEffect` for data fetching (blocking paint unnecessarily) or `Math.random()` for accessible `htmlFor` IDs.",
+    "feedback": {
+      "onCorrect": "All 4 React hooks matched!",
+      "onWrong": "`useLayoutEffect` = pre-paint DOM measurement; `useEffect` = post-paint."
+    },
+    "tags": ["hooks", "rendering"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-012",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Error Handling",
+    "subtopic": "Placing ErrorBoundary",
+    "style": "add-component",
+    "difficulty": 2,
+    "prompt": "If `<Widget />` throws during render, you still want `<Navbar />` and `<Sidebar />` to stay usable. Where should `<ErrorBoundary>` go?",
+    "code": "<App>\n  <Navbar />\n  <Sidebar />\n  {/* slot_1 */}\n</App>",
+    "payload": {
+      "treeOrCode": "<App>\n  <Navbar />\n  <Sidebar />\n  {/* slot_1 */}\n</App>",
+      "slots": ["slot_1"],
+      "candidates": [
+        { "id": "a", "label": "<ErrorBoundary fallback={<WidgetError />}><Widget /></ErrorBoundary>" },
+        { "id": "b", "label": "Wrap the entire <App /> outside <Navbar />" },
+        { "id": "c", "label": "Inside <Widget />'s own return statement" },
+        { "id": "d", "label": "Inside main.jsx around BrowserRouter only" }
+      ]
+    },
+    "correctAnswer": { "slotId": "slot_1", "candidateId": "a" },
+    "acceptedVariants": [],
+    "explanation": "Wrapping `<Widget />` in a granular `<ErrorBoundary>` isolates the crash so `<Navbar />` and `<Sidebar />` keep working.",
+    "trap": "Putting a single ErrorBoundary at the root, turning one widget crash into a full-screen error.",
+    "feedback": {
+      "onCorrect": "Granular fault isolation with ErrorBoundary!",
+      "onWrong": "Wrap `<Widget />` specifically so `<Navbar />` and `<Sidebar />` survive."
+    },
+    "tags": ["error-boundary", "architecture"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-013",
+    "level": "sde1",
+    "category": "react",
+    "topic": "useEffect Dependencies",
+    "subtopic": "Latest Callback Ref Pattern",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "A WebSocket `useEffect` reconnects whenever `onMessage` changes because the parent didn't wrap `onMessage` in `useCallback`. How can the hook avoid reconnecting on `onMessage` changes?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Store `onMessage` in a ref (`onMsgRef.current = onMessage`) and call `onMsgRef.current(data)` inside the effect" },
+        { "id": "b", "label": "Delete `onMessage` from the effect body completely" },
+        { "id": "c", "label": "Wrap the WebSocket in `useMemo` instead of `useEffect`" },
+        { "id": "d", "label": "Store the WebSocket in `localStorage`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Syncing the latest callback into a `useRef` lets the WebSocket effect depend only on `[url]` while always invoking the freshest `onMessage` handler.",
+    "trap": "Silencing `eslint-disable react-hooks/exhaustive-deps` and calling a stale `onMessage` closure.",
+    "feedback": {
+      "onCorrect": "Latest-callback ref pattern avoids stale closures AND reconnect churn!",
+      "onWrong": "Store the latest `onMessage` in a ref (`onMsgRef.current = onMessage`)."
+    },
+    "tags": ["useRef", "useEffect", "websockets"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-014",
+    "level": "sde1",
+    "category": "react",
+    "topic": "StrictMode",
+    "subtopic": "Double Invocation in Dev",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "In React 18+ dev mode, `useEffect(() => { trackVisit(); }, [])` sends TWO analytics events on mount. Why does React do this in development?",
+    "code": "<StrictMode>\n  <App />\n</StrictMode>",
+    "payload": {
+      "code": "<StrictMode>\n  <App />\n</StrictMode>",
+      "acceptedAnswers": ["StrictMode", "Strict Mode", "strictmode", "cleanup"],
+      "hint": "Look at the wrapper component around `<App />`."
+    },
+    "correctAnswer": "StrictMode",
+    "acceptedVariants": ["Strict Mode", "strictmode", "cleanup"],
+    "explanation": "In development, `<StrictMode>` intentionally mounts -> runs cleanup -> remounts components to surface missing effect cleanups early.",
+    "trap": "Removing `<StrictMode>` instead of fixing missing effect cleanups or making side effects idempotent.",
+    "feedback": {
+      "onCorrect": "`<StrictMode>` stress-tests your effect cleanup in dev!",
+      "onWrong": "`<StrictMode>` double-invokes effects in dev to catch missing cleanups."
+    },
+    "tags": ["strict-mode", "useEffect"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-015",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Data Fetching",
+    "subtopic": "Stale-While-Revalidate / Query Keys",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why do libraries like TanStack Query include filter params in the query key (`['posts', { tag, page }]`)?",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Automatically caches each `(tag, page)` combination separately" },
+        { "id": "b", "label": "Triggers a refetch whenever `tag` or `page` changes" },
+        { "id": "c", "label": "Prevents stale cache from an old tag from showing under a new tag" },
+        { "id": "d", "label": "Encrypts the query parameters before sending them to the API" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Query keys act as both the cache key and dependency array: changing `tag` or `page` isolates cached responses and triggers fetching for the new slice.",
+    "trap": "Using a static key `['posts']` when the API depends on `page` or `tag`.",
+    "feedback": {
+      "onCorrect": "Cache keys = dependency keys!",
+      "onWrong": "Query keys isolate cache entries and trigger refetches on param changes."
+    },
+    "tags": ["fetching", "caching"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-016",
+    "level": "sde1",
+    "category": "react",
+    "topic": "State Batching",
+    "subtopic": "Functional Updater Queue",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "`score` is `10`. User clicks once. What is `score` after this render?",
+    "code": "function onClick() {\n  setScore(score + 5);\n  setScore(s => s + 2);\n  setScore(score + 1);\n}",
+    "payload": {
+      "prompt": "Type the final numeric value of `score`.",
+      "code": "function onClick() {\n  setScore(score + 5);\n  setScore(s => s + 2);\n  setScore(score + 1);\n}",
+      "language": "jsx",
+      "acceptedAnswers": ["11"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "11",
+    "acceptedVariants": [],
+    "explanation": "The queue processes: `15` (value), then `15 + 2 = 17` (updater), then `score + 1` replaces it with `10 + 1 = 11` because `score` is still `10` in this render's closure!",
+    "trap": "Mixing direct values (`score + 1`) after functional updaters.",
+    "feedback": {
+      "onCorrect": "Updater queue traced accurately (`11`)!",
+      "onWrong": "The last `setScore(score + 1)` overwrites the queue with `10 + 1 = 11`."
+    },
+    "tags": ["useState", "batching"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-017",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Routing & Code Splitting",
+    "subtopic": "React.lazy + Suspense",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Lazy-load `AdminPage` so its JS chunk is only downloaded when visited.",
+    "code": "const AdminPage = {{0}}(() => import('./pages/AdminPage'));",
+    "payload": {
+      "template": "const AdminPage = {{0}}(() => import('./pages/AdminPage'));",
+      "language": "jsx",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["lazy", "React.lazy"], "caseSensitive": true }],
+      "wordBank": ["lazy", "memo", "Suspense", "useMemo"]
+    },
+    "correctAnswer": "lazy",
+    "acceptedVariants": ["React.lazy"],
+    "explanation": "`React.lazy(() => import(...))` splits a route/component into a separate bundle chunk and works with `<Suspense fallback={...}>`.",
+    "trap": "Using `lazy()` without a `<Suspense>` boundary above it.",
+    "feedback": {
+      "onCorrect": "Route-level code splitting shrinks initial bundle size!",
+      "onWrong": "Use `lazy(() => import(...))`."
+    },
+    "tags": ["code-splitting", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-react-018",
+    "level": "sde1",
+    "category": "react",
+    "topic": "Accessibility",
+    "subtopic": "Keyboard & Semantic Buttons",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which interactive trigger works automatically with `Enter`/`Space`, keyboard focus (`Tab`), and screen readers?",
+    "code": null,
+    "payload": {
+      "versionA": "<div className=\"btn\" onClick={onSave}>Save</div>",
+      "versionB": "<button type=\"button\" className=\"btn\" onClick={onSave}>Save</button>",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Native `<button type=\"button\">` provides focusability, `Enter`/`Space` activation, and ARIA button semantics for free — `<div onClick>` does not.",
+    "trap": "Using `<div onClick>` instead of `<button type=\"button\">`, or forgetting `type=\"button\"` inside forms.",
+    "feedback": {
+      "onCorrect": "Semantic `<button type=\"button\">` wins for accessibility!",
+      "onWrong": "Version A is unreachable by keyboard `Tab`/`Enter`."
+    },
+    "tags": ["accessibility", "jsx"],
+    "status": "approved"
+  }
+]

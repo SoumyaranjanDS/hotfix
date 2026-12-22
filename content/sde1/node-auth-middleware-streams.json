@@ -1,0 +1,472 @@
+[
+  {
+    "id": "sde1-node-001",
+    "level": "sde1",
+    "category": "node",
+    "topic": "JWT Authentication",
+    "subtopic": "verify() vs decode()",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "An attacker forges `{ sub: 'admin-id', role: 'admin' }` in a fake JWT with a random signature and passes auth! Tap the broken line.",
+    "code": "function requireAuth(req, res, next) {\n  const token = req.cookies?.token;\n  if (!token) return res.status(401).json({ error: 'Unauthorized' });\n  req.user = jwt.decode(token);\n  next();\n}",
+    "payload": {
+      "lines": [
+        "function requireAuth(req, res, next) {",
+        "  const token = req.cookies?.token;",
+        "  if (!token) return res.status(401).json({ error: 'Unauthorized' });",
+        "  req.user = jwt.decode(token);",
+        "  next();",
+        "}"
+      ],
+      "buggyLineIndices": [3],
+      "language": "javascript"
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "`jwt.decode()` only Base64-decodes the payload WITHOUT checking the signature or expiration! Always use `jwt.verify(token, JWT_SECRET)` inside `try/catch`.",
+    "trap": "Using `jwt.decode()` instead of `jwt.verify()`.",
+    "feedback": {
+      "onCorrect": "Critical auth catch — `jwt.verify()` checks signature AND `exp`!",
+      "onWrong": "Line 4 calls `jwt.decode()`, which never verifies the signature."
+    },
+    "tags": ["jwt", "auth", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-002",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Password Hashing",
+    "subtopic": "Async bcrypt vs hashSync",
+    "style": "refactor-pick",
+    "difficulty": 3,
+    "prompt": "Which signup handler avoids blocking Node's single-threaded event loop during 200ms bcrypt hashing?",
+    "code": null,
+    "payload": {
+      "versionA": "const hash = bcrypt.hashSync(password, 12);\nawait User.create({ email, passwordHash: hash });",
+      "versionB": "const hash = await bcrypt.hash(password, 12);\nawait User.create({ email, passwordHash: hash });",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "`bcrypt.hash()` offloads CPU-heavy hashing to libuv's worker thread pool so Node can keep serving other HTTP requests concurrently; `hashSync()` freezes the event loop.",
+    "trap": "Using `*Sync` CPU-intensive functions inside Express request handlers.",
+    "feedback": {
+      "onCorrect": "Keep the event loop free with async `bcrypt.hash`!",
+      "onWrong": "Version A blocks the entire Node event loop for every signup."
+    },
+    "tags": ["bcrypt", "event-loop"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-003",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Streams & Memory",
+    "subtopic": "Streaming Large Files",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Your Express route serves 500MB CSV exports. Why is `fs.createReadStream(filePath).pipe(res)` much safer than `res.send(fs.readFileSync(filePath))`? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "Streams read and send small chunks with constant memory (~64KB) instead of loading 500MB into RAM" },
+        { "id": "b", "label": "`.pipe(res)` handles backpressure automatically if the client's network is slow" },
+        { "id": "c", "label": "`fs.readFileSync` blocks the event loop while reading the entire file" },
+        { "id": "d", "label": "Streams automatically encrypt the file with TLS" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "Streams keep memory bounded and handle backpressure (`drain`), whereas `readFileSync` blocks the event loop and risks OOM crashes under concurrent downloads.",
+    "trap": "Using `fs.readFileSync` in download endpoints.",
+    "feedback": {
+      "onCorrect": "Streams + backpressure protect Node RAM!",
+      "onWrong": "Streams don't encrypt TLS, but they solve memory spikes, blocking, and backpressure."
+    },
+    "tags": ["streams", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-004",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Middleware Order",
+    "subtopic": "Auth + Rate Limiter Ordering",
+    "style": "workflow-design",
+    "difficulty": 3,
+    "prompt": "Order the Express middleware stack for a high-traffic API.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "app.set('trust proxy', 1) & helmet()" },
+        { "id": "l2", "text": "cors({ origin, credentials: true })" },
+        { "id": "l3", "text": "rateLimit() (blocks floods before heavy DB/JWT work)" },
+        { "id": "l4", "text": "express.json({ limit: '100kb' }) & cookieParser()" },
+        { "id": "l5", "text": "Route handlers + final error middleware" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4", "l5"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
+    "acceptedVariants": [],
+    "explanation": "Set `trust proxy` before `rateLimit()` so `req.ip` reflects the real client IP behind Render/Nginx; put CORS and rate limiting before body parsing and routes.",
+    "trap": "Putting `rateLimit()` without `trust proxy`, causing all users behind a proxy to share one IP bucket.",
+    "feedback": {
+      "onCorrect": "`trust proxy` + `rateLimit` order nailed!",
+      "onWrong": "Trust proxy & security headers -> CORS -> Rate limit -> Parsers -> Routes."
+    },
+    "tags": ["express", "middleware"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-005",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Validation",
+    "subtopic": "Zod safeParse",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the Zod validation check so invalid payloads return `400` without throwing an uncaught exception.",
+    "code": "const parsed = schema.{{0}}(req.body);\nif (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });",
+    "payload": {
+      "template": "const parsed = schema.{{0}}(req.body);\nif (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["safeParse"], "caseSensitive": true }]
+    },
+    "correctAnswer": "safeParse",
+    "acceptedVariants": [],
+    "explanation": "`schema.safeParse(data)` returns `{ success: true, data }` or `{ success: false, error }` without throwing, unlike `schema.parse()`.",
+    "trap": "Using `schema.parse()` outside `try/catch` and returning `500` on validation errors.",
+    "feedback": {
+      "onCorrect": "`safeParse` makes 400 validation responses super clean!",
+      "onWrong": "Use `safeParse` to get `{ success, data, error }` without throwing."
+    },
+    "tags": ["zod", "validation"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-006",
+    "level": "sde1",
+    "category": "node",
+    "topic": "EventEmitter",
+    "subtopic": "MaxListenersExceededWarning",
+    "style": "read-error",
+    "difficulty": 3,
+    "prompt": "Node logs this warning after 20 requests to `/api/events`. What is leaking?",
+    "code": "MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 data listeners added to [EventEmitter].",
+    "payload": {
+      "logOutput": "MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 data listeners added.",
+      "options": [
+        { "id": "a", "label": "A per-request handler calls `emitter.on('data', fn)` without removing it on `res.on('close')`" },
+        { "id": "b", "label": "Node only allows 10 concurrent HTTP connections total" },
+        { "id": "c", "label": "Express routes can't have more than 10 middleware functions" },
+        { "id": "d", "label": "MongoDB cursor ran out of memory" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Attaching `.on()` to a long-lived EventEmitter inside a request/SSE handler without `.off()` on `req`/`res` `'close'` leaks listeners on every request.",
+    "trap": "Calling `emitter.setMaxListeners(1000)` to silence the warning instead of fixing the leak.",
+    "feedback": {
+      "onCorrect": "Always pair `.on()` with `.off()` in `res.on('close')`!",
+      "onWrong": "Listeners are being added per request without being removed."
+    },
+    "tags": ["eventemitter", "memory-leak"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-007",
+    "level": "sde1",
+    "category": "node",
+    "topic": "JWT Lifecycle",
+    "subtopic": "Short-Lived Access + Refresh Token",
+    "style": "match-nodes",
+    "difficulty": 3,
+    "prompt": "Match each auth token concept to its role.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Access JWT (15m)" },
+        { "id": "l2", "label": "Refresh Token (7d)" },
+        { "id": "l3", "label": "exp claim" },
+        { "id": "l4", "label": "Token Rotation" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Unix timestamp after which `jwt.verify()` rejects the token" },
+        { "id": "r2", "label": "Issues a new refresh token & invalidates the old one on each refresh" },
+        { "id": "r3", "label": "Stateless short-lived credential sent on API requests" },
+        { "id": "r4", "label": "Long-lived credential stored safely to mint fresh access tokens" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r4" },
+        { "from": "l3", "to": "r1" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Short-lived access JWTs limit blast radius; refresh tokens (ideally rotated in DB) keep users signed in securely.",
+    "trap": "Issuing 365-day non-revocable JWTs.",
+    "feedback": {
+      "onCorrect": "Access/refresh token architecture matched!",
+      "onWrong": "`exp` = expiry, access = short-lived API auth, refresh = re-mint access."
+    },
+    "tags": ["jwt", "auth"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-008",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Express Error Middleware",
+    "subtopic": "4-Parameter Signature",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "This error handler never runs when `next(err)` is called because Express treats it as normal middleware. Fix line 1.",
+    "code": "app.use((err, req, res) => {\n  res.status(err.status || 500).json({ error: err.message });\n});",
+    "payload": {
+      "code": "app.use((err, req, res) => {\n  res.status(err.status || 500).json({ error: err.message });\n});",
+      "language": "javascript",
+      "editableLineIndices": [0],
+      "acceptedAnswers": [
+        "app.use((err, req, res, next) => {",
+        "app.use((err, req, res, _next) => {"
+      ]
+    },
+    "correctAnswer": "app.use((err, req, res, next) => {",
+    "acceptedVariants": ["app.use((err, req, res, _next) => {"],
+    "explanation": "Express inspects `fn.length === 4` to identify error-handling middleware: `(err, req, res, next)`. Dropping `next` makes `fn.length === 3`.",
+    "trap": "Deleting unused `next` from an error handler and breaking error routing.",
+    "feedback": {
+      "onCorrect": "Express checks `fn.length === 4`!",
+      "onWrong": "Include the 4th `next` (or `_next`) parameter."
+    },
+    "tags": ["express", "middleware"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-009",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Observability",
+    "subtopic": "Request Correlation ID",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Why attach a unique `requestId` (`crypto.randomUUID()`) to every incoming request and include it in all logs and error responses?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["trace", "correlate", "debug", "logs", "single", "request"],
+      "sampleAnswer": "To trace and correlate all log lines belonging to a single user request across concurrent traffic."
+    },
+    "correctAnswer": "To trace and correlate all log lines belonging to a single user request across concurrent traffic.",
+    "acceptedVariants": [],
+    "explanation": "When thousands of requests interleave in logs, a `requestId` lets you filter every log, DB query, and error from one failing request instantly.",
+    "trap": "Logging bare messages like `'DB error'` with no `requestId` or route context.",
+    "feedback": {
+      "onCorrect": "Correlation IDs make production debugging 10x faster!",
+      "onWrong": "Think about tracing one request's logs among concurrent traffic."
+    },
+    "tags": ["logging", "observability"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-010",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Async Control Flow",
+    "subtopic": "Express 5 vs Express 4 Async Errors",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "In Express 4, an uncaught `throw` inside an `async (req, res) => {}` route handler is automatically forwarded to the `(err, req, res, next)` error middleware.",
+    "code": null,
+    "payload": {
+      "statement": "In Express 4, an uncaught `throw` inside an `async (req, res) => {}` route handler is automatically forwarded to the `(err, req, res, next)` error middleware.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Express 4 ignores rejected Promises from `async` route handlers unless you `try/catch` and call `next(err)` (Express 5 added automatic Promise rejection forwarding).",
+    "trap": "Assuming Express 4 catches `async` throws automatically.",
+    "feedback": {
+      "onCorrect": "In Express 4, always wrap `async` routes with `try/catch` -> `next(err)`!",
+      "onWrong": "Express 4 does NOT catch async rejections automatically — Express 5 does."
+    },
+    "tags": ["express", "async-await"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-011",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Buffer & Encoding",
+    "subtopic": "Buffer.from Base64",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `Buffer.from('hotfix').toString('base64')` followed by decoding back print?",
+    "code": "const b64 = Buffer.from('hotfix').toString('base64');\nconsole.log(Buffer.from(b64, 'base64').toString('utf8'));",
+    "payload": {
+      "prompt": "Type the decoded string.",
+      "code": "const b64 = Buffer.from('hotfix').toString('base64');\nconsole.log(Buffer.from(b64, 'base64').toString('utf8'));",
+      "language": "javascript",
+      "acceptedAnswers": ["hotfix"],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "hotfix",
+    "acceptedVariants": [],
+    "explanation": "Encoding `'hotfix'` to `base64` and decoding from `'base64'` back to `'utf8'` round-trips to `'hotfix'`.",
+    "trap": "Passing `'utf8'` when decoding a base64 string.",
+    "feedback": {
+      "onCorrect": "Clean Buffer round-trip!",
+      "onWrong": "Round-tripping `'hotfix'` through base64 returns `'hotfix'`."
+    },
+    "tags": ["node", "buffers"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-012",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Express API Design",
+    "subtopic": "Webhook Raw Body Verification",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why does Stripe/GitHub webhook signature verification fail if `express.json()` parses `req.body` before your webhook route?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "HMAC signatures are computed over the exact raw request bytes, which `JSON.stringify(req.body)` may reformat" },
+        { "id": "b", "label": "`express.json()` deletes all HTTP headers including `Stripe-Signature`" },
+        { "id": "c", "label": "Webhook payloads are always XML, not JSON" },
+        { "id": "d", "label": "Node `crypto` cannot hash objects larger than 1KB" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Re-stringifying parsed JSON can change whitespace/key ordering and break HMAC verification. Use `express.raw({ type: 'application/json' })` on the webhook route.",
+    "trap": "Mounting `app.use(express.json())` globally before `/api/webhooks`.",
+    "feedback": {
+      "onCorrect": "`express.raw()` preserves the exact bytes for HMAC verification!",
+      "onWrong": "HMAC signatures require the exact raw bytes, not re-serialized `req.body`."
+    },
+    "tags": ["webhooks", "express", "crypto"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-013",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Child Processes & Workers",
+    "subtopic": "Offloading CPU Work",
+    "style": "edge-case-hunt",
+    "difficulty": 3,
+    "prompt": "Parsing a 50,000-row CSV synchronously in an Express route causes `/api/health` checks to time out for 4 seconds. What Node built-in module lets you run JS CPU work off the main event loop thread?",
+    "code": null,
+    "payload": {
+      "code": "// Runs on main thread and blocks /api/health!\nconst rows = heavySyncParse(bigCsv);",
+      "acceptedAnswers": ["worker_threads", "node:worker_threads", "Worker"],
+      "hint": "Node's multi-threaded JS module (`node:...`)."
+    },
+    "correctAnswer": "worker_threads",
+    "acceptedVariants": ["node:worker_threads", "Worker"],
+    "explanation": "`node:worker_threads` runs CPU-bound JS in parallel threads without blocking the main HTTP event loop.",
+    "trap": "Assuming `async/await` makes CPU-bound loops non-blocking.",
+    "feedback": {
+      "onCorrect": "`worker_threads` keeps the main event loop responsive!",
+      "onWrong": "Use `node:worker_threads` for CPU-heavy JS work."
+    },
+    "tags": ["node", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-014",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Express Testing",
+    "subtopic": "Supertest Integration Tests",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Order the lines to write a clean Supertest integration test without binding a real TCP port.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "import request from 'supertest'; import { app } from '../app.js';" },
+        { "id": "l2", "text": "const res = await request(app).post('/api/login').send({ email: 'bad' });" },
+        { "id": "l3", "text": "expect(res.status).toBe(400);" },
+        { "id": "l4", "text": "expect(res.body.error).toBeDefined();" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Export `app` separately from `app.listen()` so Supertest can test Express routes directly in-process without port conflicts.",
+    "trap": "Calling `app.listen()` inside `app.js`, causing `EADDRINUSE` during parallel test runs.",
+    "feedback": {
+      "onCorrect": "Decoupled `app.js` + `index.js` makes Supertest effortless!",
+      "onWrong": "Import `app`, send the request, then assert `res.status` and `res.body`."
+    },
+    "tags": ["testing", "supertest"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-015",
+    "level": "sde1",
+    "category": "node",
+    "topic": "Config & Env",
+    "subtopic": "Fail-Fast Env Validation",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which env config pattern catches a missing `JWT_SECRET` at boot instead of crashing later when the first user logs in?",
+    "code": null,
+    "payload": {
+      "versionA": "export const env = {\n  jwtSecret: process.env.JWT_SECRET || 'dev-secret',\n};",
+      "versionB": "const envSchema = z.object({ JWT_SECRET: z.string().min(32) });\nexport const env = envSchema.parse(process.env);",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Validating `process.env` with Zod at startup fails fast on missing/weak secrets, and never silently falls back to `'dev-secret'` in production!",
+    "trap": "Using `process.env.JWT_SECRET || 'dev-secret'` in production code.",
+    "feedback": {
+      "onCorrect": "Never ship a hardcoded fallback JWT secret!",
+      "onWrong": "Version A silently falls back to `'dev-secret'` if `JWT_SECRET` is missing."
+    },
+    "tags": ["env", "security"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-node-016",
+    "level": "sde1",
+    "category": "node",
+    "topic": "HTTP Headers",
+    "subtopic": "Cache-Control on Private Data",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Prevent shared proxies/CDNs from caching a user's private `/api/auth/me` response.",
+    "code": "res.set('Cache-Control', '{{0}}');",
+    "payload": {
+      "template": "res.set('Cache-Control', '{{0}}');",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["no-store", "private, no-store"], "caseSensitive": true }],
+      "wordBank": ["no-store", "public, max-age=3600", "immutable", "no-cors"]
+    },
+    "correctAnswer": "no-store",
+    "acceptedVariants": ["private, no-store"],
+    "explanation": "`Cache-Control: no-store` instructs browsers and intermediate CDNs never to store sensitive auth/user responses.",
+    "trap": "Caching `/api/auth/me` on a CDN and serving User A's profile to User B.",
+    "feedback": {
+      "onCorrect": "`no-store` keeps private user responses out of shared caches!",
+      "onWrong": "Use `no-store` for private auth responses."
+    },
+    "tags": ["http", "caching", "security"],
+    "status": "approved"
+  }
+]

@@ -1,0 +1,588 @@
+[
+  {
+    "id": "sde1-js-001",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Closures",
+    "subtopic": "var vs let in Async Loops",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this loop print (space-separated)?",
+    "code": "const out = [];\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => out.push(i), 10);\n}\nsetTimeout(() => console.log(out.join(' ')), 50);",
+    "payload": {
+      "prompt": "Type the 3 space-separated numbers.",
+      "code": "const out = [];\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => out.push(i), 10);\n}\nsetTimeout(() => console.log(out.join(' ')), 50);",
+      "language": "javascript",
+      "acceptedAnswers": ["3 3 3"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "3 3 3",
+    "acceptedVariants": [],
+    "explanation": "`var i` is function/global-scoped, so all 3 callbacks close over the same `i` binding, which equals `3` after the loop finishes.",
+    "trap": "Assuming each iteration captures its own `i` as `let` would.",
+    "feedback": {
+      "onCorrect": "Classic `var` closure trap spotted!",
+      "onWrong": "`var` shares a single `i` across all iterations, which ends at `3`."
+    },
+    "tags": ["closures", "scope"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-002",
+    "level": "sde1",
+    "category": "js",
+    "topic": "this Binding",
+    "subtopic": "Detached Method Reference",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "In strict mode / ES modules, what does `fn()` log?",
+    "code": "const svc = {\n  name: 'hotfix',\n  getName() { return this.name; }\n};\nconst fn = svc.getName;\nconsole.log(fn());",
+    "payload": {
+      "prompt": "Type the output or error type (e.g. `TypeError`).",
+      "code": "const svc = {\n  name: 'hotfix',\n  getName() { return this.name; }\n};\nconst fn = svc.getName;\nconsole.log(fn());",
+      "language": "javascript",
+      "acceptedAnswers": ["TypeError", "TypeError: Cannot read properties of undefined (reading 'name')"],
+      "caseSensitive": false,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "TypeError",
+    "acceptedVariants": [],
+    "explanation": "Detaching `const fn = svc.getName` loses the receiver `svc`. Calling `fn()` in strict mode sets `this` to `undefined`, throwing `TypeError` on `this.name`.",
+    "trap": "Assuming `svc.getName` remembers `svc` as its `this` when passed as a callback.",
+    "feedback": {
+      "onCorrect": "Bind with `svc.getName.bind(svc)` or wrap in `() => svc.getName()`!",
+      "onWrong": "In strict mode, calling a detached method sets `this` to `undefined` -> `TypeError`."
+    },
+    "tags": ["this", "strict-mode"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-003",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Performance Utilities",
+    "subtopic": "Debounce Implementation",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "This `debounce` helper fires `fn` IMMEDIATELY on every keystroke instead of waiting `ms` after the last call. Tap the buggy line.",
+    "code": "function debounce(fn, ms) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(fn(...args), ms);\n  };\n}",
+    "payload": {
+      "lines": [
+        "function debounce(fn, ms) {",
+        "  let timer;",
+        "  return (...args) => {",
+        "    clearTimeout(timer);",
+        "    timer = setTimeout(fn(...args), ms);",
+        "  };",
+        "}"
+      ],
+      "buggyLineIndices": [4],
+      "language": "javascript"
+    },
+    "correctAnswer": 4,
+    "acceptedVariants": [],
+    "explanation": "`setTimeout(fn(...args), ms)` invokes `fn(...args)` immediately and passes its return value to `setTimeout`! Wrap it: `setTimeout(() => fn(...args), ms)`.",
+    "trap": "Calling `fn(...args)` instead of passing a callback `() => fn(...args)` to `setTimeout`.",
+    "feedback": {
+      "onCorrect": "Wrap `() => fn(...args)` so `setTimeout` defers execution!",
+      "onWrong": "Line 5 calls `fn(...args)` immediately instead of passing a function."
+    },
+    "tags": ["debounce", "closures"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-004",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Debounce vs Throttle",
+    "subtopic": "Choosing the Right Rate Control",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each UI/backend scenario to `debounce`, `throttle`, or `memoize`.",
+    "code": null,
+    "payload": {
+      "mode": "connect",
+      "left": [
+        { "id": "l1", "label": "Search autocomplete input" },
+        { "id": "l2", "label": "Scroll progress listener" },
+        { "id": "l3", "label": "Submit button double-tap lock" },
+        { "id": "l4", "label": "Pure expensive tax calculation" }
+      ],
+      "right": [
+        { "id": "r1", "label": "Throttle (run at most once every N ms)" },
+        { "id": "r2", "label": "Memoize (cache result by arguments)" },
+        { "id": "r3", "label": "Debounce (wait until typing pauses for N ms)" },
+        { "id": "r4", "label": "Leading-edge lock / disable until promise settles" }
+      ],
+      "correctEdges": [
+        { "from": "l1", "to": "r3" },
+        { "from": "l2", "to": "r1" },
+        { "from": "l3", "to": "r4" },
+        { "from": "l4", "to": "r2" }
+      ]
+    },
+    "correctAnswer": { "l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2" },
+    "acceptedVariants": [],
+    "explanation": "Debounce waits for silence (search input); throttle caps frequency during continuous events (scroll); pure functions memoize; submit buttons lock until settled.",
+    "trap": "Using debounce on a scroll handler, which feels laggy because it only updates after scrolling stops.",
+    "feedback": {
+      "onCorrect": "Right tool for every event pattern!",
+      "onWrong": "Search = debounce, continuous scroll = throttle."
+    },
+    "tags": ["debounce", "throttle"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-005",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Testing",
+    "subtopic": "Fake Timers in Vitest/Jest",
+    "style": "arrange-code",
+    "difficulty": 3,
+    "prompt": "Order the lines to unit-test a 300ms `debounce` function without actually waiting 300ms.",
+    "code": null,
+    "payload": {
+      "lines": [
+        { "id": "l1", "text": "vi.useFakeTimers();" },
+        { "id": "l2", "text": "const spy = vi.fn(); const d = debounce(spy, 300);" },
+        { "id": "l3", "text": "d('a'); d('ab'); expect(spy).not.toHaveBeenCalled();" },
+        { "id": "l4", "text": "vi.advanceTimersByTime(300); expect(spy).toHaveBeenCalledWith('ab');" }
+      ],
+      "correctOrder": ["l1", "l2", "l3", "l4"]
+    },
+    "correctAnswer": ["l1", "l2", "l3", "l4"],
+    "acceptedVariants": [],
+    "explanation": "Enable fake timers before invoking debounced calls, assert `spy` hasn't fired yet, then advance time by 300ms and assert the final argument.",
+    "trap": "Calling `vi.useFakeTimers()` after `setTimeout` was already scheduled.",
+    "feedback": {
+      "onCorrect": "Instant, deterministic timer tests!",
+      "onWrong": "Enable `vi.useFakeTimers()` first, trigger calls, then advance time."
+    },
+    "tags": ["testing", "timers"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-006",
+    "level": "sde1",
+    "category": "js",
+    "topic": "this & Arrow Functions",
+    "subtopic": "Arrow Function Lexical this",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Calling `arrowFn.bind({ id: 99 })()` overrides `this` inside an arrow function to `{ id: 99 }`.",
+    "code": null,
+    "payload": {
+      "statement": "Calling `arrowFn.bind({ id: 99 })()` overrides `this` inside an arrow function to `{ id: 99 }`.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Myth! Arrow functions capture `this` lexically from their enclosing scope when created; `.bind()`, `.call()`, and `.apply()` cannot change their `this`.",
+    "trap": "Using `const obj = { fn: () => this.x }` or trying to `.bind()` an arrow function.",
+    "feedback": {
+      "onCorrect": "Arrow functions lock `this` lexically!",
+      "onWrong": "`.bind()`/`.call()`/`.apply()` have zero effect on an arrow function's `this`."
+    },
+    "tags": ["this", "arrow-functions"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-007",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Closures",
+    "subtopic": "Private State Counter",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete `createLimiter` so `count` stays private inside the closure and increments on each `allow()` call.",
+    "code": "function createLimiter(max) {\n  let count = 0;\n  return () => ({{0}} < max ? (++count, true) : false);\n}",
+    "payload": {
+      "template": "function createLimiter(max) {\n  let count = 0;\n  return () => ({{0}} < max ? (++count, true) : false);\n}",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["count"], "caseSensitive": true }]
+    },
+    "correctAnswer": "count",
+    "acceptedVariants": [],
+    "explanation": "The returned arrow function closes over `count` and `max`, keeping `count` encapsulated from external mutation.",
+    "trap": "Using `++count < max` in the condition, which skips the `max`-th allowed call.",
+    "feedback": {
+      "onCorrect": "Clean closure encapsulation!",
+      "onWrong": "Check `count < max` before incrementing `count`."
+    },
+    "tags": ["closures", "patterns"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-008",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Prototypes",
+    "subtopic": "Prototype Chain Lookup",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Which statements about JavaScript prototypes and `class` syntax are TRUE? (Select all that apply)",
+    "code": null,
+    "payload": {
+      "multiSelect": true,
+      "options": [
+        { "id": "a", "label": "ES6 `class` methods live on `ClassName.prototype`, shared by all instances" },
+        { "id": "b", "label": "`Object.create(null)` creates an object with NO prototype (`toString` is undefined)" },
+        { "id": "c", "label": "Arrow functions assigned as class fields (`onClick = () => {}`) are created per instance, not on the prototype" },
+        { "id": "d", "label": "`hasOwnProperty` traverses the entire prototype chain" }
+      ],
+      "correctOptionIds": ["a", "b", "c"]
+    },
+    "correctAnswer": ["a", "b", "c"],
+    "acceptedVariants": [],
+    "explanation": "`Object.hasOwn(obj, key)` / `hasOwnProperty` checks ONLY own properties (unlike the `in` operator, which walks the prototype chain).",
+    "trap": "Thinking `hasOwnProperty` checks inherited prototype properties.",
+    "feedback": {
+      "onCorrect": "Prototype mechanics nailed!",
+      "onWrong": "`in` walks the prototype chain; `hasOwnProperty` / `Object.hasOwn` checks only own properties."
+    },
+    "tags": ["prototypes", "classes"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-009",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Async & Promises",
+    "subtopic": "Unhandled Rejection in Parallel Start",
+    "style": "read-error",
+    "difficulty": 3,
+    "prompt": "Node crashes with this error even though `p2` is awaited inside `try/catch`. Why?",
+    "code": "UnhandledPromiseRejection: This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch().",
+    "payload": {
+      "logOutput": "UnhandledPromiseRejection: rejecting a promise which was not handled with .catch().",
+      "options": [
+        { "id": "a", "label": "A second promise (`p2`) rejected on an earlier tick while `await p1` was still paused before reaching `await p2`" },
+        { "id": "b", "label": "`try/catch` never catches rejected Promises in async functions" },
+        { "id": "c", "label": "`Promise.all` always triggers `UnhandledPromiseRejection`" },
+        { "id": "d", "label": "Node requires `.finally()` on every Promise" }
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "If you start `const p1 = a(); const p2 = b();` and `b()` rejects before `await p1` finishes, `p2` has no rejection handler yet on that tick! Always pass `[p1, p2]` to `Promise.all`.",
+    "trap": "Starting two unawaited promises and awaiting them one by one.",
+    "feedback": {
+      "onCorrect": "Start & await together via `Promise.all([a(), b()])`!",
+      "onWrong": "While `await p1` is paused, an unattached rejection on `p2` fires as unhandled."
+    },
+    "tags": ["promises", "node"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-010",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Edge Cases",
+    "subtopic": "Off-by-One Slice vs Splice",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does `console.log(arr.length, out.length)` print?",
+    "code": "const arr = [10, 20, 30, 40];\nconst out = arr.slice(1, 3);\nconsole.log(arr.length, out.length);",
+    "payload": {
+      "prompt": "Type the two numbers separated by a space.",
+      "code": "const arr = [10, 20, 30, 40];\nconst out = arr.slice(1, 3);\nconsole.log(arr.length, out.length);",
+      "language": "javascript",
+      "acceptedAnswers": ["4 2"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "4 2",
+    "acceptedVariants": [],
+    "explanation": "`slice(start, end)` is non-mutating (`arr` stays length 4) and `end` is exclusive (`[20, 30]`, length 2).",
+    "trap": "Confusing `slice(1, 3)` with `splice(1, 3)` (which mutates `arr` and takes a deleteCount of 3).",
+    "feedback": {
+      "onCorrect": "`slice` = non-mutating, exclusive end!",
+      "onWrong": "`arr` stays length `4`, and `slice(1, 3)` returns indices 1 and 2 (length `2`)."
+    },
+    "tags": ["arrays", "edge-cases"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-011",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Promises",
+    "subtopic": "Retry with Exponential Backoff",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "This retry helper tries 3 times but never actually sleeps between attempts because `sleep` isn't awaited. Fix line 5.",
+    "code": "async function withRetry(fn, retries = 3) {\n  for (let i = 0; i < retries; i++) {\n    try { return await fn(); }\n    catch (err) {\n      if (i === retries - 1) throw err;\n      sleep(100 * 2 ** i);\n    }\n  }\n}",
+    "payload": {
+      "code": "async function withRetry(fn, retries = 3) {\n  for (let i = 0; i < retries; i++) {\n    try { return await fn(); }\n    catch (err) {\n      if (i === retries - 1) throw err;\n      sleep(100 * 2 ** i);\n    }\n  }\n}",
+      "language": "javascript",
+      "editableLineIndices": [5],
+      "acceptedAnswers": [
+        "await sleep(100 * 2 ** i);",
+        "      await sleep(100 * 2 ** i);"
+      ]
+    },
+    "correctAnswer": "await sleep(100 * 2 ** i);",
+    "acceptedVariants": ["      await sleep(100 * 2 ** i);"],
+    "explanation": "Calling `sleep(...)` without `await` immediately loops to the next retry with zero delay.",
+    "trap": "Forgetting `await` on a delay helper inside a retry loop.",
+    "feedback": {
+      "onCorrect": "Backoff delay actually waits now!",
+      "onWrong": "Add `await` before `sleep(100 * 2 ** i);`."
+    },
+    "tags": ["async-await", "retries"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-012",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Numbers & Edge Cases",
+    "subtopic": "NaN & Object.is",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "`isSame(a, b)` returns `false` when both arguments are `NaN`, even though `Object.is(NaN, NaN)` is `true`. Type the JS value that breaks `a === b`.",
+    "code": "function isSame(a, b) {\n  return a === b;\n}",
+    "payload": {
+      "code": "function isSame(a, b) {\n  return a === b;\n}",
+      "acceptedAnswers": ["NaN", "nan"],
+      "hint": "The only JS value not strictly equal to itself."
+    },
+    "correctAnswer": "NaN",
+    "acceptedVariants": ["nan"],
+    "explanation": "In IEEE 754 floating point, `NaN === NaN` is `false`. Use `Number.isNaN` or `Object.is(a, b)` when comparing arbitrary values.",
+    "trap": "Checking `if (x === NaN)` instead of `Number.isNaN(x)`.",
+    "feedback": {
+      "onCorrect": "`NaN !== NaN` is a classic JS edge case!",
+      "onWrong": "The value is `NaN`."
+    },
+    "tags": ["edge-cases", "types"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-013",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Clean Code",
+    "subtopic": "Reducing Loops to a Single Pass",
+    "style": "refactor-pick",
+    "difficulty": 2,
+    "prompt": "Which version computes active user emails in one pass without creating intermediate arrays?",
+    "code": null,
+    "payload": {
+      "versionA": "const emails = users\n  .filter(u => u.active)\n  .map(u => u.email);",
+      "versionB": "const emails = users.reduce((acc, u) => {\n  if (u.active) acc.push(u.email);\n  return acc;\n}, []);",
+      "correctVersion": "B"
+    },
+    "correctAnswer": "B",
+    "acceptedVariants": [],
+    "explanation": "Version B builds `emails` in a single pass without allocating an intermediate filtered array (or use `flatMap(u => u.active ? [u.email] : [])`).",
+    "trap": "Chaining multiple `.filter().map().filter()` on huge arrays in hot paths.",
+    "feedback": {
+      "onCorrect": "Single-pass allocation saved!",
+      "onWrong": "Version A allocates a temporary array from `.filter()` before `.map()`."
+    },
+    "tags": ["arrays", "performance"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-014",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Modules",
+    "subtopic": "ESM Live Bindings & Tree Shaking",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Why do modern bundlers (Vite/Rollup) tree-shake ES Modules (`import`/`export`) much more reliably than CommonJS (`require`)?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "ESM imports/exports are statically analyzable at build time" },
+        { "id": "b", "label": "ESM runs on a separate background thread in Node" },
+        { "id": "c", "label": "CommonJS cannot export functions" },
+        { "id": "d", "label": "ESM automatically minifies variable names" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Top-level `import`/`export` syntax is static, so bundlers can determine which exports are unused and strip dead code safely.",
+    "trap": "Using `module.exports = { ... }` or dynamic `require(name)` and expecting tree shaking.",
+    "feedback": {
+      "onCorrect": "Static structure enables dead-code elimination!",
+      "onWrong": "ESM's static `import`/`export` graph lets bundlers drop unused exports."
+    },
+    "tags": ["esm", "bundling"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-015",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Memory Leaks",
+    "subtopic": "WeakMap vs Map for Object Caches",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "When caching metadata keyed by DOM nodes or request objects, why is `WeakMap` preferred over `Map`?",
+    "code": null,
+    "payload": {
+      "acceptedKeywords": ["garbage", "gc", "leak", "weak", "collect", "memory"],
+      "sampleAnswer": "WeakMap holds weak references to object keys so they can be garbage-collected when no longer used elsewhere, preventing memory leaks."
+    },
+    "correctAnswer": "WeakMap holds weak references to object keys so they can be garbage-collected when no longer used elsewhere, preventing memory leaks.",
+    "acceptedVariants": [],
+    "explanation": "`Map` keeps strong references to its keys forever unless `.delete()` is called; `WeakMap` allows GC to reclaim removed DOM nodes or expired request objects automatically.",
+    "trap": "Storing DOM elements as keys in a global `new Map()` and leaking detached DOM trees.",
+    "feedback": {
+      "onCorrect": "`WeakMap` prevents detached-object memory leaks!",
+      "onWrong": "Think about garbage collection (`GC`) of unused object keys."
+    },
+    "tags": ["memory", "weakmap"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-016",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Testing",
+    "subtopic": "Spying on Side Effects",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Fill in the Vitest method to spy on `analytics.track` while keeping its original implementation intact.",
+    "code": "const spy = vi.{{0}}(analytics, 'track');",
+    "payload": {
+      "template": "const spy = vi.{{0}}(analytics, 'track');",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [{ "index": 0, "acceptedAnswers": ["spyOn"], "caseSensitive": true }],
+      "wordBank": ["spyOn", "fn", "mock", "stub"]
+    },
+    "correctAnswer": "spyOn",
+    "acceptedVariants": [],
+    "explanation": "`vi.spyOn(obj, 'method')` wraps the method to record calls while still executing the real method unless `.mockImplementation()` is chained.",
+    "trap": "Overwriting `analytics.track = vi.fn()` and forgetting to restore it after the test.",
+    "feedback": {
+      "onCorrect": "`vi.spyOn` + `mockRestore()` keeps tests isolated!",
+      "onWrong": "Use `vi.spyOn(analytics, 'track')`."
+    },
+    "tags": ["testing", "vitest"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-017",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Event Loop",
+    "subtopic": "Promise Constructor Synchronous Body",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What order do the letters print (space-separated)?",
+    "code": "console.log('A');\nnew Promise((resolve) => {\n  console.log('B');\n  resolve();\n}).then(() => console.log('C'));\nconsole.log('D');",
+    "payload": {
+      "prompt": "Type the 4 letters separated by spaces.",
+      "code": "console.log('A');\nnew Promise((resolve) => {\n  console.log('B');\n  resolve();\n}).then(() => console.log('C'));\nconsole.log('D');",
+      "language": "javascript",
+      "acceptedAnswers": ["A B D C"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "A B D C",
+    "acceptedVariants": ["ABDC"],
+    "explanation": "The executor function passed to `new Promise(...)` runs synchronously (`B`), while `.then(...)` is queued as a microtask (`C`) and runs after synchronous `D`.",
+    "trap": "Thinking the `new Promise` executor body runs asynchronously.",
+    "feedback": {
+      "onCorrect": "Executor runs sync (`A B D`), `.then` runs as microtask (`C`)!",
+      "onWrong": "`new Promise` executor runs immediately (`B`), then `D`, then `.then` (`C`)."
+    },
+    "tags": ["event-loop", "promises"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-018",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Immutability",
+    "subtopic": "structuredClone Limits",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "`structuredClone(obj)` can deep-clone nested objects, Dates, Maps, and Sets, but throws a `DataCloneError` if `obj` contains a function.",
+    "code": null,
+    "payload": {
+      "statement": "`structuredClone(obj)` can deep-clone nested objects, Dates, Maps, and Sets, but throws a `DataCloneError` if `obj` contains a function.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "True! `structuredClone` handles circular refs, `Date`, `Map`, `Set`, and `RegExp`, but functions and DOM nodes are not cloneable and throw `DataCloneError`.",
+    "trap": "Passing an object with callback methods into `structuredClone`.",
+    "feedback": {
+      "onCorrect": "Know your `structuredClone` boundaries!",
+      "onWrong": "`structuredClone` supports `Date`/`Map`/`Set` but throws on functions."
+    },
+    "tags": ["immutability", "runtime"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-019",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Error Handling",
+    "subtopic": "Preserving Error Cause",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "When wrapping a low-level DB error inside a domain error (`throw new AppError(...)`), how should you preserve the original stack trace in modern JS/Node?",
+    "code": null,
+    "payload": {
+      "multiSelect": false,
+      "options": [
+        { "id": "a", "label": "Pass `{ cause: err }` as the second argument: `new Error('Save failed', { cause: err })`" },
+        { "id": "b", "label": "Concatenate `err.stack` into `err.message`" },
+        { "id": "c", "label": "Re-throw a plain string `'Save failed'`" },
+        { "id": "d", "label": "Swallow `err` and return `null`" }
+      ],
+      "correctOptionIds": ["a"]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "ES2022 `Error` `cause` (`new Error(msg, { cause: err })`) preserves the original error and stack trace cleanly for structured logging.",
+    "trap": "Throwing `new Error('Failed')` and losing the root cause.",
+    "feedback": {
+      "onCorrect": "`{ cause: err }` keeps debugging painless!",
+      "onWrong": "Use `new Error('...', { cause: err })`."
+    },
+    "tags": ["errors", "clean-code"],
+    "status": "approved"
+  },
+  {
+    "id": "sde1-js-020",
+    "level": "sde1",
+    "category": "js",
+    "topic": "Generators & Iterators",
+    "subtopic": "Lazy Sequence Generation",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does `console.log(gen.next().value, gen.next().value)` print?",
+    "code": "function* ids() {\n  let id = 10;\n  while (true) yield id++;\n}\nconst gen = ids();\nconsole.log(gen.next().value, gen.next().value);",
+    "payload": {
+      "prompt": "Type the two numbers separated by a space.",
+      "code": "function* ids() {\n  let id = 10;\n  while (true) yield id++;\n}\nconst gen = ids();\nconsole.log(gen.next().value, gen.next().value);",
+      "language": "javascript",
+      "acceptedAnswers": ["10 11"],
+      "caseSensitive": true,
+      "ignoreWhitespace": true
+    },
+    "correctAnswer": "10 11",
+    "acceptedVariants": [],
+    "explanation": "Generators pause at `yield` and evaluate lazily on each `.next()` call, so `while (true)` doesn't hang! Post-increment `id++` yields `10` then `11`.",
+    "trap": "Thinking `while (true)` inside a generator causes an infinite loop on call.",
+    "feedback": {
+      "onCorrect": "Lazy evaluation with generators nailed!",
+      "onWrong": "First `.next()` yields `10`, second yields `11`."
+    },
+    "tags": ["generators", "iterators"],
+    "status": "approved"
+  }
+]
