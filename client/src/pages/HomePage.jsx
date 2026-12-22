@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Flame, Lock, Play, Zap } from 'lucide-react';
+import { ArrowRight, Flame, Play, Trophy, Zap } from 'lucide-react';
 import { apiFetch } from '../api/client';
-import { Carousel } from '../components/common/Carousel';
 import { CategoryIcon } from '../components/common/CategoryIcon';
 import { HotfixCardNav } from '../components/common/HotfixCardNav';
 import { HotfixLogoAnimation } from '../components/common/HotfixLogoAnimation';
@@ -15,6 +14,7 @@ export function HomePage() {
 
   const [categories, setCategories] = useState([]);
   const [xpInfo, setXpInfo] = useState(null);
+  const [userRank, setUserRank] = useState(null);
   const [selectedSlug, setSelectedSlug] = useState('js');
   const [loading, setLoading] = useState(true);
 
@@ -24,6 +24,7 @@ export function HomePage() {
         const list = res.categories || [];
         setCategories(list);
         setXpInfo(res.xpInfo || null);
+        setUserRank(res.userRank || null);
         if (list.length > 0) {
           setSelectedSlug(list[0].slug);
         }
@@ -33,152 +34,140 @@ export function HomePage() {
 
   const activeCategory = categories.find((c) => c.slug === selectedSlug) || categories[0];
 
-  const levelSlides = (activeCategory?.levels || []).map((lvl) => {
-    const locked = !lvl.unlocked;
-    return (
-      <div
-        key={lvl.key}
-        className={`h-full w-full p-5 flex flex-col justify-between ${locked ? 'opacity-65' : ''}`}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <LevelEmblem levelKey={lvl.key} size="md" locked={locked} />
-            {locked ? (
-              <Lock className="w-3.5 h-3.5 text-zinc-400" />
-            ) : !lvl.isCurrent ? (
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-            ) : null}
-          </div>
-          <span className="text-xs font-mono text-white/55">
-            {locked
-              ? '45% cutoff'
-              : `${lvl.solvedCount ?? 0}/${lvl.questionCount ?? 0} (${lvl.solvedPct ?? 0}%)`}
-          </span>
-        </div>
+  const { totalSolved, totalQuestions } = useMemo(() => {
+    let solved = 0;
+    let total = 0;
+    for (const cat of categories) {
+      for (const lvl of cat.levels || []) {
+        solved += lvl.solvedCount || 0;
+        total += lvl.questionCount || 0;
+      }
+    }
+    return { totalSolved: solved, totalQuestions: total };
+  }, [categories]);
 
-        <div className="space-y-1.5">
-          <h3 className="text-lg font-bold tracking-tight text-white">
-            {lvl.name}
-          </h3>
-          <p className="text-xs leading-relaxed text-white/65 line-clamp-2">
-            {locked
-              ? 'Solve at least 45% of the previous level to unlock'
-              : lvl.description}
-          </p>
-          {!locked && (
-            <div className="pt-1 space-y-1">
-              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    lvl.meetsCutoff ? 'bg-emerald-400' : 'bg-[#f4f4f5]/80'
-                  }`}
-                  style={{
-                    width: `${Math.min(100, Math.round(((lvl.solvedPct ?? 0) / 45) * 100))}%`,
-                  }}
-                />
-              </div>
-              <p className="text-[10px] font-mono text-white/50">
-                {lvl.meetsCutoff
-                  ? '45% cutoff reached'
-                  : `Solve 45% (${lvl.requiredSolved ?? 0} Qs) for next level`}
-              </p>
-            </div>
-          )}
-        </div>
-
-          <button
-            type="button"
-            disabled={locked}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (!locked) {
-                navigate(`/feed?category=${activeCategory.slug}&level=${lvl.key}`);
-              }
-            }}
-            className={`w-full py-2.5 px-4 rounded-[12px] text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
-              locked
-                ? 'bg-white/5 text-white/35 cursor-not-allowed'
-                : 'al-tile text-[#f4f4f5] hover:brightness-110 active:scale-[0.98]'
-            }`}
-          >
-            <span>{locked ? 'Locked' : lvl.isCurrent ? 'Continue' : 'Practice'}</span>
-            {!locked && <ArrowRight className="w-3.5 h-3.5" />}
-          </button>
-      </div>
-    );
-  });
+  const xpLevel = xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1;
+  const xpInLevel = xpInfo?.xpInLevel ?? user?.gamification?.xpInLevel ?? 0;
+  const xpForNext = xpInfo?.xpForNextLevel ?? user?.gamification?.xpForNextLevel ?? 100;
+  const xpPct = xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0;
 
   return (
     <div className="min-h-dvh w-full text-[#F5F0DE] relative overflow-x-hidden pb-28">
-      <div className="relative z-10 max-w-[420px] mx-auto px-4 safe-top space-y-4">
+      <div className="relative z-10 max-w-[440px] mx-auto px-4 safe-top space-y-6">
         <div className="relative z-30">
-          <HotfixCardNav maxWidth={420} />
+          <HotfixCardNav maxWidth={440} />
         </div>
 
-        <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-semibold text-[#f4f4f5]/60">
-            @{user?.username} · Lv.{xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}
-          </span>
-          <div className="al-tile px-3 py-1.5 rounded-[12px] flex items-center gap-2.5 text-xs font-semibold text-[#f4f4f5]">
-            <span className="inline-flex items-center gap-1">
-              <Flame className="w-3.5 h-3.5 opacity-80" />
-              {user?.gamification?.currentStreak ?? 0}d
-            </span>
-            <span className="opacity-25">|</span>
-            <span className="inline-flex items-center gap-1">
-              <Zap className="w-3.5 h-3.5 opacity-80" />
-              {user?.gamification?.totalXp ?? 0} XP
-            </span>
-          </div>
-        </div>
-
-        <div className="py-1">
+        {/* Animated Vector Logo */}
+        <div className="pt-1">
           <HotfixLogoAnimation />
         </div>
 
-        <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
-          <div className="al-tile rounded-[14px] px-4 py-3 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/65">
-              <span>XP Level {xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}</span>
+        {/* Open Status & XP Progress */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#f4f4f5]/80">
+              @{user?.username} · <span className="text-[#7BA0FF]">Lv.{xpLevel}</span>
+            </span>
+            <div className="flex items-center gap-3 font-mono text-[#f4f4f5]/75">
+              <span className="inline-flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5 text-amber-400" />
+                {user?.gamification?.currentStreak ?? 0}d
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Zap className="w-3.5 h-3.5 text-[#7BA0FF]" />
+                {user?.gamification?.totalXp ?? 0} XP
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/55">
+              <span>Level {xpLevel} progress</span>
               <span>
-                {xpInfo?.xpInLevel ?? user?.gamification?.xpInLevel ?? 0}/
-                {xpInfo?.xpForNextLevel ?? user?.gamification?.xpForNextLevel ?? 100} XP
+                {xpInLevel} / {xpForNext} XP
               </span>
             </div>
             <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-emerald-400 transition-all duration-500"
-                style={{
-                  width: `${Math.max(4, xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0)}%`,
-                }}
+                className="h-full rounded-full bg-gradient-to-r from-[#1F4FFF] to-[#60A5FA] transition-all duration-500"
+                style={{ width: `${Math.max(4, xpPct)}%` }}
               />
             </div>
           </div>
 
-          <Link
-            to="/feed"
-            className="al-tile w-full py-3.5 px-4 rounded-[14px] text-[#f4f4f5] font-semibold text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.99] transition"
-          >
-            <Play className="w-4 h-4 fill-current" />
-            <span>Open Quick Feed</span>
-          </Link>
+          {/* Primary Actions */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/feed"
+              className="flex-1 py-3 px-4 rounded-full bg-[#1F4FFF] hover:bg-[#325EFF] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-[0_8px_24px_-6px_rgba(31,79,255,0.65)] active:scale-[0.98] transition"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>Start Practice</span>
+            </Link>
+
+            <Link
+              to="/leaderboard"
+              className="py-3 px-4 rounded-full bg-white/8 hover:bg-white/14 text-[#f4f4f5] font-semibold text-xs inline-flex items-center gap-1.5 transition"
+            >
+              <Trophy className="w-3.5 h-3.5 text-amber-300" />
+              <span>{userRank ? `#${userRank.rank}` : 'Ranks'}</span>
+            </Link>
+          </div>
 
           {!user?.preferences?.placementCompleted && (
             <Link
               to="/placement"
-              className="al-tile w-full py-2.5 px-4 rounded-[14px] text-xs font-semibold text-[#f4f4f5]/80 flex items-center justify-center hover:brightness-110 transition"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#7BA0FF] hover:underline"
             >
-              Take Placement Quiz
+              <span>Take quick placement check</span>
+              <ArrowRight className="w-3 h-3" />
             </Link>
           )}
         </section>
 
-        <section className="space-y-3">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-base font-bold tracking-tight">Tracks & Levels</h2>
+        {/* Open 3-Column Metrics Strip */}
+        <section className="grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-3.5 text-center">
+          <div className="px-2">
+            <p className="text-lg font-bold tracking-tight text-[#f4f4f5]">
+              {totalSolved}
+              <span className="text-xs font-mono font-normal text-[#f4f4f5]/45">
+                /{totalQuestions}
+              </span>
+            </p>
+            <p className="text-[11px] text-[#f4f4f5]/50 mt-0.5">Solved</p>
+          </div>
+          <div className="px-2">
+            <p className="text-lg font-bold tracking-tight text-[#f4f4f5]">
+              {user?.gamification?.currentStreak ?? 0}d
+            </p>
+            <p className="text-[11px] text-[#f4f4f5]/50 mt-0.5">Streak</p>
+          </div>
+          <Link to="/leaderboard" className="px-2 block hover:opacity-85 transition">
+            <p className="text-lg font-bold tracking-tight text-[#f4f4f5]">
+              {userRank ? `#${userRank.rank}` : '—'}
+            </p>
+            <p className="text-[11px] text-[#f4f4f5]/50 mt-0.5">
+              {userRank ? `of ${userRank.totalUsers}` : 'Rank'}
+            </p>
+          </Link>
+        </section>
+
+        {/* Tracks & Open Level Roadmap */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#f4f4f5]/60">
+              Tracks & Roadmap
+            </h2>
+            {activeCategory && (
+              <span className="text-xs font-mono text-[#7BA0FF]">
+                {activeCategory.categoryXp ?? 0} XP
+              </span>
+            )}
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          {/* Track Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
             {categories.map((cat) => {
               const active = cat.slug === activeCategory?.slug;
               return (
@@ -186,13 +175,13 @@ export function HomePage() {
                   key={cat.slug}
                   type="button"
                   onClick={() => setSelectedSlug(cat.slug)}
-                  className={`al-tile px-3.5 py-2 rounded-[14px] text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition ${
                     active
-                      ? 'text-white ring-1 ring-white/35 brightness-115'
-                      : 'text-[#f4f4f5]/65 opacity-80 hover:opacity-100'
+                      ? 'bg-[#f4f4f5] text-[#0B1120]'
+                      : 'bg-white/6 text-[#f4f4f5]/70 hover:bg-white/12 hover:text-[#f4f4f5]'
                   }`}
                 >
-                  <CategoryIcon icon={cat.icon} className="w-3.5 h-3.5 opacity-80" />
+                  <CategoryIcon icon={cat.icon} className="w-3.5 h-3.5" />
                   <span>{cat.name}</span>
                 </button>
               );
@@ -200,41 +189,86 @@ export function HomePage() {
           </div>
 
           {activeCategory && (
-            <div className="al-frame rounded-[18px] p-[8px]">
-              <div className="al-tile rounded-[12px] px-3.5 py-2.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="al-well w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 text-[#f4f4f5]/85">
-                    <CategoryIcon icon={activeCategory.icon} className="w-4 h-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#f4f4f5] truncate">{activeCategory.name}</p>
-                    <p className="text-[11px] text-[#f4f4f5]/55 truncate">{activeCategory.description}</p>
-                  </div>
-                </div>
-                <span className="text-[11px] font-mono text-[#f4f4f5]/70 shrink-0">
-                  {activeCategory.categoryXp ?? 0} XP
-                </span>
-              </div>
-            </div>
+            <p className="text-xs text-[#f4f4f5]/60 leading-relaxed">
+              <span className="font-semibold text-[#f4f4f5]">{activeCategory.name}:</span>{' '}
+              {activeCategory.description}
+            </p>
           )}
 
+          {/* Open Vertical Level Ladder (No Cards) */}
           {loading ? (
-            <div className="liquid-glass rounded-3xl p-6 text-center text-sm text-zinc-400">
-              Loading your tracks...
+            <div className="py-8 text-center text-xs text-[#f4f4f5]/50">
+              Loading roadmap...
             </div>
           ) : activeCategory ? (
-            <Carousel
-              key={activeCategory.slug}
-              items={levelSlides}
-              baseWidth={420}
-              aspectRatio={1.7}
-              effect="tilt"
-              indicator="dots"
-              frame={true}
-              arrows={true}
-              loop={false}
-              theme="dark"
-            />
+            <div className="divide-y divide-white/8 border-t border-white/8">
+              {(activeCategory.levels || []).map((lvl) => {
+                const pct = lvl.solvedPct ?? 0;
+                const cutoffPct = Math.min(100, Math.round((pct / 45) * 100));
+                const hasQuestions = (lvl.questionCount ?? 0) > 0;
+                return (
+                  <div
+                    key={lvl.key}
+                    className="py-3.5 flex items-start justify-between gap-3"
+                  >
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <div className="pt-0.5 shrink-0">
+                        <LevelEmblem levelKey={lvl.key} size="sm" />
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-sm font-bold text-[#f4f4f5] leading-tight">
+                            {lvl.name}
+                          </h3>
+                          {lvl.isCurrent && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-[#1F4FFF]/25 text-[#7BA0FF] text-[10px] font-mono">
+                              Active
+                            </span>
+                          )}
+                          <span className="text-[11px] font-mono text-[#f4f4f5]/45 ml-auto">
+                            {lvl.solvedCount ?? 0}/{lvl.questionCount ?? 0}
+                          </span>
+                        </div>
+
+                        <p className="text-xs text-[#f4f4f5]/55 leading-snug line-clamp-2">
+                          {lvl.description}
+                        </p>
+
+                        <div className="flex items-center gap-2 pt-0.5">
+                          <div className="h-1 flex-1 rounded-full bg-white/10 overflow-hidden">
+                            <div
+                              className={`h-full rounded-full transition-all duration-500 ${
+                                lvl.meetsCutoff ? 'bg-emerald-400' : 'bg-[#60A5FA]'
+                              }`}
+                              style={{ width: `${pct > 0 ? Math.max(4, cutoffPct) : 0}%` }}
+                            />
+                          </div>
+                          <span className="text-[10px] font-mono text-[#f4f4f5]/45 shrink-0">
+                            {pct}% / 45%
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={!hasQuestions}
+                      onClick={() =>
+                        navigate(`/feed?category=${activeCategory.slug}&level=${lvl.key}`)
+                      }
+                      className={`mt-1 px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 shrink-0 transition ${
+                        hasQuestions
+                          ? 'bg-white/10 hover:bg-white/18 text-[#f4f4f5]'
+                          : 'bg-white/5 text-[#f4f4f5]/30 cursor-not-allowed'
+                      }`}
+                    >
+                      <span>{hasQuestions ? (lvl.isCurrent ? 'Continue' : 'Practice') : 'Soon'}</span>
+                      {hasQuestions && <ArrowRight className="w-3 h-3" />}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           ) : null}
         </section>
       </div>
