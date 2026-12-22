@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
 import { env } from '../config/env.js';
@@ -15,6 +16,7 @@ import {
   loginUser,
   registerUser,
   sanitizeUser,
+  signAuthToken,
 } from '../services/authService.js';
 import { getLevelOrder } from '../services/levelService.js';
 import {
@@ -69,6 +71,59 @@ authRouter.post('/register', authRateLimiter, validateBody(registerSchema), asyn
 authRouter.post('/login', authRateLimiter, validateBody(loginSchema), async (req, res, next) => {
   try {
     const { user, token } = await loginUser(req.body);
+    setAuthCookie(res, token);
+    res.json({ user, token });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const adminLoginSchema = z.object({
+  email: z.string().trim().email(),
+  password: z.string().min(1),
+});
+
+authRouter.post('/admin-login', authRateLimiter, validateBody(adminLoginSchema), async (req, res, next) => {
+  try {
+    const email = req.body.email.toLowerCase();
+    const { password } = req.body;
+
+    if (
+      env.ADMIN_EMAIL &&
+      env.ADMIN_PASSWORD &&
+      email === env.ADMIN_EMAIL.toLowerCase() &&
+      password === env.ADMIN_PASSWORD
+    ) {
+      let adminUser = await User.findOne({ email });
+      const passwordHash = await bcrypt.hash(password, 12);
+      if (!adminUser) {
+        adminUser = await User.create({
+          email,
+          username: 'soumya_admin',
+          fullName: 'Admin',
+          passwordHash,
+          role: 'admin',
+          preferences: { onboardingCompleted: true, placementCompleted: true },
+        });
+      } else {
+        adminUser.role = 'admin';
+        adminUser.passwordHash = passwordHash;
+        await adminUser.save();
+      }
+      const token = signAuthToken({
+        sub: adminUser._id.toString(),
+        role: adminUser.role,
+        username: adminUser.username,
+      });
+      setAuthCookie(res, token);
+      res.json({ user: sanitizeUser(adminUser), token });
+      return;
+    }
+
+    const { user, token } = await loginUser({ identifier: email, password });
+    if (user.role !== 'admin') {
+      throw new AppError('Admin privileges required', 403, 'ADMIN_REQUIRED');
+    }
     setAuthCookie(res, token);
     res.json({ user, token });
   } catch (err) {

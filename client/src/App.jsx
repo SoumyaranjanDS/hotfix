@@ -7,6 +7,8 @@ import { PushPermissionBanner } from './components/common/PushPermissionBanner';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BackdropProvider, useBackdrop } from './context/BackdropContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+import { AdminPage } from './pages/AdminPage';
 import { AuthPage } from './pages/AuthPage';
 import { FeedPage } from './pages/FeedPage';
 import { HomePage } from './pages/HomePage';
@@ -40,8 +42,7 @@ function ProtectedRoute({ children }) {
 function AdminRoute({ children }) {
   const { user, loading } = useAuth();
   if (loading) return null;
-  if (!user) return <Navigate to="/auth" replace />;
-  if (user.role !== 'admin') return <Navigate to="/" replace />;
+  if (!user || user.role !== 'admin') return <Navigate to="/admin-login" replace />;
   return <>{children}</>;
 }
 
@@ -129,13 +130,13 @@ function AnimatedRoutes() {
               </ProtectedRoute>
             }
           />
+          <Route path="/soumya77" element={<Navigate to="/admin-login" replace />} />
+          <Route path="/admin-login" element={<AdminLoginPage />} />
           <Route
             path="/admin"
             element={
               <AdminRoute>
-                <div className="min-h-dvh flex items-center justify-center bg-[#07080D] text-[#F5F0DE] p-6">
-                  Admin Panel — coming in Phase (e)
-                </div>
+                <AdminPage />
               </AdminRoute>
             }
           />
