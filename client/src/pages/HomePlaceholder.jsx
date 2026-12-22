@@ -38,6 +38,7 @@ export function HomePlaceholder() {
   const [solvedItems, setSolvedItems] = useState([]);
   const [solvedTotal, setSolvedTotal] = useState(0);
   const [solvedFilter, setSolvedFilter] = useState('all');
+  const [solvedOpen, setSolvedOpen] = useState(false);
   const [expandedSolvedId, setExpandedSolvedId] = useState(null);
   const [updatingAvatar, setUpdatingAvatar] = useState(false);
 
@@ -148,28 +149,6 @@ export function HomePlaceholder() {
             />
           </div>
 
-          <div className="al-tile rounded-[14px] px-4 py-3 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#f4f4f5]">Push Reminders</p>
-              <p className="text-[11px] text-[#f4f4f5]/55">
-                {push.statusMessage || 'Streak reminders & updates'}
-              </p>
-            </div>
-            <BellToggle
-              offLabel="Notify me"
-              onLabel="Notified"
-              size="sm"
-              radius={14}
-              color="#f4f4f5"
-              background="#20232a"
-              onColor="#18181b"
-              onBackground="#f4f4f5"
-              pressed={push.subscribed}
-              disabled={push.busy || !push.supported}
-              onChange={(next) => void push.togglePush(next)}
-            />
-          </div>
-
           <div className="grid grid-cols-2 gap-2">
             <label className="al-tile py-2.5 px-3 rounded-[12px] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:brightness-115 transition">
               <Upload className="w-3.5 h-3.5" />
@@ -194,6 +173,117 @@ export function HomePlaceholder() {
           </div>
         </div>
 
+        {/* Solved Questions Ring + Dropdown */}
+        <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
+          <SolvedRing categories={categoryStats} activeLevelKey={selectedLevel} />
+
+          <button
+            type="button"
+            onClick={() => setSolvedOpen((v) => !v)}
+            className="al-tile w-full rounded-[14px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:brightness-110 transition"
+          >
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div>
+                <h2 className="text-sm font-bold leading-tight">Solved Questions</h2>
+                <p className="text-[11px] text-[#f4f4f5]/55">
+                  {solvedTotal} unique solved · excluded from feed
+                </p>
+              </div>
+            </div>
+            <ChevronDown
+              className={`w-4 h-4 text-[#f4f4f5]/60 shrink-0 transition-transform duration-200 ${
+                solvedOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {solvedOpen && (
+            <div className="space-y-2 pt-0.5">
+              <div className="al-tile rounded-[14px] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#f4f4f5]/65">Filter by track</span>
+                <select
+                  value={solvedFilter}
+                  onChange={(e) => setSolvedFilter(e.target.value)}
+                  className="px-2.5 py-1.5 rounded-lg bg-black/35 border border-white/10 text-xs font-semibold text-[#f4f4f5] focus:outline-none"
+                >
+                  <option value="all">All tracks</option>
+                  {categoryStats.map((cat) => (
+                    <option key={cat.slug} value={cat.slug}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {solvedItems.length === 0 ? (
+                <div className="al-tile rounded-[14px] px-4 py-5 text-center text-xs text-[#f4f4f5]/55">
+                  No solved questions in this track yet.
+                </div>
+              ) : (
+                <div className="space-y-2 max-h-[360px] overflow-y-auto no-scrollbar">
+                  {solvedItems.map((item) => {
+                    const expanded = expandedSolvedId === item.id;
+                    const formattedAnswer = formatCorrectAnswer(item);
+                    const solvedDate = formatShortDate(item.solvedAt);
+                    return (
+                      <div key={item.id} className="al-tile rounded-[14px] p-3.5 space-y-2">
+                        <button
+                          type="button"
+                          onClick={() => setExpandedSolvedId(expanded ? null : item.id)}
+                          className="w-full text-left flex items-start justify-between gap-2"
+                        >
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#f4f4f5]/55">
+                              <LevelEmblem levelKey={item.levelKey} size="xs" />
+                              <span>{item.category?.name}</span>
+                              <span>•</span>
+                              <span className="capitalize">{item.levelKey}</span>
+                              {solvedDate && (
+                                <>
+                                  <span>•</span>
+                                  <span>{solvedDate}</span>
+                                </>
+                              )}
+                            </div>
+                            <p className="text-xs font-semibold text-[#f4f4f5] leading-snug line-clamp-2">
+                              {item.prompt}
+                            </p>
+                          </div>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#f4f4f5]/50 shrink-0 mt-1 transition-transform ${
+                              expanded ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+
+                        {expanded && (
+                          <div className="space-y-2.5 pt-2 border-t border-white/10">
+                            {item.code && <CodeCard code={item.code} filename="snippet.js" />}
+                            {formattedAnswer && (
+                              <div className="rounded-[10px] bg-emerald-500/10 border border-emerald-500/20 px-3 py-2">
+                                <p className="text-[10px] font-mono uppercase text-emerald-300/80">
+                                  Answer
+                                </p>
+                                <p className="text-xs font-mono text-emerald-200 whitespace-pre-wrap break-words">
+                                  {formattedAnswer}
+                                </p>
+                              </div>
+                            )}
+                            <p className="text-xs text-[#f4f4f5]/75 leading-relaxed">
+                              {item.explanation}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
         {/* Editable Profile Card */}
         <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
           <div className="al-tile rounded-[14px] px-4 py-3.5 flex items-center justify-between gap-2">
@@ -211,25 +301,15 @@ export function HomePlaceholder() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              {user?.role === 'admin' && (
-                <Link
-                  to="/admin"
-                  className="al-well w-9 h-9 rounded-[10px] flex items-center justify-center hover:brightness-110 transition"
-                  aria-label="Admin panel"
-                >
-                  <Shield className="w-4 h-4 text-[#f4f4f5]" />
-                </Link>
-              )}
-              <button
-                type="button"
-                onClick={() => void logout()}
-                className="al-well w-9 h-9 rounded-[10px] flex items-center justify-center text-rose-400 hover:brightness-110 transition"
-                aria-label="Sign out"
+            {user?.role === 'admin' && (
+              <Link
+                to="/admin"
+                className="al-well w-9 h-9 rounded-[10px] flex items-center justify-center hover:brightness-110 transition shrink-0"
+                aria-label="Admin panel"
               >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
+                <Shield className="w-4 h-4 text-[#f4f4f5]" />
+              </Link>
+            )}
           </div>
 
           <form onSubmit={handleSaveProfile} className="al-tile rounded-[14px] p-4 space-y-3">
@@ -346,98 +426,16 @@ export function HomePlaceholder() {
           </div>
         </section>
 
-        {/* Solved Questions History & Breakdown */}
-        <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
-          <SolvedRing categories={categoryStats} activeLevelKey={selectedLevel} />
-
-          <div className="al-tile rounded-[14px] px-4 py-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <div>
-                <h2 className="text-sm font-bold leading-tight">Solved Questions</h2>
-                <p className="text-[11px] text-[#f4f4f5]/55">
-                  {solvedTotal} unique solved · excluded from feed
-                </p>
-              </div>
-            </div>
-            <select
-              value={solvedFilter}
-              onChange={(e) => setSolvedFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-black/35 border border-white/10 text-xs font-semibold text-[#f4f4f5] focus:outline-none"
-            >
-              <option value="all">All tracks</option>
-              {categoryStats.map((cat) => (
-                <option key={cat.slug} value={cat.slug}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {solvedItems.length === 0 ? (
-            <div className="al-tile rounded-[14px] px-4 py-5 text-center text-xs text-[#f4f4f5]/55">
-              No solved questions in this track yet.
-            </div>
-          ) : (
-            <div className="space-y-2 max-h-[380px] overflow-y-auto no-scrollbar">
-              {solvedItems.map((item) => {
-                const expanded = expandedSolvedId === item.id;
-                const formattedAnswer = formatCorrectAnswer(item);
-                const solvedDate = formatShortDate(item.solvedAt);
-                return (
-                  <div key={item.id} className="al-tile rounded-[14px] p-3.5 space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => setExpandedSolvedId(expanded ? null : item.id)}
-                      className="w-full text-left flex items-start justify-between gap-2"
-                    >
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#f4f4f5]/55">
-                          <LevelEmblem levelKey={item.levelKey} size="xs" />
-                          <span>{item.category?.name}</span>
-                          <span>•</span>
-                          <span className="capitalize">{item.levelKey}</span>
-                          {solvedDate && (
-                            <>
-                              <span>•</span>
-                              <span>{solvedDate}</span>
-                            </>
-                          )}
-                        </div>
-                        <p className="text-xs font-semibold text-[#f4f4f5] leading-snug line-clamp-2">
-                          {item.prompt}
-                        </p>
-                      </div>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#f4f4f5]/50 shrink-0 mt-1 transition-transform ${
-                          expanded ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-
-                    {expanded && (
-                      <div className="space-y-2.5 pt-2 border-t border-white/10">
-                        {item.code && <CodeCard code={item.code} filename="snippet.js" />}
-                        {formattedAnswer && (
-                          <div className="rounded-[10px] bg-emerald-500/10 border border-emerald-500/20 px-3 py-2">
-                            <p className="text-[10px] font-mono uppercase text-emerald-300/80">
-                              Answer
-                            </p>
-                            <p className="text-xs font-mono text-emerald-200 whitespace-pre-wrap break-words">
-                              {formattedAnswer}
-                            </p>
-                          </div>
-                        )}
-                        <p className="text-xs text-[#f4f4f5]/75 leading-relaxed">
-                          {item.explanation}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
+        {/* Logout at last */}
+        <section className="al-frame rounded-[26px] p-[12px]">
+          <button
+            type="button"
+            onClick={() => void logout()}
+            className="al-tile w-full py-3.5 px-4 rounded-[14px] text-sm font-semibold text-rose-400 flex items-center justify-center gap-2 hover:brightness-115 active:scale-[0.99] transition"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Log out</span>
+          </button>
         </section>
       </div>
     </div>
