@@ -12,6 +12,42 @@ import { getLevelOrder, LEVEL_ORDER, MIN_LEVEL_CUTOFF_PCT, MIN_LEVEL_CUTOFF_RATI
 
 export const progressRouter = Router();
 
+progressRouter.get('/public-stats', async (_req, res, next) => {
+  try {
+    const [categories, byCategory, byLevel] = await Promise.all([
+      Category.find({ isActive: true }).sort({ order: 1 }).select('slug name').lean(),
+      Question.aggregate([
+        { $match: { status: 'approved' } },
+        { $group: { _id: '$categoryId', count: { $sum: 1 } } },
+      ]),
+      Question.aggregate([
+        { $match: { status: 'approved' } },
+        { $group: { _id: '$levelKey', count: { $sum: 1 } } },
+      ]),
+    ]);
+
+    const catCountMap = new Map(
+      byCategory.map((row) => [row._id?.toString(), row.count])
+    );
+
+    const categoryStats = categories.map((cat) => ({
+      slug: cat.slug,
+      name: cat.name,
+      count: catCountMap.get(cat._id.toString()) || 0,
+    }));
+
+    const totalQuestions = categoryStats.reduce((sum, c) => sum + c.count, 0);
+
+    res.json({
+      totalQuestions,
+      categories: categoryStats,
+      levels: byLevel.map((row) => ({ key: row._id, count: row.count })),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 progressRouter.get('/overview', requireAuth, async (req, res, next) => {
   try {
     const userObjectId = new Types.ObjectId(req.user.sub);

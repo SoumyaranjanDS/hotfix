@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { apiFetch } from '../api/client';
+import ContextMeter from '../components/common/ContextMeter';
 import { DottedGlobe } from '../components/common/DottedGlobe';
 import { Footer8 } from '../components/common/Footer8';
 import { HotfixCardNav } from '../components/common/HotfixCardNav';
@@ -418,11 +419,18 @@ export function HomePage() {
   const navigate = useNavigate();
 
   const [categories, setCategories] = useState([]);
+  const [publicStats, setPublicStats] = useState(null);
   const [xpInfo, setXpInfo] = useState(null);
   const [userRank, setUserRank] = useState(null);
 
   const { scrollYProgress } = useScroll();
   const scrollScaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+
+  useEffect(() => {
+    apiFetch('/api/progress/public-stats')
+      .then((res) => setPublicStats(res))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!user || user.role === 'admin') return;
@@ -463,6 +471,36 @@ export function HomePage() {
 
   const xpLevel = xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1;
   const xpPct = xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0;
+
+  const meterPalette = [
+    '#60A5FA',
+    '#34D399',
+    '#FBBF24',
+    '#A78BFA',
+    '#38BDF8',
+    '#F472B6',
+    '#FB7185',
+    '#4ADE80',
+  ];
+
+  const meterItems = useMemo(() => {
+    if (publicStats?.categories?.length) {
+      return publicStats.categories.map((c, idx) => ({
+        label: c.name,
+        tokens: c.count,
+        color: meterPalette[idx % meterPalette.length],
+      }));
+    }
+    return displayTracks.map((t, idx) => ({
+      label: t.name,
+      tokens: (t.levels || []).reduce((sum, l) => sum + (l.questionCount || 0), 0),
+      color: meterPalette[idx % meterPalette.length],
+    }));
+  }, [publicStats, displayTracks]);
+
+  const totalQuestionsCount =
+    publicStats?.totalQuestions ??
+    meterItems.reduce((sum, item) => sum + item.tokens, 0);
 
   return (
     <div className="min-h-dvh w-full text-[#F5F0DE] relative overflow-x-hidden pb-28">
@@ -599,6 +637,36 @@ export function HomePage() {
         <WorkflowScrollStage
           onLaunch={() => (user ? navigate('/feed') : openAuthModal())}
         />
+
+        {/* Question Bank Meter */}
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-6 space-y-3">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.06]">
+              {totalQuestionsCount > 0
+                ? `${totalQuestionsCount.toLocaleString()} live questions.`
+                : 'Live question bank.'}
+            </h2>
+            <p className="text-sm text-[#F5F0DE]/60 leading-relaxed max-w-md">
+              Tap the dial to inspect how questions are distributed across every engineering category.
+            </p>
+          </div>
+
+          <div className="md:col-span-6 flex justify-center">
+            <ContextMeter
+              title="Question Bank"
+              limit={Math.max(totalQuestionsCount, 1)}
+              segments={48}
+              defaultOpen={false}
+              showRemaining={false}
+              surfaceColor="#0B101B"
+              color="#F5F0DE"
+              duration={360}
+              width={340}
+              radius={22}
+              items={meterItems}
+            />
+          </div>
+        </section>
 
         {/* Dotted Globe Showcase */}
         <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
