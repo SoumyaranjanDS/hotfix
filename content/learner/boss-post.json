@@ -14,7 +14,7 @@
     "payload": {
       "prompt": "BOSS GATE: Triage this 8-line cart total script — spot the bug, trace the fixed output, and ship the patch.",
       "passRule": "all-steps",
-      "minScore": 1.0,
+      "minScore": 1,
       "steps": [
         {
           "stepNumber": 1,
@@ -32,7 +32,9 @@
               "}",
               "console.log(total);"
             ],
-            "buggyLineIndices": [2]
+            "buggyLineIndices": [
+              2
+            ]
           }
         },
         {
@@ -42,7 +44,9 @@
             "prompt": "Step 2/3: Fix line 3 so the loop visits only valid indices.",
             "code": "for (let i = 0; i <= prices.length; i++) {",
             "language": "javascript",
-            "editableLineIndices": [0],
+            "editableLineIndices": [
+              0
+            ],
             "validationMode": "normalized-line",
             "testCases": [],
             "acceptedLineFixes": [
@@ -57,7 +61,9 @@
             "prompt": "Step 3/3: Once fixed, what does `console.log(total)` print?",
             "code": "const prices = [10, 20, 5];\nlet total = 0;\nfor (let i = 0; i < prices.length; i++) {\n  if (prices[i] > 5) total += prices[i];\n}\nconsole.log(total);",
             "language": "javascript",
-            "acceptedAnswers": ["30"],
+            "acceptedAnswers": [
+              "30"
+            ],
             "caseSensitive": true,
             "ignoreWhitespace": false
           }
@@ -76,7 +82,12 @@
       "onCorrect": "BOSS CLEARED! You spotted, patched, and traced the script cleanly.",
       "onWrong": "Not quite — check the loop bound (`<` vs `<=`) and the `> 5` filter."
     },
-    "tags": ["boss-post", "loops", "off-by-one", "conditionals"],
+    "tags": [
+      "boss-post",
+      "loops",
+      "off-by-one",
+      "conditionals"
+    ],
     "status": "draft"
   }
 ]

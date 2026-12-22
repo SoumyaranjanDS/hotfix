@@ -1,67 +1,5 @@
 [
   {
-    "id": "lrn-dsa-001-01",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this loop print?",
-    "code": "const nums = [2, 4, 6];\nlet sum = 0;\nfor (const n of nums) {\n  sum += n;\n}\nconsole.log(sum);",
-    "payload": {
-      "prompt": "What does this loop print?",
-      "code": "const nums = [2, 4, 6];\nlet sum = 0;\nfor (const n of nums) {\n  sum += n;\n}\nconsole.log(sum);",
-      "language": "javascript",
-      "acceptedAnswers": ["12"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "12",
-    "acceptedVariants": [],
-    "explanation": "sum starts at 0 and adds 2, then 4, then 6, resulting in 12.",
-    "trap": "Initializing sum to 1 instead of 0.",
-    "feedback": {
-      "onCorrect": "12! Clean trace.",
-      "onWrong": "Add them up step by step: 0 + 2 + 4 + 6 = 12."
-    },
-    "tags": ["sum", "for-of"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-02",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Count how many scores are 50 or higher.",
-    "code": "const scores = [40, 55, 80, 30];\nlet pass = {{0}};\nfor (const s of scores) {\n  if (s >= 50) pass++;\n}",
-    "payload": {
-      "prompt": "Count how many scores are 50 or higher.",
-      "template": "const scores = [40, 55, 80, 30];\nlet pass = {{0}};\nfor (const s of scores) {\n  if (s >= 50) pass++;\n}",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["0"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["0"],
-    "acceptedVariants": [],
-    "explanation": "A counter variable starts at 0 before the loop begins.",
-    "trap": "Starting a counter at 1 or leaving it uninitialized (undefined++ becomes NaN).",
-    "feedback": {
-      "onCorrect": "Always start counters at 0!",
-      "onWrong": "Initialize pass to 0 (otherwise undefined++ becomes NaN)."
-    },
-    "tags": ["counting", "accumulator"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-dsa-001-03",
     "level": "learner",
     "category": "dsa-lite",
@@ -84,7 +22,9 @@
         "  return sum;",
         "}"
       ],
-      "buggyLineIndices": [1]
+      "buggyLineIndices": [
+        1
+      ]
     },
     "correctAnswer": 1,
     "acceptedVariants": [],
@@ -94,295 +34,11 @@
       "onCorrect": "Sharp! undefined + number = NaN.",
       "onWrong": "Check line 2: sum was never initialized to 0."
     },
-    "tags": ["nan", "accumulator", "spot-line"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-04",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 3 so only even numbers are counted.",
-    "code": "let evens = 0;\nfor (const n of [1, 2, 3, 4]) {\n  if (n % 2 === 1) evens++;\n}",
-    "payload": {
-      "prompt": "Fix line 3 so only even numbers are counted.",
-      "code": "let evens = 0;\nfor (const n of [1, 2, 3, 4]) {\n  if (n % 2 === 1) evens++;\n}",
-      "language": "javascript",
-      "editableLineIndices": [2],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["if (n % 2 === 0) evens++;"]
-    },
-    "correctAnswer": "if (n % 2 === 0) evens++;",
-    "acceptedVariants": ["if(n%2===0)evens++;"],
-    "explanation": "Even numbers have a remainder of 0 when divided by 2 (n % 2 === 0).",
-    "trap": "Checking remainder === 1 (which counts odd numbers).",
-    "feedback": {
-      "onCorrect": "Even count fixed!",
-      "onWrong": "Even numbers have n % 2 === 0."
-    },
-    "tags": ["modulo", "counting"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-05",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Arrange the lines to sum all prices in the cart array.",
-    "code": null,
-    "payload": {
-      "prompt": "Arrange the lines to sum all prices in the cart array.",
-      "language": "javascript",
-      "lines": [
-        { "id": "l3", "text": "  total += p;" },
-        { "id": "l1", "text": "let total = 0;" },
-        { "id": "l4", "text": "}" },
-        { "id": "l2", "text": "for (const p of cart) {" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4"],
-      "equivalentOrders": []
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4"],
-    "acceptedVariants": [],
-    "explanation": "Initialize total = 0 before the loop, then add each price inside the loop block.",
-    "trap": "Putting let total = 0 inside the loop (which resets it every iteration).",
-    "feedback": {
-      "onCorrect": "Clean accumulator loop!",
-      "onWrong": "Keep let total = 0 outside and before the for loop."
-    },
-    "tags": ["sum", "loops"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-06",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this print?",
-    "code": "const words = ['hi', 'ok', 'yes'];\nlet long = 0;\nfor (const w of words) {\n  if (w.length > 2) long++;\n}\nconsole.log(long);",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "const words = ['hi', 'ok', 'yes'];\nlet long = 0;\nfor (const w of words) {\n  if (w.length > 2) long++;\n}\nconsole.log(long);",
-      "language": "javascript",
-      "acceptedAnswers": ["1"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "1",
-    "acceptedVariants": [],
-    "explanation": "Only 'yes' has length > 2 (3), while 'hi' and 'ok' have length 2, so long is 1.",
-    "trap": "Treating > 2 as >= 2.",
-    "feedback": {
-      "onCorrect": "1! Good eye on > 2 vs >= 2.",
-      "onWrong": "'hi' and 'ok' are length 2 (not > 2), so only 'yes' counts."
-    },
-    "tags": ["counting", "length"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-07",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What happens if you declare `let sum = 0;` inside the for loop body instead of before it?",
-    "code": "for (const n of [1, 2, 3]) {\n  let sum = 0;\n  sum += n;\n}",
-    "payload": {
-      "prompt": "What happens if you declare `let sum = 0;` inside the for loop body instead of before it?",
-      "code": "for (const n of [1, 2, 3]) {\n  let sum = 0;\n  sum += n;\n}",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "sum resets to 0 on every iteration and isn't accessible after the loop" },
-        { "id": "b", "label": "sum still equals 6 after the loop" },
-        { "id": "c", "label": "The loop runs backwards" },
-        { "id": "d", "label": "JS automatically moves let sum outside" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Variables declared with let inside a loop are block-scoped to each iteration and recreated from 0 every time.",
-    "trap": "Putting accumulator initialization inside the loop.",
-    "feedback": {
-      "onCorrect": "Block scope caught! Accumulators belong outside the loop.",
-      "onWrong": "Declaring let sum inside the loop resets it every step."
-    },
-    "tags": ["scope", "accumulator"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-08",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this print?",
-    "code": "const arr = [5, -2, 3, -1];\nlet posSum = 0;\nfor (let i = 0; i < arr.length; i++) {\n  if (arr[i] > 0) posSum += arr[i];\n}\nconsole.log(posSum);",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "const arr = [5, -2, 3, -1];\nlet posSum = 0;\nfor (let i = 0; i < arr.length; i++) {\n  if (arr[i] > 0) posSum += arr[i];\n}\nconsole.log(posSum);",
-      "language": "javascript",
-      "acceptedAnswers": ["8"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "8",
-    "acceptedVariants": [],
-    "explanation": "Only positive values (5 and 3) are added, giving 8.",
-    "trap": "Adding all elements and ignoring the > 0 condition.",
-    "feedback": {
-      "onCorrect": "8! Filtered sum traced cleanly.",
-      "onWrong": "Only add positive numbers: 5 + 3 = 8."
-    },
-    "tags": ["sum", "conditional-loop"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-09",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does `sumArray([])` log when given an empty array?",
-    "code": "function sumArray(nums) {\n  let sum = 0;\n  for (const n of nums) sum += n;\n  return sum;\n}\nconsole.log(sumArray([]));",
-    "payload": {
-      "prompt": "What does `sumArray([])` log when given an empty array?",
-      "code": "function sumArray(nums) {\n  let sum = 0;\n  for (const n of nums) sum += n;\n  return sum;\n}\nconsole.log(sumArray([]));",
-      "language": "javascript",
-      "acceptedAnswers": ["0"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "0",
-    "acceptedVariants": [],
-    "explanation": "With an empty array, the loop runs 0 times and returns the initial sum of 0.",
-    "trap": "Thinking an empty array returns undefined or throws.",
-    "feedback": {
-      "onCorrect": "0 — empty edge case handled safely!",
-      "onWrong": "The loop runs 0 times, so sum stays 0."
-    },
-    "tags": ["edge-case", "sum"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-001-10",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Counting & Summing Arrays",
-    "coverage_map_item": "DSA-001",
-    "style": "short-answer",
-    "difficulty": 3,
-    "prompt": "What value should an accumulator start at when computing a product (multiplying all numbers in an array)?",
-    "code": null,
-    "payload": {
-      "prompt": "What value should an accumulator start at when computing a product (multiplying all numbers in an array)?",
-      "code": null,
-      "maxLength": 20,
-      "requiredKeywordGroups": [
-        ["1", "one"]
-      ],
-      "forbiddenKeywords": ["0"],
-      "rubricHint": "1 (because multiplying by 0 always stays 0)."
-    },
-    "correctAnswer": "1",
-    "acceptedVariants": ["one"],
-    "explanation": "Start a product accumulator at 1, because starting at 0 makes every multiplication equal 0.",
-    "trap": "Starting a product accumulator at 0 out of habit.",
-    "feedback": {
-      "onCorrect": "1! Multiplying from 0 would trap you at 0 forever.",
-      "onWrong": "Sum starts at 0, but product must start at 1."
-    },
-    "tags": ["product", "accumulator"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-01",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this log?",
-    "code": "const nums = [4, 9, 2, 7];\nlet max = nums[0];\nfor (const n of nums) {\n  if (n > max) max = n;\n}\nconsole.log(max);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const nums = [4, 9, 2, 7];\nlet max = nums[0];\nfor (const n of nums) {\n  if (n > max) max = n;\n}\nconsole.log(max);",
-      "language": "javascript",
-      "acceptedAnswers": ["9"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "9",
-    "acceptedVariants": [],
-    "explanation": "max starts at 4, updates to 9, and neither 2 nor 7 is larger than 9.",
-    "trap": "Returning the last element instead of the largest.",
-    "feedback": {
-      "onCorrect": "9 — peak found!",
-      "onWrong": "Track max step by step: 4 -> 9 -> stays 9."
-    },
-    "tags": ["max", "loops"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-02",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that breaks `findMax([-5, -2, -9])`.",
-    "code": "function findMax(nums) {\n  let max = 0;\n  for (const n of nums) {\n    if (n > max) max = n;\n  }\n  return max;\n}",
-    "payload": {
-      "prompt": "Tap the line that breaks `findMax([-5, -2, -9])`.",
-      "language": "javascript",
-      "lines": [
-        "function findMax(nums) {",
-        "  let max = 0;",
-        "  for (const n of nums) {",
-        "    if (n > max) max = n;",
-        "  }",
-        "  return max;",
-        "}"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "Starting max at 0 fails when all numbers are negative: none is > 0, so it wrongly returns 0 instead of -2.",
-    "trap": "Initializing max to 0 instead of nums[0] (or -Infinity).",
-    "feedback": {
-      "onCorrect": "Classic negative-numbers trap caught!",
-      "onWrong": "Look at line 2: if all numbers are negative, max = 0 beats all of them."
-    },
-    "tags": ["max", "negative-numbers", "spot-line"],
+    "tags": [
+      "nan",
+      "accumulator",
+      "spot-line"
+    ],
     "status": "draft"
   },
   {
@@ -400,266 +56,30 @@
       "prompt": "Fix line 2 so findMin works for any non-empty array, including negatives.",
       "code": "function findMin(nums) {\n  let min = 0;\n  for (const n of nums) {\n    if (n < min) min = n;\n  }\n  return min;\n}",
       "language": "javascript",
-      "editableLineIndices": [1],
+      "editableLineIndices": [
+        1
+      ],
       "validationMode": "normalized-line",
       "testCases": [],
-      "acceptedLineFixes": ["let min = nums[0];", "let min = Infinity;"]
+      "acceptedLineFixes": [
+        "let min = nums[0];",
+        "let min = Infinity;"
+      ]
     },
     "correctAnswer": "let min = nums[0];",
-    "acceptedVariants": ["let min = Infinity;"],
+    "acceptedVariants": [
+      "let min = Infinity;"
+    ],
     "explanation": "Initialize min to the first element (nums[0]) or Infinity so positive-only arrays like [5, 8] don't stay stuck at 0.",
     "trap": "Initializing min to 0 when all array items are > 0.",
     "feedback": {
       "onCorrect": "Solid! Now [5, 8] returns 5 instead of 0.",
       "onWrong": "Use let min = nums[0]; (or Infinity) instead of 0."
     },
-    "tags": ["min", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-04",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "edge-case-hunt",
-    "difficulty": 2,
-    "prompt": "Type an array input that makes `maxWithZero([-5])` return the WRONG answer.",
-    "code": "function maxWithZero(nums) {\n  let max = 0;\n  for (const n of nums) {\n    if (n > max) max = n;\n  }\n  return max;\n}",
-    "payload": {
-      "prompt": "Type an array input that makes `maxWithZero([-5])` return the WRONG answer.",
-      "code": "function maxWithZero(nums) {\n  let max = 0;\n  for (const n of nums) {\n    if (n > max) max = n;\n  }\n  return max;\n}",
-      "language": "javascript",
-      "evalRule": "returns-wrong",
-      "exampleBreakingInputs": ["[-5]", "[-1, -2]"]
-    },
-    "correctAnswer": "[-5]",
-    "acceptedVariants": ["[-1]", "[-10, -3]", "[]"],
-    "explanation": "Any array of only negative numbers (like [-5]) returns 0 instead of the actual max (-5).",
-    "trap": "Testing only positive arrays.",
-    "feedback": {
-      "onCorrect": "Broke it cleanly with negative numbers!",
-      "onWrong": "Try an array of negative numbers like [-5]."
-    },
-    "tags": ["edge-case", "max"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-05",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Complete the comparison to find the smallest number.",
-    "code": "let min = nums[0];\nfor (const n of nums) {\n  if (n {{0}} min) min = n;\n}",
-    "payload": {
-      "prompt": "Complete the comparison to find the smallest number.",
-      "template": "let min = nums[0];\nfor (const n of nums) {\n  if (n {{0}} min) min = n;\n}",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["<"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["<"],
-    "acceptedVariants": [],
-    "explanation": "Replace min whenever the current element n is strictly smaller (n < min).",
-    "trap": "Using > instead of <.",
-    "feedback": {
-      "onCorrect": "< finds the minimum!",
-      "onWrong": "To find the smallest value, check if n < min."
-    },
-    "tags": ["min", "comparison"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-06",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this log?",
-    "code": "const prices = [19, 12, 25, 12];\nlet min = prices[0];\nfor (const p of prices) {\n  if (p < min) min = p;\n}\nconsole.log(min);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const prices = [19, 12, 25, 12];\nlet min = prices[0];\nfor (const p of prices) {\n  if (p < min) min = p;\n}\nconsole.log(min);",
-      "language": "javascript",
-      "acceptedAnswers": ["12"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "12",
-    "acceptedVariants": [],
-    "explanation": "min starts at 19, drops to 12, and stays 12.",
-    "trap": "Confusing duplicate minimum values.",
-    "feedback": {
-      "onCorrect": "12!",
-      "onWrong": "The smallest price in [19, 12, 25, 12] is 12."
-    },
-    "tags": ["min", "trace"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-07",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which built-in call finds the max of an array `nums` without a manual loop?",
-    "code": null,
-    "payload": {
-      "prompt": "Which built-in call finds the max of an array `nums` without a manual loop?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Math.max(...nums)" },
-        { "id": "b", "label": "Math.max(nums)" },
-        { "id": "c", "label": "nums.max()" },
-        { "id": "d", "label": "Array.max(nums)" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Math.max expects separate number arguments, so spreading ...nums passes all elements cleanly.",
-    "trap": "Passing an array directly to Math.max(nums) which returns NaN.",
-    "feedback": {
-      "onCorrect": "Math.max(...nums) — clean ES6 spread!",
-      "onWrong": "Math.max(nums) returns NaN; you must spread it with ...nums."
-    },
-    "tags": ["math-max", "spread"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-08",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this log? (Watch carefully!)",
-    "code": "const nums = [10, 30, 20];\nlet maxIdx = 0;\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] > nums[maxIdx]) maxIdx = i;\n}\nconsole.log(maxIdx);",
-    "payload": {
-      "prompt": "What does this log? (Watch carefully!)",
-      "code": "const nums = [10, 30, 20];\nlet maxIdx = 0;\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] > nums[maxIdx]) maxIdx = i;\n}\nconsole.log(maxIdx);",
-      "language": "javascript",
-      "acceptedAnswers": ["1"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "1",
-    "acceptedVariants": [],
-    "explanation": "maxIdx tracks the index of the largest element (30), which is at index 1.",
-    "trap": "Logging the value 30 instead of its index 1.",
-    "feedback": {
-      "onCorrect": "Index 1! You tracked the index, not the value.",
-      "onWrong": "Read the variable name: maxIdx stores the index (1), not 30."
-    },
-    "tags": ["max-index", "trace"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-09",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about Math.max(nums).",
-    "code": null,
-    "payload": {
-      "statement": "Calling Math.max([3, 7, 1]) without spread (...) returns 7.",
-      "isTrue": false
-    },
-    "correctAnswer": false,
-    "acceptedVariants": [],
-    "explanation": "Math.max([3, 7, 1]) tries to convert the whole array to a number and returns NaN.",
-    "trap": "Forgetting ... when passing an array to Math.max or Math.min.",
-    "feedback": {
-      "onCorrect": "Myth busted! It returns NaN without spread.",
-      "onWrong": "Without ..., Math.max([3, 7, 1]) returns NaN."
-    },
-    "tags": ["math-max", "nan"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-002-10",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Finding Min / Max",
-    "coverage_map_item": "DSA-002",
-    "style": "arrange-code",
-    "difficulty": 3,
-    "prompt": "Order the lines to return the largest value in nums.",
-    "code": null,
-    "payload": {
-      "prompt": "Order the lines to return the largest value in nums.",
-      "language": "javascript",
-      "lines": [
-        { "id": "l3", "text": "  if (n > max) max = n;" },
-        { "id": "l1", "text": "let max = nums[0];" },
-        { "id": "l4", "text": "return max;" },
-        { "id": "l2", "text": "for (const n of nums)" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4"],
-      "equivalentOrders": []
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4"],
-    "acceptedVariants": [],
-    "explanation": "Start with nums[0], scan every item updating max when n > max, then return max.",
-    "trap": "Returning max inside the loop on the first iteration.",
-    "feedback": {
-      "onCorrect": "Clean max scan!",
-      "onWrong": "Return max only after the loop finishes."
-    },
-    "tags": ["max", "arrange-code"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-003-01",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Reversing & Palindromes",
-    "coverage_map_item": "DSA-003",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this log?",
-    "code": "const s = 'code';\nlet rev = '';\nfor (let i = s.length - 1; i >= 0; i--) {\n  rev += s[i];\n}\nconsole.log(rev);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const s = 'code';\nlet rev = '';\nfor (let i = s.length - 1; i >= 0; i--) {\n  rev += s[i];\n}\nconsole.log(rev);",
-      "language": "javascript",
-      "acceptedAnswers": ["edoc"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "edoc",
-    "acceptedVariants": [],
-    "explanation": "Looping from index 3 down to 0 appends 'e', 'd', 'o', 'c' to form 'edoc'.",
-    "trap": "Starting at s.length instead of s.length - 1 (which prepends 'undefined').",
-    "feedback": {
-      "onCorrect": "edoc! Backwards loop traced cleanly.",
-      "onWrong": "Read 'code' from right to left: e-d-o-c."
-    },
-    "tags": ["reverse", "strings"],
+    "tags": [
+      "min",
+      "fix-bug"
+    ],
     "status": "draft"
   },
   {
@@ -679,11 +99,19 @@
       "language": "javascript",
       "inputMode": "typed",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["reverse"], "caseSensitive": true }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "reverse"
+          ],
+          "caseSensitive": true
+        }
       ],
       "wordBank": []
     },
-    "correctAnswer": ["reverse"],
+    "correctAnswer": [
+      "reverse"
+    ],
     "acceptedVariants": [],
     "explanation": "split('') turns the string into an array of characters, reverse() flips it, and join('') builds the reversed string.",
     "trap": "Calling word.reverse() directly on a string (strings have no .reverse() method).",
@@ -691,7 +119,235 @@
       "onCorrect": "split -> reverse -> join!",
       "onWrong": "Arrays have .reverse(), strings don't — fill in reverse."
     },
-    "tags": ["palindrome", "reverse"],
+    "tags": [
+      "palindrome",
+      "reverse"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-004-05",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Frequency Counting",
+    "coverage_map_item": "DSA-004",
+    "style": "predict-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "const map = {};\nfor (const n of [1, 2, 1, 3, 1]) {\n  map[n] = (map[n] || 0) + 1;\n}\nconsole.log(Object.keys(map).length);",
+    "payload": {
+      "prompt": "What does this print?",
+      "code": "const map = {};\nfor (const n of [1, 2, 1, 3, 1]) {\n  map[n] = (map[n] || 0) + 1;\n}\nconsole.log(Object.keys(map).length);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "3",
+    "acceptedVariants": [],
+    "explanation": "There are 3 unique numbers (1, 2, 3), so Object.keys(map).length is 3.",
+    "trap": "Counting array length (5) instead of unique keys (3).",
+    "feedback": {
+      "onCorrect": "3 unique keys!",
+      "onWrong": "Object keys are unique, so [1, 2, 1, 3, 1] creates 3 keys: '1', '2', '3'."
+    },
+    "tags": [
+      "object-keys",
+      "frequency-map"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-005-02",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "FizzBuzz & Condition Order",
+    "coverage_map_item": "DSA-005",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Order the if/else-if branches for FizzBuzz correctly.",
+    "code": null,
+    "payload": {
+      "prompt": "Order the if/else-if branches for FizzBuzz correctly.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l3",
+          "text": "else if (n % 5 === 0) return 'Buzz';"
+        },
+        {
+          "id": "l1",
+          "text": "if (n % 15 === 0) return 'FizzBuzz';"
+        },
+        {
+          "id": "l4",
+          "text": "return n;"
+        },
+        {
+          "id": "l2",
+          "text": "else if (n % 3 === 0) return 'Fizz';"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "equivalentOrders": [
+        "l1",
+        "l3",
+        "l2",
+        "l4"
+      ]
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "acceptedVariants": [
+      [
+        "l1",
+        "l3",
+        "l2",
+        "l4"
+      ]
+    ],
+    "explanation": "Always check the most specific condition (n % 15 === 0) first before % 3 or % 5.",
+    "trap": "Checking % 3 or % 5 before % 15.",
+    "feedback": {
+      "onCorrect": "Most specific branch first — nailed it!",
+      "onWrong": "Put n % 15 === 0 at the very top."
+    },
+    "tags": [
+      "fizzbuzz",
+      "arrange-code"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-006-03",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Loop Iteration & Time-Cost Intuition",
+    "coverage_map_item": "DSA-006",
+    "style": "complexity-call",
+    "difficulty": 2,
+    "prompt": "What is the time complexity of scanning an array of `n` items once with a single loop?",
+    "code": "for (const x of arr) {\n  if (x === target) return true;\n}",
+    "payload": {
+      "prompt": "What is the time complexity of scanning an array of `n` items once with a single loop?",
+      "code": "for (const x of arr) {\n  if (x === target) return true;\n}",
+      "language": "javascript",
+      "askSpace": false,
+      "choices": [
+        "O(1)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "correctTime": "O(n)",
+      "correctSpace": null
+    },
+    "correctAnswer": "O(n)",
+    "acceptedVariants": [],
+    "explanation": "In the worst case, a single pass checks each of the n elements once, which grows linearly: O(n).",
+    "trap": "Thinking a single loop is O(1).",
+    "feedback": {
+      "onCorrect": "O(n) linear scan!",
+      "onWrong": "Checking up to n items once scales linearly: O(n)."
+    },
+    "tags": [
+      "big-o",
+      "linear"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-001-10",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Counting & Summing Arrays",
+    "coverage_map_item": "DSA-001",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "What value should an accumulator start at when computing a product (multiplying all numbers in an array)?",
+    "code": null,
+    "payload": {
+      "prompt": "What value should an accumulator start at when computing a product (multiplying all numbers in an array)?",
+      "code": null,
+      "maxLength": 20,
+      "requiredKeywordGroups": [
+        [
+          "1",
+          "one"
+        ]
+      ],
+      "forbiddenKeywords": [
+        "0"
+      ],
+      "rubricHint": "1 (because multiplying by 0 always stays 0)."
+    },
+    "correctAnswer": "1",
+    "acceptedVariants": [
+      "one"
+    ],
+    "explanation": "Start a product accumulator at 1, because starting at 0 makes every multiplication equal 0.",
+    "trap": "Starting a product accumulator at 0 out of habit.",
+    "feedback": {
+      "onCorrect": "1! Multiplying from 0 would trap you at 0 forever.",
+      "onWrong": "Sum starts at 0, but product must start at 1."
+    },
+    "tags": [
+      "product",
+      "accumulator"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-002-04",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Finding Min / Max",
+    "coverage_map_item": "DSA-002",
+    "style": "edge-case-hunt",
+    "difficulty": 2,
+    "prompt": "Type an array input that makes `maxWithZero([-5])` return the WRONG answer.",
+    "code": "function maxWithZero(nums) {\n  let max = 0;\n  for (const n of nums) {\n    if (n > max) max = n;\n  }\n  return max;\n}",
+    "payload": {
+      "prompt": "Type an array input that makes `maxWithZero([-5])` return the WRONG answer.",
+      "code": "function maxWithZero(nums) {\n  let max = 0;\n  for (const n of nums) {\n    if (n > max) max = n;\n  }\n  return max;\n}",
+      "language": "javascript",
+      "evalRule": "returns-wrong",
+      "exampleBreakingInputs": [
+        "[-5]",
+        "[-1, -2]"
+      ]
+    },
+    "correctAnswer": "[-5]",
+    "acceptedVariants": [
+      "[-1]",
+      "[-10, -3]",
+      "[]"
+    ],
+    "explanation": "Any array of only negative numbers (like [-5]) returns 0 instead of the actual max (-5).",
+    "trap": "Testing only positive arrays.",
+    "feedback": {
+      "onCorrect": "Broke it cleanly with negative numbers!",
+      "onWrong": "Try an array of negative numbers like [-5]."
+    },
+    "tags": [
+      "edge-case",
+      "max"
+    ],
     "status": "draft"
   },
   {
@@ -714,7 +370,9 @@
         "  return s === rev;",
         "}"
       ],
-      "buggyLineIndices": [1]
+      "buggyLineIndices": [
+        1
+      ]
     },
     "correctAnswer": 1,
     "acceptedVariants": [],
@@ -724,98 +382,11 @@
       "onCorrect": "Good catch! TypeError: s.reverse is not a function.",
       "onWrong": "Line 2 calls .reverse() on a string, which crashes."
     },
-    "tags": ["strings", "reverse", "typeerror"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-003-04",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Reversing & Palindromes",
-    "coverage_map_item": "DSA-003",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this log? (Note: array.reverse() mutates in place!)",
-    "code": "const a = [1, 2, 3];\nconst b = a.reverse();\nconsole.log(a[0], b[0]);",
-    "payload": {
-      "prompt": "What does this log? (Note: array.reverse() mutates in place!)",
-      "code": "const a = [1, 2, 3];\nconst b = a.reverse();\nconsole.log(a[0], b[0]);",
-      "language": "javascript",
-      "acceptedAnswers": ["3 3"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "3 3",
-    "acceptedVariants": [],
-    "explanation": "reverse() mutates the original array `a` in place and returns the same reference, so both a[0] and b[0] are 3.",
-    "trap": "Assuming a.reverse() leaves `a` unchanged.",
-    "feedback": {
-      "onCorrect": "3 3! Remember reverse() mutates in place.",
-      "onWrong": "a.reverse() mutates `a` itself, so both a[0] and b[0] become 3."
-    },
-    "tags": ["reverse", "mutation"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-003-05",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Reversing & Palindromes",
-    "coverage_map_item": "DSA-003",
-    "style": "fix-bug",
-    "difficulty": 3,
-    "prompt": "Fix line 2 so reversing `s` manually does not prepend undefined.",
-    "code": "let rev = '';\nfor (let i = s.length; i >= 0; i--) {\n  rev += s[i];\n}",
-    "payload": {
-      "prompt": "Fix line 2 so reversing `s` manually does not prepend undefined.",
-      "code": "let rev = '';\nfor (let i = s.length; i >= 0; i--) {\n  rev += s[i];\n}",
-      "language": "javascript",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["for (let i = s.length - 1; i >= 0; i--) {"]
-    },
-    "correctAnswer": "for (let i = s.length - 1; i >= 0; i--) {",
-    "acceptedVariants": [],
-    "explanation": "The last valid character index is s.length - 1; s[s.length] is undefined.",
-    "trap": "Off-by-one starting at s.length when looping backwards.",
-    "feedback": {
-      "onCorrect": "Fixed the classic off-by-one!",
-      "onWrong": "Start at s.length - 1, not s.length."
-    },
-    "tags": ["off-by-one", "reverse"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-004-01",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Frequency Counting",
-    "coverage_map_item": "DSA-004",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this frequency counter print?",
-    "code": "const items = ['a', 'b', 'a'];\nconst freq = {};\nfor (const x of items) {\n  freq[x] = (freq[x] || 0) + 1;\n}\nconsole.log(freq.a, freq.b);",
-    "payload": {
-      "prompt": "What does this frequency counter print?",
-      "code": "const items = ['a', 'b', 'a'];\nconst freq = {};\nfor (const x of items) {\n  freq[x] = (freq[x] || 0) + 1;\n}\nconsole.log(freq.a, freq.b);",
-      "language": "javascript",
-      "acceptedAnswers": ["2 1"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "2 1",
-    "acceptedVariants": [],
-    "explanation": "'a' appears twice and 'b' appears once, so freq.a is 2 and freq.b is 1.",
-    "trap": "Misreading (freq[x] || 0) + 1 on the first occurrence.",
-    "feedback": {
-      "onCorrect": "2 1! Frequency map mastered.",
-      "onWrong": "'a' appears 2 times and 'b' appears 1 time."
-    },
-    "tags": ["frequency-map", "objects"],
+    "tags": [
+      "strings",
+      "reverse",
+      "typeerror"
+    ],
     "status": "draft"
   },
   {
@@ -835,11 +406,19 @@
       "language": "javascript",
       "inputMode": "typed",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["0"], "caseSensitive": true }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "0"
+          ],
+          "caseSensitive": true
+        }
       ],
       "wordBank": []
     },
-    "correctAnswer": ["0"],
+    "correctAnswer": [
+      "0"
+    ],
     "acceptedVariants": [],
     "explanation": "When counts[ch] is undefined, (undefined || 0) gives 0, and + 1 sets the initial count to 1.",
     "trap": "Using || 1 (which would start the first count at 2).",
@@ -847,172 +426,10 @@
       "onCorrect": "(counts[ch] || 0) + 1 — essential pattern!",
       "onWrong": "Fallback to 0 so 0 + 1 = 1 on the first sight."
     },
-    "tags": ["frequency-map", "short-circuit"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-004-03",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Frequency Counting",
-    "coverage_map_item": "DSA-004",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that causes counts['a'] to become NaN.",
-    "code": "const counts = {};\nfor (const ch of 'aba') {\n  counts[ch] = counts[ch] + 1;\n}\nconsole.log(counts.a);",
-    "payload": {
-      "prompt": "Tap the line that causes counts['a'] to become NaN.",
-      "language": "javascript",
-      "lines": [
-        "const counts = {};",
-        "for (const ch of 'aba') {",
-        "  counts[ch] = counts[ch] + 1;",
-        "}",
-        "console.log(counts.a);"
-      ],
-      "buggyLineIndices": [2]
-    },
-    "correctAnswer": 2,
-    "acceptedVariants": [],
-    "explanation": "On the first 'a', counts['a'] is undefined, so undefined + 1 evaluates to NaN.",
-    "trap": "Adding + 1 directly without checking or defaulting undefined to 0.",
-    "feedback": {
-      "onCorrect": "Good catch! Missing || 0 creates NaN.",
-      "onWrong": "Look at line 3: counts[ch] is undefined at first."
-    },
-    "tags": ["nan", "frequency-map"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-004-04",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Frequency Counting",
-    "coverage_map_item": "DSA-004",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 3 so missing keys default to 0 before adding 1.",
-    "code": "const counts = {};\nfor (const ch of 'aba') {\n  counts[ch] = counts[ch] + 1;\n}",
-    "payload": {
-      "prompt": "Fix line 3 so missing keys default to 0 before adding 1.",
-      "code": "const counts = {};\nfor (const ch of 'aba') {\n  counts[ch] = counts[ch] + 1;\n}",
-      "language": "javascript",
-      "editableLineIndices": [2],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": [
-        "counts[ch] = (counts[ch] || 0) + 1;",
-        "counts[ch] = (counts[ch] ?? 0) + 1;"
-      ]
-    },
-    "correctAnswer": "counts[ch] = (counts[ch] || 0) + 1;",
-    "acceptedVariants": ["counts[ch] = (counts[ch] ?? 0) + 1;"],
-    "explanation": "Wrapping (counts[ch] || 0) ensures undefined becomes 0 before + 1.",
-    "trap": "Forgetting parentheses around counts[ch] || 0.",
-    "feedback": {
-      "onCorrect": "Fixed! Clean frequency counting.",
-      "onWrong": "Use counts[ch] = (counts[ch] || 0) + 1;"
-    },
-    "tags": ["frequency-map", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-004-05",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Frequency Counting",
-    "coverage_map_item": "DSA-004",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this print?",
-    "code": "const map = {};\nfor (const n of [1, 2, 1, 3, 1]) {\n  map[n] = (map[n] || 0) + 1;\n}\nconsole.log(Object.keys(map).length);",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "const map = {};\nfor (const n of [1, 2, 1, 3, 1]) {\n  map[n] = (map[n] || 0) + 1;\n}\nconsole.log(Object.keys(map).length);",
-      "language": "javascript",
-      "acceptedAnswers": ["3"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "3",
-    "acceptedVariants": [],
-    "explanation": "There are 3 unique numbers (1, 2, 3), so Object.keys(map).length is 3.",
-    "trap": "Counting array length (5) instead of unique keys (3).",
-    "feedback": {
-      "onCorrect": "3 unique keys!",
-      "onWrong": "Object keys are unique, so [1, 2, 1, 3, 1] creates 3 keys: '1', '2', '3'."
-    },
-    "tags": ["object-keys", "frequency-map"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-005-01",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "FizzBuzz & Condition Order",
-    "coverage_map_item": "DSA-005",
-    "style": "spot-line",
-    "difficulty": 1,
-    "prompt": "For n = 15, this prints 'Fizz' instead of 'FizzBuzz'. Tap the line causing the bug.",
-    "code": "const n = 15;\nif (n % 3 === 0) console.log('Fizz');\nelse if (n % 5 === 0) console.log('Buzz');\nelse if (n % 15 === 0) console.log('FizzBuzz');",
-    "payload": {
-      "prompt": "For n = 15, this prints 'Fizz' instead of 'FizzBuzz'. Tap the line causing the bug.",
-      "language": "javascript",
-      "lines": [
-        "const n = 15;",
-        "if (n % 3 === 0) console.log('Fizz');",
-        "else if (n % 5 === 0) console.log('Buzz');",
-        "else if (n % 15 === 0) console.log('FizzBuzz');"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "15 % 3 === 0 is true first, so the else-if chain stops at 'Fizz' and never reaches n % 15 === 0.",
-    "trap": "Putting the specific combined condition (divisible by 15) last instead of first.",
-    "feedback": {
-      "onCorrect": "Classic FizzBuzz order trap caught!",
-      "onWrong": "15 is divisible by 3 first — check % 15 before % 3."
-    },
-    "tags": ["fizzbuzz", "conditionals"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-005-02",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "FizzBuzz & Condition Order",
-    "coverage_map_item": "DSA-005",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Order the if/else-if branches for FizzBuzz correctly.",
-    "code": null,
-    "payload": {
-      "prompt": "Order the if/else-if branches for FizzBuzz correctly.",
-      "language": "javascript",
-      "lines": [
-        { "id": "l3", "text": "else if (n % 5 === 0) return 'Buzz';" },
-        { "id": "l1", "text": "if (n % 15 === 0) return 'FizzBuzz';" },
-        { "id": "l4", "text": "return n;" },
-        { "id": "l2", "text": "else if (n % 3 === 0) return 'Fizz';" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4"],
-      "equivalentOrders": ["l1", "l3", "l2", "l4"]
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4"],
-    "acceptedVariants": [["l1", "l3", "l2", "l4"]],
-    "explanation": "Always check the most specific condition (n % 15 === 0) first before % 3 or % 5.",
-    "trap": "Checking % 3 or % 5 before % 15.",
-    "feedback": {
-      "onCorrect": "Most specific branch first — nailed it!",
-      "onWrong": "Put n % 15 === 0 at the very top."
-    },
-    "tags": ["fizzbuzz", "arrange-code"],
+    "tags": [
+      "frequency-map",
+      "short-circuit"
+    ],
     "status": "draft"
   },
   {
@@ -1030,7 +447,9 @@
       "prompt": "What does `fb(9)` print?",
       "code": "function fb(n) {\n  if (n % 15 === 0) return 'FizzBuzz';\n  if (n % 3 === 0) return 'Fizz';\n  if (n % 5 === 0) return 'Buzz';\n  return n;\n}\nconsole.log(fb(9));",
       "language": "javascript",
-      "acceptedAnswers": ["Fizz"],
+      "acceptedAnswers": [
+        "Fizz"
+      ],
       "caseSensitive": true,
       "ignoreWhitespace": false
     },
@@ -1042,162 +461,10 @@
       "onCorrect": "Fizz!",
       "onWrong": "9 % 3 === 0, so it returns Fizz."
     },
-    "tags": ["fizzbuzz", "modulo"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-005-04",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "FizzBuzz & Condition Order",
-    "coverage_map_item": "DSA-005",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 1 so numbers divisible by both 3 and 5 match FizzBuzz.",
-    "code": "if (n % 3 === 0 || n % 5 === 0) {\n  return 'FizzBuzz';\n}",
-    "payload": {
-      "prompt": "Fix line 1 so numbers divisible by both 3 and 5 match FizzBuzz.",
-      "code": "if (n % 3 === 0 || n % 5 === 0) {\n  return 'FizzBuzz';\n}",
-      "language": "javascript",
-      "editableLineIndices": [0],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": [
-        "if (n % 3 === 0 && n % 5 === 0) {",
-        "if (n % 15 === 0) {"
-      ]
-    },
-    "correctAnswer": "if (n % 3 === 0 && n % 5 === 0) {",
-    "acceptedVariants": ["if (n % 15 === 0) {"],
-    "explanation": "Use && (both true) or n % 15 === 0 instead of || (either true).",
-    "trap": "Using || instead of && when both conditions must hold.",
-    "feedback": {
-      "onCorrect": "Clean logic fix!",
-      "onWrong": "Use && (both) or n % 15 === 0 instead of ||."
-    },
-    "tags": ["fizzbuzz", "logic"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-005-05",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "FizzBuzz & Condition Order",
-    "coverage_map_item": "DSA-005",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this print?",
-    "code": "let out = '';\nfor (let i = 1; i <= 5; i++) {\n  if (i % 2 === 0) out += 'E';\n  else out += i;\n}\nconsole.log(out);",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "let out = '';\nfor (let i = 1; i <= 5; i++) {\n  if (i % 2 === 0) out += 'E';\n  else out += i;\n}\nconsole.log(out);",
-      "language": "javascript",
-      "acceptedAnswers": ["1E3E5"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "1E3E5",
-    "acceptedVariants": [],
-    "explanation": "1 -> '1', 2 -> 'E', 3 -> '3', 4 -> 'E', 5 -> '5', producing '1E3E5'.",
-    "trap": "Stopping at i < 5 instead of i <= 5.",
-    "feedback": {
-      "onCorrect": "1E3E5 — exact trace!",
-      "onWrong": "Trace 1..5 inclusive: odd keeps number, even becomes 'E' -> 1E3E5."
-    },
-    "tags": ["loops", "trace"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-006-01",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Loop Iteration & Time-Cost Intuition",
-    "coverage_map_item": "DSA-006",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "How many times does `count++` execute?",
-    "code": "let count = 0;\nfor (let i = 0; i < 5; i++) {\n  count++;\n}\nconsole.log(count);",
-    "payload": {
-      "prompt": "How many times does `count++` execute?",
-      "code": "let count = 0;\nfor (let i = 0; i < 5; i++) {\n  count++;\n}\nconsole.log(count);",
-      "language": "javascript",
-      "acceptedAnswers": ["5"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "5",
-    "acceptedVariants": [],
-    "explanation": "i takes values 0, 1, 2, 3, 4 — that is 5 iterations.",
-    "trap": "Answering 4 because the last value of i is 4.",
-    "feedback": {
-      "onCorrect": "5 iterations (0 through 4)!",
-      "onWrong": "Count 0, 1, 2, 3, 4 — that's 5 runs."
-    },
-    "tags": ["loop-count", "intuition"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-006-02",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Loop Iteration & Time-Cost Intuition",
-    "coverage_map_item": "DSA-006",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "How many times does `steps++` run in these nested loops?",
-    "code": "let steps = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 4; j++) {\n    steps++;\n  }\n}\nconsole.log(steps);",
-    "payload": {
-      "prompt": "How many times does `steps++` run in these nested loops?",
-      "code": "let steps = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 4; j++) {\n    steps++;\n  }\n}\nconsole.log(steps);",
-      "language": "javascript",
-      "acceptedAnswers": ["12"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "12",
-    "acceptedVariants": [],
-    "explanation": "The outer loop runs 3 times and the inner loop runs 4 times per outer step: 3 × 4 = 12.",
-    "trap": "Adding 3 + 4 = 7 instead of multiplying 3 × 4 = 12.",
-    "feedback": {
-      "onCorrect": "12! Nested loops multiply.",
-      "onWrong": "Nested loops multiply, not add: 3 × 4 = 12."
-    },
-    "tags": ["nested-loops", "cost"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dsa-006-03",
-    "level": "learner",
-    "category": "dsa-lite",
-    "topic": "DSA-lite",
-    "subtopic": "Loop Iteration & Time-Cost Intuition",
-    "coverage_map_item": "DSA-006",
-    "style": "complexity-call",
-    "difficulty": 2,
-    "prompt": "What is the time complexity of scanning an array of `n` items once with a single loop?",
-    "code": "for (const x of arr) {\n  if (x === target) return true;\n}",
-    "payload": {
-      "prompt": "What is the time complexity of scanning an array of `n` items once with a single loop?",
-      "code": "for (const x of arr) {\n  if (x === target) return true;\n}",
-      "language": "javascript",
-      "askSpace": false,
-      "choices": ["O(1)", "O(n)", "O(n^2)"],
-      "correctTime": "O(n)",
-      "correctSpace": null
-    },
-    "correctAnswer": "O(n)",
-    "acceptedVariants": [],
-    "explanation": "In the worst case, a single pass checks each of the n elements once, which grows linearly: O(n).",
-    "trap": "Thinking a single loop is O(1).",
-    "feedback": {
-      "onCorrect": "O(n) linear scan!",
-      "onWrong": "Checking up to n items once scales linearly: O(n)."
-    },
-    "tags": ["big-o", "linear"],
+    "tags": [
+      "fizzbuzz",
+      "modulo"
+    ],
     "status": "draft"
   },
   {
@@ -1223,7 +490,209 @@
       "onCorrect": "True! That's why nested loops get slow fast.",
       "onWrong": "Actually true — quadratic work (n²) grows 100² = 10,000x!"
     },
-    "tags": ["quadratic", "cost"],
+    "tags": [
+      "quadratic",
+      "cost"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-001-07",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Counting & Summing Arrays",
+    "coverage_map_item": "DSA-001",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What happens if you declare `let sum = 0;` inside the for loop body instead of before it?",
+    "code": "for (const n of [1, 2, 3]) {\n  let sum = 0;\n  sum += n;\n}",
+    "payload": {
+      "prompt": "What happens if you declare `let sum = 0;` inside the for loop body instead of before it?",
+      "code": "for (const n of [1, 2, 3]) {\n  let sum = 0;\n  sum += n;\n}",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "sum resets to 0 on every iteration and isn't accessible after the loop"
+        },
+        {
+          "id": "b",
+          "label": "sum still equals 6 after the loop"
+        },
+        {
+          "id": "c",
+          "label": "The loop runs backwards"
+        },
+        {
+          "id": "d",
+          "label": "JS automatically moves let sum outside"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Variables declared with let inside a loop are block-scoped to each iteration and recreated from 0 every time.",
+    "trap": "Putting accumulator initialization inside the loop.",
+    "feedback": {
+      "onCorrect": "Block scope caught! Accumulators belong outside the loop.",
+      "onWrong": "Declaring let sum inside the loop resets it every step."
+    },
+    "tags": [
+      "scope",
+      "accumulator"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-002-09",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Finding Min / Max",
+    "coverage_map_item": "DSA-002",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about Math.max(nums).",
+    "code": null,
+    "payload": {
+      "statement": "Calling Math.max([3, 7, 1]) without spread (...) returns 7.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "Math.max([3, 7, 1]) tries to convert the whole array to a number and returns NaN.",
+    "trap": "Forgetting ... when passing an array to Math.max or Math.min.",
+    "feedback": {
+      "onCorrect": "Myth busted! It returns NaN without spread.",
+      "onWrong": "Without ..., Math.max([3, 7, 1]) returns NaN."
+    },
+    "tags": [
+      "math-max",
+      "nan"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-003-05",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Reversing & Palindromes",
+    "coverage_map_item": "DSA-003",
+    "style": "fix-bug",
+    "difficulty": 3,
+    "prompt": "Fix line 2 so reversing `s` manually does not prepend undefined.",
+    "code": "let rev = '';\nfor (let i = s.length; i >= 0; i--) {\n  rev += s[i];\n}",
+    "payload": {
+      "prompt": "Fix line 2 so reversing `s` manually does not prepend undefined.",
+      "code": "let rev = '';\nfor (let i = s.length; i >= 0; i--) {\n  rev += s[i];\n}",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "for (let i = s.length - 1; i >= 0; i--) {"
+      ]
+    },
+    "correctAnswer": "for (let i = s.length - 1; i >= 0; i--) {",
+    "acceptedVariants": [],
+    "explanation": "The last valid character index is s.length - 1; s[s.length] is undefined.",
+    "trap": "Off-by-one starting at s.length when looping backwards.",
+    "feedback": {
+      "onCorrect": "Fixed the classic off-by-one!",
+      "onWrong": "Start at s.length - 1, not s.length."
+    },
+    "tags": [
+      "off-by-one",
+      "reverse"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-004-03",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Frequency Counting",
+    "coverage_map_item": "DSA-004",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that causes counts['a'] to become NaN.",
+    "code": "const counts = {};\nfor (const ch of 'aba') {\n  counts[ch] = counts[ch] + 1;\n}\nconsole.log(counts.a);",
+    "payload": {
+      "prompt": "Tap the line that causes counts['a'] to become NaN.",
+      "language": "javascript",
+      "lines": [
+        "const counts = {};",
+        "for (const ch of 'aba') {",
+        "  counts[ch] = counts[ch] + 1;",
+        "}",
+        "console.log(counts.a);"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "On the first 'a', counts['a'] is undefined, so undefined + 1 evaluates to NaN.",
+    "trap": "Adding + 1 directly without checking or defaulting undefined to 0.",
+    "feedback": {
+      "onCorrect": "Good catch! Missing || 0 creates NaN.",
+      "onWrong": "Look at line 3: counts[ch] is undefined at first."
+    },
+    "tags": [
+      "nan",
+      "frequency-map"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-005-04",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "FizzBuzz & Condition Order",
+    "coverage_map_item": "DSA-005",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 so numbers divisible by both 3 and 5 match FizzBuzz.",
+    "code": "if (n % 3 === 0 || n % 5 === 0) {\n  return 'FizzBuzz';\n}",
+    "payload": {
+      "prompt": "Fix line 1 so numbers divisible by both 3 and 5 match FizzBuzz.",
+      "code": "if (n % 3 === 0 || n % 5 === 0) {\n  return 'FizzBuzz';\n}",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "if (n % 3 === 0 && n % 5 === 0) {",
+        "if (n % 15 === 0) {"
+      ]
+    },
+    "correctAnswer": "if (n % 3 === 0 && n % 5 === 0) {",
+    "acceptedVariants": [
+      "if (n % 15 === 0) {"
+    ],
+    "explanation": "Use && (both true) or n % 15 === 0 instead of || (either true).",
+    "trap": "Using || instead of && when both conditions must hold.",
+    "feedback": {
+      "onCorrect": "Clean logic fix!",
+      "onWrong": "Use && (both) or n % 15 === 0 instead of ||."
+    },
+    "tags": [
+      "fizzbuzz",
+      "logic"
+    ],
     "status": "draft"
   },
   {
@@ -1243,12 +712,26 @@
       "language": "javascript",
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "A (1 direct index lookup)" },
-        { "id": "b", "label": "B (1,000 iterations)" },
-        { "id": "c", "label": "Both take 1,000 steps" },
-        { "id": "d", "label": "Both take 1 step" }
+        {
+          "id": "a",
+          "label": "A (1 direct index lookup)"
+        },
+        {
+          "id": "b",
+          "label": "B (1,000 iterations)"
+        },
+        {
+          "id": "c",
+          "label": "Both take 1,000 steps"
+        },
+        {
+          "id": "d",
+          "label": "Both take 1 step"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
@@ -1258,7 +741,112 @@
       "onCorrect": "Direct index access is instant (O(1))!",
       "onWrong": "arr[0] takes 1 step regardless of array size."
     },
-    "tags": ["o1", "indexing"],
+    "tags": [
+      "o1",
+      "indexing"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-001-05",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Counting & Summing Arrays",
+    "coverage_map_item": "DSA-001",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange the lines to sum all prices in the cart array.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the lines to sum all prices in the cart array.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l3",
+          "text": "  total += p;"
+        },
+        {
+          "id": "l1",
+          "text": "let total = 0;"
+        },
+        {
+          "id": "l4",
+          "text": "}"
+        },
+        {
+          "id": "l2",
+          "text": "for (const p of cart) {"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Initialize total = 0 before the loop, then add each price inside the loop block.",
+    "trap": "Putting let total = 0 inside the loop (which resets it every iteration).",
+    "feedback": {
+      "onCorrect": "Clean accumulator loop!",
+      "onWrong": "Keep let total = 0 outside and before the for loop."
+    },
+    "tags": [
+      "sum",
+      "loops"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dsa-002-05",
+    "level": "learner",
+    "category": "dsa-lite",
+    "topic": "DSA-lite",
+    "subtopic": "Finding Min / Max",
+    "coverage_map_item": "DSA-002",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the comparison to find the smallest number.",
+    "code": "let min = nums[0];\nfor (const n of nums) {\n  if (n {{0}} min) min = n;\n}",
+    "payload": {
+      "prompt": "Complete the comparison to find the smallest number.",
+      "template": "let min = nums[0];\nfor (const n of nums) {\n  if (n {{0}} min) min = n;\n}",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "<"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "<"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Replace min whenever the current element n is strictly smaller (n < min).",
+    "trap": "Using > instead of <.",
+    "feedback": {
+      "onCorrect": "< finds the minimum!",
+      "onWrong": "To find the smallest value, check if n < min."
+    },
+    "tags": [
+      "min",
+      "comparison"
+    ],
     "status": "draft"
   }
 ]

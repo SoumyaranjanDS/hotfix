@@ -120,6 +120,7 @@ function resolveCategorySlug(rawCategory, tags = []) {
 
 async function seedContentBanks(catBySlug) {
   const ops = [];
+  const idsByLevel = new Map();
 
   for (const dir of CONTENT_DIRS) {
     if (!fs.existsSync(dir)) continue;
@@ -134,10 +135,14 @@ async function seedContentBanks(catBySlug) {
         const catDoc = catBySlug[slug] || catBySlug.js;
         if (!catDoc) continue;
 
+        const levelKey = q.level || 'learner';
+        if (!idsByLevel.has(levelKey)) idsByLevel.set(levelKey, new Set());
+        idsByLevel.get(levelKey).add(q.id);
+
         const doc = {
           externalId: q.id,
           categoryId: catDoc._id,
-          levelKey: q.level || 'learner',
+          levelKey,
           postType: q.style,
           ticketTitle: `${q.topic || 'Practice'} · ${q.subtopic || q.category}`.slice(0, 90),
           prompt: q.prompt,
@@ -176,6 +181,13 @@ async function seedContentBanks(catBySlug) {
 
   if (ops.length > 0) {
     await Question.bulkWrite(ops, { ordered: false });
+  }
+
+  for (const [levelKey, idSet] of idsByLevel.entries()) {
+    await Question.deleteMany({
+      levelKey,
+      externalId: { $exists: true, $nin: Array.from(idSet) },
+    });
   }
 }
 

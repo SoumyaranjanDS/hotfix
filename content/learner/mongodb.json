@@ -1,111 +1,5 @@
 [
   {
-    "id": "lrn-mongo-001-01",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Database, Collection, Document",
-    "coverage_map_item": "MONGO-001",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each MongoDB term to its spreadsheet equivalent.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each MongoDB term to its spreadsheet equivalent.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "Database" },
-        { "id": "L2", "label": "Collection" },
-        { "id": "L3", "label": "Document" },
-        { "id": "L4", "label": "Field" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "A single row" },
-        { "id": "R2", "label": "A single column/cell key" },
-        { "id": "R3", "label": "The whole workbook" },
-        { "id": "R4", "label": "A sheet / table" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "A MongoDB database holds collections (like sheets), each collection holds documents (like rows), and documents have fields.",
-    "trap": "Swapping collection and document.",
-    "feedback": {
-      "onCorrect": "Clean mental model! Workbook -> Sheet -> Row -> Column.",
-      "onWrong": "Remember: a Collection holds many Documents, just like a sheet holds rows."
-    },
-    "tags": ["database", "collection", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-001-02",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Database, Collection, Document",
-    "coverage_map_item": "MONGO-001",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "In a MongoDB app, where would individual user profiles (each with name and email) be stored?",
-    "code": null,
-    "payload": {
-      "prompt": "In a MongoDB app, where would individual user profiles (each with name and email) be stored?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "As documents inside a users collection" },
-        { "id": "b", "label": "As collections inside a single user document" },
-        { "id": "c", "label": "As databases inside one field" },
-        { "id": "d", "label": "Inside package.json" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Each user record is a document stored inside a collection (such as users).",
-    "trap": "Inverting the hierarchy between collection and document.",
-    "feedback": {
-      "onCorrect": "Yep! One user = one document inside the users collection.",
-      "onWrong": "Documents live inside collections, not the other way around."
-    },
-    "tags": ["collection", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-001-03",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Database, Collection, Document",
-    "coverage_map_item": "MONGO-001",
-    "style": "true-or-myth",
-    "difficulty": 1,
-    "prompt": "Judge this claim about MongoDB.",
-    "code": null,
-    "payload": {
-      "statement": "One MongoDB database can hold multiple collections, such as users, posts, and comments.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "A single database groups all related collections for an application.",
-    "trap": "Thinking you need a separate database per collection.",
-    "feedback": {
-      "onCorrect": "True! One database holds all your app's collections.",
-      "onWrong": "Actually true — you don't create a new database for each collection."
-    },
-    "tags": ["database", "collection"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-mongo-001-04",
     "level": "learner",
     "category": "mongo",
@@ -121,55 +15,175 @@
       "code": null,
       "maxLength": 40,
       "requiredKeywordGroups": [
-        ["document", "doc"]
+        [
+          "document",
+          "doc"
+        ]
       ],
       "forbiddenKeywords": [],
       "rubricHint": "Identifies the record unit as a document."
     },
     "correctAnswer": "document",
-    "acceptedVariants": ["a document", "doc"],
+    "acceptedVariants": [
+      "a document",
+      "doc"
+    ],
     "explanation": "In MongoDB, each record in a collection is called a document.",
     "trap": "Calling it a row or table.",
     "feedback": {
       "onCorrect": "Short and exact — a document!",
       "onWrong": "In MongoDB, each record in a collection is called a document."
     },
-    "tags": ["document", "vocabulary"],
+    "tags": [
+      "document",
+      "vocabulary"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-mongo-001-05",
+    "id": "lrn-mongo-002-04",
     "level": "learner",
     "category": "mongo",
     "topic": "MongoDB Foundations",
-    "subtopic": "Database, Collection, Document",
-    "coverage_map_item": "MONGO-001",
-    "style": "mcq",
+    "subtopic": "Document Structure & _id",
+    "coverage_map_item": "MONGO-002",
+    "style": "spot-line",
     "difficulty": 2,
-    "prompt": "Which hierarchy is ordered from largest container to smallest unit?",
+    "prompt": "Tap the line with invalid syntax in this JSON-style document.",
+    "code": "{\n  \"name\": \"Kabir\",\n  \"age\": 21,\n  \"active\": true,\n}",
+    "payload": {
+      "prompt": "Tap the line with invalid syntax in this JSON-style document.",
+      "language": "json",
+      "lines": [
+        "{",
+        "  \"name\": \"Kabir\",",
+        "  \"age\": 21,",
+        "  \"active\": true,",
+        "}"
+      ],
+      "buggyLineIndices": [
+        3
+      ]
+    },
+    "correctAnswer": 3,
+    "acceptedVariants": [],
+    "explanation": "JSON does not allow a trailing comma after the last field (\"active\": true).",
+    "trap": "Leaving a trailing comma in JSON documents.",
+    "feedback": {
+      "onCorrect": "Good eye — JSON hates trailing commas!",
+      "onWrong": "Look right before the closing brace: trailing commas break JSON."
+    },
+    "tags": [
+      "json",
+      "document",
+      "syntax"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-003-03",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "CRUD Vocabulary & Simple Queries",
+    "coverage_map_item": "MONGO-003",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the call to find all users with role \"learner\".",
+    "code": "db.users.{{0}}({ role: \"learner\" });",
+    "payload": {
+      "prompt": "Complete the call to find all users with role \"learner\".",
+      "template": "db.users.{{0}}({ role: \"learner\" });",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "find"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "find"
+    ],
+    "acceptedVariants": [],
+    "explanation": "db.collection.find(filter) searches the collection for matching documents.",
+    "trap": "Guessing select or search instead of find.",
+    "feedback": {
+      "onCorrect": "find() it is!",
+      "onWrong": "MongoDB uses find(), not select() or search()."
+    },
+    "tags": [
+      "find",
+      "crud"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-004-02",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "Mongoose & Atlas vs Local",
+    "coverage_map_item": "MONGO-004",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match MongoDB Atlas and Local MongoDB to how they run.",
     "code": null,
     "payload": {
-      "prompt": "Which hierarchy is ordered from largest container to smallest unit?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Collection -> Database -> Document" },
-        { "id": "b", "label": "Database -> Collection -> Document -> Field" },
-        { "id": "c", "label": "Document -> Field -> Collection -> Database" },
-        { "id": "d", "label": "Field -> Document -> Database -> Collection" }
+      "prompt": "Match MongoDB Atlas and Local MongoDB to how they run.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "MongoDB Atlas"
+        },
+        {
+          "id": "L2",
+          "label": "Local MongoDB"
+        }
       ],
-      "correctOptionIds": ["b"]
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Installed and running on your own machine"
+        },
+        {
+          "id": "R2",
+          "label": "Cloud-hosted MongoDB service"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R2"
+        },
+        {
+          "from": "L2",
+          "to": "R1"
+        }
+      ]
     },
-    "correctAnswer": "b",
+    "correctAnswer": [
+      "L1->R2",
+      "L2->R1"
+    ],
     "acceptedVariants": [],
-    "explanation": "Databases contain collections, collections contain documents, and documents contain fields.",
-    "trap": "Mixing up Database and Collection order.",
+    "explanation": "Atlas hosts your database in the cloud, while local MongoDB runs directly on your development machine.",
+    "trap": "Thinking Atlas is a local desktop editor.",
     "feedback": {
-      "onCorrect": "Database > Collection > Document > Field!",
-      "onWrong": "Start at the top: Database holds Collections, which hold Documents."
+      "onCorrect": "Atlas = cloud, Local = your machine!",
+      "onWrong": "MongoDB Atlas is the cloud-hosted database service."
     },
-    "tags": ["hierarchy", "mongodb"],
+    "tags": [
+      "atlas",
+      "local"
+    ],
     "status": "draft"
   },
   {
@@ -195,42 +209,153 @@
       "onCorrect": "Myth busted! Flexible documents are a core Mongo trait.",
       "onWrong": "MongoDB documents are flexible — two docs in one collection can differ."
     },
-    "tags": ["document", "schema-flexible"],
+    "tags": [
+      "document",
+      "schema-flexible"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-mongo-001-07",
+    "id": "lrn-mongo-002-05",
     "level": "learner",
     "category": "mongo",
     "topic": "MongoDB Foundations",
-    "subtopic": "Database, Collection, Document",
-    "coverage_map_item": "MONGO-001",
-    "style": "mcq",
+    "subtopic": "Document Structure & _id",
+    "coverage_map_item": "MONGO-002",
+    "style": "fix-bug",
     "difficulty": 2,
-    "prompt": "In the snippet below, what is \"score\"?",
-    "code": "{\n  \"name\": \"Asha\",\n  \"score\": 42\n}",
+    "prompt": "Fix line 2 so this JSON document is valid.",
+    "code": "{\n  name: \"Zara\",\n  \"role\": \"learner\"\n}",
     "payload": {
-      "prompt": "In the snippet below, what is \"score\"?",
-      "code": "{\n  \"name\": \"Asha\",\n  \"score\": 42\n}",
+      "prompt": "Fix line 2 so this JSON document is valid.",
+      "code": "{\n  name: \"Zara\",\n  \"role\": \"learner\"\n}",
       "language": "json",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "\"name\": \"Zara\","
+      ]
+    },
+    "correctAnswer": "\"name\": \"Zara\",",
+    "acceptedVariants": [
+      "\"name\":\"Zara\","
+    ],
+    "explanation": "JSON keys must be wrapped in double quotes (\"name\").",
+    "trap": "Leaving object keys unquoted in JSON.",
+    "feedback": {
+      "onCorrect": "Clean fix! JSON keys always need double quotes.",
+      "onWrong": "Wrap the key name in double quotes: \"name\": \"Zara\","
+    },
+    "tags": [
+      "json",
+      "document",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-003-02",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "CRUD Vocabulary & Simple Queries",
+    "coverage_map_item": "MONGO-003",
+    "style": "query-builder",
+    "difficulty": 2,
+    "prompt": "Assemble the filter object to find users named \"Asha\".",
+    "code": null,
+    "payload": {
+      "prompt": "Assemble the filter object to find users named \"Asha\".",
+      "dialect": "mongodb",
+      "tokens": [
+        "{",
+        "name:",
+        "\"Asha\"",
+        "}",
+        "find",
+        "\"users\""
+      ],
+      "acceptedSequences": [
+        [
+          "{",
+          "name:",
+          "\"Asha\"",
+          "}"
+        ]
+      ]
+    },
+    "correctAnswer": [
+      "{",
+      "name:",
+      "\"Asha\"",
+      "}"
+    ],
+    "acceptedVariants": [],
+    "explanation": "A basic equality filter in MongoDB is an object matching field to value: { name: \"Asha\" }.",
+    "trap": "Including the collection name inside the filter object.",
+    "feedback": {
+      "onCorrect": "Clean query filter: { name: \"Asha\" }.",
+      "onWrong": "Just build the filter object itself: { name: \"Asha\" }."
+    },
+    "tags": [
+      "find",
+      "filter"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-004-01",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "Mongoose & Atlas vs Local",
+    "coverage_map_item": "MONGO-004",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "In a MERN backend, what is Mongoose?",
+    "code": null,
+    "payload": {
+      "prompt": "In a MERN backend, what is Mongoose?",
+      "code": null,
+      "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "A database" },
-        { "id": "b", "label": "A collection" },
-        { "id": "c", "label": "A field name" },
-        { "id": "d", "label": "An Atlas cluster" }
+        {
+          "id": "a",
+          "label": "An ODM library for modeling MongoDB data in Node"
+        },
+        {
+          "id": "b",
+          "label": "A CSS animation framework"
+        },
+        {
+          "id": "c",
+          "label": "A React state hook"
+        },
+        {
+          "id": "d",
+          "label": "A browser developer tool"
+        }
       ],
-      "correctOptionIds": ["c"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
-    "correctAnswer": "c",
+    "correctAnswer": "a",
     "acceptedVariants": [],
-    "explanation": "Inside a document, key-value pairs are called fields, so \"score\" is a field name.",
-    "trap": "Confusing document keys with collections.",
+    "explanation": "Mongoose is an Object Data Modeling (ODM) library that helps Node/Express apps define schemas and talk to MongoDB.",
+    "trap": "Confusing Mongoose (Node library) with MongoDB itself.",
     "feedback": {
-      "onCorrect": "Yep! \"score\" is a field on the document.",
-      "onWrong": "Keys inside a document are fields."
+      "onCorrect": "Spot on! Mongoose is your Node-to-Mongo modeling helper.",
+      "onWrong": "Mongoose is a Node library for working with MongoDB."
     },
-    "tags": ["field", "document"],
+    "tags": [
+      "mongoose",
+      "odm"
+    ],
     "status": "draft"
   },
   {
@@ -249,28 +374,73 @@
       "mode": "review",
       "cardinality": "one-to-one",
       "leftNodes": [
-        { "id": "L1", "label": "Database" },
-        { "id": "L2", "label": "Collection" },
-        { "id": "L3", "label": "Document" }
+        {
+          "id": "L1",
+          "label": "Database"
+        },
+        {
+          "id": "L2",
+          "label": "Collection"
+        },
+        {
+          "id": "L3",
+          "label": "Document"
+        }
       ],
       "rightNodes": [
-        { "id": "R1", "label": "Holds multiple collections" },
-        { "id": "R2", "label": "Single JSON-like record" },
-        { "id": "R3", "label": "Group of related documents" }
+        {
+          "id": "R1",
+          "label": "Holds multiple collections"
+        },
+        {
+          "id": "R2",
+          "label": "Single JSON-like record"
+        },
+        {
+          "id": "R3",
+          "label": "Group of related documents"
+        }
       ],
       "correctEdges": [
-        { "from": "L1", "to": "R1" },
-        { "from": "L2", "to": "R3" },
-        { "from": "L3", "to": "R2" }
+        {
+          "from": "L1",
+          "to": "R1"
+        },
+        {
+          "from": "L2",
+          "to": "R3"
+        },
+        {
+          "from": "L3",
+          "to": "R2"
+        }
       ],
       "prewiredEdges": [
-        { "id": "E1", "from": "L1", "to": "R1", "isWrong": false },
-        { "id": "E2", "from": "L2", "to": "R2", "isWrong": true },
-        { "id": "E3", "from": "L3", "to": "R3", "isWrong": true }
+        {
+          "id": "E1",
+          "from": "L1",
+          "to": "R1",
+          "isWrong": false
+        },
+        {
+          "id": "E2",
+          "from": "L2",
+          "to": "R2",
+          "isWrong": true
+        },
+        {
+          "id": "E3",
+          "from": "L3",
+          "to": "R3",
+          "isWrong": true
+        }
       ],
       "reviewGoal": "mark-wrong-edges"
     },
-    "correctAnswer": ["E2", "E3"],
+    "correctAnswer": [
+      "E2",
+      "E3"
+    ],
     "acceptedVariants": [],
     "explanation": "Database -> holds collections is right, while Collection and Document were swapped.",
     "trap": "Swapping Collection and Document definitions.",
@@ -278,328 +448,11 @@
       "onCorrect": "Sharp eye — you caught the swapped Collection & Document links.",
       "onWrong": "Check E2 and E3: Collection and Document were pointing at each other's meaning."
     },
-    "tags": ["collection", "document", "review"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-001-09",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Database, Collection, Document",
-    "coverage_map_item": "MONGO-001",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Why does a relational (SQL) row map closely to a MongoDB document?",
-    "code": null,
-    "payload": {
-      "prompt": "Why does a relational (SQL) row map closely to a MongoDB document?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Both represent one individual entity/record in a group" },
-        { "id": "b", "label": "Both are written in CSS" },
-        { "id": "c", "label": "Both store only numbers, never strings" },
-        { "id": "d", "label": "Both run inside the browser DOM" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Just like one row represents one record in a SQL table, one document represents one record in a MongoDB collection.",
-    "trap": "Thinking documents represent entire tables.",
-    "feedback": {
-      "onCorrect": "Exactly right!",
-      "onWrong": "One document = one record (like one row in a table)."
-    },
-    "tags": ["sql-comparison", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-001-10",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Database, Collection, Document",
-    "coverage_map_item": "MONGO-001",
-    "style": "short-answer",
-    "difficulty": 3,
-    "prompt": "In one short phrase, what groups related documents together in MongoDB?",
-    "code": null,
-    "payload": {
-      "prompt": "In one short phrase, what groups related documents together in MongoDB?",
-      "code": null,
-      "maxLength": 40,
-      "requiredKeywordGroups": [
-        ["collection", "collections"]
-      ],
-      "forbiddenKeywords": [],
-      "rubricHint": "Identifies collection as the container of documents."
-    },
-    "correctAnswer": "a collection",
-    "acceptedVariants": ["collection", "collections"],
-    "explanation": "Related documents (such as all users or all posts) are grouped inside a collection.",
-    "trap": "Saying table or array instead of collection.",
-    "feedback": {
-      "onCorrect": "Collection! Easy to remember.",
-      "onWrong": "MongoDB groups related documents in a collection."
-    },
-    "tags": ["collection", "vocabulary"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-01",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "Which field does MongoDB automatically add as a unique identifier for each document if you omit it?",
-    "code": null,
-    "payload": {
-      "prompt": "Which field does MongoDB automatically add as a unique identifier for each document if you omit it?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "uuid" },
-        { "id": "b", "label": "_id" },
-        { "id": "c", "label": "docKey" },
-        { "id": "d", "label": "rowNum" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "MongoDB automatically generates a unique _id field for every inserted document unless you provide one.",
-    "trap": "Guessing id without the leading underscore.",
-    "feedback": {
-      "onCorrect": "Never forget that leading underscore: _id!",
-      "onWrong": "MongoDB uses _id (with a leading underscore)."
-    },
-    "tags": ["_id", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-02",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Fill in the auto-generated unique key name on a MongoDB document.",
-    "code": "{\n  \"{{0}}\": \"65f1a2b3...\",\n  \"name\": \"Riya\"\n}",
-    "payload": {
-      "prompt": "Fill in the auto-generated unique key name on a MongoDB document.",
-      "template": "{\n  \"{{0}}\": \"65f1a2b3...\",\n  \"name\": \"Riya\"\n}",
-      "language": "json",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["_id"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["_id"],
-    "acceptedVariants": [],
-    "explanation": "Every MongoDB document has a primary key field named _id.",
-    "trap": "Typing id instead of _id.",
-    "feedback": {
-      "onCorrect": "_id locked in!",
-      "onWrong": "Check the underscore: MongoDB's primary key field is _id."
-    },
-    "tags": ["_id", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-03",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "true-or-myth",
-    "difficulty": 1,
-    "prompt": "Judge this claim about MongoDB document storage.",
-    "code": null,
-    "payload": {
-      "statement": "MongoDB documents look like JSON objects and are stored internally as BSON (Binary JSON).",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "MongoDB uses BSON under the hood so it supports JSON-like key-value shapes plus extra types like ObjectId and Date.",
-    "trap": "Thinking BSON is completely unrelated to JSON.",
-    "feedback": {
-      "onCorrect": "True! JSON on the surface, BSON under the hood.",
-      "onWrong": "Actually true — BSON is Binary JSON."
-    },
-    "tags": ["bson", "json", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-04",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line with invalid syntax in this JSON-style document.",
-    "code": "{\n  \"name\": \"Kabir\",\n  \"age\": 21,\n  \"active\": true,\n}",
-    "payload": {
-      "prompt": "Tap the line with invalid syntax in this JSON-style document.",
-      "language": "json",
-      "lines": [
-        "{",
-        "  \"name\": \"Kabir\",",
-        "  \"age\": 21,",
-        "  \"active\": true,",
-        "}"
-      ],
-      "buggyLineIndices": [3]
-    },
-    "correctAnswer": 3,
-    "acceptedVariants": [],
-    "explanation": "JSON does not allow a trailing comma after the last field (\"active\": true).",
-    "trap": "Leaving a trailing comma in JSON documents.",
-    "feedback": {
-      "onCorrect": "Good eye — JSON hates trailing commas!",
-      "onWrong": "Look right before the closing brace: trailing commas break JSON."
-    },
-    "tags": ["json", "document", "syntax"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-05",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so this JSON document is valid.",
-    "code": "{\n  name: \"Zara\",\n  \"role\": \"learner\"\n}",
-    "payload": {
-      "prompt": "Fix line 2 so this JSON document is valid.",
-      "code": "{\n  name: \"Zara\",\n  \"role\": \"learner\"\n}",
-      "language": "json",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["\"name\": \"Zara\","]
-    },
-    "correctAnswer": "\"name\": \"Zara\",",
-    "acceptedVariants": ["\"name\":\"Zara\","],
-    "explanation": "JSON keys must be wrapped in double quotes (\"name\").",
-    "trap": "Leaving object keys unquoted in JSON.",
-    "feedback": {
-      "onCorrect": "Clean fix! JSON keys always need double quotes.",
-      "onWrong": "Wrap the key name in double quotes: \"name\": \"Zara\","
-    },
-    "tags": ["json", "document", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-06",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which value types can a MongoDB document field hold?",
-    "code": null,
-    "payload": {
-      "prompt": "Which value types can a MongoDB document field hold?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Only strings" },
-        { "id": "b", "label": "Strings, numbers, booleans, arrays, and nested objects" },
-        { "id": "c", "label": "Only strings and numbers" },
-        { "id": "d", "label": "Only HTML tags" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "Documents support rich types including arrays and nested sub-documents alongside primitives.",
-    "trap": "Thinking database fields can only hold flat strings.",
-    "feedback": {
-      "onCorrect": "Yep! Arrays and nested objects fit right inside documents.",
-      "onWrong": "Documents support strings, numbers, booleans, arrays, and nested objects."
-    },
-    "tags": ["types", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-07",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about _id values.",
-    "code": null,
-    "payload": {
-      "statement": "Two documents in the same collection are allowed to share the exact same _id value.",
-      "isTrue": false
-    },
-    "correctAnswer": false,
-    "acceptedVariants": [],
-    "explanation": "_id must be unique within a collection; MongoDB rejects duplicate _id inserts.",
-    "trap": "Treating _id like a normal non-unique field.",
-    "feedback": {
-      "onCorrect": "Myth busted! _id is always unique per collection.",
-      "onWrong": "_id is the unique primary key — duplicates are rejected."
-    },
-    "tags": ["_id", "uniqueness"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-08",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What is the standard naming convention for MongoDB collection names in Mongoose/MERN?",
-    "code": null,
-    "payload": {
-      "prompt": "What is the standard naming convention for MongoDB collection names in Mongoose/MERN?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Lowercase plural, like users or posts" },
-        { "id": "b", "label": "Uppercase singular, like USER" },
-        { "id": "c", "label": "Always prefixed with db_" },
-        { "id": "d", "label": "File extensions like users.json" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Collections typically use lowercase plural names (e.g. users, orders, questions) because they hold many documents.",
-    "trap": "Using singular or .json extensions for collection names.",
-    "feedback": {
-      "onCorrect": "Clean convention — lowercase plural!",
-      "onWrong": "Collections hold many items, so lowercase plural (like users) is standard."
-    },
-    "tags": ["naming", "collection"],
+    "tags": [
+      "collection",
+      "document",
+      "review"
+    ],
     "status": "draft"
   },
   {
@@ -625,7 +478,9 @@
         "  }",
         "}"
       ],
-      "buggyLineIndices": [3]
+      "buggyLineIndices": [
+        3
+      ]
     },
     "correctAnswer": 3,
     "acceptedVariants": [],
@@ -635,146 +490,10 @@
       "onCorrect": "Sharp eye! Missing comma after \"Pune\".",
       "onWrong": "Check line 4 — there is no comma separating \"city\" and \"pin\"."
     },
-    "tags": ["nested-document", "json"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-002-10",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Document Structure & _id",
-    "coverage_map_item": "MONGO-002",
-    "style": "fill-blank",
-    "difficulty": 3,
-    "prompt": "Complete the document field holding an array of two skill tags.",
-    "code": "{\n  \"name\": \"Sam\",\n  \"skills\": {{0}}\n}",
-    "payload": {
-      "prompt": "Complete the document field holding an array of two skill tags.",
-      "template": "{\n  \"name\": \"Sam\",\n  \"skills\": {{0}}\n}",
-      "language": "json",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["[\"js\", \"react\"]", "[\"js\",\"react\"]"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["[\"js\", \"react\"]"],
-    "acceptedVariants": [["[\"js\",\"react\"]"]],
-    "explanation": "Arrays in JSON/MongoDB documents use square brackets and double-quoted strings.",
-    "trap": "Using single quotes or curly braces for an array.",
-    "feedback": {
-      "onCorrect": "Valid JSON array field!",
-      "onWrong": "Use square brackets and double quotes: [\"js\", \"react\"]."
-    },
-    "tags": ["arrays", "document"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-003-01",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "CRUD Vocabulary & Simple Queries",
-    "coverage_map_item": "MONGO-003",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each CRUD word to its MongoDB operation.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each CRUD word to its MongoDB operation.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "Create" },
-        { "id": "L2", "label": "Read" },
-        { "id": "L3", "label": "Update" },
-        { "id": "L4", "label": "Delete" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "find" },
-        { "id": "R2", "label": "deleteOne" },
-        { "id": "R3", "label": "insertOne" },
-        { "id": "R4", "label": "updateOne" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R1" },
-        { "from": "L3", "to": "R4" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R1", "L3->R4", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "CRUD maps to insertOne (Create), find (Read), updateOne (Update), and deleteOne (Delete).",
-    "trap": "Confusing insert with update.",
-    "feedback": {
-      "onCorrect": "CRUD mastered!",
-      "onWrong": "Create = insert, Read = find, Update = update, Delete = delete."
-    },
-    "tags": ["crud", "mongodb"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-003-02",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "CRUD Vocabulary & Simple Queries",
-    "coverage_map_item": "MONGO-003",
-    "style": "query-builder",
-    "difficulty": 2,
-    "prompt": "Assemble the filter object to find users named \"Asha\".",
-    "code": null,
-    "payload": {
-      "prompt": "Assemble the filter object to find users named \"Asha\".",
-      "dialect": "mongodb",
-      "tokens": ["{", "name:", "\"Asha\"", "}", "find", "\"users\""],
-      "acceptedSequences": [
-        ["{", "name:", "\"Asha\"", "}"]
-      ]
-    },
-    "correctAnswer": ["{", "name:", "\"Asha\"", "}"],
-    "acceptedVariants": [],
-    "explanation": "A basic equality filter in MongoDB is an object matching field to value: { name: \"Asha\" }.",
-    "trap": "Including the collection name inside the filter object.",
-    "feedback": {
-      "onCorrect": "Clean query filter: { name: \"Asha\" }.",
-      "onWrong": "Just build the filter object itself: { name: \"Asha\" }."
-    },
-    "tags": ["find", "filter"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-003-03",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "CRUD Vocabulary & Simple Queries",
-    "coverage_map_item": "MONGO-003",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Complete the call to find all users with role \"learner\".",
-    "code": "db.users.{{0}}({ role: \"learner\" });",
-    "payload": {
-      "prompt": "Complete the call to find all users with role \"learner\".",
-      "template": "db.users.{{0}}({ role: \"learner\" });",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["find"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["find"],
-    "acceptedVariants": [],
-    "explanation": "db.collection.find(filter) searches the collection for matching documents.",
-    "trap": "Guessing select or search instead of find.",
-    "feedback": {
-      "onCorrect": "find() it is!",
-      "onWrong": "MongoDB uses find(), not select() or search()."
-    },
-    "tags": ["find", "crud"],
+    "tags": [
+      "nested-document",
+      "json"
+    ],
     "status": "draft"
   },
   {
@@ -794,12 +513,26 @@
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "All documents in the users collection" },
-        { "id": "b", "label": "Zero documents" },
-        { "id": "c", "label": "Only documents with no fields" },
-        { "id": "d", "label": "A syntax error" }
+        {
+          "id": "a",
+          "label": "All documents in the users collection"
+        },
+        {
+          "id": "b",
+          "label": "Zero documents"
+        },
+        {
+          "id": "c",
+          "label": "Only documents with no fields"
+        },
+        {
+          "id": "d",
+          "label": "A syntax error"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
@@ -809,116 +542,246 @@
       "onCorrect": "No filter = match all documents!",
       "onWrong": "An empty filter {} means 'no conditions', so it returns all docs."
     },
-    "tags": ["find", "filter"],
+    "tags": [
+      "find",
+      "filter"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-mongo-003-05",
+    "id": "lrn-mongo-001-10",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "Database, Collection, Document",
+    "coverage_map_item": "MONGO-001",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "In one short phrase, what groups related documents together in MongoDB?",
+    "code": null,
+    "payload": {
+      "prompt": "In one short phrase, what groups related documents together in MongoDB?",
+      "code": null,
+      "maxLength": 40,
+      "requiredKeywordGroups": [
+        [
+          "collection",
+          "collections"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "Identifies collection as the container of documents."
+    },
+    "correctAnswer": "a collection",
+    "acceptedVariants": [
+      "collection",
+      "collections"
+    ],
+    "explanation": "Related documents (such as all users or all posts) are grouped inside a collection.",
+    "trap": "Saying table or array instead of collection.",
+    "feedback": {
+      "onCorrect": "Collection! Easy to remember.",
+      "onWrong": "MongoDB groups related documents in a collection."
+    },
+    "tags": [
+      "collection",
+      "vocabulary"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-002-10",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "Document Structure & _id",
+    "coverage_map_item": "MONGO-002",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the document field holding an array of two skill tags.",
+    "code": "{\n  \"name\": \"Sam\",\n  \"skills\": {{0}}\n}",
+    "payload": {
+      "prompt": "Complete the document field holding an array of two skill tags.",
+      "template": "{\n  \"name\": \"Sam\",\n  \"skills\": {{0}}\n}",
+      "language": "json",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "[\"js\", \"react\"]",
+            "[\"js\",\"react\"]"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "[\"js\", \"react\"]"
+    ],
+    "acceptedVariants": [
+      [
+        "[\"js\",\"react\"]"
+      ]
+    ],
+    "explanation": "Arrays in JSON/MongoDB documents use square brackets and double-quoted strings.",
+    "trap": "Using single quotes or curly braces for an array.",
+    "feedback": {
+      "onCorrect": "Valid JSON array field!",
+      "onWrong": "Use square brackets and double quotes: [\"js\", \"react\"]."
+    },
+    "tags": [
+      "arrays",
+      "document"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-003-01",
     "level": "learner",
     "category": "mongo",
     "topic": "MongoDB Foundations",
     "subtopic": "CRUD Vocabulary & Simple Queries",
     "coverage_map_item": "MONGO-003",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Which filter matches documents where age is 20 AND active is true?",
-    "code": null,
-    "payload": {
-      "prompt": "Which filter matches documents where age is 20 AND active is true?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "{ age: 20, active: true }" },
-        { "id": "b", "label": "{ age: 20 } && { active: true }" },
-        { "id": "c", "label": "[age = 20, active = true]" },
-        { "id": "d", "label": "{ age == 20; active == true }" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Listing multiple key-value pairs in one filter object acts as an implicit AND.",
-    "trap": "Trying to combine two separate filter objects with &&.",
-    "feedback": {
-      "onCorrect": "Yep! Multiple keys in one object = AND.",
-      "onWrong": "Put both fields inside the same object: { age: 20, active: true }."
-    },
-    "tags": ["filter", "and-query"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-004-01",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Mongoose & Atlas vs Local",
-    "coverage_map_item": "MONGO-004",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "In a MERN backend, what is Mongoose?",
-    "code": null,
-    "payload": {
-      "prompt": "In a MERN backend, what is Mongoose?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "An ODM library for modeling MongoDB data in Node" },
-        { "id": "b", "label": "A CSS animation framework" },
-        { "id": "c", "label": "A React state hook" },
-        { "id": "d", "label": "A browser developer tool" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Mongoose is an Object Data Modeling (ODM) library that helps Node/Express apps define schemas and talk to MongoDB.",
-    "trap": "Confusing Mongoose (Node library) with MongoDB itself.",
-    "feedback": {
-      "onCorrect": "Spot on! Mongoose is your Node-to-Mongo modeling helper.",
-      "onWrong": "Mongoose is a Node library for working with MongoDB."
-    },
-    "tags": ["mongoose", "odm"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-mongo-004-02",
-    "level": "learner",
-    "category": "mongo",
-    "topic": "MongoDB Foundations",
-    "subtopic": "Mongoose & Atlas vs Local",
-    "coverage_map_item": "MONGO-004",
     "style": "match-nodes",
     "difficulty": 1,
-    "prompt": "Match MongoDB Atlas and Local MongoDB to how they run.",
+    "prompt": "Connect each CRUD word to its MongoDB operation.",
     "code": null,
     "payload": {
-      "prompt": "Match MongoDB Atlas and Local MongoDB to how they run.",
+      "prompt": "Connect each CRUD word to its MongoDB operation.",
       "mode": "connect",
       "cardinality": "one-to-one",
       "leftNodes": [
-        { "id": "L1", "label": "MongoDB Atlas" },
-        { "id": "L2", "label": "Local MongoDB" }
+        {
+          "id": "L1",
+          "label": "Create"
+        },
+        {
+          "id": "L2",
+          "label": "Read"
+        },
+        {
+          "id": "L3",
+          "label": "Update"
+        },
+        {
+          "id": "L4",
+          "label": "Delete"
+        }
       ],
       "rightNodes": [
-        { "id": "R1", "label": "Installed and running on your own machine" },
-        { "id": "R2", "label": "Cloud-hosted MongoDB service" }
+        {
+          "id": "R1",
+          "label": "find"
+        },
+        {
+          "id": "R2",
+          "label": "deleteOne"
+        },
+        {
+          "id": "R3",
+          "label": "insertOne"
+        },
+        {
+          "id": "R4",
+          "label": "updateOne"
+        }
       ],
       "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R1" }
+        {
+          "from": "L1",
+          "to": "R3"
+        },
+        {
+          "from": "L2",
+          "to": "R1"
+        },
+        {
+          "from": "L3",
+          "to": "R4"
+        },
+        {
+          "from": "L4",
+          "to": "R2"
+        }
       ]
     },
-    "correctAnswer": ["L1->R2", "L2->R1"],
+    "correctAnswer": [
+      "L1->R3",
+      "L2->R1",
+      "L3->R4",
+      "L4->R2"
+    ],
     "acceptedVariants": [],
-    "explanation": "Atlas hosts your database in the cloud, while local MongoDB runs directly on your development machine.",
-    "trap": "Thinking Atlas is a local desktop editor.",
+    "explanation": "CRUD maps to insertOne (Create), find (Read), updateOne (Update), and deleteOne (Delete).",
+    "trap": "Confusing insert with update.",
     "feedback": {
-      "onCorrect": "Atlas = cloud, Local = your machine!",
-      "onWrong": "MongoDB Atlas is the cloud-hosted database service."
+      "onCorrect": "CRUD mastered!",
+      "onWrong": "Create = insert, Read = find, Update = update, Delete = delete."
     },
-    "tags": ["atlas", "local"],
+    "tags": [
+      "crud",
+      "mongodb"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-001-03",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "Database, Collection, Document",
+    "coverage_map_item": "MONGO-001",
+    "style": "true-or-myth",
+    "difficulty": 1,
+    "prompt": "Judge this claim about MongoDB.",
+    "code": null,
+    "payload": {
+      "statement": "One MongoDB database can hold multiple collections, such as users, posts, and comments.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "A single database groups all related collections for an application.",
+    "trap": "Thinking you need a separate database per collection.",
+    "feedback": {
+      "onCorrect": "True! One database holds all your app's collections.",
+      "onWrong": "Actually true — you don't create a new database for each collection."
+    },
+    "tags": [
+      "database",
+      "collection"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-mongo-002-07",
+    "level": "learner",
+    "category": "mongo",
+    "topic": "MongoDB Foundations",
+    "subtopic": "Document Structure & _id",
+    "coverage_map_item": "MONGO-002",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Judge this claim about _id values.",
+    "code": null,
+    "payload": {
+      "statement": "Two documents in the same collection are allowed to share the exact same _id value.",
+      "isTrue": false
+    },
+    "correctAnswer": false,
+    "acceptedVariants": [],
+    "explanation": "_id must be unique within a collection; MongoDB rejects duplicate _id inserts.",
+    "trap": "Treating _id like a normal non-unique field.",
+    "feedback": {
+      "onCorrect": "Myth busted! _id is always unique per collection.",
+      "onWrong": "_id is the unique primary key — duplicates are rejected."
+    },
+    "tags": [
+      "_id",
+      "uniqueness"
+    ],
     "status": "draft"
   }
 ]

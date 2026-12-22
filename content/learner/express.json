@@ -1,110 +1,5 @@
 [
   {
-    "id": "lrn-exp-001-01",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "arrange-code",
-    "difficulty": 1,
-    "prompt": "Arrange these lines into a working minimal Express server.",
-    "code": null,
-    "payload": {
-      "prompt": "Arrange these lines into a working minimal Express server.",
-      "language": "javascript",
-      "lines": [
-        { "id": "l3", "text": "app.get('/', (req, res) => res.send('OK'));" },
-        { "id": "l1", "text": "const express = require('express');" },
-        { "id": "l4", "text": "app.listen(5000);" },
-        { "id": "l2", "text": "const app = express();" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4"],
-      "equivalentOrders": []
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4"],
-    "acceptedVariants": [],
-    "explanation": "First import express, create the app instance, register routes, then start listening on a port.",
-    "trap": "Calling app.get before creating app, or listening before importing.",
-    "feedback": {
-      "onCorrect": "Server's up! Import -> app() -> routes -> listen().",
-      "onWrong": "Check the order: import express, create app, add route, then listen."
-    },
-    "tags": ["express", "setup"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-02",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Fill in the Express method that starts the server on port 5000.",
-    "code": "const app = express();\napp.{{0}}(5000);",
-    "payload": {
-      "prompt": "Fill in the Express method that starts the server on port 5000.",
-      "template": "const app = express();\napp.{{0}}(5000);",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["listen"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["listen"],
-    "acceptedVariants": [],
-    "explanation": "app.listen(port) binds the Express server to the given port and starts accepting requests.",
-    "trap": "Typing start or run instead of listen.",
-    "feedback": {
-      "onCorrect": "Listening on 5000!",
-      "onWrong": "Express uses app.listen(port), not start() or run()."
-    },
-    "tags": ["listen", "express"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-03",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match req and res in an Express route handler to their roles.",
-    "code": null,
-    "payload": {
-      "prompt": "Match req and res in an Express route handler to their roles.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "req (request)" },
-        { "id": "L2", "label": "res (response)" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Sends data and status back to the client" },
-        { "id": "R2", "label": "Holds incoming URL, params, and client data" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R1"],
-    "acceptedVariants": [],
-    "explanation": "req represents the incoming HTTP request from the client; res is used to send the reply back.",
-    "trap": "Swapping req and res.",
-    "feedback": {
-      "onCorrect": "req in, res out!",
-      "onWrong": "Remember: req = incoming request, res = outgoing response."
-    },
-    "tags": ["req", "res"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-exp-001-04",
     "level": "learner",
     "category": "express",
@@ -123,7 +18,9 @@
         "  res.send('Hi there');",
         "});"
       ],
-      "buggyLineIndices": [0]
+      "buggyLineIndices": [
+        0
+      ]
     },
     "correctAnswer": 0,
     "acceptedVariants": [],
@@ -133,234 +30,11 @@
       "onCorrect": "Good catch! Express always passes (req, res) in that order.",
       "onWrong": "Look at the parameter order on line 1: it's (res, req) backwards!"
     },
-    "tags": ["req", "res", "parameter-order"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-05",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so this route responds with \"Pong\".",
-    "code": "app.get('/ping', (req, res) => {\n  req.send('Pong');\n});",
-    "payload": {
-      "prompt": "Fix line 2 so this route responds with \"Pong\".",
-      "code": "app.get('/ping', (req, res) => {\n  req.send('Pong');\n});",
-      "language": "javascript",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["res.send('Pong');", "res.send(\"Pong\");"]
-    },
-    "correctAnswer": "res.send('Pong');",
-    "acceptedVariants": ["res.send(\"Pong\");"],
-    "explanation": "Responses are sent via res.send(...), not req.send(...).",
-    "trap": "Calling .send() on req instead of res.",
-    "feedback": {
-      "onCorrect": "Pong! Always reply using res.",
-      "onWrong": "Change req.send to res.send."
-    },
-    "tags": ["res", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-06",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What happens if a route handler never calls res.send(), res.json(), or another response method?",
-    "code": "app.get('/hang', (req, res) => {\n  console.log('hit');\n});",
-    "payload": {
-      "prompt": "What happens if a route handler never calls res.send(), res.json(), or another response method?",
-      "code": "app.get('/hang', (req, res) => {\n  console.log('hit');\n});",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Express automatically sends \"Done\"" },
-        { "id": "b", "label": "The client keeps waiting until the request times out" },
-        { "id": "c", "label": "Node immediately exits" },
-        { "id": "d", "label": "console.log sends the text to the browser" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "console.log prints to the server terminal, not the browser; without a res method, the client hangs waiting for a reply.",
-    "trap": "Thinking console.log sends output back to the browser.",
-    "feedback": {
-      "onCorrect": "Exactly! Server logs stay in the terminal — always end with res.",
-      "onWrong": "console.log doesn't reply to the browser; the client just hangs."
-    },
-    "tags": ["req-res", "timeout"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-07",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Complete the route that handles GET requests to /health.",
-    "code": "app.{{0}}('{{1}}', (req, res) => {\n  res.send('OK');\n});",
-    "payload": {
-      "prompt": "Complete the route that handles GET requests to /health.",
-      "template": "app.{{0}}('{{1}}', (req, res) => {\n  res.send('OK');\n});",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["get"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": ["/health"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["get", "/health"],
-    "acceptedVariants": [],
-    "explanation": "app.get('/health', handler) registers a GET route at the /health path.",
-    "trap": "Forgetting the leading slash on '/health'.",
-    "feedback": {
-      "onCorrect": "Route wired cleanly!",
-      "onWrong": "Use app.get and include the leading slash: '/health'."
-    },
-    "tags": ["routes", "get"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-08",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about Express.",
-    "code": null,
-    "payload": {
-      "statement": "Express is a minimal web framework built on top of Node.js for handling routes, requests, and responses.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "Express runs on Node.js and simplifies creating HTTP servers and routes.",
-    "trap": "Thinking Express replaces Node.js or runs in the browser.",
-    "feedback": {
-      "onCorrect": "True! Express runs on Node.js.",
-      "onWrong": "Actually true — Express is a Node.js web framework."
-    },
-    "tags": ["express", "node"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-09",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "spot-line",
-    "difficulty": 3,
-    "prompt": "Tap the line that causes a path bug in this route.",
-    "code": "app.get('about', (req, res) => {\n  res.send('About page');\n});",
-    "payload": {
-      "prompt": "Tap the line that causes a path bug in this route.",
-      "language": "javascript",
-      "lines": [
-        "app.get('about', (req, res) => {",
-        "  res.send('About page');",
-        "});"
-      ],
-      "buggyLineIndices": [0]
-    },
-    "correctAnswer": 0,
-    "acceptedVariants": [],
-    "explanation": "Route paths in Express must start with a forward slash ('/about'), otherwise 'about' won't match /about.",
-    "trap": "Omitting the leading / in Express route paths.",
-    "feedback": {
-      "onCorrect": "Sharp! Express paths need that leading '/'.",
-      "onWrong": "Check line 1 — 'about' is missing its leading '/'."
-    },
-    "tags": ["routes", "path"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-001-10",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "Minimal App, Routes, req & res",
-    "coverage_map_item": "EXP-001",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "You see two routes in app.js. What happens when a user visits http://localhost:5000/status?",
-    "code": "app.get('/', (req, res) => res.send('Home'));\napp.get('/status', (req, res) => res.send('Up'));",
-    "payload": {
-      "prompt": "You see two routes in app.js. What happens when a user visits http://localhost:5000/status?",
-      "code": "app.get('/', (req, res) => res.send('Home'));\napp.get('/status', (req, res) => res.send('Up'));",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Both 'Home' and 'Up' are sent" },
-        { "id": "b", "label": "'Up' is sent" },
-        { "id": "c", "label": "'Home' is sent" },
-        { "id": "d", "label": "404 Not Found" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "app.get('/status', ...) matches the exact /status path and responds with 'Up'.",
-    "trap": "Thinking '/' matches every path like a wildcard.",
-    "feedback": {
-      "onCorrect": "Exact match: /status returns 'Up'!",
-      "onWrong": "app.get('/') only matches the root path '/', not '/status'."
-    },
-    "tags": ["routes", "matching"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-002-01",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "res.send vs res.json & Intro Errors",
-    "coverage_map_item": "EXP-002",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "Which response method is specifically meant for sending structured JSON data from an API route?",
-    "code": null,
-    "payload": {
-      "prompt": "Which response method is specifically meant for sending structured JSON data from an API route?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "res.json()" },
-        { "id": "b", "label": "res.print()" },
-        { "id": "c", "label": "req.json()" },
-        { "id": "d", "label": "app.json()" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "res.json(data) converts a JS object or array to JSON and sets the Content-Type to application/json.",
-    "trap": "Calling .json() on req or app instead of res.",
-    "feedback": {
-      "onCorrect": "Clean API reply with res.json()!",
-      "onWrong": "Use res.json() to send JSON responses."
-    },
-    "tags": ["res-json", "api"],
+    "tags": [
+      "req",
+      "res",
+      "parameter-order"
+    ],
     "status": "draft"
   },
   {
@@ -379,9 +53,18 @@
       "logOutput": "Cannot GET /profile",
       "responseMode": "tap-cause",
       "options": [
-        { "id": "c1", "label": "No app.get('/profile', ...) route is defined" },
-        { "id": "c2", "label": "Port 5000 is turned off" },
-        { "id": "c3", "label": "JSON.parse failed in React" }
+        {
+          "id": "c1",
+          "label": "No app.get('/profile', ...) route is defined"
+        },
+        {
+          "id": "c2",
+          "label": "Port 5000 is turned off"
+        },
+        {
+          "id": "c3",
+          "label": "JSON.parse failed in React"
+        }
       ],
       "correctAnswer": "c1"
     },
@@ -393,223 +76,11 @@
       "onCorrect": "Right! The server is alive — just missing that GET route.",
       "onWrong": "If the server were off, the browser wouldn't reach Express at all."
     },
-    "tags": ["read-error", "404", "express"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-002-03",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "res.send vs res.json & Intro Errors",
-    "coverage_map_item": "EXP-002",
-    "style": "read-error",
-    "difficulty": 2,
-    "prompt": "Starting your Express server throws this error. What happened?",
-    "code": "Error: listen EADDRINUSE: address already in use :::5000",
-    "payload": {
-      "prompt": "Starting your Express server throws this error. What happened?",
-      "logOutput": "Error: listen EADDRINUSE: address already in use :::5000",
-      "responseMode": "tap-cause",
-      "options": [
-        { "id": "c1", "label": "Another process is already running on port 5000" },
-        { "id": "c2", "label": "The route '/5000' is missing" },
-        { "id": "c3", "label": "Express is not installed" }
-      ],
-      "correctAnswer": "c1"
-    },
-    "correctAnswer": "c1",
-    "acceptedVariants": [],
-    "explanation": "EADDRINUSE means 'Error: Address Already In Use' — another server or old terminal tab is still using port 5000.",
-    "trap": "Not realizing an older Node process is still running in another terminal.",
-    "feedback": {
-      "onCorrect": "Classic! Close the old terminal or pick another port.",
-      "onWrong": "EADDRINUSE = port 5000 is already occupied by another process."
-    },
-    "tags": ["eaddrinuse", "port", "read-error"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-002-04",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "res.send vs res.json & Intro Errors",
-    "coverage_map_item": "EXP-002",
-    "style": "match-nodes",
-    "difficulty": 2,
-    "prompt": "Match each Express response call to what it sends.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each Express response call to what it sends.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "res.send('Hello')" },
-        { "id": "L2", "label": "res.json({ ok: true })" },
-        { "id": "L3", "label": "res.status(404).send('Missing')" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Not Found status with text" },
-        { "id": "R2", "label": "JSON object with application/json" },
-        { "id": "R3", "label": "Plain text or HTML string" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R2" },
-        { "from": "L3", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R2", "L3->R1"],
-    "acceptedVariants": [],
-    "explanation": "res.send handles text/HTML, res.json sends JSON, and res.status(...) sets the HTTP status code.",
-    "trap": "Thinking res.status(404) alone finishes the response.",
-    "feedback": {
-      "onCorrect": "All three matched cleanly!",
-      "onWrong": "Check each method: send() for text, json() for JSON, status() sets the code."
-    },
-    "tags": ["res-send", "res-json", "res-status"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-002-05",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "res.send vs res.json & Intro Errors",
-    "coverage_map_item": "EXP-002",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about testing Express routes in a browser.",
-    "code": null,
-    "payload": {
-      "statement": "Typing http://localhost:5000/users into the browser address bar sends a GET request.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "Navigating to a URL in a browser address bar always performs an HTTP GET request.",
-    "trap": "Trying to test POST routes directly from the browser URL bar.",
-    "feedback": {
-      "onCorrect": "True! Address bar = GET request.",
-      "onWrong": "Actually true — browser address bars only send GET requests."
-    },
-    "tags": ["browser", "get"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-003-01",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Methods",
-    "coverage_map_item": "EXP-003",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each HTTP method to its standard API meaning.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each HTTP method to its standard API meaning.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "GET" },
-        { "id": "L2", "label": "POST" },
-        { "id": "L3", "label": "PATCH" },
-        { "id": "L4", "label": "DELETE" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Remove a resource" },
-        { "id": "R2", "label": "Fetch/read data" },
-        { "id": "R3", "label": "Partially update a resource" },
-        { "id": "R4", "label": "Create a new resource" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R3" },
-        { "from": "L4", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R4", "L3->R3", "L4->R1"],
-    "acceptedVariants": [],
-    "explanation": "GET reads, POST creates, PATCH partially updates, and DELETE removes resources.",
-    "trap": "Confusing POST and PATCH.",
-    "feedback": {
-      "onCorrect": "REST verbs on lock!",
-      "onWrong": "Remember: GET = read, POST = create, PATCH = partial update, DELETE = remove."
-    },
-    "tags": ["http-methods", "rest"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-003-02",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Methods",
-    "coverage_map_item": "EXP-003",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "A user submits a signup form to create a new account. Which HTTP method fits best?",
-    "code": null,
-    "payload": {
-      "prompt": "A user submits a signup form to create a new account. Which HTTP method fits best?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "GET" },
-        { "id": "b", "label": "POST" },
-        { "id": "c", "label": "DELETE" },
-        { "id": "d", "label": "HEAD" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "POST is used to submit data to create a new resource such as a user account.",
-    "trap": "Using GET to create accounts or send passwords in a URL.",
-    "feedback": {
-      "onCorrect": "POST it! Creating new resources = POST.",
-      "onWrong": "Use POST when creating a new account or resource."
-    },
-    "tags": ["post", "http-methods"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-003-03",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Methods",
-    "coverage_map_item": "EXP-003",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What is the main difference between PUT and PATCH?",
-    "code": null,
-    "payload": {
-      "prompt": "What is the main difference between PUT and PATCH?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "PUT replaces the whole resource; PATCH updates only selected fields" },
-        { "id": "b", "label": "PUT deletes data; PATCH reads data" },
-        { "id": "c", "label": "PUT is only for React; PATCH is only for MongoDB" },
-        { "id": "d", "label": "They are not valid HTTP methods" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "PUT sends a full replacement representation, while PATCH applies a partial update.",
-    "trap": "Treating PUT and PATCH as completely unrelated.",
-    "feedback": {
-      "onCorrect": "PUT = full replace, PATCH = partial fix!",
-      "onWrong": "Think of PATCH like patching just one part, and PUT like replacing the whole item."
-    },
-    "tags": ["put", "patch", "http-methods"],
+    "tags": [
+      "read-error",
+      "404",
+      "express"
+    ],
     "status": "draft"
   },
   {
@@ -629,11 +100,19 @@
       "language": "javascript",
       "inputMode": "typed",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["delete"], "caseSensitive": true }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "delete"
+          ],
+          "caseSensitive": true
+        }
       ],
       "wordBank": []
     },
-    "correctAnswer": ["delete"],
+    "correctAnswer": [
+      "delete"
+    ],
     "acceptedVariants": [],
     "explanation": "Express exposes app.delete() to handle HTTP DELETE requests.",
     "trap": "Typing remove instead of delete.",
@@ -641,7 +120,165 @@
       "onCorrect": "app.delete() nailed!",
       "onWrong": "Express route methods match HTTP verbs: use app.delete()."
     },
-    "tags": ["delete", "express"],
+    "tags": [
+      "delete",
+      "express"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-exp-004-06",
+    "level": "learner",
+    "category": "express",
+    "topic": "Express Basics",
+    "subtopic": "HTTP Status Codes",
+    "coverage_map_item": "EXP-004",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Which 3-digit HTTP status code means \"Not Found\"?",
+    "code": null,
+    "payload": {
+      "prompt": "Which 3-digit HTTP status code means \"Not Found\"?",
+      "code": null,
+      "maxLength": 10,
+      "requiredKeywordGroups": [
+        [
+          "404"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "404"
+    },
+    "correctAnswer": "404",
+    "acceptedVariants": [],
+    "explanation": "404 Not Found means the requested URL or resource does not exist on the server.",
+    "trap": "Confusing 404 with 400 or 500.",
+    "feedback": {
+      "onCorrect": "404 — the most famous status code on the web!",
+      "onWrong": "Not Found is 404."
+    },
+    "tags": [
+      "404",
+      "status-codes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-exp-001-05",
+    "level": "learner",
+    "category": "express",
+    "topic": "Express Basics",
+    "subtopic": "Minimal App, Routes, req & res",
+    "coverage_map_item": "EXP-001",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so this route responds with \"Pong\".",
+    "code": "app.get('/ping', (req, res) => {\n  req.send('Pong');\n});",
+    "payload": {
+      "prompt": "Fix line 2 so this route responds with \"Pong\".",
+      "code": "app.get('/ping', (req, res) => {\n  req.send('Pong');\n});",
+      "language": "javascript",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "res.send('Pong');",
+        "res.send(\"Pong\");"
+      ]
+    },
+    "correctAnswer": "res.send('Pong');",
+    "acceptedVariants": [
+      "res.send(\"Pong\");"
+    ],
+    "explanation": "Responses are sent via res.send(...), not req.send(...).",
+    "trap": "Calling .send() on req instead of res.",
+    "feedback": {
+      "onCorrect": "Pong! Always reply using res.",
+      "onWrong": "Change req.send to res.send."
+    },
+    "tags": [
+      "res",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-exp-002-04",
+    "level": "learner",
+    "category": "express",
+    "topic": "Express Basics",
+    "subtopic": "res.send vs res.json & Intro Errors",
+    "coverage_map_item": "EXP-002",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each Express response call to what it sends.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each Express response call to what it sends.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "res.send('Hello')"
+        },
+        {
+          "id": "L2",
+          "label": "res.json({ ok: true })"
+        },
+        {
+          "id": "L3",
+          "label": "res.status(404).send('Missing')"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Not Found status with text"
+        },
+        {
+          "id": "R2",
+          "label": "JSON object with application/json"
+        },
+        {
+          "id": "R3",
+          "label": "Plain text or HTML string"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R3"
+        },
+        {
+          "from": "L2",
+          "to": "R2"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R3",
+      "L2->R2",
+      "L3->R1"
+    ],
+    "acceptedVariants": [],
+    "explanation": "res.send handles text/HTML, res.json sends JSON, and res.status(...) sets the HTTP status code.",
+    "trap": "Thinking res.status(404) alone finishes the response.",
+    "feedback": {
+      "onCorrect": "All three matched cleanly!",
+      "onWrong": "Check each method: send() for text, json() for JSON, status() sets the code."
+    },
+    "tags": [
+      "res-send",
+      "res-json",
+      "res-status"
+    ],
     "status": "draft"
   },
   {
@@ -667,122 +304,167 @@
       "onCorrect": "True! Never delete data on a GET request.",
       "onWrong": "Actually true — GET should stay read-only."
     },
-    "tags": ["get", "rest"],
+    "tags": [
+      "get",
+      "rest"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-exp-003-06",
+    "id": "lrn-exp-004-10",
     "level": "learner",
     "category": "express",
     "topic": "Express Basics",
-    "subtopic": "HTTP Methods",
-    "coverage_map_item": "EXP-003",
+    "subtopic": "HTTP Status Codes",
+    "coverage_map_item": "EXP-004",
     "style": "mcq",
-    "difficulty": 2,
-    "prompt": "A user updates only their bio on their profile page. Which method best fits?",
-    "code": null,
+    "difficulty": 3,
+    "prompt": "A GET /items request succeeds and returns an array of items. What status code does Express send by default?",
+    "code": "app.get('/items', (req, res) => {\n  res.json([]);\n});",
     "payload": {
-      "prompt": "A user updates only their bio on their profile page. Which method best fits?",
-      "code": null,
-      "language": null,
+      "prompt": "A GET /items request succeeds and returns an array of items. What status code does Express send by default?",
+      "code": "app.get('/items', (req, res) => {\n  res.json([]);\n});",
+      "language": "javascript",
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "GET" },
-        { "id": "b", "label": "PATCH" },
-        { "id": "c", "label": "DELETE" },
-        { "id": "d", "label": "POST" }
+        {
+          "id": "a",
+          "label": "200"
+        },
+        {
+          "id": "b",
+          "label": "201"
+        },
+        {
+          "id": "c",
+          "label": "404"
+        },
+        {
+          "id": "d",
+          "label": "500"
+        }
       ],
-      "correctOptionIds": ["b"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
-    "correctAnswer": "b",
+    "correctAnswer": "a",
     "acceptedVariants": [],
-    "explanation": "Updating a single field on an existing resource is a partial update, which maps to PATCH.",
-    "trap": "Using GET or POST for partial profile edits.",
+    "explanation": "res.json() and res.send() default to HTTP 200 OK when no other status is specified.",
+    "trap": "Thinking an empty array [] automatically triggers 404.",
     "feedback": {
-      "onCorrect": "PATCH is the clean fit for partial updates!",
-      "onWrong": "Updating just one field of an existing resource = PATCH."
+      "onCorrect": "200 OK! An empty list is still a successful query.",
+      "onWrong": "Empty results are still 200 OK by default."
     },
-    "tags": ["patch", "http-methods"],
+    "tags": [
+      "200",
+      "express"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-exp-003-07",
+    "id": "lrn-exp-001-01",
     "level": "learner",
     "category": "express",
     "topic": "Express Basics",
-    "subtopic": "HTTP Methods",
-    "coverage_map_item": "EXP-003",
-    "style": "short-answer",
+    "subtopic": "Minimal App, Routes, req & res",
+    "coverage_map_item": "EXP-001",
+    "style": "arrange-code",
+    "difficulty": 1,
+    "prompt": "Arrange these lines into a working minimal Express server.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange these lines into a working minimal Express server.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l3",
+          "text": "app.get('/', (req, res) => res.send('OK'));"
+        },
+        {
+          "id": "l1",
+          "text": "const express = require('express');"
+        },
+        {
+          "id": "l4",
+          "text": "app.listen(5000);"
+        },
+        {
+          "id": "l2",
+          "text": "const app = express();"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "acceptedVariants": [],
+    "explanation": "First import express, create the app instance, register routes, then start listening on a port.",
+    "trap": "Calling app.get before creating app, or listening before importing.",
+    "feedback": {
+      "onCorrect": "Server's up! Import -> app() -> routes -> listen().",
+      "onWrong": "Check the order: import express, create app, add route, then listen."
+    },
+    "tags": [
+      "express",
+      "setup"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-exp-002-03",
+    "level": "learner",
+    "category": "express",
+    "topic": "Express Basics",
+    "subtopic": "res.send vs res.json & Intro Errors",
+    "coverage_map_item": "EXP-002",
+    "style": "read-error",
     "difficulty": 2,
-    "prompt": "Which HTTP method is used to fetch a list of products without changing anything on the server?",
-    "code": null,
+    "prompt": "Starting your Express server throws this error. What happened?",
+    "code": "Error: listen EADDRINUSE: address already in use :::5000",
     "payload": {
-      "prompt": "Which HTTP method is used to fetch a list of products without changing anything on the server?",
-      "code": null,
-      "maxLength": 20,
-      "requiredKeywordGroups": [
-        ["get"]
+      "prompt": "Starting your Express server throws this error. What happened?",
+      "logOutput": "Error: listen EADDRINUSE: address already in use :::5000",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "c1",
+          "label": "Another process is already running on port 5000"
+        },
+        {
+          "id": "c2",
+          "label": "The route '/5000' is missing"
+        },
+        {
+          "id": "c3",
+          "label": "Express is not installed"
+        }
       ],
-      "forbiddenKeywords": [],
-      "rubricHint": "Identifies GET as the read method."
+      "correctAnswer": "c1"
     },
-    "correctAnswer": "GET",
-    "acceptedVariants": ["get"],
-    "explanation": "GET requests retrieve data from the server without modifying state.",
-    "trap": "Naming POST or FETCH.",
-    "feedback": {
-      "onCorrect": "GET it!",
-      "onWrong": "The HTTP verb for reading data is GET."
-    },
-    "tags": ["get", "http-methods"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-003-08",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Methods",
-    "coverage_map_item": "EXP-003",
-    "style": "match-nodes",
-    "difficulty": 3,
-    "prompt": "Review these endpoint mappings and mark any wrong connections.",
-    "code": null,
-    "payload": {
-      "prompt": "Review these endpoint mappings and mark any wrong connections.",
-      "mode": "review",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "GET /tasks" },
-        { "id": "L2", "label": "POST /tasks" },
-        { "id": "L3", "label": "DELETE /tasks/5" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Fetch all tasks" },
-        { "id": "R2", "label": "Create a new task" },
-        { "id": "R3", "label": "Remove task 5" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R1" },
-        { "from": "L2", "to": "R2" },
-        { "from": "L3", "to": "R3" }
-      ],
-      "prewiredEdges": [
-        { "id": "E1", "from": "L1", "to": "R1", "isWrong": false },
-        { "id": "E2", "from": "L2", "to": "R3", "isWrong": true },
-        { "id": "E3", "from": "L3", "to": "R2", "isWrong": true }
-      ],
-      "reviewGoal": "mark-wrong-edges"
-    },
-    "correctAnswer": ["E2", "E3"],
+    "correctAnswer": "c1",
     "acceptedVariants": [],
-    "explanation": "GET /tasks fetches all tasks (right), whereas POST and DELETE meanings were swapped.",
-    "trap": "Overlooking mismatched HTTP verbs.",
+    "explanation": "EADDRINUSE means 'Error: Address Already In Use' — another server or old terminal tab is still using port 5000.",
+    "trap": "Not realizing an older Node process is still running in another terminal.",
     "feedback": {
-      "onCorrect": "Nice audit — POST creates and DELETE removes.",
-      "onWrong": "E2 and E3 swapped Create and Remove."
+      "onCorrect": "Classic! Close the old terminal or pick another port.",
+      "onWrong": "EADDRINUSE = port 5000 is already occupied by another process."
     },
-    "tags": ["http-methods", "review"],
+    "tags": [
+      "eaddrinuse",
+      "port",
+      "read-error"
+    ],
     "status": "draft"
   },
   {
@@ -802,11 +484,19 @@
       "language": "javascript",
       "inputMode": "typed",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["post"], "caseSensitive": true }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "post"
+          ],
+          "caseSensitive": true
+        }
       ],
       "wordBank": []
     },
-    "correctAnswer": ["post"],
+    "correctAnswer": [
+      "post"
+    ],
     "acceptedVariants": [],
     "explanation": "Creating a resource (which returns 201 Created) is handled by app.post().",
     "trap": "Using app.get for a route that returns 201 Created.",
@@ -814,254 +504,10 @@
       "onCorrect": "app.post() + 201 Created — clean!",
       "onWrong": "Creating a comment uses app.post()."
     },
-    "tags": ["post", "express"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-003-10",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Methods",
-    "coverage_map_item": "EXP-003",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Can /users accept both GET /users and POST /users in the same Express app?",
-    "code": null,
-    "payload": {
-      "prompt": "Can /users accept both GET /users and POST /users in the same Express app?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Yes, HTTP method + path together identify the route" },
-        { "id": "b", "label": "No, paths must be unique regardless of method" },
-        { "id": "c", "label": "Only if they use different ports" },
-        { "id": "d", "label": "Only in MongoDB" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Express matches both the HTTP verb and the URL path, so GET /users and POST /users are distinct routes.",
-    "trap": "Thinking two endpoints cannot share the same /users path.",
-    "feedback": {
-      "onCorrect": "Yep! Method + path = unique route.",
-      "onWrong": "REST APIs reuse paths like /users across GET, POST, etc."
-    },
-    "tags": ["routes", "rest"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-004-01",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each HTTP status code to its meaning.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each HTTP status code to its meaning.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "200" },
-        { "id": "L2", "label": "201" },
-        { "id": "L3", "label": "404" },
-        { "id": "L4", "label": "500" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Not Found" },
-        { "id": "R2", "label": "Internal Server Error" },
-        { "id": "R3", "label": "OK" },
-        { "id": "R4", "label": "Created" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "200 is OK, 201 is Created, 404 is Not Found, and 500 is Internal Server Error.",
-    "trap": "Mixing up 200 and 201, or 404 and 500.",
-    "feedback": {
-      "onCorrect": "Status codes memorized like a pro!",
-      "onWrong": "2xx = success, 4xx = client issue, 5xx = server error."
-    },
-    "tags": ["status-codes", "http"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-004-02",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "A client sends invalid JSON or is missing a required field. Which status code should the API return?",
-    "code": null,
-    "payload": {
-      "prompt": "A client sends invalid JSON or is missing a required field. Which status code should the API return?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "200" },
-        { "id": "b", "label": "400" },
-        { "id": "c", "label": "404" },
-        { "id": "d", "label": "201" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "400 Bad Request signals that the client sent malformed or invalid input.",
-    "trap": "Returning 500 or 404 for bad client input.",
-    "feedback": {
-      "onCorrect": "400 Bad Request — clear and helpful for clients.",
-      "onWrong": "Invalid client input is a 400 Bad Request."
-    },
-    "tags": ["400", "status-codes"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-004-03",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "How do 401 and 403 differ?",
-    "code": null,
-    "payload": {
-      "prompt": "How do 401 and 403 differ?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "401 means not logged in/authenticated; 403 means logged in but not allowed" },
-        { "id": "b", "label": "401 means server crash; 403 means missing page" },
-        { "id": "c", "label": "401 means created; 403 means updated" },
-        { "id": "d", "label": "They mean the exact same thing" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "401 Unauthorized means authentication is missing or invalid; 403 Forbidden means you are known, but lack permission.",
-    "trap": "Using 401 and 403 interchangeably.",
-    "feedback": {
-      "onCorrect": "401 = who are you?, 403 = I know you, still no!",
-      "onWrong": "Remember: 401 = unauthenticated, 403 = forbidden/no permission."
-    },
-    "tags": ["401", "403", "status-codes"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-004-04",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Set the standard status code after creating a new user.",
-    "code": "app.post('/users', (req, res) => {\n  res.status({{0}}).json({ created: true });\n});",
-    "payload": {
-      "prompt": "Set the standard status code after creating a new user.",
-      "template": "app.post('/users', (req, res) => {\n  res.status({{0}}).json({ created: true });\n});",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["201"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["201"],
-    "acceptedVariants": [],
-    "explanation": "201 Created is the standard HTTP status code when a POST request creates a new resource.",
-    "trap": "Always returning 200 even when creating new items.",
-    "feedback": {
-      "onCorrect": "201 Created!",
-      "onWrong": "New resource created = 201."
-    },
-    "tags": ["201", "status-codes"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-004-05",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "read-error",
-    "difficulty": 2,
-    "prompt": "A frontend fetch receives status 500 from POST /checkout. Where is the bug most likely?",
-    "code": "POST /checkout 500 (Internal Server Error)",
-    "payload": {
-      "prompt": "A frontend fetch receives status 500 from POST /checkout. Where is the bug most likely?",
-      "logOutput": "POST /checkout 500 (Internal Server Error)",
-      "responseMode": "tap-cause",
-      "options": [
-        { "id": "c1", "label": "An unhandled exception or crash on the backend server" },
-        { "id": "c2", "label": "A CSS typo in the button" },
-        { "id": "c3", "label": "The user typed the wrong password" }
-      ],
-      "correctAnswer": "c1"
-    },
-    "correctAnswer": "c1",
-    "acceptedVariants": [],
-    "explanation": "5xx status codes mean the server encountered an unexpected error while processing the request.",
-    "trap": "Blaming the frontend CSS for a 500 server error.",
-    "feedback": {
-      "onCorrect": "Time to check those backend logs!",
-      "onWrong": "500 Internal Server Error points to a backend crash or unhandled bug."
-    },
-    "tags": ["500", "debugging"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-exp-004-06",
-    "level": "learner",
-    "category": "express",
-    "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "short-answer",
-    "difficulty": 2,
-    "prompt": "Which 3-digit HTTP status code means \"Not Found\"?",
-    "code": null,
-    "payload": {
-      "prompt": "Which 3-digit HTTP status code means \"Not Found\"?",
-      "code": null,
-      "maxLength": 10,
-      "requiredKeywordGroups": [
-        ["404"]
-      ],
-      "forbiddenKeywords": [],
-      "rubricHint": "404"
-    },
-    "correctAnswer": "404",
-    "acceptedVariants": [],
-    "explanation": "404 Not Found means the requested URL or resource does not exist on the server.",
-    "trap": "Confusing 404 with 400 or 500.",
-    "feedback": {
-      "onCorrect": "404 — the most famous status code on the web!",
-      "onWrong": "Not Found is 404."
-    },
-    "tags": ["404", "status-codes"],
+    "tags": [
+      "post",
+      "express"
+    ],
     "status": "draft"
   },
   {
@@ -1087,39 +533,138 @@
       "onCorrect": "True! 2xx good, 4xx client's fault, 5xx server's fault.",
       "onWrong": "Actually true — that's the core HTTP status grouping."
     },
-    "tags": ["status-codes", "http"],
+    "tags": [
+      "status-codes",
+      "http"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-exp-004-08",
+    "id": "lrn-exp-001-09",
     "level": "learner",
     "category": "express",
     "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "fill-blank",
+    "subtopic": "Minimal App, Routes, req & res",
+    "coverage_map_item": "EXP-001",
+    "style": "spot-line",
     "difficulty": 3,
-    "prompt": "Return 404 when the requested user is not found.",
-    "code": "if (!user) {\n  return res.status({{0}}).json({ error: 'Not found' });\n}",
+    "prompt": "Tap the line that causes a path bug in this route.",
+    "code": "app.get('about', (req, res) => {\n  res.send('About page');\n});",
     "payload": {
-      "prompt": "Return 404 when the requested user is not found.",
-      "template": "if (!user) {\n  return res.status({{0}}).json({ error: 'Not found' });\n}",
+      "prompt": "Tap the line that causes a path bug in this route.",
       "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["404"], "caseSensitive": true }
+      "lines": [
+        "app.get('about', (req, res) => {",
+        "  res.send('About page');",
+        "});"
       ],
-      "wordBank": []
+      "buggyLineIndices": [
+        0
+      ]
     },
-    "correctAnswer": ["404"],
+    "correctAnswer": 0,
     "acceptedVariants": [],
-    "explanation": "When a requested record does not exist, return 404 Not Found.",
-    "trap": "Returning 200 with null or an error message.",
+    "explanation": "Route paths in Express must start with a forward slash ('/about'), otherwise 'about' won't match /about.",
+    "trap": "Omitting the leading / in Express route paths.",
     "feedback": {
-      "onCorrect": "Clean 404 guard!",
-      "onWrong": "Missing resource = 404."
+      "onCorrect": "Sharp! Express paths need that leading '/'.",
+      "onWrong": "Check line 1 — 'about' is missing its leading '/'."
     },
-    "tags": ["404", "express"],
+    "tags": [
+      "routes",
+      "path"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-exp-002-01",
+    "level": "learner",
+    "category": "express",
+    "topic": "Express Basics",
+    "subtopic": "res.send vs res.json & Intro Errors",
+    "coverage_map_item": "EXP-002",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which response method is specifically meant for sending structured JSON data from an API route?",
+    "code": null,
+    "payload": {
+      "prompt": "Which response method is specifically meant for sending structured JSON data from an API route?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "res.json()"
+        },
+        {
+          "id": "b",
+          "label": "res.print()"
+        },
+        {
+          "id": "c",
+          "label": "req.json()"
+        },
+        {
+          "id": "d",
+          "label": "app.json()"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "res.json(data) converts a JS object or array to JSON and sets the Content-Type to application/json.",
+    "trap": "Calling .json() on req or app instead of res.",
+    "feedback": {
+      "onCorrect": "Clean API reply with res.json()!",
+      "onWrong": "Use res.json() to send JSON responses."
+    },
+    "tags": [
+      "res-json",
+      "api"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-exp-003-07",
+    "level": "learner",
+    "category": "express",
+    "topic": "Express Basics",
+    "subtopic": "HTTP Methods",
+    "coverage_map_item": "EXP-003",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "Which HTTP method is used to fetch a list of products without changing anything on the server?",
+    "code": null,
+    "payload": {
+      "prompt": "Which HTTP method is used to fetch a list of products without changing anything on the server?",
+      "code": null,
+      "maxLength": 20,
+      "requiredKeywordGroups": [
+        [
+          "get"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "Identifies GET as the read method."
+    },
+    "correctAnswer": "GET",
+    "acceptedVariants": [
+      "get"
+    ],
+    "explanation": "GET requests retrieve data from the server without modifying state.",
+    "trap": "Naming POST or FETCH.",
+    "feedback": {
+      "onCorrect": "GET it!",
+      "onWrong": "The HTTP verb for reading data is GET."
+    },
+    "tags": [
+      "get",
+      "http-methods"
+    ],
     "status": "draft"
   },
   {
@@ -1138,25 +683,66 @@
       "mode": "connect",
       "cardinality": "one-to-one",
       "leftNodes": [
-        { "id": "L1", "label": "Missing email field in body" },
-        { "id": "L2", "label": "Not logged in" },
-        { "id": "L3", "label": "Logged in as user, opens /admin" },
-        { "id": "L4", "label": "Server crashed on null read" }
+        {
+          "id": "L1",
+          "label": "Missing email field in body"
+        },
+        {
+          "id": "L2",
+          "label": "Not logged in"
+        },
+        {
+          "id": "L3",
+          "label": "Logged in as user, opens /admin"
+        },
+        {
+          "id": "L4",
+          "label": "Server crashed on null read"
+        }
       ],
       "rightNodes": [
-        { "id": "R1", "label": "403" },
-        { "id": "R2", "label": "500" },
-        { "id": "R3", "label": "400" },
-        { "id": "R4", "label": "401" }
+        {
+          "id": "R1",
+          "label": "403"
+        },
+        {
+          "id": "R2",
+          "label": "500"
+        },
+        {
+          "id": "R3",
+          "label": "400"
+        },
+        {
+          "id": "R4",
+          "label": "401"
+        }
       ],
       "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
+        {
+          "from": "L1",
+          "to": "R3"
+        },
+        {
+          "from": "L2",
+          "to": "R4"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        },
+        {
+          "from": "L4",
+          "to": "R2"
+        }
       ]
     },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
+    "correctAnswer": [
+      "L1->R3",
+      "L2->R4",
+      "L3->R1",
+      "L4->R2"
+    ],
     "acceptedVariants": [],
     "explanation": "400 for bad input, 401 for unauthenticated, 403 for forbidden role, and 500 for server crash.",
     "trap": "Swapping 401 and 403.",
@@ -1164,42 +750,92 @@
       "onCorrect": "All 4 error codes nailed!",
       "onWrong": "Check 401 (not logged in) vs 403 (logged in, wrong role)."
     },
-    "tags": ["400", "401", "403", "500"],
+    "tags": [
+      "400",
+      "401",
+      "403",
+      "500"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-exp-004-10",
+    "id": "lrn-exp-001-07",
     "level": "learner",
     "category": "express",
     "topic": "Express Basics",
-    "subtopic": "HTTP Status Codes",
-    "coverage_map_item": "EXP-004",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "A GET /items request succeeds and returns an array of items. What status code does Express send by default?",
-    "code": "app.get('/items', (req, res) => {\n  res.json([]);\n});",
+    "subtopic": "Minimal App, Routes, req & res",
+    "coverage_map_item": "EXP-001",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the route that handles GET requests to /health.",
+    "code": "app.{{0}}('{{1}}', (req, res) => {\n  res.send('OK');\n});",
     "payload": {
-      "prompt": "A GET /items request succeeds and returns an array of items. What status code does Express send by default?",
-      "code": "app.get('/items', (req, res) => {\n  res.json([]);\n});",
+      "prompt": "Complete the route that handles GET requests to /health.",
+      "template": "app.{{0}}('{{1}}', (req, res) => {\n  res.send('OK');\n});",
       "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "200" },
-        { "id": "b", "label": "201" },
-        { "id": "c", "label": "404" },
-        { "id": "d", "label": "500" }
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "get"
+          ],
+          "caseSensitive": true
+        },
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "/health"
+          ],
+          "caseSensitive": true
+        }
       ],
-      "correctOptionIds": ["a"]
+      "wordBank": []
     },
-    "correctAnswer": "a",
+    "correctAnswer": [
+      "get",
+      "/health"
+    ],
     "acceptedVariants": [],
-    "explanation": "res.json() and res.send() default to HTTP 200 OK when no other status is specified.",
-    "trap": "Thinking an empty array [] automatically triggers 404.",
+    "explanation": "app.get('/health', handler) registers a GET route at the /health path.",
+    "trap": "Forgetting the leading slash on '/health'.",
     "feedback": {
-      "onCorrect": "200 OK! An empty list is still a successful query.",
-      "onWrong": "Empty results are still 200 OK by default."
+      "onCorrect": "Route wired cleanly!",
+      "onWrong": "Use app.get and include the leading slash: '/health'."
     },
-    "tags": ["200", "express"],
+    "tags": [
+      "routes",
+      "get"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-exp-002-05",
+    "level": "learner",
+    "category": "express",
+    "topic": "Express Basics",
+    "subtopic": "res.send vs res.json & Intro Errors",
+    "coverage_map_item": "EXP-002",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about testing Express routes in a browser.",
+    "code": null,
+    "payload": {
+      "statement": "Typing http://localhost:5000/users into the browser address bar sends a GET request.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Navigating to a URL in a browser address bar always performs an HTTP GET request.",
+    "trap": "Trying to test POST routes directly from the browser URL bar.",
+    "feedback": {
+      "onCorrect": "True! Address bar = GET request.",
+      "onWrong": "Actually true — browser address bars only send GET requests."
+    },
+    "tags": [
+      "browser",
+      "get"
+    ],
     "status": "draft"
   }
 ]

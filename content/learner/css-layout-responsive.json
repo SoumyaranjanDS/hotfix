@@ -1,130 +1,5 @@
 [
   {
-    "id": "lrn-css-007-01",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each `display` value to its layout behavior.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each `display` value to its layout behavior.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "block" },
-        { "id": "L2", "label": "inline" },
-        { "id": "L3", "label": "inline-block" },
-        { "id": "L4", "label": "none" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Sits inline AND respects width/height" },
-        { "id": "R2", "label": "Removed from layout & invisible" },
-        { "id": "R3", "label": "New line, fills full available width" },
-        { "id": "R4", "label": "Flows with text, ignores width/height" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "block takes a full line, inline flows with text and ignores width/height, inline-block flows inline while allowing width/height, and none hides it from layout.",
-    "trap": "Trying to set `width` and `height` on a `display: inline` `<span>`.",
-    "feedback": {
-      "onCorrect": "All 4 display modes matched!",
-      "onWrong": "inline ignores width/height; inline-block respects them."
-    },
-    "tags": ["display", "css"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-02",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "How do `display: none;` and `visibility: hidden;` differ?",
-    "code": null,
-    "payload": {
-      "prompt": "How do `display: none;` and `visibility: hidden;` differ?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "`display: none` collapses its space; `visibility: hidden` hides it while keeping its empty space" },
-        { "id": "b", "label": "`visibility: hidden` deletes it from HTML" },
-        { "id": "c", "label": "`display: none` only hides text color" },
-        { "id": "d", "label": "They are identical" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`display: none` removes the element from layout flow, while `visibility: hidden` leaves an invisible gap of the same size.",
-    "trap": "Using `visibility: hidden` and wondering why an empty gap remains.",
-    "feedback": {
-      "onCorrect": "Space collapsed vs space reserved!",
-      "onWrong": "`display: none` frees the space; `visibility: hidden` keeps the gap."
-    },
-    "tags": ["display-none", "visibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-03",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "match-nodes",
-    "difficulty": 2,
-    "prompt": "Match each `position` value to how it behaves.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each `position` value to how it behaves.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "relative" },
-        { "id": "L2", "label": "absolute" },
-        { "id": "L3", "label": "fixed" },
-        { "id": "L4", "label": "sticky" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Pinned relative to viewport on scroll" },
-        { "id": "R2", "label": "Scrolls until threshold, then sticks" },
-        { "id": "R3", "label": "Offset from its own normal position" },
-        { "id": "R4", "label": "Positioned to nearest positioned ancestor" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "relative offsets from itself (and anchors absolute children), absolute anchors to nearest positioned ancestor, fixed stays on viewport, and sticky toggles on scroll.",
-    "trap": "Thinking `absolute` always positions relative to its direct parent even if the parent is `static`.",
-    "feedback": {
-      "onCorrect": "All 4 CSS positions nailed!",
-      "onWrong": "relative = self/anchor, absolute = positioned ancestor, fixed = viewport, sticky = scroll-stick."
-    },
-    "tags": ["position", "css"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-css-007-04",
     "level": "learner",
     "category": "css",
@@ -144,7 +19,9 @@
         "  top: 10px;",
         "}"
       ],
-      "buggyLineIndices": [1]
+      "buggyLineIndices": [
+        1
+      ]
     },
     "correctAnswer": 1,
     "acceptedVariants": [],
@@ -154,274 +31,10 @@
       "onCorrect": "Switch from static to relative/absolute/fixed!",
       "onWrong": "`position: static` ignores `top`, `left`, and `z-index`."
     },
-    "tags": ["static", "position"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-05",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so `.card` acts as the positioning anchor for an `absolute` badge inside it.",
-    "code": ".card {\n  position: static;\n}",
-    "payload": {
-      "prompt": "Fix line 2 so `.card` acts as the positioning anchor for an `absolute` badge inside it.",
-      "code": ".card {\n  position: static;\n}",
-      "language": "css",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["position: relative;"]
-    },
-    "correctAnswer": "position: relative;",
-    "acceptedVariants": [],
-    "explanation": "Giving the parent `.card` `position: relative;` makes it the containing block for any `position: absolute;` child.",
-    "trap": "Leaving the parent `static`, causing the `absolute` child to jump to the page corner.",
-    "feedback": {
-      "onCorrect": "Parent relative + child absolute = pinned badge!",
-      "onWrong": "Set `position: relative;` on `.card`."
-    },
-    "tags": ["relative", "absolute"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-06",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which property controls which overlapping positioned element appears in front?",
-    "code": null,
-    "payload": {
-      "prompt": "Which property controls which overlapping positioned element appears in front?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "z-index" },
-        { "id": "b", "label": "layer-order" },
-        { "id": "c", "label": "depth" },
-        { "id": "d", "label": "stack-top" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`z-index` controls stacking order along the Z-axis (requires a non-static `position`, or flex/grid item).",
-    "trap": "Putting `z-index` on a `static` element without `position: relative`.",
-    "feedback": {
-      "onCorrect": "z-index controls stacking depth!",
-      "onWrong": "Stacking order is controlled by `z-index`."
-    },
-    "tags": ["z-index", "stacking"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-07",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Pin a bottom navigation bar permanently to the bottom of the screen while scrolling.",
-    "code": ".bottom-nav {\n  position: {{0}};\n  bottom: 0;\n}",
-    "payload": {
-      "prompt": "Pin a bottom navigation bar permanently to the bottom of the screen while scrolling.",
-      "template": ".bottom-nav {\n  position: {{0}};\n  bottom: 0;\n}",
-      "language": "css",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["fixed"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["fixed"],
-    "acceptedVariants": [],
-    "explanation": "`position: fixed; bottom: 0;` keeps the bar pinned to the viewport bottom regardless of scroll.",
-    "trap": "Using `absolute` (which scrolls away with the page).",
-    "feedback": {
-      "onCorrect": "Fixed bottom bar!",
-      "onWrong": "Use `position: fixed;` to pin to the viewport."
-    },
-    "tags": ["fixed", "position"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-08",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Why does `position: sticky; top: 0;` fail if you forget to set `top` (or `bottom`/`left`/`right`)?",
-    "code": null,
-    "payload": {
-      "prompt": "Why does `position: sticky; top: 0;` fail if you forget to set `top` (or `bottom`/`left`/`right`)?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Sticky needs at least one offset threshold like `top: 0` to know where to stick" },
-        { "id": "b", "label": "Sticky requires `float: left`" },
-        { "id": "c", "label": "Sticky only works on `<img>`" },
-        { "id": "d", "label": "Sticky is not valid CSS" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Without a threshold offset (usually `top: 0`), `sticky` behaves just like `relative`.",
-    "trap": "Writing `position: sticky;` with no `top: 0;`.",
-    "feedback": {
-      "onCorrect": "Always pair sticky with `top: 0` (or similar)!",
-      "onWrong": "Sticky needs a threshold like `top: 0` to activate."
-    },
-    "tags": ["sticky", "position"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-09",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about `float` in modern CSS.",
-    "code": null,
-    "payload": {
-      "statement": "In modern CSS, Flexbox and Grid replaced `float` for page layouts; `float` is mainly left for wrapping text around an image.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "Use Flexbox/Grid for layouts; `float` is only needed for magazine-style text wrapping around an image.",
-    "trap": "Building modern navbars or grids with `float: left`.",
-    "feedback": {
-      "onCorrect": "True! Flexbox & Grid handle modern layouts.",
-      "onWrong": "Actually true — `float` is legacy for page layout."
-    },
-    "tags": ["float", "layout"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-007-10",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Display & Positioning",
-    "coverage_map_item": "CSS-007",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "An `<span style=\"width: 200px;\">Hi</span>` stays only as wide as `Hi`. Why — what is its default `display`?",
-    "code": null,
-    "payload": {
-      "prompt": "An `<span style=\"width: 200px;\">Hi</span>` stays only as wide as `Hi`. Why — what is its default `display`?",
-      "code": null,
-      "language": "css",
-      "acceptedAnswers": ["inline"],
-      "caseSensitive": false,
-      "ignoreWhitespace": true
-    },
-    "correctAnswer": "inline",
-    "acceptedVariants": [],
-    "explanation": "`<span>` defaults to `display: inline`, which ignores `width` and `height`.",
-    "trap": "Expecting `width: 200px` to resize an inline `<span>`.",
-    "feedback": {
-      "onCorrect": "inline! Switch to inline-block or flex if you need width.",
-      "onWrong": "`<span>` defaults to `inline`, which ignores `width`."
-    },
-    "tags": ["inline", "span"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-01",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Turn `.row` into a flex container and add `12px` spacing between items.",
-    "code": ".row {\n  display: {{0}};\n  {{1}}: 12px;\n}",
-    "payload": {
-      "prompt": "Turn `.row` into a flex container and add `12px` spacing between items.",
-      "template": ".row {\n  display: {{0}};\n  {{1}}: 12px;\n}",
-      "language": "css",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["flex"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": ["gap"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["flex", "gap"],
-    "acceptedVariants": [],
-    "explanation": "`display: flex;` enables Flexbox, and `gap: 12px;` spaces children cleanly without messy margins.",
-    "trap": "Using `margin-right` on every item instead of `gap`.",
-    "feedback": {
-      "onCorrect": "display: flex + gap — clean!",
-      "onWrong": "Use `display: flex;` and `gap: 12px;`."
-    },
-    "tags": ["flexbox", "gap"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-02",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each Flexbox property (in default `flex-direction: row`) to its axis.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each Flexbox property (in default `flex-direction: row`) to its axis.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "justify-content" },
-        { "id": "L2", "label": "align-items" },
-        { "id": "L3", "label": "flex-direction: column" },
-        { "id": "L4", "label": "flex-wrap: wrap" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Lets items move onto multiple lines" },
-        { "id": "R2", "label": "Aligns along the cross axis (vertical in row)" },
-        { "id": "R3", "label": "Stacks flex items top-to-bottom" },
-        { "id": "R4", "label": "Aligns along the main axis (horizontal in row)" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R4" },
-        { "from": "L2", "to": "R2" },
-        { "from": "L3", "to": "R3" },
-        { "from": "L4", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R4", "L2->R2", "L3->R3", "L4->R1"],
-    "acceptedVariants": [],
-    "explanation": "In a row, `justify-content` aligns horizontally (main axis) and `align-items` aligns vertically (cross axis).",
-    "trap": "Swapping `justify-content` and `align-items`.",
-    "feedback": {
-      "onCorrect": "Flex axes mastered!",
-      "onWrong": "justify-content = main axis; align-items = cross axis."
-    },
-    "tags": ["flexbox", "axes"],
+    "tags": [
+      "static",
+      "position"
+    ],
     "status": "draft"
   },
   {
@@ -441,298 +54,45 @@
       "language": "css",
       "inputMode": "typed",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["justify-content", "align-items"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": ["align-items", "justify-content"], "caseSensitive": true }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "justify-content",
+            "align-items"
+          ],
+          "caseSensitive": true
+        },
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "align-items",
+            "justify-content"
+          ],
+          "caseSensitive": true
+        }
       ],
       "wordBank": []
     },
-    "correctAnswer": ["justify-content", "align-items"],
-    "acceptedVariants": [["align-items", "justify-content"]],
+    "correctAnswer": [
+      "justify-content",
+      "align-items"
+    ],
+    "acceptedVariants": [
+      [
+        "align-items",
+        "justify-content"
+      ]
+    ],
     "explanation": "`justify-content: center` + `align-items: center` is the classic Flexbox dead-center pattern.",
     "trap": "Using `align-content` for a single line of items.",
     "feedback": {
       "onCorrect": "Dead-center in 3 lines of Flexbox!",
       "onWrong": "Pair `justify-content: center` and `align-items: center`."
     },
-    "tags": ["flexbox", "centering"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-04",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which `justify-content` value pushes the logo to the far left and the menu button to the far right?",
-    "code": null,
-    "payload": {
-      "prompt": "Which `justify-content` value pushes the logo to the far left and the menu button to the far right?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "space-between" },
-        { "id": "b", "label": "center" },
-        { "id": "c", "label": "flex-start" },
-        { "id": "d", "label": "stretch" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`justify-content: space-between;` puts the first item at the start edge and the last item at the end edge.",
-    "trap": "Using `space-around` when you want items flush to the edges.",
-    "feedback": {
-      "onCorrect": "space-between — instant navbar!",
-      "onWrong": "Use `space-between` to push items to opposite edges."
-    },
-    "tags": ["justify-content", "flexbox"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-05",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "When you set `flex-direction: column;`, what does `justify-content: center;` align?",
-    "code": null,
-    "payload": {
-      "prompt": "When you set `flex-direction: column;`, what does `justify-content: center;` align?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Vertical centering (because main axis is now vertical)" },
-        { "id": "b", "label": "Horizontal centering" },
-        { "id": "c", "label": "Text font-weight" },
-        { "id": "d", "label": "Nothing" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Changing `flex-direction` to `column` rotates the main axis to vertical, so `justify-content` now centers vertically.",
-    "trap": "Assuming `justify-content` always means horizontal.",
-    "feedback": {
-      "onCorrect": "Axis flip understood! Column flips justify-content to vertical.",
-      "onWrong": "In `column`, the main axis is vertical, so `justify-content` centers vertically."
-    },
-    "tags": ["flex-direction", "flexbox"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-06",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "These 6 tag pills overflow the card horizontally instead of wrapping to the next line. Fix line 3.",
-    "code": ".tags {\n  display: flex;\n  flex-wrap: nowrap;\n}",
-    "payload": {
-      "prompt": "These 6 tag pills overflow the card horizontally instead of wrapping to the next line. Fix line 3.",
-      "code": ".tags {\n  display: flex;\n  flex-wrap: nowrap;\n}",
-      "language": "css",
-      "editableLineIndices": [2],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["flex-wrap: wrap;"]
-    },
-    "correctAnswer": "flex-wrap: wrap;",
-    "acceptedVariants": [],
-    "explanation": "`flex-wrap: wrap;` lets flex items flow onto new rows instead of overflowing.",
-    "trap": "Forgetting that flex containers default to `nowrap`.",
-    "feedback": {
-      "onCorrect": "flex-wrap: wrap; fixes horizontal overflow!",
-      "onWrong": "Change `nowrap` to `wrap`: `flex-wrap: wrap;`."
-    },
-    "tags": ["flex-wrap", "flexbox"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-07",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which property goes on a FLEX CHILD (not the parent) to make it grow and fill leftover space?",
-    "code": null,
-    "payload": {
-      "prompt": "Which property goes on a FLEX CHILD (not the parent) to make it grow and fill leftover space?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "flex: 1 (or flex-grow: 1)" },
-        { "id": "b", "label": "justify-content: grow" },
-        { "id": "c", "label": "flex-wrap: grow" },
-        { "id": "d", "label": "align-items: fill" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`flex: 1` (shorthand for `flex-grow: 1; flex-shrink: 1; flex-basis: 0%`) lets a flex child expand into remaining space.",
-    "trap": "Putting `flex: 1` on the parent container instead of the child.",
-    "feedback": {
-      "onCorrect": "flex: 1 on the child!",
-      "onWrong": "Put `flex: 1` (or `flex-grow: 1`) on the flex child item."
-    },
-    "tags": ["flex-grow", "flex-1"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-08",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "match-nodes",
-    "difficulty": 3,
-    "prompt": "Match each flex-item property to what it controls.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each flex-item property to what it controls.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "flex-grow" },
-        { "id": "L2", "label": "flex-shrink" },
-        { "id": "L3", "label": "align-self" },
-        { "id": "L4", "label": "order" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Overrides parent's align-items for 1 child" },
-        { "id": "R2", "label": "Visual sequence of the item" },
-        { "id": "R3", "label": "How much item expands in extra space" },
-        { "id": "R4", "label": "How much item compresses when tight" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "flex-grow expands, flex-shrink compresses, align-self overrides cross-axis alignment for one item, and order changes visual order.",
-    "trap": "Confusing `align-items` (parent) with `align-self` (individual child).",
-    "feedback": {
-      "onCorrect": "All 4 flex-child properties mastered!",
-      "onWrong": "grow expands, shrink compresses, align-self overrides one child, order shifts sequence."
-    },
-    "tags": ["flex-items", "flexbox"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-09",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "What does `flex-shrink: 0;` on an avatar icon inside a narrow flex row prevent?",
-    "code": null,
-    "payload": {
-      "prompt": "What does `flex-shrink: 0;` on an avatar icon inside a narrow flex row prevent?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "It prevents the avatar from being squished narrower when text next to it is long" },
-        { "id": "b", "label": "It hides the avatar" },
-        { "id": "c", "label": "It centers the text" },
-        { "id": "d", "label": "It deletes `gap`" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Flex items default to `flex-shrink: 1`, which squishes icons/avatars next to long text unless `flex-shrink: 0` is set.",
-    "trap": "Letting circular icons squish into ovals on mobile.",
-    "feedback": {
-      "onCorrect": "flex-shrink: 0 saves every mobile icon!",
-      "onWrong": "`flex-shrink: 0` stops flex items from getting squished."
-    },
-    "tags": ["flex-shrink", "mobile"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-008-10",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Flexbox",
-    "coverage_map_item": "CSS-008",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "A flex container is `300px` wide with two items: Item A (`flex: 1`) and Item B (`flex: 2`), `gap: 0`. How wide is Item B?",
-    "code": null,
-    "payload": {
-      "prompt": "A flex container is `300px` wide with two items: Item A (`flex: 1`) and Item B (`flex: 2`), `gap: 0`. How wide is Item B?",
-      "code": null,
-      "language": "css",
-      "acceptedAnswers": ["200px", "200"],
-      "caseSensitive": false,
-      "ignoreWhitespace": true
-    },
-    "correctAnswer": "200px",
-    "acceptedVariants": ["200"],
-    "explanation": "Total shares = 1 + 2 = 3. Item B gets 2/3 of 300px = `200px`.",
-    "trap": "Dividing evenly into 150px each.",
-    "feedback": {
-      "onCorrect": "200px (2/3 of 300px)!",
-      "onWrong": "1 + 2 = 3 shares; Item B gets 2/3 of 300px = 200px."
-    },
-    "tags": ["flex-grow", "math"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-009-01",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "CSS Grid Intro",
-    "coverage_map_item": "CSS-009",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Create a 2-column equal-width grid with `16px` gap.",
-    "code": ".grid {\n  display: {{0}};\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}",
-    "payload": {
-      "prompt": "Create a 2-column equal-width grid with `16px` gap.",
-      "template": ".grid {\n  display: {{0}};\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}",
-      "language": "css",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["grid"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["grid"],
-    "acceptedVariants": [],
-    "explanation": "`display: grid;` activates CSS Grid, and `1fr 1fr` splits available space into two equal fraction columns.",
-    "trap": "Using `grid-template-columns` with `display: flex`.",
-    "feedback": {
-      "onCorrect": "2-column grid ready!",
-      "onWrong": "Set `display: grid;` to enable `grid-template-columns`."
-    },
-    "tags": ["grid", "css"],
+    "tags": [
+      "flexbox",
+      "centering"
+    ],
     "status": "draft"
   },
   {
@@ -750,198 +110,27 @@
       "prompt": "In a `400px` wide grid with `grid-template-columns: 100px 1fr 2fr;` and `gap: 0`, how wide is the middle (`1fr`) column?",
       "code": null,
       "language": "css",
-      "acceptedAnswers": ["100px", "100"],
+      "acceptedAnswers": [
+        "100px",
+        "100"
+      ],
       "caseSensitive": false,
       "ignoreWhitespace": true
     },
     "correctAnswer": "100px",
-    "acceptedVariants": ["100"],
+    "acceptedVariants": [
+      "100"
+    ],
     "explanation": "Leftover space after `100px` is `300px`. Split into 1 + 2 = 3 fractions, so `1fr = 100px`.",
     "trap": "Dividing 400px without subtracting the fixed 100px column first.",
     "feedback": {
       "onCorrect": "100px! `fr` splits remaining free space.",
       "onWrong": "400 - 100 = 300px remaining; 1/3 of 300px = 100px."
     },
-    "tags": ["fr", "grid"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-009-03",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "CSS Grid Intro",
-    "coverage_map_item": "CSS-009",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What is the main difference between Flexbox and CSS Grid?",
-    "code": null,
-    "payload": {
-      "prompt": "What is the main difference between Flexbox and CSS Grid?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Flexbox is 1-dimensional (row OR column); Grid is 2-dimensional (rows AND columns)" },
-        { "id": "b", "label": "Grid only works in IE11" },
-        { "id": "c", "label": "Flexbox cannot use `gap`" },
-        { "id": "d", "label": "Grid cannot center items" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Flexbox excels at 1D rows or columns; Grid excels at 2D layouts with explicit rows and columns.",
-    "trap": "Forcing Flexbox to build rigid 2D card grids.",
-    "feedback": {
-      "onCorrect": "1D Flex, 2D Grid!",
-      "onWrong": "Flexbox = 1D (row or column); Grid = 2D (rows and columns)."
-    },
-    "tags": ["grid", "flexbox"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-009-04",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "CSS Grid Intro",
-    "coverage_map_item": "CSS-009",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Use `repeat()` to create 3 equal `1fr` columns cleanly.",
-    "code": ".grid {\n  display: grid;\n  grid-template-columns: {{0}}(3, 1fr);\n}",
-    "payload": {
-      "prompt": "Use `repeat()` to create 3 equal `1fr` columns cleanly.",
-      "template": ".grid {\n  display: grid;\n  grid-template-columns: {{0}}(3, 1fr);\n}",
-      "language": "css",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["repeat"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["repeat"],
-    "acceptedVariants": [],
-    "explanation": "`repeat(3, 1fr)` is shorthand for `1fr 1fr 1fr`.",
-    "trap": "Writing `loop(3, 1fr)`.",
-    "feedback": {
-      "onCorrect": "repeat(3, 1fr)!",
-      "onWrong": "CSS Grid uses `repeat(count, size)`."
-    },
-    "tags": ["repeat", "grid"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-009-05",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "CSS Grid Intro",
-    "coverage_map_item": "CSS-009",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Which property on a Grid child makes a banner span across 2 columns?",
-    "code": null,
-    "payload": {
-      "prompt": "Which property on a Grid child makes a banner span across 2 columns?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "grid-column: span 2;" },
-        { "id": "b", "label": "colspan: 2;" },
-        { "id": "c", "label": "flex: 2;" },
-        { "id": "d", "label": "grid-width: 2;" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`grid-column: span 2;` makes a grid item span two column tracks.",
-    "trap": "Using HTML's `colspan` in CSS.",
-    "feedback": {
-      "onCorrect": "grid-column: span 2;!",
-      "onWrong": "In CSS Grid, use `grid-column: span 2;`."
-    },
-    "tags": ["grid-column", "grid"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-010-01",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Backgrounds, Borders & Shadows",
-    "coverage_map_item": "CSS-010",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each visual property to its effect.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each visual property to its effect.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "border-radius: 50%" },
-        { "id": "L2", "label": "box-shadow" },
-        { "id": "L3", "label": "background-size: cover" },
-        { "id": "L4", "label": "opacity: 0.5" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Scales background image to fill box" },
-        { "id": "R2", "label": "Makes a square element a circle" },
-        { "id": "R3", "label": "Adds drop shadow around the box" },
-        { "id": "R4", "label": "Makes element 50% transparent" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R3" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R4" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R3", "L3->R1", "L4->R4"],
-    "acceptedVariants": [],
-    "explanation": "border-radius: 50% creates circles on squares, box-shadow adds depth, background-size: cover fills without stretching, and opacity sets transparency.",
-    "trap": "Using `text-shadow` on a card box.",
-    "feedback": {
-      "onCorrect": "All 4 visual effects matched!",
-      "onWrong": "50% radius = circle, box-shadow = drop shadow, cover = fill box."
-    },
-    "tags": ["border-radius", "box-shadow"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-010-02",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Backgrounds, Borders & Shadows",
-    "coverage_map_item": "CSS-010",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Round the corners of `.card` by `16px`.",
-    "code": ".card {\n  {{0}}: 16px;\n}",
-    "payload": {
-      "prompt": "Round the corners of `.card` by `16px`.",
-      "template": ".card {\n  {{0}}: 16px;\n}",
-      "language": "css",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["border-radius"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["border-radius"],
-    "acceptedVariants": [],
-    "explanation": "`border-radius` rounds the corners of an element's box.",
-    "trap": "Writing `corner-radius`.",
-    "feedback": {
-      "onCorrect": "border-radius: 16px;!",
-      "onWrong": "CSS calls rounded corners `border-radius`."
-    },
-    "tags": ["border-radius", "css"],
+    "tags": [
+      "fr",
+      "grid"
+    ],
     "status": "draft"
   },
   {
@@ -959,10 +148,14 @@
       "prompt": "Fix line 2 so the border actually appears (style is missing!).",
       "code": ".box {\n  border: 1px #ffffff;\n}",
       "language": "css",
-      "editableLineIndices": [1],
+      "editableLineIndices": [
+        1
+      ],
       "validationMode": "normalized-line",
       "testCases": [],
-      "acceptedLineFixes": ["border: 1px solid #ffffff;"]
+      "acceptedLineFixes": [
+        "border: 1px solid #ffffff;"
+      ]
     },
     "correctAnswer": "border: 1px solid #ffffff;",
     "acceptedVariants": [],
@@ -972,109 +165,10 @@
       "onCorrect": "Always include `solid` (or dashed/dotted)!",
       "onWrong": "Add `solid`: `border: 1px solid #ffffff;`."
     },
-    "tags": ["border", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-010-04",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Backgrounds, Borders & Shadows",
-    "coverage_map_item": "CSS-010",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "How do `background-size: cover` and `background-size: contain` differ?",
-    "code": null,
-    "payload": {
-      "prompt": "How do `background-size: cover` and `background-size: contain` differ?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "`cover` fills the whole box (cropping edges if needed); `contain` fits the whole image inside without cropping" },
-        { "id": "b", "label": "`contain` crops the image" },
-        { "id": "c", "label": "`cover` repeats the image 4 times" },
-        { "id": "d", "label": "They are identical" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`cover` leaves zero empty space by cropping excess; `contain` shows 100% of the image even if letterbox space remains.",
-    "trap": "Swapping `cover` and `contain`.",
-    "feedback": {
-      "onCorrect": "cover fills & crops; contain fits whole image!",
-      "onWrong": "`cover` covers the whole box; `contain` keeps the entire image visible."
-    },
-    "tags": ["background-size", "css"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-010-05",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Backgrounds, Borders & Shadows",
-    "coverage_map_item": "CSS-010",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "In `box-shadow: 0 8px 24px rgba(0,0,0,0.4);`, what does `24px` control?",
-    "code": null,
-    "payload": {
-      "prompt": "In `box-shadow: 0 8px 24px rgba(0,0,0,0.4);`, what does `24px` control?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Blur radius" },
-        { "id": "b", "label": "Horizontal X offset" },
-        { "id": "c", "label": "Border thickness" },
-        { "id": "d", "label": "Corner radius" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "The `box-shadow` numbers are `offsetX offsetY blurRadius color`.",
-    "trap": "Confusing blur radius with X/Y offset.",
-    "feedback": {
-      "onCorrect": "X=0, Y=8px, Blur=24px!",
-      "onWrong": "3rd value in `box-shadow` is the blur radius."
-    },
-    "tags": ["box-shadow", "css"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-011-01",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Motion Intro (Transitions & Transforms)",
-    "coverage_map_item": "CSS-011",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Smoothly animate `transform` over `0.2s` on hover.",
-    "code": ".btn {\n  {{0}}: transform 0.2s ease;\n}\n.btn:hover { transform: scale(1.04); }",
-    "payload": {
-      "prompt": "Smoothly animate `transform` over `0.2s` on hover.",
-      "template": ".btn {\n  {{0}}: transform 0.2s ease;\n}\n.btn:hover { transform: scale(1.04); }",
-      "language": "css",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["transition"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["transition"],
-    "acceptedVariants": [],
-    "explanation": "`transition` smoothly interpolates property changes between states like `:hover`.",
-    "trap": "Putting `transition` only on `:hover` (so mouse-out snaps abruptly).",
-    "feedback": {
-      "onCorrect": "Silky smooth transition!",
-      "onWrong": "Use `transition: transform 0.2s ease;` on `.btn`."
-    },
-    "tags": ["transition", "motion"],
+    "tags": [
+      "border",
+      "fix-bug"
+    ],
     "status": "draft"
   },
   {
@@ -1093,22 +187,53 @@
       "mode": "connect",
       "cardinality": "one-to-one",
       "leftNodes": [
-        { "id": "L1", "label": "translateY(-4px)" },
-        { "id": "L2", "label": "scale(0.96)" },
-        { "id": "L3", "label": "rotate(45deg)" }
+        {
+          "id": "L1",
+          "label": "translateY(-4px)"
+        },
+        {
+          "id": "L2",
+          "label": "scale(0.96)"
+        },
+        {
+          "id": "L3",
+          "label": "rotate(45deg)"
+        }
       ],
       "rightNodes": [
-        { "id": "R1", "label": "Slightly shrinks on press" },
-        { "id": "R2", "label": "Turns 45 degrees clockwise" },
-        { "id": "R3", "label": "Lifts up 4px without shifting layout" }
+        {
+          "id": "R1",
+          "label": "Slightly shrinks on press"
+        },
+        {
+          "id": "R2",
+          "label": "Turns 45 degrees clockwise"
+        },
+        {
+          "id": "R3",
+          "label": "Lifts up 4px without shifting layout"
+        }
       ],
       "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R1" },
-        { "from": "L3", "to": "R2" }
+        {
+          "from": "L1",
+          "to": "R3"
+        },
+        {
+          "from": "L2",
+          "to": "R1"
+        },
+        {
+          "from": "L3",
+          "to": "R2"
+        }
       ]
     },
-    "correctAnswer": ["L1->R3", "L2->R1", "L3->R2"],
+    "correctAnswer": [
+      "L1->R3",
+      "L2->R1",
+      "L3->R2"
+    ],
     "acceptedVariants": [],
     "explanation": "translate moves, scale resizes, and rotate spins — all on the GPU without triggering layout reflow.",
     "trap": "Animating `margin-top` instead of `transform: translateY()`.",
@@ -1116,209 +241,10 @@
       "onCorrect": "All 3 transforms nailed!",
       "onWrong": "translate = move, scale = resize, rotate = spin."
     },
-    "tags": ["transform", "motion"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-011-03",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Motion Intro (Transitions & Transforms)",
-    "coverage_map_item": "CSS-011",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Why is animating `transform` and `opacity` smoother at 60fps than animating `width` or `top`?",
-    "code": null,
-    "payload": {
-      "prompt": "Why is animating `transform` and `opacity` smoother at 60fps than animating `width` or `top`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "They run on the GPU compositor without recalculating page layout" },
-        { "id": "b", "label": "`width` cannot be animated in CSS" },
-        { "id": "c", "label": "`transform` disables JavaScript" },
-        { "id": "d", "label": "`opacity` ignores `transition`" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`transform` and `opacity` skip expensive browser layout/paint passes and run smoothly on the GPU.",
-    "trap": "Animating `margin`, `top`, or `width` on mobile feeds.",
-    "feedback": {
-      "onCorrect": "60fps compositor-friendly motion!",
-      "onWrong": "`transform` and `opacity` avoid layout recalculation."
-    },
-    "tags": ["performance", "motion"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-011-04",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Motion Intro (Transitions & Transforms)",
-    "coverage_map_item": "CSS-011",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Hovering lifts cleanly, but moving the mouse away snaps instantly! Fix by moving `transition` onto `.card` (line 2).",
-    "code": ".card {\n  /* add transition here */\n}\n.card:hover { transform: translateY(-4px); }",
-    "payload": {
-      "prompt": "Hovering lifts cleanly, but moving the mouse away snaps instantly! Fix by moving `transition` onto `.card` (line 2).",
-      "code": ".card {\n  /* add transition here */\n}\n.card:hover { transform: translateY(-4px); }",
-      "language": "css",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": [
-        "transition: transform 0.2s ease;",
-        "transition: transform 200ms ease;"
-      ]
-    },
-    "correctAnswer": "transition: transform 0.2s ease;",
-    "acceptedVariants": ["transition: transform 200ms ease;"],
-    "explanation": "Putting `transition` on the base `.card` rule makes both hover-in and hover-out animate smoothly.",
-    "trap": "Putting `transition` inside `:hover` only.",
-    "feedback": {
-      "onCorrect": "Smooth both ways!",
-      "onWrong": "Add `transition: transform 0.2s ease;` inside `.card`."
-    },
-    "tags": ["transition", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-011-05",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Motion Intro (Transitions & Transforms)",
-    "coverage_map_item": "CSS-011",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Which CSS at-rule defines multi-step looping animations (like a loading spinner)?",
-    "code": null,
-    "payload": {
-      "prompt": "Which CSS at-rule defines multi-step looping animations (like a loading spinner)?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "@keyframes" },
-        { "id": "b", "label": "@media" },
-        { "id": "c", "label": "@import" },
-        { "id": "d", "label": "@transition" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`@keyframes` defines named animation steps (`from`/`to` or `0%`–`100%`) used by the `animation` property.",
-    "trap": "Guessing `@transition`.",
-    "feedback": {
-      "onCorrect": "@keyframes spin!",
-      "onWrong": "Multi-step CSS animations use `@keyframes`."
-    },
-    "tags": ["keyframes", "animation"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-012-01",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Responsive Design",
-    "coverage_map_item": "CSS-012",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Apply a 2-column grid only on screens `768px` and wider.",
-    "code": "{{0}} (min-width: 768px) {\n  .grid { grid-template-columns: 1fr 1fr; }\n}",
-    "payload": {
-      "prompt": "Apply a 2-column grid only on screens `768px` and wider.",
-      "template": "{{0}} (min-width: 768px) {\n  .grid { grid-template-columns: 1fr 1fr; }\n}",
-      "language": "css",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["@media"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["@media"],
-    "acceptedVariants": [],
-    "explanation": "`@media (min-width: 768px)` applies styles when the viewport is at least 768px wide.",
-    "trap": "Forgetting `@` before `media`.",
-    "feedback": {
-      "onCorrect": "@media breakpoint ready!",
-      "onWrong": "Media queries start with `@media`."
-    },
-    "tags": ["media-query", "responsive"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-012-02",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Responsive Design",
-    "coverage_map_item": "CSS-012",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What does \"mobile-first CSS\" mean?",
-    "code": null,
-    "payload": {
-      "prompt": "What does \"mobile-first CSS\" mean?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Write base styles for small mobile screens first, then add `@media (min-width: ...)` for larger screens" },
-        { "id": "b", "label": "Hide the website on desktop monitors" },
-        { "id": "c", "label": "Use fixed `width: 1200px` everywhere" },
-        { "id": "d", "label": "Only use inline styles" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Mobile-first starts with a clean single-column mobile baseline and progressively enhances via `min-width` breakpoints.",
-    "trap": "Writing desktop-only CSS and fighting `max-width` overrides later.",
-    "feedback": {
-      "onCorrect": "Base = mobile, min-width = tablet/desktop!",
-      "onWrong": "Mobile-first writes mobile styles as the base and scales up with `min-width`."
-    },
-    "tags": ["mobile-first", "responsive"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-012-03",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Responsive Design",
-    "coverage_map_item": "CSS-012",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Images overflow narrow mobile cards! Fix line 2 so images never exceed their container's width.",
-    "code": "img {\n  width: auto;\n}",
-    "payload": {
-      "prompt": "Images overflow narrow mobile cards! Fix line 2 so images never exceed their container's width.",
-      "code": "img {\n  width: auto;\n}",
-      "language": "css",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["max-width: 100%;", "max-width: 100%; height: auto;"]
-    },
-    "correctAnswer": "max-width: 100%;",
-    "acceptedVariants": ["max-width: 100%; height: auto;"],
-    "explanation": "`max-width: 100%;` keeps images from overflowing their parent on small screens while preserving aspect ratio.",
-    "trap": "Forcing `width: 100%` on tiny icons (which stretches them) instead of `max-width: 100%`.",
-    "feedback": {
-      "onCorrect": "Responsive images with max-width: 100%!",
-      "onWrong": "Use `max-width: 100%;` so large images shrink to fit."
-    },
-    "tags": ["responsive-images", "fix-bug"],
+    "tags": [
+      "transform",
+      "motion"
+    ],
     "status": "draft"
   },
   {
@@ -1344,107 +270,10 @@
       "onCorrect": "True! Viewport meta + @media work together.",
       "onWrong": "Actually true — mobile browsers need the viewport meta tag for accurate widths."
     },
-    "tags": ["viewport", "media-query"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-012-05",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "Responsive Design",
-    "coverage_map_item": "CSS-012",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "When `@media (min-width: 640px)` and `@media (min-width: 1024px)` both match a `1280px` screen, which order should they appear in CSS?",
-    "code": null,
-    "payload": {
-      "prompt": "When `@media (min-width: 640px)` and `@media (min-width: 1024px)` both match a `1280px` screen, which order should they appear in CSS?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "640px first, then 1024px (smallest to largest)" },
-        { "id": "b", "label": "1024px first, then 640px" },
-        { "id": "c", "label": "Order never matters" },
-        { "id": "d", "label": "Put them inside `<title>`" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "At 1280px both `min-width` queries are true; placing 1024px after 640px lets the larger breakpoint override cleanly.",
-    "trap": "Putting `640px` after `1024px`, which overrides desktop styles.",
-    "feedback": {
-      "onCorrect": "Smallest to largest for min-width!",
-      "onWrong": "At 1280px both match, so put `640px` before `1024px`."
-    },
-    "tags": ["media-query", "cascade"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-013-01",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "CSS Debugging",
-    "coverage_map_item": "CSS-013",
-    "style": "spot-line",
-    "difficulty": 1,
-    "prompt": "The box stays 0px wide! Tap the buggy line.",
-    "code": ".box {\n  width: 120;\n  height: 40px;\n  background: teal;\n}",
-    "payload": {
-      "prompt": "The box stays 0px wide! Tap the buggy line.",
-      "language": "css",
-      "lines": [
-        ".box {",
-        "  width: 120;",
-        "  height: 40px;",
-        "  background: teal;",
-        "}"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "Non-zero lengths in CSS require a unit (`120px`, `120rem`, etc.); bare `120` is invalid and ignored.",
-    "trap": "Forgetting `px` on non-zero numbers.",
-    "feedback": {
-      "onCorrect": "Missing unit caught! Only `0` can skip units.",
-      "onWrong": "Line 2 has `120` with no unit (`px`)."
-    },
-    "tags": ["units", "debugging"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-css-013-02",
-    "level": "learner",
-    "category": "css",
-    "topic": "CSS Foundations",
-    "subtopic": "CSS Debugging",
-    "coverage_map_item": "CSS-013",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so the button has `16px` horizontal padding.",
-    "code": ".btn {\n  padding: 8px 16;\n}",
-    "payload": {
-      "prompt": "Fix line 2 so the button has `16px` horizontal padding.",
-      "code": ".btn {\n  padding: 8px 16;\n}",
-      "language": "css",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["padding: 8px 16px;"]
-    },
-    "correctAnswer": "padding: 8px 16px;",
-    "acceptedVariants": [],
-    "explanation": "Every non-zero length in shorthand must include its unit (`16px`).",
-    "trap": "Leaving a unit off the second value in shorthand.",
-    "feedback": {
-      "onCorrect": "8px 16px — unit added!",
-      "onWrong": "Add `px` to `16`: `padding: 8px 16px;`."
-    },
-    "tags": ["units", "fix-bug"],
+    "tags": [
+      "viewport",
+      "media-query"
+    ],
     "status": "draft"
   },
   {
@@ -1464,12 +293,26 @@
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "The rule matched, but was overridden by another rule with higher specificity or later order" },
-        { "id": "b", "label": "The browser deleted the CSS file" },
-        { "id": "c", "label": "The property is a comment" },
-        { "id": "d", "label": "You need to restart Node" }
+        {
+          "id": "a",
+          "label": "The rule matched, but was overridden by another rule with higher specificity or later order"
+        },
+        {
+          "id": "b",
+          "label": "The browser deleted the CSS file"
+        },
+        {
+          "id": "c",
+          "label": "The property is a comment"
+        },
+        {
+          "id": "d",
+          "label": "You need to restart Node"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
@@ -1479,75 +322,273 @@
       "onCorrect": "DevTools detective work! Strikethrough = overridden.",
       "onWrong": "Strikethrough means another higher-priority rule overrode it."
     },
-    "tags": ["devtools", "debugging"],
+    "tags": [
+      "devtools",
+      "debugging"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-css-013-04",
+    "id": "lrn-css-007-05",
     "level": "learner",
     "category": "css",
     "topic": "CSS Foundations",
-    "subtopic": "CSS Debugging",
-    "coverage_map_item": "CSS-013",
-    "style": "spot-line",
+    "subtopic": "Display & Positioning",
+    "coverage_map_item": "CSS-007",
+    "style": "fix-bug",
     "difficulty": 2,
-    "prompt": "Why does `<div class=\"card\">` NOT turn dark? Tap the selector bug.",
-    "code": "card {\n  background: #111;\n  color: #fff;\n}",
+    "prompt": "Fix line 2 so `.card` acts as the positioning anchor for an `absolute` badge inside it.",
+    "code": ".card {\n  position: static;\n}",
     "payload": {
-      "prompt": "Why does `<div class=\"card\">` NOT turn dark? Tap the selector bug.",
+      "prompt": "Fix line 2 so `.card` acts as the positioning anchor for an `absolute` badge inside it.",
+      "code": ".card {\n  position: static;\n}",
       "language": "css",
-      "lines": [
-        "card {",
-        "  background: #111;",
-        "  color: #fff;",
-        "}"
+      "editableLineIndices": [
+        1
       ],
-      "buggyLineIndices": [0]
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "position: relative;"
+      ]
     },
-    "correctAnswer": 0,
+    "correctAnswer": "position: relative;",
     "acceptedVariants": [],
-    "explanation": "`card` without a dot looks for a `<card>` HTML tag instead of `class=\"card\"` (`.card`).",
-    "trap": "Forgetting the leading `.` on a class selector.",
+    "explanation": "Giving the parent `.card` `position: relative;` makes it the containing block for any `position: absolute;` child.",
+    "trap": "Leaving the parent `static`, causing the `absolute` child to jump to the page corner.",
     "feedback": {
-      "onCorrect": "Missing `.` on .card!",
-      "onWrong": "Line 1 needs `.card` (with a dot) to match `class=\"card\"`."
+      "onCorrect": "Parent relative + child absolute = pinned badge!",
+      "onWrong": "Set `position: relative;` on `.card`."
     },
-    "tags": ["selectors", "debugging"],
+    "tags": [
+      "relative",
+      "absolute"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-css-013-05",
+    "id": "lrn-css-008-08",
     "level": "learner",
     "category": "css",
     "topic": "CSS Foundations",
-    "subtopic": "CSS Debugging",
-    "coverage_map_item": "CSS-013",
-    "style": "mcq",
+    "subtopic": "Flexbox",
+    "coverage_map_item": "CSS-008",
+    "style": "match-nodes",
     "difficulty": 3,
-    "prompt": "In DevTools, where can you visually inspect an element's exact computed `margin`, `border`, `padding`, and `content` sizes?",
+    "prompt": "Match each flex-item property to what it controls.",
     "code": null,
     "payload": {
-      "prompt": "In DevTools, where can you visually inspect an element's exact computed `margin`, `border`, `padding`, and `content` sizes?",
+      "prompt": "Match each flex-item property to what it controls.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "flex-grow"
+        },
+        {
+          "id": "L2",
+          "label": "flex-shrink"
+        },
+        {
+          "id": "L3",
+          "label": "align-self"
+        },
+        {
+          "id": "L4",
+          "label": "order"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Overrides parent's align-items for 1 child"
+        },
+        {
+          "id": "R2",
+          "label": "Visual sequence of the item"
+        },
+        {
+          "id": "R3",
+          "label": "How much item expands in extra space"
+        },
+        {
+          "id": "R4",
+          "label": "How much item compresses when tight"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R3"
+        },
+        {
+          "from": "L2",
+          "to": "R4"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        },
+        {
+          "from": "L4",
+          "to": "R2"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R3",
+      "L2->R4",
+      "L3->R1",
+      "L4->R2"
+    ],
+    "acceptedVariants": [],
+    "explanation": "flex-grow expands, flex-shrink compresses, align-self overrides cross-axis alignment for one item, and order changes visual order.",
+    "trap": "Confusing `align-items` (parent) with `align-self` (individual child).",
+    "feedback": {
+      "onCorrect": "All 4 flex-child properties mastered!",
+      "onWrong": "grow expands, shrink compresses, align-self overrides one child, order shifts sequence."
+    },
+    "tags": [
+      "flex-items",
+      "flexbox"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-009-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "CSS Grid Intro",
+    "coverage_map_item": "CSS-009",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Use `repeat()` to create 3 equal `1fr` columns cleanly.",
+    "code": ".grid {\n  display: grid;\n  grid-template-columns: {{0}}(3, 1fr);\n}",
+    "payload": {
+      "prompt": "Use `repeat()` to create 3 equal `1fr` columns cleanly.",
+      "template": ".grid {\n  display: grid;\n  grid-template-columns: {{0}}(3, 1fr);\n}",
+      "language": "css",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "repeat"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "repeat"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`repeat(3, 1fr)` is shorthand for `1fr 1fr 1fr`.",
+    "trap": "Writing `loop(3, 1fr)`.",
+    "feedback": {
+      "onCorrect": "repeat(3, 1fr)!",
+      "onWrong": "CSS Grid uses `repeat(count, size)`."
+    },
+    "tags": [
+      "repeat",
+      "grid"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-010-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Backgrounds, Borders & Shadows",
+    "coverage_map_item": "CSS-010",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "How do `background-size: cover` and `background-size: contain` differ?",
+    "code": null,
+    "payload": {
+      "prompt": "How do `background-size: cover` and `background-size: contain` differ?",
       "code": null,
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "The Box Model diagram in the Elements -> Styles/Computed panel" },
-        { "id": "b", "label": "The Network tab" },
-        { "id": "c", "label": "package.json" },
-        { "id": "d", "label": "The Application -> Cookies tab" }
+        {
+          "id": "a",
+          "label": "`cover` fills the whole box (cropping edges if needed); `contain` fits the whole image inside without cropping"
+        },
+        {
+          "id": "b",
+          "label": "`contain` crops the image"
+        },
+        {
+          "id": "c",
+          "label": "`cover` repeats the image 4 times"
+        },
+        {
+          "id": "d",
+          "label": "They are identical"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
-    "explanation": "DevTools' Computed/Styles pane displays an interactive box-model diagram showing live pixel sizes.",
-    "trap": "Guessing spacing values blindly instead of checking the DevTools Box Model.",
+    "explanation": "`cover` leaves zero empty space by cropping excess; `contain` shows 100% of the image even if letterbox space remains.",
+    "trap": "Swapping `cover` and `contain`.",
     "feedback": {
-      "onCorrect": "DevTools Box Model saves hours!",
-      "onWrong": "Check Elements -> Styles/Computed for the live Box Model diagram."
+      "onCorrect": "cover fills & crops; contain fits whole image!",
+      "onWrong": "`cover` covers the whole box; `contain` keeps the entire image visible."
     },
-    "tags": ["devtools", "box-model"],
+    "tags": [
+      "background-size",
+      "css"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-css-011-04",
+    "level": "learner",
+    "category": "css",
+    "topic": "CSS Foundations",
+    "subtopic": "Motion Intro (Transitions & Transforms)",
+    "coverage_map_item": "CSS-011",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Hovering lifts cleanly, but moving the mouse away snaps instantly! Fix by moving `transition` onto `.card` (line 2).",
+    "code": ".card {\n  /* add transition here */\n}\n.card:hover { transform: translateY(-4px); }",
+    "payload": {
+      "prompt": "Hovering lifts cleanly, but moving the mouse away snaps instantly! Fix by moving `transition` onto `.card` (line 2).",
+      "code": ".card {\n  /* add transition here */\n}\n.card:hover { transform: translateY(-4px); }",
+      "language": "css",
+      "editableLineIndices": [
+        1
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "transition: transform 0.2s ease;",
+        "transition: transform 200ms ease;"
+      ]
+    },
+    "correctAnswer": "transition: transform 0.2s ease;",
+    "acceptedVariants": [
+      "transition: transform 200ms ease;"
+    ],
+    "explanation": "Putting `transition` on the base `.card` rule makes both hover-in and hover-out animate smoothly.",
+    "trap": "Putting `transition` inside `:hover` only.",
+    "feedback": {
+      "onCorrect": "Smooth both ways!",
+      "onWrong": "Add `transition: transform 0.2s ease;` inside `.card`."
+    },
+    "tags": [
+      "transition",
+      "fix-bug"
+    ],
     "status": "draft"
   }
 ]

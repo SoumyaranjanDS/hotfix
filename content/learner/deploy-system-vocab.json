@@ -1,85 +1,5 @@
 [
   {
-    "id": "lrn-infra-001-01",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Infrastructure & Web Vocabulary",
-    "subtopic": "Client, Server, Database, API, Port",
-    "coverage_map_item": "INFRA-001",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each core web term to what it does.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each core web term to what it does.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "Client" },
-        { "id": "L2", "label": "Server" },
-        { "id": "L3", "label": "Database" },
-        { "id": "L4", "label": "Port" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Stores persistent app data" },
-        { "id": "R2", "label": "Numbered door for network traffic" },
-        { "id": "R3", "label": "Browser or app making requests" },
-        { "id": "R4", "label": "Program listening and replying" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "The client sends requests to a server listening on a port, and the server reads or saves data in a database.",
-    "trap": "Confusing the server program with the database storage engine.",
-    "feedback": {
-      "onCorrect": "Clean wiring! You just mapped the whole MERN skeleton.",
-      "onWrong": "Careful — a port is a numbered entry point, not where data lives."
-    },
-    "tags": ["client", "server", "database", "port"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-infra-001-02",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Infrastructure & Web Vocabulary",
-    "subtopic": "Client, Server, Database, API, Port",
-    "coverage_map_item": "INFRA-001",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "In http://localhost:5000/api/users, what does 5000 represent?",
-    "code": null,
-    "payload": {
-      "prompt": "In http://localhost:5000/api/users, what does 5000 represent?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "The user ID" },
-        { "id": "b", "label": "The port number" },
-        { "id": "c", "label": "The database name" },
-        { "id": "d", "label": "The HTTP status code" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "The number after the colon in a host address is the port where the server process is listening.",
-    "trap": "Mistaking a port number in a URL for an HTTP status code or query parameter.",
-    "feedback": {
-      "onCorrect": "Spot on — :5000 is the server's listening port.",
-      "onWrong": "Not quite! Status codes come back in responses, while :5000 is the port."
-    },
-    "tags": ["port", "url", "localhost"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-infra-001-03",
     "level": "learner",
     "category": "deploy-system-security",
@@ -96,20 +16,162 @@
       "language": null,
       "inputMode": "word-bank",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["API"], "caseSensitive": false },
-        { "index": 1, "acceptedAnswers": ["endpoints"], "caseSensitive": false }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "API"
+          ],
+          "caseSensitive": false
+        },
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "endpoints"
+          ],
+          "caseSensitive": false
+        }
       ],
-      "wordBank": ["API", "endpoints", "styles", "pixels"]
+      "wordBank": [
+        "API",
+        "endpoints",
+        "styles",
+        "pixels"
+      ]
     },
-    "correctAnswer": ["API", "endpoints"],
-    "acceptedVariants": [["api", "endpoints"]],
+    "correctAnswer": [
+      "API",
+      "endpoints"
+    ],
+    "acceptedVariants": [
+      [
+        "api",
+        "endpoints"
+      ]
+    ],
     "explanation": "An API (Application Programming Interface) exposes endpoints so clients can request data or actions.",
     "trap": "Thinking an API is a UI screen or CSS stylesheet.",
     "feedback": {
       "onCorrect": "Nailed it — APIs expose structured endpoints.",
       "onWrong": "Pixels and styles belong to the UI, not the API contract."
     },
-    "tags": ["api", "endpoints"],
+    "tags": [
+      "api",
+      "endpoints"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-infra-002-03",
+    "level": "learner",
+    "category": "deploy-system-security",
+    "topic": "Deploy & System Design Vocabulary",
+    "subtopic": "Deploy, Dev vs Prod, Request Cycle",
+    "coverage_map_item": "INFRA-002",
+    "style": "workflow-design",
+    "difficulty": 2,
+    "prompt": "Connect the blocks in order for a basic API request/response cycle.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect the blocks in order for a basic API request/response cycle.",
+      "blocks": [
+        {
+          "id": "b1",
+          "label": "Browser sends HTTP request"
+        },
+        {
+          "id": "b2",
+          "label": "Backend queries Database"
+        },
+        {
+          "id": "b3",
+          "label": "Backend returns JSON response"
+        }
+      ],
+      "correctGraph": {
+        "nodes": [
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "edges": [
+          {
+            "from": "b1",
+            "to": "b2"
+          },
+          {
+            "from": "b2",
+            "to": "b3"
+          }
+        ]
+      }
+    },
+    "correctAnswer": {
+      "nodes": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "edges": [
+        {
+          "from": "b1",
+          "to": "b2"
+        },
+        {
+          "from": "b2",
+          "to": "b3"
+        }
+      ]
+    },
+    "acceptedVariants": [],
+    "explanation": "The browser sends a request to the backend, the backend fetches data from the database, then sends JSON back.",
+    "trap": "Having the browser query the database directly or respond before querying.",
+    "feedback": {
+      "onCorrect": "Textbook request cycle!",
+      "onWrong": "Follow the hop order: Client -> Backend -> Database -> Backend -> Client."
+    },
+    "tags": [
+      "request-cycle",
+      "architecture"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-infra-003-02",
+    "level": "learner",
+    "category": "deploy-system-security",
+    "topic": "Learner Security Basics",
+    "subtopic": "HTTPS & Secrets Hygiene",
+    "coverage_map_item": "INFRA-003",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line in this React file that leaks a secret to anyone visiting the site.",
+    "code": "const API_URL = 'https://api.app.com';\nconst SECRET_KEY = 'sk_live_987654';\nexport function Banner() {\n  return <p>Welcome</p>;\n}",
+    "payload": {
+      "prompt": "Tap the line in this React file that leaks a secret to anyone visiting the site.",
+      "language": "jsx",
+      "lines": [
+        "const API_URL = 'https://api.app.com';",
+        "const SECRET_KEY = 'sk_live_987654';",
+        "export function Banner() {",
+        "  return <p>Welcome</p>;",
+        "}"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Frontend code is downloaded and readable in every visitor's browser, so secret keys must stay on the backend.",
+    "trap": "Thinking client-side JS variables are hidden from users.",
+    "feedback": {
+      "onCorrect": "Good catch! Never ship private API keys in frontend code.",
+      "onWrong": "Look for the private key — anyone can inspect bundled React code."
+    },
+    "tags": [
+      "secrets",
+      "frontend-security"
+    ],
     "status": "draft"
   },
   {
@@ -135,7 +197,158 @@
       "onCorrect": "Myth busted! Persistent databases survive tab closes.",
       "onWrong": "That's a myth — browser tabs come and go, databases persist."
     },
-    "tags": ["database", "persistence"],
+    "tags": [
+      "database",
+      "persistence"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-infra-002-02",
+    "level": "learner",
+    "category": "deploy-system-security",
+    "topic": "Deploy & System Design Vocabulary",
+    "subtopic": "Deploy, Dev vs Prod, Request Cycle",
+    "coverage_map_item": "INFRA-002",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each environment or layer to its role.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each environment or layer to its role.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "Frontend"
+        },
+        {
+          "id": "L2",
+          "label": "Backend"
+        },
+        {
+          "id": "L3",
+          "label": "Development"
+        },
+        {
+          "id": "L4",
+          "label": "Production"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Live environment for real users"
+        },
+        {
+          "id": "R2",
+          "label": "UI rendered in the browser"
+        },
+        {
+          "id": "R3",
+          "label": "Local setup for building and testing"
+        },
+        {
+          "id": "R4",
+          "label": "Server logic, APIs, and DB access"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R2"
+        },
+        {
+          "from": "L2",
+          "to": "R4"
+        },
+        {
+          "from": "L3",
+          "to": "R3"
+        },
+        {
+          "from": "L4",
+          "to": "R1"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R2",
+      "L2->R4",
+      "L3->R3",
+      "L4->R1"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Frontend runs in the browser, backend handles server/DB work, dev is for building locally, and prod serves real users.",
+    "trap": "Mixing up development vs production environments.",
+    "feedback": {
+      "onCorrect": "All four matched cleanly!",
+      "onWrong": "Double-check which terms describe UI/server layers vs local/live environments."
+    },
+    "tags": [
+      "frontend",
+      "backend",
+      "dev",
+      "production"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-infra-003-04",
+    "level": "learner",
+    "category": "deploy-system-security",
+    "topic": "Learner Security Basics",
+    "subtopic": "HTTPS & Secrets Hygiene",
+    "coverage_map_item": "INFRA-003",
+    "style": "short-answer",
+    "difficulty": 3,
+    "prompt": "In one short sentence, why should .env be listed inside .gitignore?",
+    "code": null,
+    "payload": {
+      "prompt": "In one short sentence, why should .env be listed inside .gitignore?",
+      "code": null,
+      "maxLength": 140,
+      "requiredKeywordGroups": [
+        [
+          "secret",
+          "secrets",
+          "password",
+          "passwords",
+          "key",
+          "keys",
+          "credential",
+          "credentials",
+          "token",
+          "tokens"
+        ],
+        [
+          "git",
+          "github",
+          "repo",
+          "repository",
+          "commit",
+          "push",
+          "public",
+          "leak"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "Explains that ignoring .env prevents leaking secrets/keys/passwords into Git/repositories."
+    },
+    "correctAnswer": "So secret keys and passwords are not committed or leaked to Git.",
+    "acceptedVariants": [],
+    "explanation": "Adding .env to .gitignore stops Git from tracking and pushing your private keys and database passwords.",
+    "trap": "Forgetting that Git history keeps pushed secrets even if deleted later.",
+    "feedback": {
+      "onCorrect": "Clear and accurate — keep those keys out of Git history!",
+      "onWrong": "Mention both secrets/keys and preventing them from being committed to Git."
+    },
+    "tags": [
+      "gitignore",
+      "env",
+      "security"
+    ],
     "status": "draft"
   },
   {
@@ -155,12 +368,26 @@
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "Two servers cannot listen on the same port at once" },
-        { "id": "b", "label": "React only works on odd numbers" },
-        { "id": "c", "label": "Port 5000 is reserved for MongoDB only" },
-        { "id": "d", "label": "Browsers block port numbers below 5000" }
+        {
+          "id": "a",
+          "label": "Two servers cannot listen on the same port at once"
+        },
+        {
+          "id": "b",
+          "label": "React only works on odd numbers"
+        },
+        {
+          "id": "c",
+          "label": "Port 5000 is reserved for MongoDB only"
+        },
+        {
+          "id": "d",
+          "label": "Browsers block port numbers below 5000"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
@@ -170,130 +397,11 @@
       "onCorrect": "Exactly! One port, one listening process at a time.",
       "onWrong": "Port numbers aren't framework-locked — two processes just can't share one port."
     },
-    "tags": ["port", "dev-server", "api"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-infra-002-01",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Deploy & System Design Vocabulary",
-    "subtopic": "Deploy, Dev vs Prod, Request Cycle",
-    "coverage_map_item": "INFRA-002",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "What does it mean to \"deploy\" a web app?",
-    "code": null,
-    "payload": {
-      "prompt": "What does it mean to \"deploy\" a web app?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Publish it to a live server so users can access it" },
-        { "id": "b", "label": "Format the code with Prettier" },
-        { "id": "c", "label": "Delete unused packages from node_modules" },
-        { "id": "d", "label": "Open DevTools in the browser" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Deploying puts your built app onto hosting infrastructure so real users can reach it over the internet.",
-    "trap": "Confusing deployment with local formatting or cleanup.",
-    "feedback": {
-      "onCorrect": "Shipped! Deploying makes your app reachable outside localhost.",
-      "onWrong": "Close, but deploying means putting your app live on hosting servers."
-    },
-    "tags": ["deploy", "production"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-infra-002-02",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Deploy & System Design Vocabulary",
-    "subtopic": "Deploy, Dev vs Prod, Request Cycle",
-    "coverage_map_item": "INFRA-002",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each environment or layer to its role.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each environment or layer to its role.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "Frontend" },
-        { "id": "L2", "label": "Backend" },
-        { "id": "L3", "label": "Development" },
-        { "id": "L4", "label": "Production" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Live environment for real users" },
-        { "id": "R2", "label": "UI rendered in the browser" },
-        { "id": "R3", "label": "Local setup for building and testing" },
-        { "id": "R4", "label": "Server logic, APIs, and DB access" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R3" },
-        { "from": "L4", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R4", "L3->R3", "L4->R1"],
-    "acceptedVariants": [],
-    "explanation": "Frontend runs in the browser, backend handles server/DB work, dev is for building locally, and prod serves real users.",
-    "trap": "Mixing up development vs production environments.",
-    "feedback": {
-      "onCorrect": "All four matched cleanly!",
-      "onWrong": "Double-check which terms describe UI/server layers vs local/live environments."
-    },
-    "tags": ["frontend", "backend", "dev", "production"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-infra-002-03",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Deploy & System Design Vocabulary",
-    "subtopic": "Deploy, Dev vs Prod, Request Cycle",
-    "coverage_map_item": "INFRA-002",
-    "style": "workflow-design",
-    "difficulty": 2,
-    "prompt": "Connect the blocks in order for a basic API request/response cycle.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect the blocks in order for a basic API request/response cycle.",
-      "blocks": [
-        { "id": "b1", "label": "Browser sends HTTP request" },
-        { "id": "b2", "label": "Backend queries Database" },
-        { "id": "b3", "label": "Backend returns JSON response" }
-      ],
-      "correctGraph": {
-        "nodes": ["b1", "b2", "b3"],
-        "edges": [
-          { "from": "b1", "to": "b2" },
-          { "from": "b2", "to": "b3" }
-        ]
-      }
-    },
-    "correctAnswer": {
-      "nodes": ["b1", "b2", "b3"],
-      "edges": [
-        { "from": "b1", "to": "b2" },
-        { "from": "b2", "to": "b3" }
-      ]
-    },
-    "acceptedVariants": [],
-    "explanation": "The browser sends a request to the backend, the backend fetches data from the database, then sends JSON back.",
-    "trap": "Having the browser query the database directly or respond before querying.",
-    "feedback": {
-      "onCorrect": "Textbook request cycle!",
-      "onWrong": "Follow the hop order: Client -> Backend -> Database -> Backend -> Client."
-    },
-    "tags": ["request-cycle", "architecture"],
+    "tags": [
+      "port",
+      "dev-server",
+      "api"
+    ],
     "status": "draft"
   },
   {
@@ -319,102 +427,10 @@
       "onCorrect": "Yep — localhost only means 'this exact machine'.",
       "onWrong": "Myth! Their phone's localhost is the phone itself, not your computer."
     },
-    "tags": ["localhost", "deploy"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-infra-002-05",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Deploy & System Design Vocabulary",
-    "subtopic": "Deploy, Dev vs Prod, Request Cycle",
-    "coverage_map_item": "INFRA-002",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Why should you test risky changes in development instead of directly in production?",
-    "code": null,
-    "payload": {
-      "prompt": "Why should you test risky changes in development instead of directly in production?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Bugs in production break the live app for real users" },
-        { "id": "b", "label": "JavaScript syntax does not run in production" },
-        { "id": "c", "label": "Production servers do not support JSON" },
-        { "id": "d", "label": "CSS files are ignored in development" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Testing in dev catches crashes and broken flows before real users and live data are affected.",
-    "trap": "Treating production as a scratchpad.",
-    "feedback": {
-      "onCorrect": "Prod stays safe! Always break things in dev first.",
-      "onWrong": "Think about who is using production: real users with real data."
-    },
-    "tags": ["dev", "production", "safety"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-infra-003-01",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Learner Security Basics",
-    "subtopic": "HTTPS & Secrets Hygiene",
-    "coverage_map_item": "INFRA-003",
-    "style": "true-or-myth",
-    "difficulty": 1,
-    "prompt": "Judge this claim about HTTP vs HTTPS.",
-    "code": null,
-    "payload": {
-      "statement": "HTTPS encrypts data sent between the browser and server, whereas plain HTTP sends it unencrypted.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "HTTPS uses TLS encryption so passwords and tokens cannot be read in plain text on the network.",
-    "trap": "Assuming HTTP and HTTPS are identical except for speed.",
-    "feedback": {
-      "onCorrect": "True! Always look for that encrypted S.",
-      "onWrong": "Actually true — plain HTTP sends traffic in readable text."
-    },
-    "tags": ["https", "security"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-infra-003-02",
-    "level": "learner",
-    "category": "deploy-system-security",
-    "topic": "Learner Security Basics",
-    "subtopic": "HTTPS & Secrets Hygiene",
-    "coverage_map_item": "INFRA-003",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line in this React file that leaks a secret to anyone visiting the site.",
-    "code": "const API_URL = 'https://api.app.com';\nconst SECRET_KEY = 'sk_live_987654';\nexport function Banner() {\n  return <p>Welcome</p>;\n}",
-    "payload": {
-      "prompt": "Tap the line in this React file that leaks a secret to anyone visiting the site.",
-      "language": "jsx",
-      "lines": [
-        "const API_URL = 'https://api.app.com';",
-        "const SECRET_KEY = 'sk_live_987654';",
-        "export function Banner() {",
-        "  return <p>Welcome</p>;",
-        "}"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "Frontend code is downloaded and readable in every visitor's browser, so secret keys must stay on the backend.",
-    "trap": "Thinking client-side JS variables are hidden from users.",
-    "feedback": {
-      "onCorrect": "Good catch! Never ship private API keys in frontend code.",
-      "onWrong": "Look for the private key — anyone can inspect bundled React code."
-    },
-    "tags": ["secrets", "frontend-security"],
+    "tags": [
+      "localhost",
+      "deploy"
+    ],
     "status": "draft"
   },
   {
@@ -434,12 +450,26 @@
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "In an ignored .env file / environment variables" },
-        { "id": "b", "label": "In README.md so teammates see them" },
-        { "id": "c", "label": "Directly inside App.jsx" },
-        { "id": "d", "label": "In a public GitHub issue" }
+        {
+          "id": "a",
+          "label": "In an ignored .env file / environment variables"
+        },
+        {
+          "id": "b",
+          "label": "In README.md so teammates see them"
+        },
+        {
+          "id": "c",
+          "label": "Directly inside App.jsx"
+        },
+        {
+          "id": "d",
+          "label": "In a public GitHub issue"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
@@ -449,40 +479,155 @@
       "onCorrect": "Safe and clean — keep secrets in .env and out of Git.",
       "onWrong": "Never commit secrets or put them in frontend files; use .env."
     },
-    "tags": ["env", "secrets", "git"],
+    "tags": [
+      "env",
+      "secrets",
+      "git"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-infra-003-04",
+    "id": "lrn-infra-001-01",
     "level": "learner",
     "category": "deploy-system-security",
-    "topic": "Learner Security Basics",
-    "subtopic": "HTTPS & Secrets Hygiene",
-    "coverage_map_item": "INFRA-003",
-    "style": "short-answer",
-    "difficulty": 3,
-    "prompt": "In one short sentence, why should .env be listed inside .gitignore?",
+    "topic": "Infrastructure & Web Vocabulary",
+    "subtopic": "Client, Server, Database, API, Port",
+    "coverage_map_item": "INFRA-001",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each core web term to what it does.",
     "code": null,
     "payload": {
-      "prompt": "In one short sentence, why should .env be listed inside .gitignore?",
-      "code": null,
-      "maxLength": 140,
-      "requiredKeywordGroups": [
-        ["secret", "secrets", "password", "passwords", "key", "keys", "credential", "credentials", "token", "tokens"],
-        ["git", "github", "repo", "repository", "commit", "push", "public", "leak"]
+      "prompt": "Connect each core web term to what it does.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "Client"
+        },
+        {
+          "id": "L2",
+          "label": "Server"
+        },
+        {
+          "id": "L3",
+          "label": "Database"
+        },
+        {
+          "id": "L4",
+          "label": "Port"
+        }
       ],
-      "forbiddenKeywords": [],
-      "rubricHint": "Explains that ignoring .env prevents leaking secrets/keys/passwords into Git/repositories."
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Stores persistent app data"
+        },
+        {
+          "id": "R2",
+          "label": "Numbered door for network traffic"
+        },
+        {
+          "id": "R3",
+          "label": "Browser or app making requests"
+        },
+        {
+          "id": "R4",
+          "label": "Program listening and replying"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R3"
+        },
+        {
+          "from": "L2",
+          "to": "R4"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        },
+        {
+          "from": "L4",
+          "to": "R2"
+        }
+      ]
     },
-    "correctAnswer": "So secret keys and passwords are not committed or leaked to Git.",
+    "correctAnswer": [
+      "L1->R3",
+      "L2->R4",
+      "L3->R1",
+      "L4->R2"
+    ],
     "acceptedVariants": [],
-    "explanation": "Adding .env to .gitignore stops Git from tracking and pushing your private keys and database passwords.",
-    "trap": "Forgetting that Git history keeps pushed secrets even if deleted later.",
+    "explanation": "The client sends requests to a server listening on a port, and the server reads or saves data in a database.",
+    "trap": "Confusing the server program with the database storage engine.",
     "feedback": {
-      "onCorrect": "Clear and accurate — keep those keys out of Git history!",
-      "onWrong": "Mention both secrets/keys and preventing them from being committed to Git."
+      "onCorrect": "Clean wiring! You just mapped the whole MERN skeleton.",
+      "onWrong": "Careful — a port is a numbered entry point, not where data lives."
     },
-    "tags": ["gitignore", "env", "security"],
+    "tags": [
+      "client",
+      "server",
+      "database",
+      "port"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-infra-002-05",
+    "level": "learner",
+    "category": "deploy-system-security",
+    "topic": "Deploy & System Design Vocabulary",
+    "subtopic": "Deploy, Dev vs Prod, Request Cycle",
+    "coverage_map_item": "INFRA-002",
+    "style": "mcq",
+    "difficulty": 3,
+    "prompt": "Why should you test risky changes in development instead of directly in production?",
+    "code": null,
+    "payload": {
+      "prompt": "Why should you test risky changes in development instead of directly in production?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "Bugs in production break the live app for real users"
+        },
+        {
+          "id": "b",
+          "label": "JavaScript syntax does not run in production"
+        },
+        {
+          "id": "c",
+          "label": "Production servers do not support JSON"
+        },
+        {
+          "id": "d",
+          "label": "CSS files are ignored in development"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Testing in dev catches crashes and broken flows before real users and live data are affected.",
+    "trap": "Treating production as a scratchpad.",
+    "feedback": {
+      "onCorrect": "Prod stays safe! Always break things in dev first.",
+      "onWrong": "Think about who is using production: real users with real data."
+    },
+    "tags": [
+      "dev",
+      "production",
+      "safety"
+    ],
     "status": "draft"
   },
   {
@@ -508,7 +653,11 @@
       "onCorrect": "Myth busted! Always rotate a leaked key immediately.",
       "onWrong": "Git remembers every past commit — deleting later does not hide it."
     },
-    "tags": ["git", "secrets", "security"],
+    "tags": [
+      "git",
+      "secrets",
+      "security"
+    ],
     "status": "draft"
   }
 ]

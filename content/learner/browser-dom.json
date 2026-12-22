@@ -1,82 +1,5 @@
 [
   {
-    "id": "lrn-dom-001-01",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Tree Vocabulary",
-    "coverage_map_item": "DOM-001",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "What does DOM stand for in web browsers?",
-    "code": null,
-    "payload": {
-      "prompt": "What does DOM stand for in web browsers?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Document Object Model" },
-        { "id": "b", "label": "Data Output Manager" },
-        { "id": "c", "label": "Direct Object Mapping" },
-        { "id": "d", "label": "Dynamic Order Module" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "The Document Object Model (DOM) is the browser's live tree of objects representing the HTML page.",
-    "trap": "Thinking the DOM is the raw HTML file on disk.",
-    "feedback": {
-      "onCorrect": "Document Object Model — the live page tree!",
-      "onWrong": "DOM stands for Document Object Model."
-    },
-    "tags": ["dom", "vocabulary"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-001-02",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Tree Vocabulary",
-    "coverage_map_item": "DOM-001",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each DOM tree term to its relationship in <ul><li>A</li><li>B</li></ul>.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each DOM tree term to its relationship in <ul><li>A</li><li>B</li></ul>.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "<ul> relative to <li>" },
-        { "id": "L2", "label": "<li> relative to <ul>" },
-        { "id": "L3", "label": "First <li> and second <li>" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Siblings" },
-        { "id": "R2", "label": "Parent" },
-        { "id": "R3", "label": "Child" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R3" },
-        { "from": "L3", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R3", "L3->R1"],
-    "acceptedVariants": [],
-    "explanation": "<ul> is the parent of each <li> child, and the two <li> elements sharing the same parent are siblings.",
-    "trap": "Swapping parent and child directions.",
-    "feedback": {
-      "onCorrect": "Family tree of the DOM nailed!",
-      "onWrong": "<ul> wraps <li> (parent -> child); side-by-side <li>s are siblings."
-    },
-    "tags": ["dom-tree", "parent-child"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-dom-001-03",
     "level": "learner",
     "category": "browser-dom",
@@ -99,142 +22,10 @@
       "onCorrect": "True! Tags are element nodes, text is text nodes.",
       "onWrong": "Actually true — both tags and text are nodes in the DOM tree."
     },
-    "tags": ["nodes", "dom"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-001-04",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Tree Vocabulary",
-    "coverage_map_item": "DOM-001",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about changing the DOM with JavaScript.",
-    "code": null,
-    "payload": {
-      "statement": "When JavaScript updates the DOM, it permanently rewrites your original index.html file on the server.",
-      "isTrue": false
-    },
-    "correctAnswer": false,
-    "acceptedVariants": [],
-    "explanation": "JS modifies the browser's in-memory DOM for the current tab; refreshing reloads the original HTML.",
-    "trap": "Thinking DOM edits mutate source files on disk.",
-    "feedback": {
-      "onCorrect": "Myth busted! DOM edits live in browser memory only.",
-      "onWrong": "DOM changes only affect the live browser tab, not your HTML file."
-    },
-    "tags": ["dom", "browser"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-001-05",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Tree Vocabulary",
-    "coverage_map_item": "DOM-001",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Which DOM property represents the root element (<html>) of the document?",
-    "code": null,
-    "payload": {
-      "prompt": "Which DOM property represents the root element (<html>) of the document?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "document.body" },
-        { "id": "b", "label": "document.documentElement" },
-        { "id": "c", "label": "document.rootNode" },
-        { "id": "d", "label": "window.html" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "document.documentElement points to the <html> root element, while document.body points to <body>.",
-    "trap": "Assuming document.body is the top-most HTML element.",
-    "feedback": {
-      "onCorrect": "document.documentElement = <html>!",
-      "onWrong": "document.body is <body>; <html> is document.documentElement."
-    },
-    "tags": ["dom", "documentElement"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-01",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Select the element with id=\"hero\" using getElementById.",
-    "code": "const hero = document.{{0}}('hero');",
-    "payload": {
-      "prompt": "Select the element with id=\"hero\" using getElementById.",
-      "template": "const hero = document.{{0}}('hero');",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["getElementById"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["getElementById"],
-    "acceptedVariants": [],
-    "explanation": "document.getElementById('hero') finds the element with id=\"hero\" (note: no # prefix).",
-    "trap": "Writing getElementByID (uppercase D) or passing '#hero'.",
-    "feedback": {
-      "onCorrect": "Exact casing: getElementById!",
-      "onWrong": "Watch the casing: getElementById (lowercase 'd' at the end)."
-    },
-    "tags": ["getElementById", "dom"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-02",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each DOM selector call to what it returns.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each DOM selector call to what it returns.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "querySelector('.btn')" },
-        { "id": "L2", "label": "querySelectorAll('.btn')" },
-        { "id": "L3", "label": "getElementById('nav')" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "NodeList of all matching elements" },
-        { "id": "R2", "label": "Element with id=\"nav\" or null" },
-        { "id": "R3", "label": "First matching element or null" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R1" },
-        { "from": "L3", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R1", "L3->R2"],
-    "acceptedVariants": [],
-    "explanation": "querySelector returns the first match, querySelectorAll returns a NodeList of all matches, and getElementById matches by id.",
-    "trap": "Expecting querySelector('.btn') to return all buttons.",
-    "feedback": {
-      "onCorrect": "All 3 selectors mapped!",
-      "onWrong": "querySelector grabs the FIRST match; querySelectorAll grabs ALL matches."
-    },
-    "tags": ["querySelector", "querySelectorAll"],
+    "tags": [
+      "nodes",
+      "dom"
+    ],
     "status": "draft"
   },
   {
@@ -255,7 +46,9 @@
         "const btn = document.querySelector('save');",
         "btn.textContent = 'Saved';"
       ],
-      "buggyLineIndices": [0]
+      "buggyLineIndices": [
+        0
+      ]
     },
     "correctAnswer": 0,
     "acceptedVariants": [],
@@ -265,301 +58,10 @@
       "onCorrect": "Good eye! Missing '.' in querySelector('.save').",
       "onWrong": "'save' looks for a <save> tag — use '.save' for a class."
     },
-    "tags": ["querySelector", "css-selector"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-04",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 1 so it selects `<div id=\"app\">` using getElementById.",
-    "code": "const root = document.getElementById('#app');",
-    "payload": {
-      "prompt": "Fix line 1 so it selects `<div id=\"app\">` using getElementById.",
-      "code": "const root = document.getElementById('#app');",
-      "language": "javascript",
-      "editableLineIndices": [0],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": [
-        "const root = document.getElementById('app');",
-        "const root = document.getElementById(\"app\");"
-      ]
-    },
-    "correctAnswer": "const root = document.getElementById('app');",
-    "acceptedVariants": ["const root = document.getElementById(\"app\");"],
-    "explanation": "getElementById takes the raw id string ('app') without a CSS '#' prefix.",
-    "trap": "Putting '#' inside getElementById('#app').",
-    "feedback": {
-      "onCorrect": "Clean! '#' is for querySelector, not getElementById.",
-      "onWrong": "Remove the '#' from '#app' inside getElementById."
-    },
-    "tags": ["getElementById", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-05",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What does `document.querySelector('.missing')` return if no element has class `missing`?",
-    "code": null,
-    "payload": {
-      "prompt": "What does `document.querySelector('.missing')` return if no element has class `missing`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "undefined" },
-        { "id": "b", "label": "null" },
-        { "id": "c", "label": "[]" },
-        { "id": "d", "label": "Throws ReferenceError" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "querySelector and getElementById return null when no matching element exists.",
-    "trap": "Expecting undefined or an empty array.",
-    "feedback": {
-      "onCorrect": "null! Always check for null before touching properties.",
-      "onWrong": "Single-element DOM selectors return null when nothing matches."
-    },
-    "tags": ["querySelector", "null"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-06",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Select ALL `<p>` elements on the page.",
-    "code": "const paras = document.{{0}}('p');",
-    "payload": {
-      "prompt": "Select ALL `<p>` elements on the page.",
-      "template": "const paras = document.{{0}}('p');",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["querySelectorAll"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["querySelectorAll"],
-    "acceptedVariants": [],
-    "explanation": "querySelectorAll('p') returns a NodeList containing every <p> element.",
-    "trap": "Using querySelector('p') which only returns the first <p>.",
-    "feedback": {
-      "onCorrect": "querySelectorAll grabs them all!",
-      "onWrong": "Use querySelectorAll to select all matching elements."
-    },
-    "tags": ["querySelectorAll", "dom"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-07",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which selector selects an `<input>` with `name=\"email\"` using querySelector?",
-    "code": null,
-    "payload": {
-      "prompt": "Which selector selects an `<input>` with `name=\"email\"` using querySelector?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "input[name='email']" },
-        { "id": "b", "label": "input.email" },
-        { "id": "c", "label": "input#email" },
-        { "id": "d", "label": "input@email" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Attribute selectors use square brackets: input[name='email'].",
-    "trap": "Using . or # for a name attribute.",
-    "feedback": {
-      "onCorrect": "Attribute selector nailed!",
-      "onWrong": "Square brackets match attributes: input[name='email']."
-    },
-    "tags": ["querySelector", "attribute-selector"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-08",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about querySelectorAll.",
-    "code": null,
-    "payload": {
-      "statement": "If no elements match querySelectorAll('.item'), it returns an empty NodeList (length 0), not null.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "querySelectorAll always returns a NodeList (with .length === 0 when empty), so forEach is safe.",
-    "trap": "Thinking querySelectorAll returns null when empty.",
-    "feedback": {
-      "onCorrect": "True! Empty NodeList, never null.",
-      "onWrong": "Actually true — querySelectorAll returns an empty NodeList (length 0)."
-    },
-    "tags": ["querySelectorAll", "nodelist"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-09",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "spot-line",
-    "difficulty": 3,
-    "prompt": "Tap the line that throws `TypeError: Cannot set properties of null`.",
-    "code": "// Page has <h1 id=\"title\">Hi</h1>\nconst h1 = document.querySelector('.title');\nh1.textContent = 'Bye';",
-    "payload": {
-      "prompt": "Tap the line that throws `TypeError: Cannot set properties of null`.",
-      "language": "javascript",
-      "lines": [
-        "// Page has <h1 id=\"title\">Hi</h1>",
-        "const h1 = document.querySelector('.title');",
-        "h1.textContent = 'Bye';"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "The HTML has id=\"title\", not class=\"title\", so querySelector('.title') returns null.",
-    "trap": "Using . (class) instead of # (id) for an id attribute.",
-    "feedback": {
-      "onCorrect": "Sharp! #title for id, .title for class.",
-      "onWrong": "Line 2 used '.title' (class) instead of '#title' (id)."
-    },
-    "tags": ["querySelector", "debugging"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-002-10",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Selecting Elements",
-    "coverage_map_item": "DOM-002",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "You have `const items = document.querySelectorAll('li');`. Can you call `items.forEach(...)` directly?",
-    "code": null,
-    "payload": {
-      "prompt": "You have `const items = document.querySelectorAll('li');`. Can you call `items.forEach(...)` directly?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Yes, NodeList supports .forEach() in modern browsers" },
-        { "id": "b", "label": "No, NodeList has no loop methods" },
-        { "id": "c", "label": "Yes, and it also has .map() directly" },
-        { "id": "d", "label": "Only if there is 1 <li>" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "NodeList supports .forEach(), though for array methods like .map() or .filter() you convert it with [...items] or Array.from(items).",
-    "trap": "Thinking NodeList has .map() directly or doesn't have .forEach().",
-    "feedback": {
-      "onCorrect": "Yes! NodeList has .forEach(), just not .map().",
-      "onWrong": "NodeList supports .forEach() directly, though not .map()."
-    },
-    "tags": ["nodelist", "forEach"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-01",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "Which property sets plain text safely without parsing HTML tags?",
-    "code": null,
-    "payload": {
-      "prompt": "Which property sets plain text safely without parsing HTML tags?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "innerHTML" },
-        { "id": "b", "label": "textContent" },
-        { "id": "c", "label": "outerHTML" },
-        { "id": "d", "label": "value" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "textContent treats everything as literal plain text, preventing HTML/script injection.",
-    "trap": "Using innerHTML when only plain text is needed.",
-    "feedback": {
-      "onCorrect": "textContent = fast and XSS-safe!",
-      "onWrong": "Use textContent for plain text; innerHTML parses HTML tags."
-    },
-    "tags": ["textContent", "xss"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-02",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What text visibly appears inside `<p id=\"msg\"></p>` after running this?",
-    "code": "const msg = document.getElementById('msg');\nmsg.textContent = '<b>Hi</b>';",
-    "payload": {
-      "prompt": "What text visibly appears inside `<p id=\"msg\"></p>` after running this?",
-      "code": "const msg = document.getElementById('msg');\nmsg.textContent = '<b>Hi</b>';",
-      "language": "javascript",
-      "acceptedAnswers": ["<b>Hi</b>"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "<b>Hi</b>",
-    "acceptedVariants": [],
-    "explanation": "Because textContent does not parse HTML, the literal characters <b>Hi</b> appear on screen.",
-    "trap": "Expecting bold 'Hi' instead of literal '<b>Hi</b>'.",
-    "feedback": {
-      "onCorrect": "Literal <b>Hi</b>! textContent never parses tags.",
-      "onWrong": "textContent escapes/treats tags as plain text, so <b>Hi</b> renders literally."
-    },
-    "tags": ["textContent", "predict-output"],
+    "tags": [
+      "querySelector",
+      "css-selector"
+    ],
     "status": "draft"
   },
   {
@@ -588,335 +90,11 @@
       "onCorrect": "Version B blocks XSS!",
       "onWrong": "Never pass untrusted user input to innerHTML — use textContent."
     },
-    "tags": ["security", "textContent", "innerHTML"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-04",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about innerHTML.",
-    "code": null,
-    "payload": {
-      "statement": "Setting `box.innerHTML = '<span>Hi</span>'` creates a real <span> element inside `box`.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "innerHTML parses the HTML string and replaces the element's children with the resulting DOM nodes.",
-    "trap": "Confusing innerHTML with textContent.",
-    "feedback": {
-      "onCorrect": "True! innerHTML parses HTML strings into DOM nodes.",
-      "onWrong": "Actually true — innerHTML parses tags into real DOM elements."
-    },
-    "tags": ["innerHTML", "dom"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-05",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that introduces an XSS security risk when rendering a user comment.",
-    "code": "const card = document.querySelector('.comment');\nconst text = input.value;\ncard.innerHTML = text;",
-    "payload": {
-      "prompt": "Tap the line that introduces an XSS security risk when rendering a user comment.",
-      "language": "javascript",
-      "lines": [
-        "const card = document.querySelector('.comment');",
-        "const text = input.value;",
-        "card.innerHTML = text;"
-      ],
-      "buggyLineIndices": [2]
-    },
-    "correctAnswer": 2,
-    "acceptedVariants": [],
-    "explanation": "Assigning raw user input (input.value) to innerHTML lets attackers inject arbitrary HTML/JS.",
-    "trap": "Thinking input.value is safe to assign to innerHTML.",
-    "feedback": {
-      "onCorrect": "XSS risk spotted on line 3!",
-      "onWrong": "Line 3 puts raw user input into innerHTML instead of textContent."
-    },
-    "tags": ["xss", "innerHTML"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-06",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Safely display the user's score text inside `#score`.",
-    "code": "document.getElementById('score').{{0}} = '95 pts';",
-    "payload": {
-      "prompt": "Safely display the user's score text inside `#score`.",
-      "template": "document.getElementById('score').{{0}} = '95 pts';",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["textContent"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["textContent"],
-    "acceptedVariants": [],
-    "explanation": "textContent updates the text inside an element directly and safely.",
-    "trap": "Typing text or value on a non-input element.",
-    "feedback": {
-      "onCorrect": "textContent updated!",
-      "onWrong": "Use textContent to set text on elements like <div>, <p>, or <span>."
-    },
-    "tags": ["textContent", "dom"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-07",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "Given `<div id=\"box\">Hello <span>World</span></div>`, what does `box.textContent` return?",
-    "code": null,
-    "payload": {
-      "prompt": "Given `<div id=\"box\">Hello <span>World</span></div>`, what does `box.textContent` return?",
-      "code": null,
-      "language": "javascript",
-      "acceptedAnswers": ["Hello World"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Hello World",
-    "acceptedVariants": [],
-    "explanation": "textContent returns the combined text of the element and all its descendants, without HTML tags.",
-    "trap": "Including <span> tags in textContent.",
-    "feedback": {
-      "onCorrect": "Hello World! No tags included.",
-      "onWrong": "textContent strips tags and returns only the text: Hello World."
-    },
-    "tags": ["textContent", "predict-output"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-08",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Why does doing `list.innerHTML += '<li>New</li>'` inside a loop hurt performance and lose event listeners?",
-    "code": null,
-    "payload": {
-      "prompt": "Why does doing `list.innerHTML += '<li>New</li>'` inside a loop hurt performance and lose event listeners?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "It destroys and re-parses all existing child DOM nodes on every step" },
-        { "id": "b", "label": "innerHTML only works once per page load" },
-        { "id": "c", "label": "It deletes the CSS stylesheet" },
-        { "id": "d", "label": "<li> elements cannot be added with innerHTML" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "innerHTML += ... serializes and re-parses the entire inner HTML each time, wiping out existing child nodes and their listeners.",
-    "trap": "Using innerHTML += inside loops instead of createElement/append.",
-    "feedback": {
-      "onCorrect": "Exactly — re-parsing wipes old nodes and listeners!",
-      "onWrong": "innerHTML += rebuilds all existing child nodes from scratch every iteration."
-    },
-    "tags": ["innerHTML", "performance"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-09",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "fix-bug",
-    "difficulty": 3,
-    "prompt": "Fix line 2 so user-entered `bio` is rendered safely as plain text.",
-    "code": "const bioEl = document.querySelector('#bio');\nbioEl.innerHTML = userBio;",
-    "payload": {
-      "prompt": "Fix line 2 so user-entered `bio` is rendered safely as plain text.",
-      "code": "const bioEl = document.querySelector('#bio');\nbioEl.innerHTML = userBio;",
-      "language": "javascript",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["bioEl.textContent = userBio;"]
-    },
-    "correctAnswer": "bioEl.textContent = userBio;",
-    "acceptedVariants": [],
-    "explanation": "Replacing innerHTML with textContent prevents any HTML/script injection in userBio.",
-    "trap": "Leaving innerHTML on user-generated text.",
-    "feedback": {
-      "onCorrect": "Safe plain-text rendering!",
-      "onWrong": "Change innerHTML to textContent."
-    },
-    "tags": ["textContent", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-003-10",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "textContent vs innerHTML",
-    "coverage_map_item": "DOM-003",
-    "style": "short-answer",
-    "difficulty": 3,
-    "prompt": "Why should you prefer textContent over innerHTML for displaying user-submitted text?",
-    "code": null,
-    "payload": {
-      "prompt": "Why should you prefer textContent over innerHTML for displaying user-submitted text?",
-      "code": null,
-      "maxLength": 140,
-      "requiredKeywordGroups": [
-        ["xss", "script", "html", "inject", "injection", "safe", "safer", "security", "parse"]
-      ],
-      "forbiddenKeywords": [],
-      "rubricHint": "Mentions that textContent does not parse HTML/scripts and prevents XSS."
-    },
-    "correctAnswer": "It prevents HTML or script injection (XSS) by treating input as plain text.",
-    "acceptedVariants": [],
-    "explanation": "textContent treats input as literal text and never parses HTML or executes injected scripts.",
-    "trap": "Thinking they differ only in speed.",
-    "feedback": {
-      "onCorrect": "Security first — well said!",
-      "onWrong": "Key reason: textContent doesn't parse HTML/scripts, preventing XSS."
-    },
-    "tags": ["xss", "textContent"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-01",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each classList method to what it does.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each classList method to what it does.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "classList.add('open')" },
-        { "id": "L2", "label": "classList.remove('open')" },
-        { "id": "L3", "label": "classList.toggle('open')" },
-        { "id": "L4", "label": "classList.contains('open')" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Returns true/false if class exists" },
-        { "id": "R2", "label": "Adds if missing, removes if present" },
-        { "id": "R3", "label": "Adds the class" },
-        { "id": "R4", "label": "Removes the class" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R2" },
-        { "from": "L4", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R2", "L4->R1"],
-    "acceptedVariants": [],
-    "explanation": "classList provides add, remove, toggle, and contains for clean CSS class manipulation.",
-    "trap": "Using el.class = 'open' instead of el.classList.",
-    "feedback": {
-      "onCorrect": "All 4 classList methods matched!",
-      "onWrong": "add adds, remove removes, toggle flips, contains checks."
-    },
-    "tags": ["classList", "dom"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-02",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Create a new `<li>` element and append it to `ul`.",
-    "code": "const li = document.{{0}}('li');\nli.textContent = 'Milk';\nul.{{1}}(li);",
-    "payload": {
-      "prompt": "Create a new `<li>` element and append it to `ul`.",
-      "template": "const li = document.{{0}}('li');\nli.textContent = 'Milk';\nul.{{1}}(li);",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["createElement"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": ["appendChild", "append"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["createElement", "appendChild"],
-    "acceptedVariants": [["createElement", "append"]],
-    "explanation": "document.createElement('li') creates the node in memory, and ul.appendChild(li) (or ul.append(li)) inserts it into the DOM.",
-    "trap": "Forgetting to append the created element, so it never appears on screen.",
-    "feedback": {
-      "onCorrect": "Created and appended cleanly!",
-      "onWrong": "Use document.createElement('li') and ul.appendChild(li) (or ul.append)."
-    },
-    "tags": ["createElement", "appendChild"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-03",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line with invalid JS property naming for inline styles.",
-    "code": "const card = document.querySelector('.card');\ncard.style.background-color = 'black';\ncard.style.color = 'white';",
-    "payload": {
-      "prompt": "Tap the line with invalid JS property naming for inline styles.",
-      "language": "javascript",
-      "lines": [
-        "const card = document.querySelector('.card');",
-        "card.style.background-color = 'black';",
-        "card.style.color = 'white';"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "JS style properties use camelCase (backgroundColor), because a hyphen (-) is read as subtraction.",
-    "trap": "Writing kebab-case CSS names like background-color in JS dot notation.",
-    "feedback": {
-      "onCorrect": "Caught it! Use camelCase: backgroundColor.",
-      "onWrong": "Line 2 uses background-color with a hyphen instead of backgroundColor."
-    },
-    "tags": ["style", "camelCase"],
+    "tags": [
+      "security",
+      "textContent",
+      "innerHTML"
+    ],
     "status": "draft"
   },
   {
@@ -934,20 +112,326 @@
       "prompt": "Fix line 2 so the button gets the `active` class without wiping existing classes.",
       "code": "const btn = document.querySelector('button');\nbtn.classList = 'active';",
       "language": "javascript",
-      "editableLineIndices": [1],
+      "editableLineIndices": [
+        1
+      ],
       "validationMode": "normalized-line",
       "testCases": [],
-      "acceptedLineFixes": ["btn.classList.add('active');", "btn.classList.add(\"active\");"]
+      "acceptedLineFixes": [
+        "btn.classList.add('active');",
+        "btn.classList.add(\"active\");"
+      ]
     },
     "correctAnswer": "btn.classList.add('active');",
-    "acceptedVariants": ["btn.classList.add(\"active\");"],
+    "acceptedVariants": [
+      "btn.classList.add(\"active\");"
+    ],
     "explanation": "Use classList.add('active') to add a class safely rather than assigning directly to classList.",
     "trap": "Assigning directly to el.classList = '...'.",
     "feedback": {
       "onCorrect": "classList.add('active') — clean!",
       "onWrong": "Call btn.classList.add('active'); instead of assigning to classList."
     },
-    "tags": ["classList", "fix-bug"],
+    "tags": [
+      "classList",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dom-005-08",
+    "level": "learner",
+    "category": "browser-dom",
+    "topic": "Browser & DOM Basics",
+    "subtopic": "DOM Events & Form Values",
+    "coverage_map_item": "DOM-005",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Use `e.target` to read the element that triggered the input event.",
+    "code": "searchBox.addEventListener('input', (e) => {\n  console.log(e.{{0}}.value);\n});",
+    "payload": {
+      "prompt": "Use `e.target` to read the element that triggered the input event.",
+      "template": "searchBox.addEventListener('input', (e) => {\n  console.log(e.{{0}}.value);\n});",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "target"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "target"
+    ],
+    "acceptedVariants": [],
+    "explanation": "e.target points to the DOM element that dispatched the event (here, searchBox).",
+    "trap": "Writing e.element or e.input.",
+    "feedback": {
+      "onCorrect": "e.target.value — essential in both DOM and React!",
+      "onWrong": "The event object's element reference is e.target."
+    },
+    "tags": [
+      "e-target",
+      "events"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dom-006-01",
+    "level": "learner",
+    "category": "browser-dom",
+    "topic": "Browser & DOM Basics",
+    "subtopic": "Script Placement & Browser Console",
+    "coverage_map_item": "DOM-006",
+    "style": "read-error",
+    "difficulty": 1,
+    "prompt": "Your `<script src=\"app.js\">` is at the top of `<head>` (without `defer`) and throws this. Why?",
+    "code": "TypeError: Cannot read properties of null (reading 'addEventListener')",
+    "payload": {
+      "prompt": "Your `<script src=\"app.js\">` is at the top of `<head>` (without `defer`) and throws this. Why?",
+      "logOutput": "TypeError: Cannot read properties of null (reading 'addEventListener')",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "c1",
+          "label": "The script ran before the HTML <body> elements were parsed"
+        },
+        {
+          "id": "c2",
+          "label": "addEventListener cannot be used in app.js"
+        },
+        {
+          "id": "c3",
+          "label": "Chrome disabled JavaScript"
+        }
+      ],
+      "correctAnswer": "c1"
+    },
+    "correctAnswer": "c1",
+    "acceptedVariants": [],
+    "explanation": "A blocking script in <head> executes before the browser parses <body>, so querySelector finds nothing (null).",
+    "trap": "Putting DOM-querying scripts in <head> without defer.",
+    "feedback": {
+      "onCorrect": "Classic! Add `defer` or move the script to the end of <body>.",
+      "onWrong": "The script ran before <body> existed, so the selector returned null."
+    },
+    "tags": [
+      "defer",
+      "script-placement",
+      "read-error"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dom-007-07",
+    "level": "learner",
+    "category": "browser-dom",
+    "topic": "Browser & DOM Basics",
+    "subtopic": "URLs, HTTP, JSON & APIs",
+    "coverage_map_item": "DOM-007",
+    "style": "short-answer",
+    "difficulty": 2,
+    "prompt": "In one short phrase, who initiates an HTTP request in a standard client-server exchange?",
+    "code": null,
+    "payload": {
+      "prompt": "In one short phrase, who initiates an HTTP request in a standard client-server exchange?",
+      "code": null,
+      "maxLength": 40,
+      "requiredKeywordGroups": [
+        [
+          "client",
+          "browser",
+          "frontend",
+          "user"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "The client / browser initiates the request."
+    },
+    "correctAnswer": "the client",
+    "acceptedVariants": [
+      "client",
+      "the browser",
+      "browser"
+    ],
+    "explanation": "The client (such as a web browser or mobile app) sends the HTTP request, and the server replies with a response.",
+    "trap": "Thinking the server initiates every browser page load.",
+    "feedback": {
+      "onCorrect": "Client asks, server answers!",
+      "onWrong": "In standard HTTP, the client (browser) sends the request first."
+    },
+    "tags": [
+      "client-server",
+      "http"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dom-001-02",
+    "level": "learner",
+    "category": "browser-dom",
+    "topic": "Browser & DOM Basics",
+    "subtopic": "DOM Tree Vocabulary",
+    "coverage_map_item": "DOM-001",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Connect each DOM tree term to its relationship in <ul><li>A</li><li>B</li></ul>.",
+    "code": null,
+    "payload": {
+      "prompt": "Connect each DOM tree term to its relationship in <ul><li>A</li><li>B</li></ul>.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "<ul> relative to <li>"
+        },
+        {
+          "id": "L2",
+          "label": "<li> relative to <ul>"
+        },
+        {
+          "id": "L3",
+          "label": "First <li> and second <li>"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "Siblings"
+        },
+        {
+          "id": "R2",
+          "label": "Parent"
+        },
+        {
+          "id": "R3",
+          "label": "Child"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R2"
+        },
+        {
+          "from": "L2",
+          "to": "R3"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R2",
+      "L2->R3",
+      "L3->R1"
+    ],
+    "acceptedVariants": [],
+    "explanation": "<ul> is the parent of each <li> child, and the two <li> elements sharing the same parent are siblings.",
+    "trap": "Swapping parent and child directions.",
+    "feedback": {
+      "onCorrect": "Family tree of the DOM nailed!",
+      "onWrong": "<ul> wraps <li> (parent -> child); side-by-side <li>s are siblings."
+    },
+    "tags": [
+      "dom-tree",
+      "parent-child"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dom-002-05",
+    "level": "learner",
+    "category": "browser-dom",
+    "topic": "Browser & DOM Basics",
+    "subtopic": "Selecting Elements",
+    "coverage_map_item": "DOM-002",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "What does `document.querySelector('.missing')` return if no element has class `missing`?",
+    "code": null,
+    "payload": {
+      "prompt": "What does `document.querySelector('.missing')` return if no element has class `missing`?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "undefined"
+        },
+        {
+          "id": "b",
+          "label": "null"
+        },
+        {
+          "id": "c",
+          "label": "[]"
+        },
+        {
+          "id": "d",
+          "label": "Throws ReferenceError"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ]
+    },
+    "correctAnswer": "b",
+    "acceptedVariants": [],
+    "explanation": "querySelector and getElementById return null when no matching element exists.",
+    "trap": "Expecting undefined or an empty array.",
+    "feedback": {
+      "onCorrect": "null! Always check for null before touching properties.",
+      "onWrong": "Single-element DOM selectors return null when nothing matches."
+    },
+    "tags": [
+      "querySelector",
+      "null"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-dom-003-07",
+    "level": "learner",
+    "category": "browser-dom",
+    "topic": "Browser & DOM Basics",
+    "subtopic": "textContent vs innerHTML",
+    "coverage_map_item": "DOM-003",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "Given `<div id=\"box\">Hello <span>World</span></div>`, what does `box.textContent` return?",
+    "code": null,
+    "payload": {
+      "prompt": "Given `<div id=\"box\">Hello <span>World</span></div>`, what does `box.textContent` return?",
+      "code": null,
+      "language": "javascript",
+      "acceptedAnswers": [
+        "Hello World"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "Hello World",
+    "acceptedVariants": [],
+    "explanation": "textContent returns the combined text of the element and all its descendants, without HTML tags.",
+    "trap": "Including <span> tags in textContent.",
+    "feedback": {
+      "onCorrect": "Hello World! No tags included.",
+      "onWrong": "textContent strips tags and returns only the text: Hello World."
+    },
+    "tags": [
+      "textContent",
+      "predict-output"
+    ],
     "status": "draft"
   },
   {
@@ -965,258 +449,52 @@
       "prompt": "Arrange the lines to create a `<p>` tag with text and add it to `document.body`.",
       "language": "javascript",
       "lines": [
-        { "id": "l3", "text": "document.body.appendChild(p);" },
-        { "id": "l1", "text": "const p = document.createElement('p');" },
-        { "id": "l2", "text": "p.textContent = 'Ready';" }
+        {
+          "id": "l3",
+          "text": "document.body.appendChild(p);"
+        },
+        {
+          "id": "l1",
+          "text": "const p = document.createElement('p');"
+        },
+        {
+          "id": "l2",
+          "text": "p.textContent = 'Ready';"
+        }
       ],
-      "correctOrder": ["l1", "l2", "l3"],
-      "equivalentOrders": ["l1", "l3", "l2"]
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "equivalentOrders": [
+        "l1",
+        "l3",
+        "l2"
+      ]
     },
-    "correctAnswer": ["l1", "l2", "l3"],
-    "acceptedVariants": [["l1", "l3", "l2"]],
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3"
+    ],
+    "acceptedVariants": [
+      [
+        "l1",
+        "l3",
+        "l2"
+      ]
+    ],
     "explanation": "Create the element first, set its textContent, and append it to document.body.",
     "trap": "Trying to append p before creating it.",
     "feedback": {
       "onCorrect": "Create -> configure -> append!",
       "onWrong": "You must createElement('p') first before setting text or appending."
     },
-    "tags": ["createElement", "arrange-code"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-06",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which method sets an HTML attribute like `disabled` or `data-id` on an element?",
-    "code": null,
-    "payload": {
-      "prompt": "Which method sets an HTML attribute like `disabled` or `data-id` on an element?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "el.setAttribute('data-id', '7')" },
-        { "id": "b", "label": "el.addAttr('data-id', '7')" },
-        { "id": "c", "label": "el.attr('data-id', '7')" },
-        { "id": "d", "label": "el.style.dataId = '7'" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "el.setAttribute(name, value) sets or updates any HTML attribute on a DOM element.",
-    "trap": "Confusing DOM attributes with CSS styles or jQuery syntax.",
-    "feedback": {
-      "onCorrect": "setAttribute() nailed!",
-      "onWrong": "Vanilla DOM uses el.setAttribute(name, value)."
-    },
-    "tags": ["setAttribute", "attributes"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-07",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Flip the `hidden` class on `menu` (add if off, remove if on).",
-    "code": "menu.classList.{{0}}('hidden');",
-    "payload": {
-      "prompt": "Flip the `hidden` class on `menu` (add if off, remove if on).",
-      "template": "menu.classList.{{0}}('hidden');",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["toggle"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["toggle"],
-    "acceptedVariants": [],
-    "explanation": "classList.toggle('hidden') adds 'hidden' if absent and removes it if already present.",
-    "trap": "Writing switch or flip instead of toggle.",
-    "feedback": {
-      "onCorrect": "One-line drawer toggle!",
-      "onWrong": "Use classList.toggle('hidden')."
-    },
-    "tags": ["classList", "toggle"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-08",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about `document.createElement('div')`.",
-    "code": null,
-    "payload": {
-      "statement": "Calling `document.createElement('div')` immediately makes the new div visible on the page.",
-      "isTrue": false
-    },
-    "correctAnswer": false,
-    "acceptedVariants": [],
-    "explanation": "createElement only builds the node in memory; it becomes visible only after appending it into the live DOM.",
-    "trap": "Forgetting append/appendChild after createElement.",
-    "feedback": {
-      "onCorrect": "Myth busted! Always append it to the DOM.",
-      "onWrong": "createElement only creates it in memory — you still have to append it."
-    },
-    "tags": ["createElement", "dom"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-09",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Why is toggling a CSS class (`classList.toggle('dark')`) usually better than setting 6 `el.style.*` lines in JS?",
-    "code": null,
-    "payload": {
-      "prompt": "Why is toggling a CSS class (`classList.toggle('dark')`) usually better than setting 6 `el.style.*` lines in JS?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "It keeps styling rules in CSS and is cleaner to maintain" },
-        { "id": "b", "label": "el.style cannot change colors" },
-        { "id": "c", "label": "CSS classes bypass the browser DOM" },
-        { "id": "d", "label": "el.style only works in Node.js" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Keeping appearance in CSS classes and toggling one class from JS separates concerns cleanly.",
-    "trap": "Hardcoding dozens of inline styles in JS.",
-    "feedback": {
-      "onCorrect": "Clean separation of JS behavior and CSS styling!",
-      "onWrong": "Toggling a CSS class keeps styling maintainable in your CSS file."
-    },
-    "tags": ["classList", "best-practice"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-004-10",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Styles, classList, Attributes & Creating Elements",
-    "coverage_map_item": "DOM-004",
-    "style": "fix-bug",
-    "difficulty": 3,
-    "prompt": "Fix line 2 so the style property sets a valid CSS unit.",
-    "code": "const box = document.querySelector('.box');\nbox.style.width = 120;",
-    "payload": {
-      "prompt": "Fix line 2 so the style property sets a valid CSS unit.",
-      "code": "const box = document.querySelector('.box');\nbox.style.width = 120;",
-      "language": "javascript",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["box.style.width = '120px';", "box.style.width = \"120px\";"]
-    },
-    "correctAnswer": "box.style.width = '120px';",
-    "acceptedVariants": ["box.style.width = \"120px\";"],
-    "explanation": "CSS length properties via el.style require a string with a unit like '120px', not a bare number.",
-    "trap": "Assigning a bare number (120) to box.style.width.",
-    "feedback": {
-      "onCorrect": "Unit included: '120px'!",
-      "onWrong": "CSS widths need a string and unit: box.style.width = '120px';"
-    },
-    "tags": ["style", "units"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-01",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Attach a click listener to `btn`.",
-    "code": "btn.{{0}}('click', () => {\n  console.log('Clicked');\n});",
-    "payload": {
-      "prompt": "Attach a click listener to `btn`.",
-      "template": "btn.{{0}}('click', () => {\n  console.log('Clicked');\n});",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["addEventListener"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["addEventListener"],
-    "acceptedVariants": [],
-    "explanation": "element.addEventListener(eventName, callback) runs the callback whenever that event fires.",
-    "trap": "Typing onEvent or addListener.",
-    "feedback": {
-      "onCorrect": "addEventListener wired!",
-      "onWrong": "The standard DOM method is addEventListener."
-    },
-    "tags": ["addEventListener", "events"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-02",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each DOM event to when it fires.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each DOM event to when it fires.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "click" },
-        { "id": "L2", "label": "input" },
-        { "id": "L3", "label": "submit" },
-        { "id": "L4", "label": "keydown" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Form is submitted" },
-        { "id": "R2", "label": "Key is pressed on keyboard" },
-        { "id": "R3", "label": "Text inside an input changes" },
-        { "id": "R4", "label": "User presses/taps an element" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R4" },
-        { "from": "L2", "to": "R3" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R4", "L2->R3", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "click fires on press/tap, input fires as text changes, submit fires on form submission, and keydown fires on key press.",
-    "trap": "Attaching 'submit' to a button instead of the <form>.",
-    "feedback": {
-      "onCorrect": "All 4 DOM events matched!",
-      "onWrong": "click = tap, input = typing changes, submit = form, keydown = key press."
-    },
-    "tags": ["events", "dom"],
+    "tags": [
+      "createElement",
+      "arrange-code"
+    ],
     "status": "draft"
   },
   {
@@ -1239,7 +517,9 @@
         "}",
         "btn.addEventListener('click', sayHi());"
       ],
-      "buggyLineIndices": [3]
+      "buggyLineIndices": [
+        3
+      ]
     },
     "correctAnswer": 3,
     "acceptedVariants": [],
@@ -1249,265 +529,10 @@
       "onCorrect": "Classic fn vs fn() bug caught!",
       "onWrong": "Look at line 4: sayHi() executes right away instead of waiting for click."
     },
-    "tags": ["callbacks", "addEventListener"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-04",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so submitting the form does NOT reload the whole page.",
-    "code": "form.addEventListener('submit', (e) => {\n  // stop reload here\n  console.log(input.value);\n});",
-    "payload": {
-      "prompt": "Fix line 2 so submitting the form does NOT reload the whole page.",
-      "code": "form.addEventListener('submit', (e) => {\n  // stop reload here\n  console.log(input.value);\n});",
-      "language": "javascript",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["e.preventDefault();"]
-    },
-    "correctAnswer": "e.preventDefault();",
-    "acceptedVariants": [],
-    "explanation": "e.preventDefault() stops the browser's default form submission page reload so JS can handle it.",
-    "trap": "Forgetting e.preventDefault() on form submit handlers.",
-    "feedback": {
-      "onCorrect": "No more full-page reload!",
-      "onWrong": "Call e.preventDefault(); on the submit event."
-    },
-    "tags": ["preventDefault", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-05",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "How do you read the text currently typed inside `<input id=\"name\" />`?",
-    "code": "const input = document.getElementById('name');",
-    "payload": {
-      "prompt": "How do you read the text currently typed inside `<input id=\"name\" />`?",
-      "code": "const input = document.getElementById('name');",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "input.textContent" },
-        { "id": "b", "label": "input.value" },
-        { "id": "c", "label": "input.innerHTML" },
-        { "id": "d", "label": "input.text" }
-      ],
-      "correctOptionIds": ["b"]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "Form controls like <input>, <textarea>, and <select> store their current value on .value, not .textContent.",
-    "trap": "Trying input.textContent (which is empty on <input>).",
-    "feedback": {
-      "onCorrect": "input.value! Form inputs always use .value.",
-      "onWrong": "<input> elements use .value, not .textContent."
-    },
-    "tags": ["input-value", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-06",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Arrange the lines to handle a form submit without reloading and log the input value.",
-    "code": null,
-    "payload": {
-      "prompt": "Arrange the lines to handle a form submit without reloading and log the input value.",
-      "language": "javascript",
-      "lines": [
-        { "id": "l3", "text": "  console.log(emailInput.value);" },
-        { "id": "l1", "text": "form.addEventListener('submit', (e) => {" },
-        { "id": "l4", "text": "});" },
-        { "id": "l2", "text": "  e.preventDefault();" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4"],
-      "equivalentOrders": ["l1", "l3", "l2", "l4"]
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4"],
-    "acceptedVariants": [["l1", "l3", "l2", "l4"]],
-    "explanation": "Attach the submit listener, prevent the default reload, then read emailInput.value.",
-    "trap": "Closing the listener before logging.",
-    "feedback": {
-      "onCorrect": "Clean form submit handler!",
-      "onWrong": "Open addEventListener, call e.preventDefault(), log .value, then close."
-    },
-    "tags": ["forms", "events", "arrange-code"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-07",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Inside `input.addEventListener('keydown', (e) => ...)`, how do you check which key was pressed?",
-    "code": null,
-    "payload": {
-      "prompt": "Inside `input.addEventListener('keydown', (e) => ...)`, how do you check which key was pressed?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "e.key" },
-        { "id": "b", "label": "e.target.text" },
-        { "id": "c", "label": "input.pressed" },
-        { "id": "d", "label": "window.key" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "The keyboard event object provides e.key (e.g., 'Enter', 'Escape', 'a').",
-    "trap": "Looking for the pressed key on the input element instead of the event object.",
-    "feedback": {
-      "onCorrect": "e.key === 'Enter' is a daily classic!",
-      "onWrong": "Check the event object: e.key tells you which key was pressed."
-    },
-    "tags": ["keydown", "event-object"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-08",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "fill-blank",
-    "difficulty": 3,
-    "prompt": "Use `e.target` to read the element that triggered the input event.",
-    "code": "searchBox.addEventListener('input', (e) => {\n  console.log(e.{{0}}.value);\n});",
-    "payload": {
-      "prompt": "Use `e.target` to read the element that triggered the input event.",
-      "template": "searchBox.addEventListener('input', (e) => {\n  console.log(e.{{0}}.value);\n});",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["target"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["target"],
-    "acceptedVariants": [],
-    "explanation": "e.target points to the DOM element that dispatched the event (here, searchBox).",
-    "trap": "Writing e.element or e.input.",
-    "feedback": {
-      "onCorrect": "e.target.value — essential in both DOM and React!",
-      "onWrong": "The event object's element reference is e.target."
-    },
-    "tags": ["e-target", "events"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-09",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about `<input type=\"number\">`.",
-    "code": null,
-    "payload": {
-      "statement": "Even on `<input type=\"number\">`, reading `input.value` in JavaScript returns a string, not a number.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "input.value is always a string in the DOM; convert it with Number(input.value) before doing math.",
-    "trap": "Assuming type=\"number\" makes input.value a JS number (causing '5' + 1 = '51').",
-    "feedback": {
-      "onCorrect": "True! Always wrap in Number() before doing math.",
-      "onWrong": "Actually true — input.value is ALWAYS a string!"
-    },
-    "tags": ["input-value", "types"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-005-10",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "DOM Events & Form Values",
-    "coverage_map_item": "DOM-005",
-    "style": "spot-line",
-    "difficulty": 3,
-    "prompt": "This counter reads from `<input id=\"qty\" value=\"2\">` and adds 1, but logs '21' instead of 3. Tap the buggy line.",
-    "code": "const qty = document.getElementById('qty');\nconst next = qty.value + 1;\nconsole.log(next);",
-    "payload": {
-      "prompt": "This counter reads from `<input id=\"qty\" value=\"2\">` and adds 1, but logs '21' instead of 3. Tap the buggy line.",
-      "language": "javascript",
-      "lines": [
-        "const qty = document.getElementById('qty');",
-        "const next = qty.value + 1;",
-        "console.log(next);"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "qty.value is the string '2', so '2' + 1 concatenates to '21' instead of adding to 3.",
-    "trap": "Forgetting Number(qty.value) before + 1.",
-    "feedback": {
-      "onCorrect": "Caught '2' + 1 = '21'!",
-      "onWrong": "Line 2 adds 1 to the string qty.value without Number()."
-    },
-    "tags": ["string-concat", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-006-01",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Script Placement & Browser Console",
-    "coverage_map_item": "DOM-006",
-    "style": "read-error",
-    "difficulty": 1,
-    "prompt": "Your `<script src=\"app.js\">` is at the top of `<head>` (without `defer`) and throws this. Why?",
-    "code": "TypeError: Cannot read properties of null (reading 'addEventListener')",
-    "payload": {
-      "prompt": "Your `<script src=\"app.js\">` is at the top of `<head>` (without `defer`) and throws this. Why?",
-      "logOutput": "TypeError: Cannot read properties of null (reading 'addEventListener')",
-      "responseMode": "tap-cause",
-      "options": [
-        { "id": "c1", "label": "The script ran before the HTML <body> elements were parsed" },
-        { "id": "c2", "label": "addEventListener cannot be used in app.js" },
-        { "id": "c3", "label": "Chrome disabled JavaScript" }
-      ],
-      "correctAnswer": "c1"
-    },
-    "correctAnswer": "c1",
-    "acceptedVariants": [],
-    "explanation": "A blocking script in <head> executes before the browser parses <body>, so querySelector finds nothing (null).",
-    "trap": "Putting DOM-querying scripts in <head> without defer.",
-    "feedback": {
-      "onCorrect": "Classic! Add `defer` or move the script to the end of <body>.",
-      "onWrong": "The script ran before <body> existed, so the selector returned null."
-    },
-    "tags": ["defer", "script-placement", "read-error"],
+    "tags": [
+      "callbacks",
+      "addEventListener"
+    ],
     "status": "draft"
   },
   {
@@ -1525,7 +550,9 @@
       "prompt": "Fix this `<head>` script tag so it waits until HTML parsing finishes before executing.",
       "code": "<script src=\"app.js\"></script>",
       "language": "html",
-      "editableLineIndices": [0],
+      "editableLineIndices": [
+        0
+      ],
       "validationMode": "normalized-line",
       "testCases": [],
       "acceptedLineFixes": [
@@ -1534,257 +561,19 @@
       ]
     },
     "correctAnswer": "<script src=\"app.js\" defer></script>",
-    "acceptedVariants": ["<script defer src=\"app.js\"></script>"],
+    "acceptedVariants": [
+      "<script defer src=\"app.js\"></script>"
+    ],
     "explanation": "The defer attribute downloads the script in parallel and runs it after the HTML document is parsed.",
     "trap": "Forgetting defer in <head>.",
     "feedback": {
       "onCorrect": "defer added — DOM ready!",
       "onWrong": "Add the `defer` attribute to the <script> tag."
     },
-    "tags": ["defer", "script"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-006-03",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Script Placement & Browser Console",
-    "coverage_map_item": "DOM-006",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Where should a `<script src=\"app.js\"></script>` tag go if it does NOT have `defer`?",
-    "code": null,
-    "payload": {
-      "prompt": "Where should a `<script src=\"app.js\"></script>` tag go if it does NOT have `defer`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Right before the closing </body> tag" },
-        { "id": "b", "label": "Inside <title>" },
-        { "id": "c", "label": "Before <!DOCTYPE html>" },
-        { "id": "d", "label": "Inside a .css file" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Placing the script right before </body> ensures all HTML elements above it are already in the DOM.",
-    "trap": "Putting scripts without defer at the top of <head>.",
-    "feedback": {
-      "onCorrect": "Right before </body>!",
-      "onWrong": "Without defer, put <script> right before </body>."
-    },
-    "tags": ["script-placement", "html"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-006-04",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Script Placement & Browser Console",
-    "coverage_map_item": "DOM-006",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "In browser DevTools, which tab shows runtime errors and `console.log` output from your frontend JS?",
-    "code": null,
-    "payload": {
-      "prompt": "In browser DevTools, which tab shows runtime errors and `console.log` output from your frontend JS?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Console" },
-        { "id": "b", "label": "Bookmarks" },
-        { "id": "c", "label": "History" },
-        { "id": "d", "label": "Downloads" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "The DevTools Console tab displays JavaScript errors, warnings, and console.log messages.",
-    "trap": "Checking only the page UI when JS silently throws.",
-    "feedback": {
-      "onCorrect": "First stop for every frontend bug: DevTools Console!",
-      "onWrong": "Open the Console tab in DevTools to see JS logs and errors."
-    },
-    "tags": ["devtools", "console"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-006-05",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "Script Placement & Browser Console",
-    "coverage_map_item": "DOM-006",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about the browser DevTools Console.",
-    "code": null,
-    "payload": {
-      "statement": "You can type and run live JavaScript expressions directly in the browser Console against the current page's DOM.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "The DevTools Console acts like a live REPL attached to the current page's window and document.",
-    "trap": "Thinking the Console is read-only.",
-    "feedback": {
-      "onCorrect": "True! Super handy for testing selectors live.",
-      "onWrong": "Actually true — you can run live JS right in the Console."
-    },
-    "tags": ["devtools", "console"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-007-01",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each part of `https://shop.dev:8080/items?page=2#top` to its name.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each part of `https://shop.dev:8080/items?page=2#top` to its name.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "https" },
-        { "id": "L2", "label": "shop.dev" },
-        { "id": "L3", "label": "/items" },
-        { "id": "L4", "label": "?page=2" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Path" },
-        { "id": "R2", "label": "Query string" },
-        { "id": "R3", "label": "Protocol" },
-        { "id": "R4", "label": "Host" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R4", "L3->R1", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "A URL breaks down into protocol (https), host (shop.dev), port (:8080), path (/items), query (?page=2), and hash (#top).",
-    "trap": "Confusing the path with the query string.",
-    "feedback": {
-      "onCorrect": "URL anatomy mastered!",
-      "onWrong": "Protocol://Host:Port/Path?Query#Hash."
-    },
-    "tags": ["url", "http"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-007-02",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "In `https://site.com/docs#install`, what is `#install` called?",
-    "code": null,
-    "payload": {
-      "prompt": "In `https://site.com/docs#install`, what is `#install` called?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "The hash / fragment" },
-        { "id": "b", "label": "The port" },
-        { "id": "c", "label": "The protocol" },
-        { "id": "d", "label": "The query string" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "The # section at the end of a URL is the fragment/hash, used to jump to an element id on the page.",
-    "trap": "Confusing #fragment with ?query.",
-    "feedback": {
-      "onCorrect": "#install is the URL hash/fragment!",
-      "onWrong": "Queries start with ?; hashes/fragments start with #."
-    },
-    "tags": ["url", "hash"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-007-03",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Complete the loopback hostname that always points to your own computer.",
-    "code": "http://{{0}}:5173",
-    "payload": {
-      "prompt": "Complete the loopback hostname that always points to your own computer.",
-      "template": "http://{{0}}:5173",
-      "language": null,
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["localhost", "127.0.0.1"], "caseSensitive": false }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["localhost"],
-    "acceptedVariants": [["127.0.0.1"]],
-    "explanation": "localhost (or 127.0.0.1) points back to your own local machine.",
-    "trap": "Typing myhost or local.",
-    "feedback": {
-      "onCorrect": "There's no place like localhost!",
-      "onWrong": "Use localhost (or 127.0.0.1)."
-    },
-    "tags": ["localhost", "url"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-007-04",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What does JSON stand for, and why do MERN APIs use it?",
-    "code": null,
-    "payload": {
-      "prompt": "What does JSON stand for, and why do MERN APIs use it?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "JavaScript Object Notation — lightweight text format for exchanging data" },
-        { "id": "b", "label": "Java System Online Network — binary video format" },
-        { "id": "c", "label": "JS Output Node — a CSS compiler" },
-        { "id": "d", "label": "Just Style Objects Now — a theme library" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "JSON (JavaScript Object Notation) is a human-readable text format for sending structured data over HTTP.",
-    "trap": "Thinking JSON is a programming language or binary format.",
-    "feedback": {
-      "onCorrect": "JSON — the universal data language of web APIs!",
-      "onWrong": "JSON = JavaScript Object Notation, a text format for exchanging data."
-    },
-    "tags": ["json", "api"],
+    "tags": [
+      "defer",
+      "script"
+    ],
     "status": "draft"
   },
   {
@@ -1810,183 +599,105 @@
       "onCorrect": "True! HTTP is the web's request/response protocol.",
       "onWrong": "Actually true — HTTP governs client requests and server responses."
     },
-    "tags": ["http", "web"],
+    "tags": [
+      "http",
+      "web"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-dom-007-06",
+    "id": "lrn-dom-001-05",
     "level": "learner",
     "category": "browser-dom",
     "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
+    "subtopic": "DOM Tree Vocabulary",
+    "coverage_map_item": "DOM-001",
     "style": "mcq",
-    "difficulty": 2,
-    "prompt": "In `https://api.app.com/search?q=react&sort=new`, how are multiple query parameters separated?",
+    "difficulty": 3,
+    "prompt": "Which DOM property represents the root element (<html>) of the document?",
     "code": null,
     "payload": {
-      "prompt": "In `https://api.app.com/search?q=react&sort=new`, how are multiple query parameters separated?",
+      "prompt": "Which DOM property represents the root element (<html>) of the document?",
       "code": null,
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "By &" },
-        { "id": "b", "label": "By ?" },
-        { "id": "c", "label": "By #" },
-        { "id": "d", "label": "By ;" }
+        {
+          "id": "a",
+          "label": "document.body"
+        },
+        {
+          "id": "b",
+          "label": "document.documentElement"
+        },
+        {
+          "id": "c",
+          "label": "document.rootNode"
+        },
+        {
+          "id": "d",
+          "label": "window.html"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "b"
+      ]
     },
-    "correctAnswer": "a",
+    "correctAnswer": "b",
     "acceptedVariants": [],
-    "explanation": "? starts the query string, and & separates key=value pairs inside it.",
-    "trap": "Putting a second ? instead of &.",
+    "explanation": "document.documentElement points to the <html> root element, while document.body points to <body>.",
+    "trap": "Assuming document.body is the top-most HTML element.",
     "feedback": {
-      "onCorrect": "? starts it, & joins extra params!",
-      "onWrong": "Use ? once at the start, then & between key=value pairs."
+      "onCorrect": "document.documentElement = <html>!",
+      "onWrong": "document.body is <body>; <html> is document.documentElement."
     },
-    "tags": ["query-string", "url"],
+    "tags": [
+      "dom",
+      "documentElement"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-dom-007-07",
+    "id": "lrn-dom-002-06",
     "level": "learner",
     "category": "browser-dom",
     "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "short-answer",
+    "subtopic": "Selecting Elements",
+    "coverage_map_item": "DOM-002",
+    "style": "fill-blank",
     "difficulty": 2,
-    "prompt": "In one short phrase, who initiates an HTTP request in a standard client-server exchange?",
-    "code": null,
+    "prompt": "Select ALL `<p>` elements on the page.",
+    "code": "const paras = document.{{0}}('p');",
     "payload": {
-      "prompt": "In one short phrase, who initiates an HTTP request in a standard client-server exchange?",
-      "code": null,
-      "maxLength": 40,
-      "requiredKeywordGroups": [
-        ["client", "browser", "frontend", "user"]
+      "prompt": "Select ALL `<p>` elements on the page.",
+      "template": "const paras = document.{{0}}('p');",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "querySelectorAll"
+          ],
+          "caseSensitive": true
+        }
       ],
-      "forbiddenKeywords": [],
-      "rubricHint": "The client / browser initiates the request."
+      "wordBank": []
     },
-    "correctAnswer": "the client",
-    "acceptedVariants": ["client", "the browser", "browser"],
-    "explanation": "The client (such as a web browser or mobile app) sends the HTTP request, and the server replies with a response.",
-    "trap": "Thinking the server initiates every browser page load.",
-    "feedback": {
-      "onCorrect": "Client asks, server answers!",
-      "onWrong": "In standard HTTP, the client (browser) sends the request first."
-    },
-    "tags": ["client-server", "http"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-007-08",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "match-nodes",
-    "difficulty": 3,
-    "prompt": "Review these URL labels and mark any wrong connections.",
-    "code": null,
-    "payload": {
-      "prompt": "Review these URL labels and mark any wrong connections.",
-      "mode": "review",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "http://" },
-        { "id": "L2", "label": ":3000" },
-        { "id": "L3", "label": "?id=9" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Protocol" },
-        { "id": "R2", "label": "Port" },
-        { "id": "R3", "label": "Query" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R1" },
-        { "from": "L2", "to": "R2" },
-        { "from": "L3", "to": "R3" }
-      ],
-      "prewiredEdges": [
-        { "id": "E1", "from": "L1", "to": "R1", "isWrong": false },
-        { "id": "E2", "from": "L2", "to": "R3", "isWrong": true },
-        { "id": "E3", "from": "L3", "to": "R2", "isWrong": true }
-      ],
-      "reviewGoal": "mark-wrong-edges"
-    },
-    "correctAnswer": ["E2", "E3"],
+    "correctAnswer": [
+      "querySelectorAll"
+    ],
     "acceptedVariants": [],
-    "explanation": "http:// is the protocol (correct), while :3000 is the port and ?id=9 is the query.",
-    "trap": "Swapping port and query.",
+    "explanation": "querySelectorAll('p') returns a NodeList containing every <p> element.",
+    "trap": "Using querySelector('p') which only returns the first <p>.",
     "feedback": {
-      "onCorrect": "Good audit — :3000 is port and ?id=9 is query!",
-      "onWrong": "E2 and E3 swapped Port and Query."
+      "onCorrect": "querySelectorAll grabs them all!",
+      "onWrong": "Use querySelectorAll to select all matching elements."
     },
-    "tags": ["url", "review"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-007-09",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about URL fragments (#section).",
-    "code": null,
-    "payload": {
-      "statement": "The #fragment part of a URL is mainly handled by the browser locally and is not sent to the server in an HTTP request.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "Browsers keep the #fragment client-side to scroll to an anchor or read window.location.hash.",
-    "trap": "Trying to read #fragment inside an Express req.url handler.",
-    "feedback": {
-      "onCorrect": "True! Express never sees the #hash.",
-      "onWrong": "Actually true — #fragments stay in the browser."
-    },
-    "tags": ["hash", "http"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-dom-007-10",
-    "level": "learner",
-    "category": "browser-dom",
-    "topic": "Browser & DOM Basics",
-    "subtopic": "URLs, HTTP, JSON & APIs",
-    "coverage_map_item": "DOM-007",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "You see an API response in DevTools Network tab: `{\"ok\":true,\"items\":[]}`. What format is this?",
-    "code": null,
-    "payload": {
-      "prompt": "You see an API response in DevTools Network tab: `{\"ok\":true,\"items\":[]}`. What format is this?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "JSON" },
-        { "id": "b", "label": "HTML" },
-        { "id": "c", "label": "CSS" },
-        { "id": "d", "label": "JSX" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Double-quoted keys with curly braces and arrays represent JSON text returned by an API.",
-    "trap": "Confusing JSON data with JSX or JS objects.",
-    "feedback": {
-      "onCorrect": "JSON! The standard MERN API payload.",
-      "onWrong": "That's JSON (JavaScript Object Notation)."
-    },
-    "tags": ["json", "devtools"],
+    "tags": [
+      "querySelectorAll",
+      "dom"
+    ],
     "status": "draft"
   }
 ]

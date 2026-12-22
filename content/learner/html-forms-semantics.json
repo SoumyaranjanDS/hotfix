@@ -1,117 +1,5 @@
 [
   {
-    "id": "lrn-html-008-01",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Connect each `<input>` type to its purpose.",
-    "code": null,
-    "payload": {
-      "prompt": "Connect each `<input>` type to its purpose.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "type=\"password\"" },
-        { "id": "L2", "label": "type=\"email\"" },
-        { "id": "L3", "label": "type=\"checkbox\"" },
-        { "id": "L4", "label": "type=\"radio\"" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Pick one choice from a group" },
-        { "id": "R2", "label": "Masks typed characters" },
-        { "id": "R3", "label": "Multi-select on/off toggle" },
-        { "id": "R4", "label": "Validates email format & shows @ keyboard" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R4" },
-        { "from": "L3", "to": "R3" },
-        { "from": "L4", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R4", "L3->R3", "L4->R1"],
-    "acceptedVariants": [],
-    "explanation": "HTML input types give built-in masking, mobile keyboards, validation, checkboxes, and radio groups.",
-    "trap": "Using `type=\"text\"` for everything.",
-    "feedback": {
-      "onCorrect": "All 4 input types matched!",
-      "onWrong": "password masks, email validates, checkbox toggles, radio picks one."
-    },
-    "tags": ["forms", "input-types"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-02",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Connect `<label>` to `<input id=\"email\">` so tapping the label focuses the input.",
-    "code": "<label {{0}}=\"email\">Email</label>\n<input id=\"email\" type=\"email\">",
-    "payload": {
-      "prompt": "Connect `<label>` to `<input id=\"email\">` so tapping the label focuses the input.",
-      "template": "<label {{0}}=\"email\">Email</label>\n<input id=\"email\" type=\"email\">",
-      "language": "html",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["for"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["for"],
-    "acceptedVariants": [],
-    "explanation": "A `<label>`'s `for` attribute must match the target input's `id`.",
-    "trap": "Matching `for` to `name` instead of `id`.",
-    "feedback": {
-      "onCorrect": "for=\"email\" <-> id=\"email\"!",
-      "onWrong": "Use `for` on `<label>` matching the input's `id`."
-    },
-    "tags": ["label", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-03",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What happens when you put `<button>Cancel</button>` inside a `<form>` WITHOUT specifying `type`?",
-    "code": null,
-    "payload": {
-      "prompt": "What happens when you put `<button>Cancel</button>` inside a `<form>` WITHOUT specifying `type`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "It defaults to `type=\"submit\"` and submits the form" },
-        { "id": "b", "label": "It defaults to `type=\"button\"` and does nothing" },
-        { "id": "c", "label": "It resets the inputs" },
-        { "id": "d", "label": "It throws an HTML error" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Inside a `<form>`, a `<button>` without `type` defaults to `type=\"submit\"`; non-submit buttons need `type=\"button\"`.",
-    "trap": "Forgetting `type=\"button\"` on Cancel/Delete buttons inside a `<form>`.",
-    "feedback": {
-      "onCorrect": "Classic form trap caught! Always set type=\"button\" on non-submit buttons.",
-      "onWrong": "Buttons inside `<form>` default to `type=\"submit\"`!"
-    },
-    "tags": ["button", "forms"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-html-008-04",
     "level": "learner",
     "category": "html",
@@ -131,7 +19,9 @@
         "  <input type=\"radio\" name=\"planB\" value=\"pro\">",
         "</form>"
       ],
-      "buggyLineIndices": [2]
+      "buggyLineIndices": [
+        2
+      ]
     },
     "correctAnswer": 2,
     "acceptedVariants": [],
@@ -141,239 +31,10 @@
       "onCorrect": "Same `name` groups radio buttons together!",
       "onWrong": "Line 3 uses `planB` instead of matching `name=\"planA\"`."
     },
-    "tags": ["radio", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-05",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 1 so the user cannot submit this input empty.",
-    "code": "<input type=\"text\" name=\"username\">",
-    "payload": {
-      "prompt": "Fix line 1 so the user cannot submit this input empty.",
-      "code": "<input type=\"text\" name=\"username\">",
-      "language": "html",
-      "editableLineIndices": [0],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": [
-        "<input type=\"text\" name=\"username\" required>",
-        "<input type=\"text\" name=\"username\" required />"
-      ]
-    },
-    "correctAnswer": "<input type=\"text\" name=\"username\" required>",
-    "acceptedVariants": ["<input type=\"text\" name=\"username\" required />"],
-    "explanation": "The boolean `required` attribute triggers built-in browser validation if the field is empty.",
-    "trap": "Writing `mandatory` instead of `required`.",
-    "feedback": {
-      "onCorrect": "required added!",
-      "onWrong": "Add the `required` attribute to `<input>`."
-    },
-    "tags": ["required", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-06",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Arrange a dropdown `<select>` menu with two `<option>` items.",
-    "code": null,
-    "payload": {
-      "prompt": "Arrange a dropdown `<select>` menu with two `<option>` items.",
-      "language": "html",
-      "lines": [
-        { "id": "l3", "text": "  <option value=\"in\">India</option>" },
-        { "id": "l1", "text": "<select name=\"country\">" },
-        { "id": "l4", "text": "</select>" },
-        { "id": "l2", "text": "  <option value=\"us\">USA</option>" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4"],
-      "equivalentOrders": ["l1", "l3", "l2", "l4"]
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4"],
-    "acceptedVariants": [["l1", "l3", "l2", "l4"]],
-    "explanation": "`<select>` wraps `<option>` elements.",
-    "trap": "Using `<dropdown>` instead of `<select>`.",
-    "feedback": {
-      "onCorrect": "Dropdown menu built!",
-      "onWrong": "Wrap `<option>` elements inside `<select>...</select>`."
-    },
-    "tags": ["select", "option", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-07",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which HTML element provides a multi-line text input box (like a bio or comment box)?",
-    "code": null,
-    "payload": {
-      "prompt": "Which HTML element provides a multi-line text input box (like a bio or comment box)?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "<textarea>" },
-        { "id": "b", "label": "<input type=\"multiline\">" },
-        { "id": "c", "label": "<textbox>" },
-        { "id": "d", "label": "<pre>" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`<textarea>` creates a resizable multi-line text input (unlike `<input>`, it has a closing `</textarea>` tag).",
-    "trap": "Trying `<input type=\"textarea\">` or `<textbox>`.",
-    "feedback": {
-      "onCorrect": "<textarea>!",
-      "onWrong": "Multi-line text inputs use `<textarea></textarea>`."
-    },
-    "tags": ["textarea", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-08",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "How do `disabled` and `readonly` differ on an `<input>`?",
-    "code": null,
-    "payload": {
-      "prompt": "How do `disabled` and `readonly` differ on an `<input>`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "`disabled` is NOT submitted with the form and cannot be focused; `readonly` IS submitted and focusable" },
-        { "id": "b", "label": "`readonly` deletes the value on submit" },
-        { "id": "c", "label": "`disabled` only changes font color" },
-        { "id": "d", "label": "They behave identically" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Disabled inputs are skipped during form submission and cannot be focused; readonly inputs stay focusable and their values are still sent.",
-    "trap": "Using `disabled` on a prefilled field whose value still needs to submit.",
-    "feedback": {
-      "onCorrect": "Subtle and crucial form detail!",
-      "onWrong": "`disabled` omits the field on submit; `readonly` still submits it."
-    },
-    "tags": ["disabled", "readonly", "forms"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-09",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about form `placeholder` text.",
-    "code": null,
-    "payload": {
-      "statement": "Using `placeholder` alone is an accessible replacement for a `<label>` element.",
-      "isTrue": false
-    },
-    "correctAnswer": false,
-    "acceptedVariants": [],
-    "explanation": "Placeholders vanish as soon as the user starts typing and are not reliable labels for screen readers; always use `<label>`.",
-    "trap": "Dropping `<label>` to save space and relying solely on `placeholder`.",
-    "feedback": {
-      "onCorrect": "Myth busted! Always include a real <label>.",
-      "onWrong": "Placeholders disappear on typing — never replace `<label>` with `placeholder`."
-    },
-    "tags": ["accessibility", "placeholder", "label"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-008-10",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Forms & Inputs",
-    "coverage_map_item": "HTML-008",
-    "style": "fill-blank",
-    "difficulty": 3,
-    "prompt": "Give this input a `name` key of `city` and default value `\"Pune\"`.",
-    "code": "<input type=\"text\" {{0}}=\"city\" {{1}}=\"Pune\">",
-    "payload": {
-      "prompt": "Give this input a `name` key of `city` and default value `\"Pune\"`.",
-      "template": "<input type=\"text\" {{0}}=\"city\" {{1}}=\"Pune\">",
-      "language": "html",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["name"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": ["value"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["name", "value"],
-    "acceptedVariants": [],
-    "explanation": "`name` defines the key sent in form data, and `value` sets the initial value.",
-    "trap": "Forgetting `name` (without `name`, form submission ignores the input).",
-    "feedback": {
-      "onCorrect": "name + value — ready to submit!",
-      "onWrong": "Use `name` for the key and `value` for the initial value."
-    },
-    "tags": ["forms", "name", "value"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-009-01",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Form GET vs POST",
-    "coverage_map_item": "HTML-009",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "Where does `<form method=\"GET\">` put the form inputs when submitted?",
-    "code": null,
-    "payload": {
-      "prompt": "Where does `<form method=\"GET\">` put the form inputs when submitted?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Appended in the URL query string (?key=value)" },
-        { "id": "b", "label": "Encrypted inside the request body" },
-        { "id": "c", "label": "Inside localStorage" },
-        { "id": "d", "label": "Inside CSS variables" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "GET forms append `name=value` pairs to the URL query string, making them bookmarkable (good for search, bad for passwords!).",
-    "trap": "Using `method=\"GET\"` on a login form (exposing the password in the URL!).",
-    "feedback": {
-      "onCorrect": "GET puts data in the URL query string!",
-      "onWrong": "GET sends form data right in the URL (`?q=...`)."
-    },
-    "tags": ["forms", "get"],
+    "tags": [
+      "radio",
+      "forms"
+    ],
     "status": "draft"
   },
   {
@@ -399,325 +60,11 @@
       "onCorrect": "True! Never put passwords in a GET URL.",
       "onWrong": "Actually true — use POST so passwords stay out of URLs."
     },
-    "tags": ["forms", "post", "security"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-009-03",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Form GET vs POST",
-    "coverage_map_item": "HTML-009",
-    "style": "match-nodes",
-    "difficulty": 2,
-    "prompt": "Match each `<form>` attribute to its job.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each `<form>` attribute to its job.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "action=\"/login\"" },
-        { "id": "L2", "label": "method=\"POST\"" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "HTTP verb used to send form data" },
-        { "id": "R2", "label": "Target URL where form data is sent" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R1"],
-    "acceptedVariants": [],
-    "explanation": "`action` is the endpoint URL, and `method` is the HTTP method (`GET` or `POST`).",
-    "trap": "Swapping `action` and `method`.",
-    "feedback": {
-      "onCorrect": "action = where, method = how!",
-      "onWrong": "`action` sets the URL; `method` sets GET or POST."
-    },
-    "tags": ["forms", "action", "method"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-009-04",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Form GET vs POST",
-    "coverage_map_item": "HTML-009",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "If you omit the `method` attribute on `<form action=\"/search\">`, which method does the browser use by default?",
-    "code": null,
-    "payload": {
-      "prompt": "If you omit the `method` attribute on `<form action=\"/search\">`, which method does the browser use by default?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "GET" },
-        { "id": "b", "label": "POST" },
-        { "id": "c", "label": "PUT" },
-        { "id": "d", "label": "DELETE" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`<form>` defaults to `method=\"GET\"` if `method` is omitted.",
-    "trap": "Assuming `<form>` defaults to POST.",
-    "feedback": {
-      "onCorrect": "Forms default to GET!",
-      "onWrong": "Without `method`, `<form>` always defaults to `GET`."
-    },
-    "tags": ["forms", "get"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-009-05",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Form GET vs POST",
-    "coverage_map_item": "HTML-009",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Which `<form>` use case is BEST suited for `method=\"GET\"`?",
-    "code": null,
-    "payload": {
-      "prompt": "Which `<form>` use case is BEST suited for `method=\"GET\"`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "A product search & filter bar users might bookmark or share" },
-        { "id": "b", "label": "A credit card checkout form" },
-        { "id": "c", "label": "A password reset form" },
-        { "id": "d", "label": "Uploading a 5MB profile photo" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Search/filter forms put parameters in the URL so users can bookmark, refresh, or share search results.",
-    "trap": "Using GET for sensitive or file-upload forms.",
-    "feedback": {
-      "onCorrect": "Search bars love GET!",
-      "onWrong": "Search/filter bars benefit from GET URLs; passwords/uploads need POST."
-    },
-    "tags": ["forms", "get", "ux"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-01",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each semantic HTML5 tag to its role.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each semantic HTML5 tag to its role.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "<nav>" },
-        { "id": "L2", "label": "<main>" },
-        { "id": "L3", "label": "<aside>" },
-        { "id": "L4", "label": "<footer>" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Primary unique content of the page" },
-        { "id": "R2", "label": "Bottom copyright/links area" },
-        { "id": "R3", "label": "Navigation links" },
-        { "id": "R4", "label": "Sidebar / tangentially related info" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R3" },
-        { "from": "L2", "to": "R1" },
-        { "from": "L3", "to": "R4" },
-        { "from": "L4", "to": "R2" }
-      ]
-    },
-    "correctAnswer": ["L1->R3", "L2->R1", "L3->R4", "L4->R2"],
-    "acceptedVariants": [],
-    "explanation": "Semantic tags describe the purpose of each region to browsers, screen readers, and search engines.",
-    "trap": "Using `<div class=\"nav\">` and `<div class=\"footer\">` everywhere.",
-    "feedback": {
-      "onCorrect": "All 4 landmarks matched!",
-      "onWrong": "<nav> = navigation, <main> = primary content, <aside> = sidebar, <footer> = bottom."
-    },
-    "tags": ["semantics", "landmarks"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-02",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "refactor-pick",
-    "difficulty": 1,
-    "prompt": "Which version uses semantic HTML for a top navigation bar?",
-    "code": "// A: <div class=\"nav\"><a href=\"/\">Home</a></div>\n// B: <nav><a href=\"/\">Home</a></nav>",
-    "payload": {
-      "prompt": "Which version uses semantic HTML for a top navigation bar?",
-      "language": "html",
-      "versionA": "<div class=\"nav\"><a href=\"/\">Home</a></div>",
-      "versionB": "<nav><a href=\"/\">Home</a></nav>",
-      "correctVersion": "B"
-    },
-    "correctAnswer": "B",
-    "acceptedVariants": [],
-    "explanation": "`<nav>` tells screen readers and search engines directly that this block contains navigation links.",
-    "trap": "Div soup (`<div class=\"nav\">`) instead of `<nav>`.",
-    "feedback": {
-      "onCorrect": "No div soup — <nav> wins!",
-      "onWrong": "Version B uses the semantic `<nav>` landmark."
-    },
-    "tags": ["nav", "semantics"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-03",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "How do `<article>` and `<section>` differ?",
-    "code": null,
-    "payload": {
-      "prompt": "How do `<article>` and `<section>` differ?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "`<article>` is self-contained (e.g. a blog post/card); `<section>` groups a thematic part of a page" },
-        { "id": "b", "label": "`<article>` only holds text; `<section>` only holds images" },
-        { "id": "c", "label": "`<section>` cannot have headings" },
-        { "id": "d", "label": "They are deprecated in HTML5" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "If a piece of content makes sense on its own (like a feed post, news story, or product card), use `<article>`; for thematic groupings, use `<section>`.",
-    "trap": "Treating `<section>` as a generic `<div>` replacement with no heading.",
-    "feedback": {
-      "onCorrect": "Self-contained = <article>; thematic group = <section>!",
-      "onWrong": "<article> is standalone/reusable; <section> groups related content."
-    },
-    "tags": ["article", "section"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-04",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "add-component",
-    "difficulty": 2,
-    "prompt": "Place the missing semantic wrapper around the page's primary content.",
-    "code": null,
-    "payload": {
-      "prompt": "Place the missing semantic wrapper around the page's primary content.",
-      "treeOrCode": "<header>...</header>\n{{slot_1}}<h1>Feed</h1><p>Posts</p>{{/slot_1}}\n<footer>...</footer>",
-      "slots": ["slot_1"],
-      "candidates": [
-        { "id": "c1", "label": "<main>" },
-        { "id": "c2", "label": "<aside>" },
-        { "id": "c3", "label": "<head>" }
-      ],
-      "correctPlacement": { "slotId": "slot_1", "candidateId": "c1" }
-    },
-    "correctAnswer": { "slotId": "slot_1", "candidateId": "c1" },
-    "acceptedVariants": [],
-    "explanation": "`<main>` wraps the dominant content of the `<body>`, sitting between `<header>` and `<footer>`.",
-    "trap": "Putting `<main>` inside `<header>` or using `<head>` in `<body>`.",
-    "feedback": {
-      "onCorrect": "<main> fits right between header and footer!",
-      "onWrong": "Use `<main>` for the primary body content."
-    },
-    "tags": ["main", "semantics"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-05",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Why do semantic HTML tags matter beyond developer readability?",
-    "code": null,
-    "payload": {
-      "prompt": "Why do semantic HTML tags matter beyond developer readability?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Screen readers use landmarks to jump around, and search engines understand page structure (SEO)" },
-        { "id": "b", "label": "They automatically apply Flexbox" },
-        { "id": "c", "label": "They make JavaScript run 10x faster" },
-        { "id": "d", "label": "They connect to MongoDB" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Assistive technologies and search crawlers rely on semantic landmarks (`<nav>`, `<main>`, `<button>`) to navigate and index pages.",
-    "trap": "Thinking semantic tags are purely cosmetic.",
-    "feedback": {
-      "onCorrect": "Accessibility + SEO built right in!",
-      "onWrong": "Semantic HTML powers screen-reader navigation and SEO."
-    },
-    "tags": ["accessibility", "seo", "semantics"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-06",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "short-answer",
-    "difficulty": 2,
-    "prompt": "Name one reason semantic tags like `<main>` and `<nav>` are better than generic `<div>`s.",
-    "code": null,
-    "payload": {
-      "prompt": "Name one reason semantic tags like `<main>` and `<nav>` are better than generic `<div>`s.",
-      "code": null,
-      "maxLength": 140,
-      "requiredKeywordGroups": [
-        ["accessibility", "screen", "reader", "seo", "search", "meaning", "landmark", "structure"]
-      ],
-      "forbiddenKeywords": [],
-      "rubricHint": "Mentions accessibility/screen readers, SEO, or clearer document meaning/landmarks."
-    },
-    "correctAnswer": "They improve accessibility for screen readers and help search engines understand page structure.",
-    "acceptedVariants": [],
-    "explanation": "Semantic tags provide built-in landmarks for screen readers and clearer meaning for SEO and maintainability.",
-    "trap": "Saying they automatically add CSS styles.",
-    "feedback": {
-      "onCorrect": "Clear and accurate!",
-      "onWrong": "Mention accessibility (screen readers), SEO, or structural meaning."
-    },
-    "tags": ["semantics", "accessibility"],
+    "tags": [
+      "forms",
+      "post",
+      "security"
+    ],
     "status": "draft"
   },
   {
@@ -746,239 +93,10 @@
       "onCorrect": "Buttons for actions, always!",
       "onWrong": "Use `<button>` for actions so keyboard and screen-reader users can use it."
     },
-    "tags": ["button", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-08",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about `<main>`.",
-    "code": null,
-    "payload": {
-      "statement": "A page should have only one visible `<main>` landmark wrapping its primary content.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "There should be a single active `<main>` landmark per document so assistive tech can jump straight to the main content.",
-    "trap": "Putting `<main>` inside every card.",
-    "feedback": {
-      "onCorrect": "True! One visible <main> per page.",
-      "onWrong": "Actually true — use one visible `<main>` per page."
-    },
-    "tags": ["main", "landmarks"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-09",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Which semantic tag wraps a sidebar containing related links or author info?",
-    "code": null,
-    "payload": {
-      "prompt": "Which semantic tag wraps a sidebar containing related links or author info?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "<aside>" },
-        { "id": "b", "label": "<sidebar>" },
-        { "id": "c", "label": "<header>" },
-        { "id": "d", "label": "<meta>" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`<aside>` represents content indirectly related to the main content, such as sidebars or callouts.",
-    "trap": "Guessing `<sidebar>` (not a standard HTML tag).",
-    "feedback": {
-      "onCorrect": "<aside>!",
-      "onWrong": "HTML5 calls sidebar/callout content `<aside>`."
-    },
-    "tags": ["aside", "semantics"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-010-10",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Semantic Structure",
-    "coverage_map_item": "HTML-010",
-    "style": "fill-blank",
-    "difficulty": 3,
-    "prompt": "Wrap the top intro bar (logo + nav) in its semantic landmark.",
-    "code": "<{{0}}>\n  <nav>...</nav>\n</{{0}}>",
-    "payload": {
-      "prompt": "Wrap the top intro bar (logo + nav) in its semantic landmark.",
-      "template": "<{{0}}>\n  <nav>...</nav>\n</{{0}}>",
-      "language": "html",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["header"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["header"],
-    "acceptedVariants": [],
-    "explanation": "`<header>` wraps introductory content or navigation at the top of a page or section (not to be confused with `<head>`!).",
-    "trap": "Confusing `<header>` (visible top bar) with `<head>` (metadata).",
-    "feedback": {
-      "onCorrect": "<header> inside <body>!",
-      "onWrong": "Visible top bar is `<header>` (whereas `<head>` is metadata)."
-    },
-    "tags": ["header", "semantics"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-011-01",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each HTML attribute to its rule.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each HTML attribute to its rule.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "id" },
-        { "id": "L2", "label": "class" },
-        { "id": "L3", "label": "data-*" },
-        { "id": "L4", "label": "hidden" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "Custom data attached for JS" },
-        { "id": "R2", "label": "Reusable group name across elements" },
-        { "id": "R3", "label": "Boolean attribute that hides element" },
-        { "id": "R4", "label": "Unique identifier on the page" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R4" },
-        { "from": "L2", "to": "R2" },
-        { "from": "L3", "to": "R1" },
-        { "from": "L4", "to": "R3" }
-      ]
-    },
-    "correctAnswer": ["L1->R4", "L2->R2", "L3->R1", "L4->R3"],
-    "acceptedVariants": [],
-    "explanation": "id must be unique per page, class can repeat across elements, data-* stores custom data, and hidden is a boolean attribute.",
-    "trap": "Reusing the same id on multiple cards.",
-    "feedback": {
-      "onCorrect": "All 4 attribute rules matched!",
-      "onWrong": "id = unique, class = reusable, data-* = custom JS data, hidden = boolean."
-    },
-    "tags": ["id", "class", "attributes"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-011-02",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "spot-line",
-    "difficulty": 1,
-    "prompt": "Tap the line violating HTML's `id` uniqueness rule.",
-    "code": "<ul>\n  <li id=\"item\">First</li>\n  <li id=\"item\">Second</li>\n</ul>",
-    "payload": {
-      "prompt": "Tap the line violating HTML's `id` uniqueness rule.",
-      "language": "html",
-      "lines": [
-        "<ul>",
-        "  <li id=\"item\">First</li>",
-        "  <li id=\"item\">Second</li>",
-        "</ul>"
-      ],
-      "buggyLineIndices": [2]
-    },
-    "correctAnswer": 2,
-    "acceptedVariants": [],
-    "explanation": "An `id` must be unique on the entire page; use `class=\"item\"` when styling multiple items.",
-    "trap": "Repeating the same `id` on multiple elements.",
-    "feedback": {
-      "onCorrect": "Duplicate id caught! Use class=\"item\" instead.",
-      "onWrong": "Line 3 reuses `id=\"item\"` — ids must be unique."
-    },
-    "tags": ["id", "spot-line"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-011-03",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about HTML boolean attributes like `disabled` or `hidden`.",
-    "code": null,
-    "payload": {
-      "statement": "Writing `<button disabled=\"false\">` still disables the button in HTML because the mere presence of a boolean attribute makes it true.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "In HTML, boolean attributes are true simply by being present — to enable the button, omit `disabled` completely.",
-    "trap": "Writing `disabled=\"false\"` or `hidden=\"false\"` in plain HTML.",
-    "feedback": {
-      "onCorrect": "True! Presence = true in HTML boolean attributes.",
-      "onWrong": "Actually true — in HTML, `disabled=\"false\"` STILL disables it!"
-    },
-    "tags": ["boolean-attributes", "html"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-011-04",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "How do you apply TWO CSS classes (`btn` and `primary`) to one button in HTML?",
-    "code": null,
-    "payload": {
-      "prompt": "How do you apply TWO CSS classes (`btn` and `primary`) to one button in HTML?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "class=\"btn primary\"" },
-        { "id": "b", "label": "class=\"btn, primary\"" },
-        { "id": "c", "label": "class=\"btn\" class=\"primary\"" },
-        { "id": "d", "label": "classes=\"btn+primary\"" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Multiple classes inside `class=\"...\"` are separated by spaces.",
-    "trap": "Separating classes with commas or writing two `class=` attributes.",
-    "feedback": {
-      "onCorrect": "Space-separated classes: class=\"btn primary\"!",
-      "onWrong": "Separate multiple class names with a space inside one `class` attribute."
-    },
-    "tags": ["class", "attributes"],
+    "tags": [
+      "button",
+      "accessibility"
+    ],
     "status": "draft"
   },
   {
@@ -996,10 +114,14 @@
       "prompt": "Fix line 1 so the button is clickable (not disabled).",
       "code": "<button disabled=\"false\">Save</button>",
       "language": "html",
-      "editableLineIndices": [0],
+      "editableLineIndices": [
+        0
+      ],
       "validationMode": "normalized-line",
       "testCases": [],
-      "acceptedLineFixes": ["<button>Save</button>"]
+      "acceptedLineFixes": [
+        "<button>Save</button>"
+      ]
     },
     "correctAnswer": "<button>Save</button>",
     "acceptedVariants": [],
@@ -1009,42 +131,386 @@
       "onCorrect": "Omit `disabled` to enable it!",
       "onWrong": "Remove `disabled=\"false\"` completely: `<button>Save</button>`."
     },
-    "tags": ["boolean-attributes", "fix-bug"],
+    "tags": [
+      "boolean-attributes",
+      "fix-bug"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-html-011-06",
+    "id": "lrn-html-012-04",
     "level": "learner",
     "category": "html",
     "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "mcq",
+    "subtopic": "Linking CSS & JS Resources",
+    "coverage_map_item": "HTML-012",
+    "style": "arrange-code",
     "difficulty": 2,
-    "prompt": "How does JavaScript read `<div data-user-id=\"42\">` using the `dataset` API?",
+    "prompt": "Arrange `<head>` so CSS loads cleanly and the deferred JS runs after HTML parses.",
     "code": null,
     "payload": {
-      "prompt": "How does JavaScript read `<div data-user-id=\"42\">` using the `dataset` API?",
+      "prompt": "Arrange `<head>` so CSS loads cleanly and the deferred JS runs after HTML parses.",
+      "language": "html",
+      "lines": [
+        {
+          "id": "l3",
+          "text": "  <link rel=\"stylesheet\" href=\"style.css\">"
+        },
+        {
+          "id": "l1",
+          "text": "<head>"
+        },
+        {
+          "id": "l5",
+          "text": "</head>"
+        },
+        {
+          "id": "l2",
+          "text": "  <title>Site</title>"
+        },
+        {
+          "id": "l4",
+          "text": "  <script src=\"app.js\" defer></script>"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "equivalentOrders": [
+        "l1",
+        "l3",
+        "l2",
+        "l4",
+        "l5"
+      ]
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "acceptedVariants": [
+      [
+        "l1",
+        "l3",
+        "l2",
+        "l4",
+        "l5"
+      ]
+    ],
+    "explanation": "Place `<title>`, `<link rel=\"stylesheet\">`, and `<script defer>` neatly inside `<head>`.",
+    "trap": "Using `<link>` for JS or `<script>` for CSS.",
+    "feedback": {
+      "onCorrect": "Clean <head> resource setup!",
+      "onWrong": "Keep title, stylesheet link, and deferred script inside `<head>...</head>`."
+    },
+    "tags": [
+      "head",
+      "resources"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-013-06",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Accessibility Basics",
+    "coverage_map_item": "HTML-013",
+    "style": "mcq",
+    "difficulty": 2,
+    "prompt": "Which element gives keyboard users Tab focus and Enter/Space click behavior automatically?",
+    "code": null,
+    "payload": {
+      "prompt": "Which element gives keyboard users Tab focus and Enter/Space click behavior automatically?",
       "code": null,
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "el.dataset.userId" },
-        { "id": "b", "label": "el.data.userId" },
-        { "id": "c", "label": "el.dataset['data-user-id']" },
-        { "id": "d", "label": "el.userId" }
+        {
+          "id": "a",
+          "label": "<button>"
+        },
+        {
+          "id": "b",
+          "label": "<div>"
+        },
+        {
+          "id": "c",
+          "label": "<span>"
+        },
+        {
+          "id": "d",
+          "label": "<p>"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
-    "explanation": "`data-user-id` maps to camelCase `el.dataset.userId` in JavaScript.",
-    "trap": "Keeping the `data-` prefix or hyphens inside `el.dataset`.",
+    "explanation": "Native `<button>` elements are keyboard-focusable and respond to Enter and Space automatically.",
+    "trap": "Using `<span>` or `<div>` for interactive buttons.",
     "feedback": {
-      "onCorrect": "data-user-id -> dataset.userId!",
-      "onWrong": "Drop `data-` and convert kebab-case to camelCase: `el.dataset.userId`."
+      "onCorrect": "<button> gives keyboard accessibility for free!",
+      "onWrong": "Only native interactive tags like `<button>` get built-in keyboard focus."
     },
-    "tags": ["data-attributes", "dataset"],
+    "tags": [
+      "button",
+      "keyboard-accessibility"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-014-01",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "HTML vs JSX Differences",
+    "coverage_map_item": "HTML-014",
+    "style": "match-nodes",
+    "difficulty": 1,
+    "prompt": "Match each HTML attribute to its JSX name.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each HTML attribute to its JSX name.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "class"
+        },
+        {
+          "id": "L2",
+          "label": "for"
+        },
+        {
+          "id": "L3",
+          "label": "tabindex"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "tabIndex"
+        },
+        {
+          "id": "R2",
+          "label": "className"
+        },
+        {
+          "id": "R3",
+          "label": "htmlFor"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R2"
+        },
+        {
+          "from": "L2",
+          "to": "R3"
+        },
+        {
+          "from": "L3",
+          "to": "R1"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R2",
+      "L2->R3",
+      "L3->R1"
+    ],
+    "acceptedVariants": [],
+    "explanation": "JSX renames JS reserved words (`class` -> `className`, `for` -> `htmlFor`) and uses camelCase (`tabIndex`).",
+    "trap": "Pasting raw HTML `class=` and `for=` into React JSX.",
+    "feedback": {
+      "onCorrect": "Clean HTML -> JSX mapping!",
+      "onWrong": "class->className, for->htmlFor, tabindex->tabIndex."
+    },
+    "tags": [
+      "html-vs-jsx",
+      "react"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-008-10",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Forms & Inputs",
+    "coverage_map_item": "HTML-008",
+    "style": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Give this input a `name` key of `city` and default value `\"Pune\"`.",
+    "code": "<input type=\"text\" {{0}}=\"city\" {{1}}=\"Pune\">",
+    "payload": {
+      "prompt": "Give this input a `name` key of `city` and default value `\"Pune\"`.",
+      "template": "<input type=\"text\" {{0}}=\"city\" {{1}}=\"Pune\">",
+      "language": "html",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "name"
+          ],
+          "caseSensitive": true
+        },
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "value"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "name",
+      "value"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`name` defines the key sent in form data, and `value` sets the initial value.",
+    "trap": "Forgetting `name` (without `name`, form submission ignores the input).",
+    "feedback": {
+      "onCorrect": "name + value — ready to submit!",
+      "onWrong": "Use `name` for the key and `value` for the initial value."
+    },
+    "tags": [
+      "forms",
+      "name",
+      "value"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-009-03",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Form GET vs POST",
+    "coverage_map_item": "HTML-009",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each `<form>` attribute to its job.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each `<form>` attribute to its job.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "L1",
+          "label": "action=\"/login\""
+        },
+        {
+          "id": "L2",
+          "label": "method=\"POST\""
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "R1",
+          "label": "HTTP verb used to send form data"
+        },
+        {
+          "id": "R2",
+          "label": "Target URL where form data is sent"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "L1",
+          "to": "R2"
+        },
+        {
+          "from": "L2",
+          "to": "R1"
+        }
+      ]
+    },
+    "correctAnswer": [
+      "L1->R2",
+      "L2->R1"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`action` is the endpoint URL, and `method` is the HTTP method (`GET` or `POST`).",
+    "trap": "Swapping `action` and `method`.",
+    "feedback": {
+      "onCorrect": "action = where, method = how!",
+      "onWrong": "`action` sets the URL; `method` sets GET or POST."
+    },
+    "tags": [
+      "forms",
+      "action",
+      "method"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-html-010-04",
+    "level": "learner",
+    "category": "html",
+    "topic": "HTML Foundations",
+    "subtopic": "Semantic Structure",
+    "coverage_map_item": "HTML-010",
+    "style": "add-component",
+    "difficulty": 2,
+    "prompt": "Place the missing semantic wrapper around the page's primary content.",
+    "code": null,
+    "payload": {
+      "prompt": "Place the missing semantic wrapper around the page's primary content.",
+      "treeOrCode": "<header>...</header>\n{{slot_1}}<h1>Feed</h1><p>Posts</p>{{/slot_1}}\n<footer>...</footer>",
+      "slots": [
+        "slot_1"
+      ],
+      "candidates": [
+        {
+          "id": "c1",
+          "label": "<main>"
+        },
+        {
+          "id": "c2",
+          "label": "<aside>"
+        },
+        {
+          "id": "c3",
+          "label": "<head>"
+        }
+      ],
+      "correctPlacement": {
+        "slotId": "slot_1",
+        "candidateId": "c1"
+      }
+    },
+    "correctAnswer": {
+      "slotId": "slot_1",
+      "candidateId": "c1"
+    },
+    "acceptedVariants": [],
+    "explanation": "`<main>` wraps the dominant content of the `<body>`, sitting between `<header>` and `<footer>`.",
+    "trap": "Putting `<main>` inside `<header>` or using `<head>` in `<body>`.",
+    "feedback": {
+      "onCorrect": "<main> fits right between header and footer!",
+      "onWrong": "Use `<main>` for the primary body content."
+    },
+    "tags": [
+      "main",
+      "semantics"
+    ],
     "status": "draft"
   },
   {
@@ -1064,11 +530,19 @@
       "language": "html",
       "inputMode": "typed",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["data-role"], "caseSensitive": true }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "data-role"
+          ],
+          "caseSensitive": true
+        }
       ],
       "wordBank": []
     },
-    "correctAnswer": ["data-role"],
+    "correctAnswer": [
+      "data-role"
+    ],
     "acceptedVariants": [],
     "explanation": "Custom data attributes always start with `data-` (such as `data-role`).",
     "trap": "Inventing non-standard attributes like `role-data=`.",
@@ -1076,133 +550,10 @@
       "onCorrect": "data-role=\"admin\"!",
       "onWrong": "Prefix custom attributes with `data-`: `data-role`."
     },
-    "tags": ["data-attributes", "html"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-011-08",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "What are global HTML attributes?",
-    "code": null,
-    "payload": {
-      "prompt": "What are global HTML attributes?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Attributes like `id`, `class`, `style`, `title`, and `hidden` that work on almost any HTML element" },
-        { "id": "b", "label": "Attributes that only work on `<html>`" },
-        { "id": "c", "label": "Attributes shared across all users in MongoDB" },
-        { "id": "d", "label": "CSS pseudo-classes" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Global attributes (`id`, `class`, `style`, `hidden`, `data-*`, `title`) can be placed on any standard HTML element.",
-    "trap": "Thinking `hidden` or `data-*` only work on `<div>`.",
-    "feedback": {
-      "onCorrect": "Global attributes work everywhere!",
-      "onWrong": "Global attributes (`id`, `class`, `hidden`, `data-*`) apply to almost any tag."
-    },
-    "tags": ["global-attributes", "html"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-011-09",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "spot-line",
-    "difficulty": 3,
-    "prompt": "Tap the line where `style` is misused instead of reusable classes.",
-    "code": "<div class=\"card\">\n  <p class=\"lead\" class=\"muted\">Note</p>\n</div>",
-    "payload": {
-      "prompt": "Tap the line where `style` is misused instead of reusable classes.",
-      "language": "html",
-      "lines": [
-        "<div class=\"card\">",
-        "  <p class=\"lead\" class=\"muted\">Note</p>",
-        "</div>"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "Duplicate `class=` attributes on one tag cause the browser to ignore the second `class=\"muted\"`; combine them as `class=\"lead muted\"`.",
-    "trap": "Writing two separate `class=` attributes on one element.",
-    "feedback": {
-      "onCorrect": "Good catch! Combine them into class=\"lead muted\".",
-      "onWrong": "Line 2 has two `class=` attributes — the second one gets ignored."
-    },
-    "tags": ["class", "spot-line"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-011-10",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Attributes (id, class, data-*, boolean)",
-    "coverage_map_item": "HTML-011",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about `id` and `class`.",
-    "code": null,
-    "payload": {
-      "statement": "One HTML element can have both an `id` and multiple `class` names at the same time.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "For example, `<nav id=\"main-nav\" class=\"bar sticky\">` is completely valid.",
-    "trap": "Thinking `id` and `class` are mutually exclusive.",
-    "feedback": {
-      "onCorrect": "True! Use id for uniqueness and class for styling.",
-      "onWrong": "Actually true — an element can have both `id` and `class`."
-    },
-    "tags": ["id", "class"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-012-01",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Linking CSS & JS Resources",
-    "coverage_map_item": "HTML-012",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Link an external stylesheet `styles.css` inside `<head>`.",
-    "code": "<link {{0}}=\"stylesheet\" {{1}}=\"styles.css\">",
-    "payload": {
-      "prompt": "Link an external stylesheet `styles.css` inside `<head>`.",
-      "template": "<link {{0}}=\"stylesheet\" {{1}}=\"styles.css\">",
-      "language": "html",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["rel"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": ["href"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["rel", "href"],
-    "acceptedVariants": [],
-    "explanation": "`<link rel=\"stylesheet\" href=\"styles.css\">` loads an external CSS file.",
-    "trap": "Using `src=` on `<link>` or forgetting `rel=\"stylesheet\"`.",
-    "feedback": {
-      "onCorrect": "Stylesheet linked!",
-      "onWrong": "`<link>` uses `rel=\"stylesheet\"` and `href=\"...\"`."
-    },
-    "tags": ["link", "css"],
+    "tags": [
+      "data-attributes",
+      "html"
+    ],
     "status": "draft"
   },
   {
@@ -1225,7 +576,9 @@
         "  <link rel=\"stylesheet\" src=\"app.css\">",
         "</head>"
       ],
-      "buggyLineIndices": [2]
+      "buggyLineIndices": [
+        2
+      ]
     },
     "correctAnswer": 2,
     "acceptedVariants": [],
@@ -1235,605 +588,11 @@
       "onCorrect": "Classic! <link> takes href, <script> takes src.",
       "onWrong": "Line 3 uses `src` instead of `href` on `<link>`."
     },
-    "tags": ["link", "href", "spot-line"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-012-03",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Linking CSS & JS Resources",
-    "coverage_map_item": "HTML-012",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "How do `defer` and `async` differ on `<script src=\"...\">` in `<head>`?",
-    "code": null,
-    "payload": {
-      "prompt": "How do `defer` and `async` differ on `<script src=\"...\">` in `<head>`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "`defer` waits until HTML parsing finishes and keeps script order; `async` runs immediately when downloaded" },
-        { "id": "b", "label": "`defer` disables the script" },
-        { "id": "c", "label": "`async` is only for CSS" },
-        { "id": "d", "label": "They are identical" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`defer` downloads in parallel and executes in order after HTML is parsed; `async` executes as soon as download finishes (which can interrupt parsing).",
-    "trap": "Using `async` for DOM-dependent scripts.",
-    "feedback": {
-      "onCorrect": "defer = safe order after HTML parse!",
-      "onWrong": "`defer` waits for HTML parsing and preserves order; `async` runs whenever ready."
-    },
-    "tags": ["defer", "async", "script"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-012-04",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Linking CSS & JS Resources",
-    "coverage_map_item": "HTML-012",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Arrange `<head>` so CSS loads cleanly and the deferred JS runs after HTML parses.",
-    "code": null,
-    "payload": {
-      "prompt": "Arrange `<head>` so CSS loads cleanly and the deferred JS runs after HTML parses.",
-      "language": "html",
-      "lines": [
-        { "id": "l3", "text": "  <link rel=\"stylesheet\" href=\"style.css\">" },
-        { "id": "l1", "text": "<head>" },
-        { "id": "l5", "text": "</head>" },
-        { "id": "l2", "text": "  <title>Site</title>" },
-        { "id": "l4", "text": "  <script src=\"app.js\" defer></script>" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4", "l5"],
-      "equivalentOrders": ["l1", "l3", "l2", "l4", "l5"]
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4", "l5"],
-    "acceptedVariants": [["l1", "l3", "l2", "l4", "l5"]],
-    "explanation": "Place `<title>`, `<link rel=\"stylesheet\">`, and `<script defer>` neatly inside `<head>`.",
-    "trap": "Using `<link>` for JS or `<script>` for CSS.",
-    "feedback": {
-      "onCorrect": "Clean <head> resource setup!",
-      "onWrong": "Keep title, stylesheet link, and deferred script inside `<head>...</head>`."
-    },
-    "tags": ["head", "resources"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-012-05",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Linking CSS & JS Resources",
-    "coverage_map_item": "HTML-012",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Can `<script src=\"app.js\"></script>` be written as `<script src=\"app.js\" />` in plain HTML5?",
-    "code": null,
-    "payload": {
-      "prompt": "Can `<script src=\"app.js\"></script>` be written as `<script src=\"app.js\" />` in plain HTML5?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "No, HTML5 `<script>` is not a void tag and requires `</script>`" },
-        { "id": "b", "label": "Yes, self-closing `<script />` works identically" },
-        { "id": "c", "label": "Only inside `<body>`" },
-        { "id": "d", "label": "Only when `defer` is added" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`<script>` is not a void element in HTML, so self-closing `<script ... />` leaves the tag unclosed and swallows the rest of your page.",
-    "trap": "Self-closing `<script />` in plain HTML.",
-    "feedback": {
-      "onCorrect": "Always write `</script>`!",
-      "onWrong": "Never self-close `<script />` in HTML — it needs `</script>`."
-    },
-    "tags": ["script", "void-elements"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-01",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "spot-line",
-    "difficulty": 1,
-    "prompt": "Tap the line with an accessibility issue for screen-reader users.",
-    "code": "<article>\n  <h2>Featured</h2>\n  <img src=\"chart.png\">\n</article>",
-    "payload": {
-      "prompt": "Tap the line with an accessibility issue for screen-reader users.",
-      "language": "html",
-      "lines": [
-        "<article>",
-        "  <h2>Featured</h2>",
-        "  <img src=\"chart.png\">",
-        "</article>"
-      ],
-      "buggyLineIndices": [2]
-    },
-    "correctAnswer": 2,
-    "acceptedVariants": [],
-    "explanation": "Content images like charts must have descriptive `alt` text so non-sighted users know what the chart shows.",
-    "trap": "Omitting `alt` on informative `<img>` tags.",
-    "feedback": {
-      "onCorrect": "Always add `alt` to meaningful images!",
-      "onWrong": "Line 3 is missing an `alt` attribute on `<img>`."
-    },
-    "tags": ["accessibility", "alt"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-02",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "fix-bug",
-    "difficulty": 1,
-    "prompt": "Fix line 1 so this profile image has meaningful alt text `\"User avatar\"`.",
-    "code": "<img src=\"avatar.jpg\">",
-    "payload": {
-      "prompt": "Fix line 1 so this profile image has meaningful alt text `\"User avatar\"`.",
-      "code": "<img src=\"avatar.jpg\">",
-      "language": "html",
-      "editableLineIndices": [0],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": [
-        "<img src=\"avatar.jpg\" alt=\"User avatar\">",
-        "<img src=\"avatar.jpg\" alt=\"User avatar\" />"
-      ]
-    },
-    "correctAnswer": "<img src=\"avatar.jpg\" alt=\"User avatar\">",
-    "acceptedVariants": ["<img src=\"avatar.jpg\" alt=\"User avatar\" />"],
-    "explanation": "Adding `alt=\"User avatar\"` makes the image understandable to screen readers.",
-    "trap": "Using `title=` instead of `alt=`.",
-    "feedback": {
-      "onCorrect": "Accessible image!",
-      "onWrong": "Add `alt=\"User avatar\"` inside `<img>`."
-    },
-    "tags": ["alt", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-03",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "refactor-pick",
-    "difficulty": 2,
-    "prompt": "Which heading outline follows proper accessibility hierarchy?",
-    "code": "// A: <h1>Store</h1> -> <h4>Shoes</h4>\n// B: <h1>Store</h1> -> <h2>Shoes</h2>",
-    "payload": {
-      "prompt": "Which heading outline follows proper accessibility hierarchy?",
-      "language": "html",
-      "versionA": "<h1>Store</h1> -> <h4>Shoes</h4>",
-      "versionB": "<h1>Store</h1> -> <h2>Shoes</h2>",
-      "correctVersion": "B"
-    },
-    "correctAnswer": "B",
-    "acceptedVariants": [],
-    "explanation": "Don't skip heading levels (like jumping from `<h1>` to `<h4>`) just for font size — use CSS for size and keep `h1 -> h2 -> h3` order.",
-    "trap": "Picking `<h4>` instead of `<h2>` just because `<h4>` looks smaller.",
-    "feedback": {
-      "onCorrect": "Never skip heading levels — style size in CSS!",
-      "onWrong": "Go in order (`<h1>` -> `<h2>`), and adjust visual size with CSS."
-    },
-    "tags": ["headings", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-04",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line where a `<label>` fails to link to its `<input>`.",
-    "code": "<form>\n  <label for=\"userEmail\">Email</label>\n  <input id=\"email\" type=\"email\">\n</form>",
-    "payload": {
-      "prompt": "Tap the line where a `<label>` fails to link to its `<input>`.",
-      "language": "html",
-      "lines": [
-        "<form>",
-        "  <label for=\"userEmail\">Email</label>",
-        "  <input id=\"email\" type=\"email\">",
-        "</form>"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "`for=\"userEmail\"` does not match `id=\"email\"`, so clicking the label won't focus the input or announce it properly.",
-    "trap": "Mismatched `for` and `id` values.",
-    "feedback": {
-      "onCorrect": "for and id must match identically!",
-      "onWrong": "Line 2 says `for=\"userEmail\"` while the input has `id=\"email\"`."
-    },
-    "tags": ["label", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-05",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Judge this claim about `alt` text.",
-    "code": null,
-    "payload": {
-      "statement": "Writing `alt=\"image of\"` or `alt=\"photo\"` is helpful enough; you don't need to describe what the image actually shows.",
-      "isTrue": false
-    },
-    "correctAnswer": false,
-    "acceptedVariants": [],
-    "explanation": "Screen readers already announce \"image\", so `alt` should describe the content or purpose (e.g., \"Sign-up flow diagram\").",
-    "trap": "Writing generic filler like `alt=\"image\"`.",
-    "feedback": {
-      "onCorrect": "Myth busted! Describe what it shows, not \"image of\".",
-      "onWrong": "Screen readers already say \"image\" — describe the actual content."
-    },
-    "tags": ["alt", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-06",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which element gives keyboard users Tab focus and Enter/Space click behavior automatically?",
-    "code": null,
-    "payload": {
-      "prompt": "Which element gives keyboard users Tab focus and Enter/Space click behavior automatically?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "<button>" },
-        { "id": "b", "label": "<div>" },
-        { "id": "c", "label": "<span>" },
-        { "id": "d", "label": "<p>" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Native `<button>` elements are keyboard-focusable and respond to Enter and Space automatically.",
-    "trap": "Using `<span>` or `<div>` for interactive buttons.",
-    "feedback": {
-      "onCorrect": "<button> gives keyboard accessibility for free!",
-      "onWrong": "Only native interactive tags like `<button>` get built-in keyboard focus."
-    },
-    "tags": ["button", "keyboard-accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-07",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "What is a second way to associate a `<label>` with an `<input>` without `for` / `id`?",
-    "code": null,
-    "payload": {
-      "prompt": "What is a second way to associate a `<label>` with an `<input>` without `for` / `id`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Wrap the `<input>` directly inside `<label>...</label>`" },
-        { "id": "b", "label": "Give them matching CSS classes" },
-        { "id": "c", "label": "Put them in different `<form>` tags" },
-        { "id": "d", "label": "Use `placeholder` only" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Nesting `<input>` inside `<label>` implicitly associates them (great for checkboxes and toggles).",
-    "trap": "Thinking matching CSS class names links a label and input.",
-    "feedback": {
-      "onCorrect": "Implicit wrapping works great for checkboxes!",
-      "onWrong": "Nesting `<input>` inside `<label>` links them implicitly."
-    },
-    "tags": ["label", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-08",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about links (`<a>`) vs buttons (`<button>`).",
-    "code": null,
-    "payload": {
-      "statement": "Use `<a>` when navigating to a URL/page, and `<button>` when triggering an in-page action like saving or opening a modal.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "Links navigate (`href`); buttons perform actions (`onClick`/`submit`).",
-    "trap": "Using `<a href=\"#\">` for buttons or `<button>` for links.",
-    "feedback": {
-      "onCorrect": "True! Links go somewhere, buttons do something.",
-      "onWrong": "Actually true — `<a>` navigates, `<button>` triggers actions."
-    },
-    "tags": ["links", "buttons", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-09",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "refactor-pick",
-    "difficulty": 3,
-    "prompt": "Which link text is better for screen-reader users scanning a list of links?",
-    "code": "// A: <a href=\"/pricing\">Click here</a>\n// B: <a href=\"/pricing\">View pricing plans</a>",
-    "payload": {
-      "prompt": "Which link text is better for screen-reader users scanning a list of links?",
-      "language": "html",
-      "versionA": "<a href=\"/pricing\">Click here</a>",
-      "versionB": "<a href=\"/pricing\">View pricing plans</a>",
-      "correctVersion": "B"
-    },
-    "correctAnswer": "B",
-    "acceptedVariants": [],
-    "explanation": "Descriptive link text tells users where the link goes even out of context; \"Click here\" gives zero context.",
-    "trap": "Using vague \"Click here\" or \"Read more\" links.",
-    "feedback": {
-      "onCorrect": "Descriptive link text wins!",
-      "onWrong": "Avoid \"Click here\" — describe the destination clearly."
-    },
-    "tags": ["links", "accessibility"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-013-10",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "Accessibility Basics",
-    "coverage_map_item": "HTML-013",
-    "style": "fix-bug",
-    "difficulty": 3,
-    "prompt": "Fix line 2 so the `<label>` properly links to `<input id=\"pw\">`.",
-    "code": "<label for=\"password\">Password</label>\n<input id=\"pw\" type=\"password\">",
-    "payload": {
-      "prompt": "Fix line 2 so the `<label>` properly links to `<input id=\"pw\">`.",
-      "code": "<label for=\"password\">Password</label>\n<input id=\"pw\" type=\"password\">",
-      "language": "html",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["<input id=\"password\" type=\"password\">"]
-    },
-    "correctAnswer": "<input id=\"password\" type=\"password\">",
-    "acceptedVariants": [],
-    "explanation": "Matching `id=\"password\"` to `for=\"password\"` links the label and password field.",
-    "trap": "Leaving `for` and `id` out of sync.",
-    "feedback": {
-      "onCorrect": "Matched id=\"password\"!",
-      "onWrong": "Update the input's `id` to `\"password\"` to match `for=\"password\"`."
-    },
-    "tags": ["label", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-014-01",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "HTML vs JSX Differences",
-    "coverage_map_item": "HTML-014",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each HTML attribute to its JSX name.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each HTML attribute to its JSX name.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        { "id": "L1", "label": "class" },
-        { "id": "L2", "label": "for" },
-        { "id": "L3", "label": "tabindex" }
-      ],
-      "rightNodes": [
-        { "id": "R1", "label": "tabIndex" },
-        { "id": "R2", "label": "className" },
-        { "id": "R3", "label": "htmlFor" }
-      ],
-      "correctEdges": [
-        { "from": "L1", "to": "R2" },
-        { "from": "L2", "to": "R3" },
-        { "from": "L3", "to": "R1" }
-      ]
-    },
-    "correctAnswer": ["L1->R2", "L2->R3", "L3->R1"],
-    "acceptedVariants": [],
-    "explanation": "JSX renames JS reserved words (`class` -> `className`, `for` -> `htmlFor`) and uses camelCase (`tabIndex`).",
-    "trap": "Pasting raw HTML `class=` and `for=` into React JSX.",
-    "feedback": {
-      "onCorrect": "Clean HTML -> JSX mapping!",
-      "onWrong": "class->className, for->htmlFor, tabindex->tabIndex."
-    },
-    "tags": ["html-vs-jsx", "react"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-014-02",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "HTML vs JSX Differences",
-    "coverage_map_item": "HTML-014",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Convert this HTML `<label>` to valid React JSX.",
-    "code": "<label for=\"name\">Name</label>",
-    "payload": {
-      "prompt": "Convert this HTML `<label>` to valid React JSX.",
-      "code": "<label for=\"name\">Name</label>",
-      "language": "jsx",
-      "editableLineIndices": [0],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": [
-        "<label htmlFor=\"name\">Name</label>",
-        "<label htmlFor='name'>Name</label>"
-      ]
-    },
-    "correctAnswer": "<label htmlFor=\"name\">Name</label>",
-    "acceptedVariants": ["<label htmlFor='name'>Name</label>"],
-    "explanation": "`for` is a JS loop keyword, so JSX uses `htmlFor`.",
-    "trap": "Using `for=` in JSX.",
-    "feedback": {
-      "onCorrect": "htmlFor in JSX!",
-      "onWrong": "Change `for` to `htmlFor`."
-    },
-    "tags": ["htmlFor", "jsx"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-014-03",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "HTML vs JSX Differences",
-    "coverage_map_item": "HTML-014",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that is valid HTML but fails in React JSX.",
-    "code": "function Form() {\n  return (\n    <form>\n      <input type=\"text\">\n    </form>\n  );\n}",
-    "payload": {
-      "prompt": "Tap the line that is valid HTML but fails in React JSX.",
-      "language": "jsx",
-      "lines": [
-        "function Form() {",
-        "  return (",
-        "    <form>",
-        "      <input type=\"text\">",
-        "    </form>",
-        "  );",
-        "}"
-      ],
-      "buggyLineIndices": [3]
-    },
-    "correctAnswer": 3,
-    "acceptedVariants": [],
-    "explanation": "In HTML `<input>` needs no closing slash, but in JSX every tag must self-close (`<input type=\"text\" />`).",
-    "trap": "Leaving `<input>` or `<br>` unclosed in JSX.",
-    "feedback": {
-      "onCorrect": "Self-close `<input ... />` in JSX!",
-      "onWrong": "Line 4 needs `/>` at the end for JSX."
-    },
-    "tags": ["self-closing", "html-vs-jsx"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-014-04",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "HTML vs JSX Differences",
-    "coverage_map_item": "HTML-014",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Why does JSX use `className` and `htmlFor` instead of `class` and `for`?",
-    "code": null,
-    "payload": {
-      "prompt": "Why does JSX use `className` and `htmlFor` instead of `class` and `for`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Because `class` and `for` are reserved JavaScript keywords" },
-        { "id": "b", "label": "Because CSS does not support `class`" },
-        { "id": "c", "label": "Because React ignores HTML attributes" },
-        { "id": "d", "label": "Only to make code longer" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "JSX compiles to JavaScript, where `class` and `for` are reserved language keywords.",
-    "trap": "Thinking HTML itself changed to `className`.",
-    "feedback": {
-      "onCorrect": "Reserved JS keywords explain it!",
-      "onWrong": "`class` and `for` are reserved JS keywords, so JSX renames them."
-    },
-    "tags": ["html-vs-jsx", "jsx"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-html-014-05",
-    "level": "learner",
-    "category": "html",
-    "topic": "HTML Foundations",
-    "subtopic": "HTML vs JSX Differences",
-    "coverage_map_item": "HTML-014",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "How is `<input readonly>` written in React JSX?",
-    "code": null,
-    "payload": {
-      "prompt": "How is `<input readonly>` written in React JSX?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "<input readOnly />" },
-        { "id": "b", "label": "<input readonly />" },
-        { "id": "c", "label": "<input read-only />" },
-        { "id": "d", "label": "<input htmlReadonly />" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Multi-word HTML attributes become camelCase in JSX: `readonly` -> `readOnly`.",
-    "trap": "Writing lowercase `readonly` in JSX.",
-    "feedback": {
-      "onCorrect": "readOnly in camelCase!",
-      "onWrong": "In JSX, `readonly` becomes camelCase `readOnly`."
-    },
-    "tags": ["readOnly", "html-vs-jsx"],
+    "tags": [
+      "link",
+      "href",
+      "spot-line"
+    ],
     "status": "draft"
   }
 ]

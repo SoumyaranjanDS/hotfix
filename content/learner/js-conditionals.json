@@ -1,100 +1,5 @@
 [
   {
-    "id": "lrn-js-054-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this print when `score = 85`?",
-    "code": "const score = 85;\nif (score >= 90) console.log('A');\nelse if (score >= 80) console.log('B');\nelse console.log('C');",
-    "payload": {
-      "prompt": "What does this print when `score = 85`?",
-      "code": "const score = 85;\nif (score >= 90) console.log('A');\nelse if (score >= 80) console.log('B');\nelse console.log('C');",
-      "language": "javascript",
-      "acceptedAnswers": ["B"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "B",
-    "acceptedVariants": [],
-    "explanation": "`85 >= 90` is false, `85 >= 80` is true so `'B'` prints and `else` is skipped.",
-    "trap": "Thinking `else` also runs.",
-    "feedback": {
-      "onCorrect": "B!",
-      "onWrong": "`85 >= 80` matches the `else if` branch -> `'B'`."
-    },
-    "tags": ["if-else", "conditionals"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "spot-line",
-    "difficulty": 1,
-    "prompt": "For `score = 95`, this logs `'B'` instead of `'A'`! Tap the line causing the branch-order bug.",
-    "code": "const score = 95;\nif (score >= 80) console.log('B');\nelse if (score >= 90) console.log('A');",
-    "payload": {
-      "prompt": "For `score = 95`, this logs `'B'` instead of `'A'`! Tap the line causing the branch-order bug.",
-      "language": "javascript",
-      "lines": [
-        "const score = 95;",
-        "if (score >= 80) console.log('B');",
-        "else if (score >= 90) console.log('A');"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "Because `95 >= 80` is true first, the chain stops at `'B'` and never reaches `>= 90`; check `>= 90` first.",
-    "trap": "Putting a broader condition (`>= 80`) before a stricter one (`>= 90`).",
-    "feedback": {
-      "onCorrect": "Put the stricter condition (>= 90) first!",
-      "onWrong": "Line 2 (`>= 80`) catches `95` before line 3 (`>= 90`) is reached."
-    },
-    "tags": ["branch-order", "spot-line"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Order the `if / else if / else` branches so `95` gets `'A'`, `85` gets `'B'`, and `60` gets `'C'`.",
-    "code": null,
-    "payload": {
-      "prompt": "Order the `if / else if / else` branches so `95` gets `'A'`, `85` gets `'B'`, and `60` gets `'C'`.",
-      "language": "javascript",
-      "lines": [
-        { "id": "l2", "text": "else if (s >= 80) grade = 'B';" },
-        { "id": "l3", "text": "else grade = 'C';" },
-        { "id": "l1", "text": "if (s >= 90) grade = 'A';" }
-      ],
-      "correctOrder": ["l1", "l2", "l3"],
-      "equivalentOrders": []
-    },
-    "correctAnswer": ["l1", "l2", "l3"],
-    "acceptedVariants": [],
-    "explanation": "Check highest threshold (`>= 90`) first, then `>= 80`, then `else`.",
-    "trap": "Putting `>= 80` before `>= 90`.",
-    "feedback": {
-      "onCorrect": "Clean descending threshold order!",
-      "onWrong": "Check `s >= 90` first, then `s >= 80`, then `else`."
-    },
-    "tags": ["if-else", "arrange-code"],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-054-04",
     "level": "learner",
     "category": "js",
@@ -111,11 +16,19 @@
       "language": "javascript",
       "inputMode": "typed",
       "blanks": [
-        { "index": 0, "acceptedAnswers": ["else"], "caseSensitive": true }
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "else"
+          ],
+          "caseSensitive": true
+        }
       ],
       "wordBank": []
     },
-    "correctAnswer": ["else"],
+    "correctAnswer": [
+      "else"
+    ],
     "acceptedVariants": [],
     "explanation": "`else` runs when the `if` (and any `else if`) conditions are all false.",
     "trap": "Writing `elif` (Python) or `else ()` with a condition.",
@@ -123,221 +36,10 @@
       "onCorrect": "else!",
       "onWrong": "The fallback keyword in JS is `else`."
     },
-    "tags": ["else", "conditionals"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 1 so `else if` uses valid two-word JS syntax (not Python `elif`).",
-    "code": "if (x > 10) log('big');\nelif (x > 0) log('pos');",
-    "payload": {
-      "prompt": "Fix line 1 so `else if` uses valid two-word JS syntax (not Python `elif`).",
-      "code": "if (x > 10) log('big');\nelif (x > 0) log('pos');",
-      "language": "javascript",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["else if (x > 0) log('pos');"]
-    },
-    "correctAnswer": "else if (x > 0) log('pos');",
-    "acceptedVariants": [],
-    "explanation": "JavaScript uses `else if` (two words), not `elif` or `elseif`.",
-    "trap": "Writing `elif` from Python.",
-    "feedback": {
-      "onCorrect": "else if (two words)!",
-      "onWrong": "Replace `elif` with `else if`."
-    },
-    "tags": ["else-if", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "How many lines print when `x = 10`? (Notice these are TWO separate `if`s, not `else if`!)",
-    "code": "const x = 10;\nif (x > 5) console.log('A');\nif (x > 8) console.log('B');",
-    "payload": {
-      "prompt": "How many lines print when `x = 10`? (Notice these are TWO separate `if`s, not `else if`!)",
-      "code": "const x = 10;\nif (x > 5) console.log('A');\nif (x > 8) console.log('B');",
-      "language": "javascript",
-      "acceptedAnswers": ["A\nB"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "A\nB",
-    "acceptedVariants": [],
-    "explanation": "Two separate `if` statements are independent, so both conditions are checked and both `'A'` and `'B'` print.",
-    "trap": "Assuming the second `if` is skipped like an `else if`.",
-    "feedback": {
-      "onCorrect": "A then B! Separate `if`s both run.",
-      "onWrong": "There's no `else`, so both `if` statements run -> A then B."
-    },
-    "tags": ["if-else", "predict-output"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What is required around an `if` condition in JavaScript?",
-    "code": null,
-    "payload": {
-      "prompt": "What is required around an `if` condition in JavaScript?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Parentheses `( ... )`" },
-        { "id": "b", "label": "Square brackets `[ ... ]`" },
-        { "id": "c", "label": "A colon `:` at the end" },
-        { "id": "d", "label": "Nothing — parentheses are optional" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "JS `if` statements always require parentheses around the condition: `if (cond) { ... }`.",
-    "trap": "Writing `if cond:` like Python.",
-    "feedback": {
-      "onCorrect": "if (cond) { ... }!",
-      "onWrong": "JS requires parentheses around `if (condition)`."
-    },
-    "tags": ["if-else", "syntax"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this print?",
-    "code": "const a = 0;\nif (a) {\n  console.log('One');\n} else {\n  console.log('Two');\n}",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "const a = 0;\nif (a) {\n  console.log('One');\n} else {\n  console.log('Two');\n}",
-      "language": "javascript",
-      "acceptedAnswers": ["Two"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Two",
-    "acceptedVariants": [],
-    "explanation": "`0` is falsy, so `if (0)` takes the `else` branch and prints `'Two'`.",
-    "trap": "Expecting `'One'` because `a` is defined.",
-    "feedback": {
-      "onCorrect": "Two! 0 is falsy.",
-      "onWrong": "`0` is falsy, so `else` runs -> `'Two'`."
-    },
-    "tags": ["falsy", "if-else"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about `if / else if / else`.",
-    "code": null,
-    "payload": {
-      "statement": "In an `if / else if / else` chain, once one branch is true and runs, all remaining `else if` and `else` branches are skipped.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "At most ONE branch in a connected `if / else if / else` chain ever executes.",
-    "trap": "Thinking later `else if` conditions are still checked after a match.",
-    "feedback": {
-      "onCorrect": "True! First match wins and skips the rest.",
-      "onWrong": "Actually true — only the first matching branch runs."
-    },
-    "tags": ["if-else"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-054-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "if / else if / else",
-    "coverage_map_item": "JS-054",
-    "style": "spot-line",
-    "difficulty": 3,
-    "prompt": "Tap the line with an unreachable `else if` condition.",
-    "code": "if (n > 0) console.log('Pos');\nelse if (n < 0) console.log('Neg');\nelse if (n > 10) console.log('Big');\nelse console.log('Zero');",
-    "payload": {
-      "prompt": "Tap the line with an unreachable `else if` condition.",
-      "language": "javascript",
-      "lines": [
-        "if (n > 0) console.log('Pos');",
-        "else if (n < 0) console.log('Neg');",
-        "else if (n > 10) console.log('Big');",
-        "else console.log('Zero');"
-      ],
-      "buggyLineIndices": [2]
-    },
-    "correctAnswer": 2,
-    "acceptedVariants": [],
-    "explanation": "Any `n > 10` already matched `n > 0` on line 1, so `n > 10` on line 3 is dead/unreachable code.",
-    "trap": "Putting `n > 10` after `n > 0`.",
-    "feedback": {
-      "onCorrect": "Dead branch spotted on line 3!",
-      "onWrong": "Line 3 (`n > 10`) can never run because `n > 0` already caught it on line 1."
-    },
-    "tags": ["dead-code", "branch-order"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-055-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Nested if vs Guard Clauses",
-    "coverage_map_item": "JS-055",
-    "style": "refactor-pick",
-    "difficulty": 1,
-    "prompt": "Which function avoids deep nesting by returning early (guard clause)?",
-    "code": "// A: if (user) { if (user.active) { return 'OK'; } }\n// B: if (!user || !user.active) return 'No'; return 'OK';",
-    "payload": {
-      "prompt": "Which function avoids deep nesting by returning early (guard clause)?",
-      "language": "javascript",
-      "versionA": "if (user) { if (user.active) { return 'OK'; } }",
-      "versionB": "if (!user || !user.active) return 'No';\nreturn 'OK';",
-      "correctVersion": "B"
-    },
-    "correctAnswer": "B",
-    "acceptedVariants": [],
-    "explanation": "Guard clauses handle invalid cases up front and return early, keeping the happy path flat and readable.",
-    "trap": "Nesting 4 levels of `if { if { if { ... } } }`.",
-    "feedback": {
-      "onCorrect": "Flat code with guard clauses!",
-      "onWrong": "Version B uses an early-return guard clause instead of nested `if`s."
-    },
-    "tags": ["guard-clause", "refactor-pick"],
+    "tags": [
+      "else",
+      "conditionals"
+    ],
     "status": "draft"
   },
   {
@@ -355,7 +57,9 @@
       "prompt": "What does `save('')` print?",
       "code": "function save(name) {\n  if (!name) return 'Empty';\n  return 'Saved ' + name;\n}\nconsole.log(save(''));",
       "language": "javascript",
-      "acceptedAnswers": ["Empty"],
+      "acceptedAnswers": [
+        "Empty"
+      ],
       "caseSensitive": true,
       "ignoreWhitespace": false
     },
@@ -367,169 +71,10 @@
       "onCorrect": "Empty! Early return exits immediately.",
       "onWrong": "`!''` is `true`, so `return 'Empty'` exits the function immediately."
     },
-    "tags": ["guard-clause", "return"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-055-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Nested if vs Guard Clauses",
-    "coverage_map_item": "JS-055",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Arrange the guard clause before the main return inside `getDiscount(age)`.",
-    "code": null,
-    "payload": {
-      "prompt": "Arrange the guard clause before the main return inside `getDiscount(age)`.",
-      "language": "javascript",
-      "lines": [
-        { "id": "l3", "text": "  return 20;" },
-        { "id": "l1", "text": "function getDiscount(age) {" },
-        { "id": "l4", "text": "}" },
-        { "id": "l2", "text": "  if (age < 0) return 0;" }
-      ],
-      "correctOrder": ["l1", "l2", "l3", "l4"],
-      "equivalentOrders": []
-    },
-    "correctAnswer": ["l1", "l2", "l3", "l4"],
-    "acceptedVariants": [],
-    "explanation": "Place the invalid-input guard (`if (age < 0) return 0;`) before the normal return.",
-    "trap": "Putting `return 20;` first (making the guard unreachable).",
-    "feedback": {
-      "onCorrect": "Guards first, happy path second!",
-      "onWrong": "Put `if (age < 0) return 0;` before `return 20;`."
-    },
-    "tags": ["guard-clause", "arrange-code"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-055-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Nested if vs Guard Clauses",
-    "coverage_map_item": "JS-055",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this nested `if` print when `a = true` and `b = false`?",
-    "code": "const a = true, b = false;\nif (a) {\n  if (b) console.log('1');\n  else console.log('2');\n}",
-    "payload": {
-      "prompt": "What does this nested `if` print when `a = true` and `b = false`?",
-      "code": "const a = true, b = false;\nif (a) {\n  if (b) console.log('1');\n  else console.log('2');\n}",
-      "language": "javascript",
-      "acceptedAnswers": ["2"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "2",
-    "acceptedVariants": [],
-    "explanation": "`a` is true so we enter the outer block; `b` is false so the inner `else` prints `'2'`.",
-    "trap": "Skipping the inner `else`.",
-    "feedback": {
-      "onCorrect": "2!",
-      "onWrong": "Outer `a` is true, inner `b` is false -> inner `else` prints `2`."
-    },
-    "tags": ["nested-if"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-055-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Nested if vs Guard Clauses",
-    "coverage_map_item": "JS-055",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "In `function f(x) { if (!x) return; ... }`, do you need an `else { ... }` after the early `return`?",
-    "code": null,
-    "payload": {
-      "prompt": "In `function f(x) { if (!x) return; ... }`, do you need an `else { ... }` after the early `return`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "No — `return` already exits the function, so remaining lines only run when `x` is truthy" },
-        { "id": "b", "label": "Yes, otherwise JS throws a SyntaxError" },
-        { "id": "c", "label": "Yes, otherwise both branches run" },
-        { "id": "d", "label": "Only in arrow functions" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Early `return` exits the function immediately, making an `else` wrapper unnecessary.",
-    "trap": "Adding redundant `else { ... }` after `if (...) return;`.",
-    "feedback": {
-      "onCorrect": "No redundant else needed!",
-      "onWrong": "`return` already exits, so no `else` wrapper is needed."
-    },
-    "tags": ["guard-clause", "clean-code"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this print?",
-    "code": "const age = 16;\nconst tag = age >= 18 ? 'Adult' : 'Minor';\nconsole.log(tag);",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "const age = 16;\nconst tag = age >= 18 ? 'Adult' : 'Minor';\nconsole.log(tag);",
-      "language": "javascript",
-      "acceptedAnswers": ["Minor"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Minor",
-    "acceptedVariants": [],
-    "explanation": "`16 >= 18` is false, so the ternary evaluates to `'Minor'`.",
-    "trap": "Picking the first value (`'Adult'`).",
-    "feedback": {
-      "onCorrect": "Minor!",
-      "onWrong": "`16 >= 18` is false, so it picks the value after `:` -> `'Minor'`."
-    },
-    "tags": ["ternary", "conditionals"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Complete the ternary assigning `'Even'` or `'Odd'`.",
-    "code": "const label = n % 2 === 0 {{0}} 'Even' {{1}} 'Odd';",
-    "payload": {
-      "prompt": "Complete the ternary assigning `'Even'` or `'Odd'`.",
-      "template": "const label = n % 2 === 0 {{0}} 'Even' {{1}} 'Odd';",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["?"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": [":"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["?", ":"],
-    "acceptedVariants": [],
-    "explanation": "Ternary syntax is `condition ? whenTrue : whenFalse`.",
-    "trap": "Swapping `?` and `:` or omitting `:`.",
-    "feedback": {
-      "onCorrect": "? then :!",
-      "onWrong": "Ternary uses `?` before the true branch and `:` before the false branch."
-    },
-    "tags": ["ternary"],
+    "tags": [
+      "guard-clause",
+      "return"
+    ],
     "status": "draft"
   },
   {
@@ -558,317 +103,10 @@
       "onCorrect": "const + ternary = super clean!",
       "onWrong": "Version B assigns `const fee` directly in one clean expression."
     },
-    "tags": ["ternary", "const"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 1 — the ternary is missing its `: 'No'` fallback branch!",
-    "code": "const msg = ok ? 'Yes';",
-    "payload": {
-      "prompt": "Fix line 1 — the ternary is missing its `: 'No'` fallback branch!",
-      "code": "const msg = ok ? 'Yes';",
-      "language": "javascript",
-      "editableLineIndices": [0],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["const msg = ok ? 'Yes' : 'No';"]
-    },
-    "correctAnswer": "const msg = ok ? 'Yes' : 'No';",
-    "acceptedVariants": [],
-    "explanation": "A ternary operator ALWAYS requires both `?` and `:` branches (`ok ? 'Yes' : 'No'`).",
-    "trap": "Trying to omit the `: ...` branch of a ternary.",
-    "feedback": {
-      "onCorrect": "Both branches present!",
-      "onWrong": "Add `: 'No'` before `;`."
-    },
-    "tags": ["ternary", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Why does the ternary operator work inside React JSX `{ ... }` while `if (...)` does not?",
-    "code": null,
-    "payload": {
-      "prompt": "Why does the ternary operator work inside React JSX `{ ... }` while `if (...)` does not?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "Because `? :` is an expression that returns a value, while `if` is a statement" },
-        { "id": "b", "label": "Because React invented `? :`" },
-        { "id": "c", "label": "Because `if` only works in Node.js" },
-        { "id": "d", "label": "Because `? :` is faster than `if`" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Ternaries evaluate to a value, so they fit anywhere a JS expression is expected (JSX, template literals, function args).",
-    "trap": "Thinking `? :` is a React-only feature.",
-    "feedback": {
-      "onCorrect": "Expressions return values — that's why JSX loves ternaries!",
-      "onWrong": "`? :` is a JS expression (produces a value), whereas `if` is a statement."
-    },
-    "tags": ["ternary", "expressions"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this print?",
-    "code": "const items = 1;\nconsole.log(`${items} item${items === 1 ? '' : 's'}`);",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "const items = 1;\nconsole.log(`${items} item${items === 1 ? '' : 's'}`);",
-      "language": "javascript",
-      "acceptedAnswers": ["1 item"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "1 item",
-    "acceptedVariants": [],
-    "explanation": "Since `items === 1` is true, the ternary adds `''` (no `'s'`), printing `'1 item'`.",
-    "trap": "Printing `'1 items'`.",
-    "feedback": {
-      "onCorrect": "1 item — clean pluralization!",
-      "onWrong": "`items === 1` is true, so `''` is appended -> `'1 item'`."
-    },
-    "tags": ["ternary", "template-literals"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this chained ternary print for `n = 0`?",
-    "code": "const n = 0;\nconst sign = n > 0 ? '+' : n < 0 ? '-' : '0';\nconsole.log(sign);",
-    "payload": {
-      "prompt": "What does this chained ternary print for `n = 0`?",
-      "code": "const n = 0;\nconst sign = n > 0 ? '+' : n < 0 ? '-' : '0';\nconsole.log(sign);",
-      "language": "javascript",
-      "acceptedAnswers": ["0"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "0",
-    "acceptedVariants": [],
-    "explanation": "`0 > 0` is false, `0 < 0` is false, so it falls through to `'0'`.",
-    "trap": "Getting lost in chained ternaries.",
-    "feedback": {
-      "onCorrect": "0!",
-      "onWrong": "Both `0 > 0` and `0 < 0` are false, so the final `'0'` branch runs."
-    },
-    "tags": ["ternary", "trace"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "Watch the `+` precedence trap! What does `'Res: ' + true ? 'A' : 'B'` print?",
-    "code": "console.log('Res: ' + true ? 'A' : 'B');",
-    "payload": {
-      "prompt": "Watch the `+` precedence trap! What does `'Res: ' + true ? 'A' : 'B'` print?",
-      "code": "console.log('Res: ' + true ? 'A' : 'B');",
-      "language": "javascript",
-      "acceptedAnswers": ["A"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "A",
-    "acceptedVariants": [],
-    "explanation": "`+` runs BEFORE `? :`! So `'Res: ' + true` becomes `'Res: true'` (truthy), and the ternary evaluates to `'A'` (losing `'Res: '`!). Always use `'Res: ' + (cond ? 'A' : 'B')`.",
-    "trap": "Expecting `'Res: A'` without parentheses around the ternary.",
-    "feedback": {
-      "onCorrect": "A! Always wrap ternaries in () when mixing with +.",
-      "onWrong": "`+` binds tighter than `? :`, turning `'Res: ' + true` into the condition -> `'A'`!"
-    },
-    "tags": ["ternary", "precedence"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about ternaries.",
-    "code": null,
-    "payload": {
-      "statement": "Like `&&` and `||`, a ternary (`cond ? a() : b()`) only executes ONE of `a()` or `b()`, never both.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "Only the chosen branch of a ternary is evaluated.",
-    "trap": "Thinking both `a()` and `b()` run before picking one.",
-    "feedback": {
-      "onCorrect": "True! Only the matching branch runs.",
-      "onWrong": "Actually true — only the selected branch executes."
-    },
-    "tags": ["ternary", "evaluation"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-056-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Ternary Operator (? :)",
-    "coverage_map_item": "JS-056",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "When is an `if / else` block better than a ternary `? :`?",
-    "code": null,
-    "payload": {
-      "prompt": "When is an `if / else` block better than a ternary `? :`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "When running multi-line side effects or nesting multiple conditions" },
-        { "id": "b", "label": "When assigning a simple value to `const`" },
-        { "id": "c", "label": "Inside JSX `{}`" },
-        { "id": "d", "label": "Inside `${...}` template literals" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Use `? :` for simple value selection and `if / else` for multi-statement control flow.",
-    "trap": "Nesting 3–4 ternaries inside each other until nobody can read them.",
-    "feedback": {
-      "onCorrect": "Keep ternaries short; use if/else for complex flows!",
-      "onWrong": "Use `if/else` for multi-line statements or complex branching."
-    },
-    "tags": ["ternary", "clean-code"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-057-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this `switch` print?",
-    "code": "const role = 'user';\nswitch (role) {\n  case 'admin': console.log('All'); break;\n  case 'user': console.log('Read'); break;\n  default: console.log('None');\n}",
-    "payload": {
-      "prompt": "What does this `switch` print?",
-      "code": "const role = 'user';\nswitch (role) {\n  case 'admin': console.log('All'); break;\n  case 'user': console.log('Read'); break;\n  default: console.log('None');\n}",
-      "language": "javascript",
-      "acceptedAnswers": ["Read"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Read",
-    "acceptedVariants": [],
-    "explanation": "`role` matches `case 'user'`, logs `'Read'`, and `break` exits the `switch`.",
-    "trap": "Also running `default` after `break`.",
-    "feedback": {
-      "onCorrect": "Read!",
-      "onWrong": "`case 'user'` matches, logs `'Read'`, and `break` stops there."
-    },
-    "tags": ["switch", "break"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-057-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "Watch the missing `break`! What does this print?",
-    "code": "const n = 1;\nswitch (n) {\n  case 1: console.log('One');\n  case 2: console.log('Two'); break;\n  default: console.log('Other');\n}",
-    "payload": {
-      "prompt": "Watch the missing `break`! What does this print?",
-      "code": "const n = 1;\nswitch (n) {\n  case 1: console.log('One');\n  case 2: console.log('Two'); break;\n  default: console.log('Other');\n}",
-      "language": "javascript",
-      "acceptedAnswers": ["One\nTwo"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "One\nTwo",
-    "acceptedVariants": [],
-    "explanation": "Without `break` on `case 1`, execution falls through into `case 2` and logs both `'One'` and `'Two'` before hitting `break`.",
-    "trap": "Assuming `switch` automatically stops after a matching `case`.",
-    "feedback": {
-      "onCorrect": "One then Two! Fall-through caught.",
-      "onWrong": "Without `break`, `case 1` falls right through into `case 2` -> One, Two."
-    },
-    "tags": ["switch", "fall-through"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-057-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Add the fallback label and exit keyword in `switch`.",
-    "code": "switch (code) {\n  case 200:\n    msg = 'OK';\n    {{0}};\n  {{1}}:\n    msg = 'Unknown';\n}",
-    "payload": {
-      "prompt": "Add the fallback label and exit keyword in `switch`.",
-      "template": "switch (code) {\n  case 200:\n    msg = 'OK';\n    {{0}};\n  {{1}}:\n    msg = 'Unknown';\n}",
-      "language": "javascript",
-      "inputMode": "typed",
-      "blanks": [
-        { "index": 0, "acceptedAnswers": ["break"], "caseSensitive": true },
-        { "index": 1, "acceptedAnswers": ["default"], "caseSensitive": true }
-      ],
-      "wordBank": []
-    },
-    "correctAnswer": ["break", "default"],
-    "acceptedVariants": [],
-    "explanation": "`break` exits the switch after a matched case, and `default` handles any unmatched value.",
-    "trap": "Writing `else:` instead of `default:`.",
-    "feedback": {
-      "onCorrect": "break + default!",
-      "onWrong": "Use `break` to exit a case and `default` for the fallback."
-    },
-    "tags": ["switch", "default"],
+    "tags": [
+      "ternary",
+      "const"
+    ],
     "status": "draft"
   },
   {
@@ -895,7 +133,9 @@
         "    break;",
         "}"
       ],
-      "buggyLineIndices": [3]
+      "buggyLineIndices": [
+        3
+      ]
     },
     "correctAnswer": 3,
     "acceptedVariants": [],
@@ -905,38 +145,181 @@
       "onCorrect": "Missing `break;` after line 4!",
       "onWrong": "Line 4 sets `'Weekday'` with no `break;` before `case 'Sat':`."
     },
-    "tags": ["switch", "spot-line"],
+    "tags": [
+      "switch",
+      "spot-line"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-057-05",
+    "id": "lrn-js-058-05",
     "level": "learner",
     "category": "js",
     "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
+    "subtopic": "Common Conditional Mistakes",
+    "coverage_map_item": "JS-058",
+    "style": "read-error",
+    "difficulty": 2,
+    "prompt": "Running `if (const x = 1) {}` throws this error. Why?",
+    "code": "SyntaxError: Unexpected token 'const'",
+    "payload": {
+      "prompt": "Running `if (const x = 1) {}` throws this error. Why?",
+      "logOutput": "SyntaxError: Unexpected token 'const'",
+      "responseMode": "tap-cause",
+      "options": [
+        {
+          "id": "c1",
+          "label": "You cannot put a `const`/`let` declaration inside `if (...)`"
+        },
+        {
+          "id": "c2",
+          "label": "`const` cannot hold `1`"
+        },
+        {
+          "id": "c3",
+          "label": "`if` blocks must be empty"
+        }
+      ],
+      "correctAnswer": "c1"
+    },
+    "correctAnswer": "c1",
+    "acceptedVariants": [],
+    "explanation": "`if (...)` expects an expression, not a `const`/`let` variable declaration.",
+    "trap": "Trying to declare a variable inside `if (const x = ...)`.",
+    "feedback": {
+      "onCorrect": "Declare before `if`, then test in `if (...)`!",
+      "onWrong": "Variable declarations aren't allowed inside `if (...)`."
+    },
+    "tags": [
+      "syntaxerror",
+      "conditionals"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-054-05",
+    "level": "learner",
+    "category": "js",
+    "topic": "Conditionals",
+    "subtopic": "if / else if / else",
+    "coverage_map_item": "JS-054",
     "style": "fix-bug",
     "difficulty": 2,
-    "prompt": "Fix line 5 to use the valid `switch` fallback keyword.",
-    "code": "switch (tier) {\n  case 'pro':\n    console.log(20);\n    break;\n  else:\n    console.log(0);\n}",
+    "prompt": "Fix line 1 so `else if` uses valid two-word JS syntax (not Python `elif`).",
+    "code": "if (x > 10) log('big');\nelif (x > 0) log('pos');",
     "payload": {
-      "prompt": "Fix line 5 to use the valid `switch` fallback keyword.",
-      "code": "switch (tier) {\n  case 'pro':\n    console.log(20);\n    break;\n  else:\n    console.log(0);\n}",
+      "prompt": "Fix line 1 so `else if` uses valid two-word JS syntax (not Python `elif`).",
+      "code": "if (x > 10) log('big');\nelif (x > 0) log('pos');",
       "language": "javascript",
-      "editableLineIndices": [4],
+      "editableLineIndices": [
+        1
+      ],
       "validationMode": "normalized-line",
       "testCases": [],
-      "acceptedLineFixes": ["default:"]
+      "acceptedLineFixes": [
+        "else if (x > 0) log('pos');"
+      ]
     },
-    "correctAnswer": "default:",
+    "correctAnswer": "else if (x > 0) log('pos');",
     "acceptedVariants": [],
-    "explanation": "`switch` uses `default:`, not `else:`.",
-    "trap": "Writing `else:` inside a `switch`.",
+    "explanation": "JavaScript uses `else if` (two words), not `elif` or `elseif`.",
+    "trap": "Writing `elif` from Python.",
     "feedback": {
-      "onCorrect": "default:!",
-      "onWrong": "Replace `else:` with `default:`."
+      "onCorrect": "else if (two words)!",
+      "onWrong": "Replace `elif` with `else if`."
     },
-    "tags": ["switch", "fix-bug"],
+    "tags": [
+      "else-if",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-055-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Conditionals",
+    "subtopic": "Nested if vs Guard Clauses",
+    "coverage_map_item": "JS-055",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange the guard clause before the main return inside `getDiscount(age)`.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the guard clause before the main return inside `getDiscount(age)`.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l3",
+          "text": "  return 20;"
+        },
+        {
+          "id": "l1",
+          "text": "function getDiscount(age) {"
+        },
+        {
+          "id": "l4",
+          "text": "}"
+        },
+        {
+          "id": "l2",
+          "text": "  if (age < 0) return 0;"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Place the invalid-input guard (`if (age < 0) return 0;`) before the normal return.",
+    "trap": "Putting `return 20;` first (making the guard unreachable).",
+    "feedback": {
+      "onCorrect": "Guards first, happy path second!",
+      "onWrong": "Put `if (age < 0) return 0;` before `return 20;`."
+    },
+    "tags": [
+      "guard-clause",
+      "arrange-code"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-056-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Conditionals",
+    "subtopic": "Ternary Operator (? :)",
+    "coverage_map_item": "JS-056",
+    "style": "true-or-myth",
+    "difficulty": 3,
+    "prompt": "Judge this claim about ternaries.",
+    "code": null,
+    "payload": {
+      "statement": "Like `&&` and `||`, a ternary (`cond ? a() : b()`) only executes ONE of `a()` or `b()`, never both.",
+      "isTrue": true
+    },
+    "correctAnswer": true,
+    "acceptedVariants": [],
+    "explanation": "Only the chosen branch of a ternary is evaluated.",
+    "trap": "Thinking both `a()` and `b()` run before picking one.",
+    "feedback": {
+      "onCorrect": "True! Only the matching branch runs.",
+      "onWrong": "Actually true — only the selected branch executes."
+    },
+    "tags": [
+      "ternary",
+      "evaluation"
+    ],
     "status": "draft"
   },
   {
@@ -956,12 +339,26 @@
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "Strict equality (`===`), so `'1'` does NOT match `case 1:`" },
-        { "id": "b", "label": "Loose equality (`==`), so `'1'` matches `case 1:`" },
-        { "id": "c", "label": "Strings and numbers always match" },
-        { "id": "d", "label": "It compares lengths" }
+        {
+          "id": "a",
+          "label": "Strict equality (`===`), so `'1'` does NOT match `case 1:`"
+        },
+        {
+          "id": "b",
+          "label": "Loose equality (`==`), so `'1'` matches `case 1:`"
+        },
+        {
+          "id": "c",
+          "label": "Strings and numbers always match"
+        },
+        {
+          "id": "d",
+          "label": "It compares lengths"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
@@ -971,192 +368,10 @@
       "onCorrect": "Strict === inside switch!",
       "onWrong": "`switch` uses strict `===` equality."
     },
-    "tags": ["switch", "strict-equality"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-057-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "Intentional fall-through: what does this print for `day = 'Sun'`?",
-    "code": "const day = 'Sun';\nswitch (day) {\n  case 'Sat':\n  case 'Sun':\n    console.log('Weekend');\n    break;\n}",
-    "payload": {
-      "prompt": "Intentional fall-through: what does this print for `day = 'Sun'`?",
-      "code": "const day = 'Sun';\nswitch (day) {\n  case 'Sat':\n  case 'Sun':\n    console.log('Weekend');\n    break;\n}",
-      "language": "javascript",
-      "acceptedAnswers": ["Weekend"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Weekend",
-    "acceptedVariants": [],
-    "explanation": "Stacking empty cases (`case 'Sat': case 'Sun':`) groups them cleanly to share one block.",
-    "trap": "Thinking empty `case 'Sat':` breaks everything.",
-    "feedback": {
-      "onCorrect": "Weekend! Grouped cases are the good kind of fall-through.",
-      "onWrong": "`case 'Sun'` matches and logs `'Weekend'`."
-    },
-    "tags": ["switch", "grouped-cases"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-057-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "Inside a function, if a `case` ends with `return 'OK';`, do you still need `break;` after it?",
-    "code": null,
-    "payload": {
-      "prompt": "Inside a function, if a `case` ends with `return 'OK';`, do you still need `break;` after it?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "No — `return` exits the entire function immediately, preventing fall-through" },
-        { "id": "b", "label": "Yes — without `break`, it still falls through after `return`" },
-        { "id": "c", "label": "Yes — `return` is a SyntaxError in `switch`" },
-        { "id": "d", "label": "Only in `default`" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`return` immediately leaves the whole function, so no `break` is needed (and a `break` after `return` would be unreachable).",
-    "trap": "Thinking `return` inside `switch` falls through.",
-    "feedback": {
-      "onCorrect": "return exits the whole function cleanly!",
-      "onWrong": "`return` exits the function right away, so no `break` is needed."
-    },
-    "tags": ["switch", "return"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-057-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this print?",
-    "code": "const code = '404';\nswitch (code) {\n  case 404: console.log('Num'); break;\n  default: console.log('Other');\n}",
-    "payload": {
-      "prompt": "What does this print?",
-      "code": "const code = '404';\nswitch (code) {\n  case 404: console.log('Num'); break;\n  default: console.log('Other');\n}",
-      "language": "javascript",
-      "acceptedAnswers": ["Other"],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Other",
-    "acceptedVariants": [],
-    "explanation": "Because `switch` uses `===`, string `'404'` does NOT match number `404`, so `default` logs `'Other'`.",
-    "trap": "Expecting `'Num'`.",
-    "feedback": {
-      "onCorrect": "Other! String '404' !== number 404 in switch.",
-      "onWrong": "`switch` uses strict `===`: `'404' === 404` is `false` -> `'Other'`."
-    },
-    "tags": ["switch", "strict-equality"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-057-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "switch (case, break, default, fall-through)",
-    "coverage_map_item": "JS-057",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "Judge this claim about `switch`.",
-    "code": null,
-    "payload": {
-      "statement": "If you declare `const msg = 'a';` directly inside `case 1:` and `const msg = 'b';` inside `case 2:` without `{ }` braces, JS throws a SyntaxError because all cases share one `switch` block.",
-      "isTrue": true
-    },
-    "correctAnswer": true,
-    "acceptedVariants": [],
-    "explanation": "All `case` clauses share one `{ ... }` block scope; wrap a case in `case 1: { const msg = 'a'; break; }` if declaring block-scoped variables.",
-    "trap": "Declaring `const x` in two cases without `{ }` braces.",
-    "feedback": {
-      "onCorrect": "True! Wrap cases in `{ ... }` if using `let`/`const` inside them.",
-      "onWrong": "Actually true — `switch` has one shared block unless you add `{ }` per case."
-    },
-    "tags": ["switch", "block-scope"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-058-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
-    "style": "spot-line",
-    "difficulty": 1,
-    "prompt": "This logs `'Admin'` even for regular users — AND overwrites `role`! Tap the buggy line.",
-    "code": "let role = 'user';\nif (role = 'admin') {\n  console.log('Admin');\n}",
-    "payload": {
-      "prompt": "This logs `'Admin'` even for regular users — AND overwrites `role`! Tap the buggy line.",
-      "language": "javascript",
-      "lines": [
-        "let role = 'user';",
-        "if (role = 'admin') {",
-        "  console.log('Admin');",
-        "}"
-      ],
-      "buggyLineIndices": [1]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "`role = 'admin'` uses single `=` (assignment), which assigns `'admin'` to `role` and evaluates to `'admin'` (truthy)! Use `===`.",
-    "trap": "Writing `=` instead of `===` inside `if (...)`.",
-    "feedback": {
-      "onCorrect": "Classic = vs === bug caught!",
-      "onWrong": "Line 2 uses `=` (assign) instead of `===` (compare)."
-    },
-    "tags": ["assignment-in-if", "spot-line"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-058-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
-    "style": "fix-bug",
-    "difficulty": 1,
-    "prompt": "Fix line 2 so it compares `status` to `'ok'` instead of assigning.",
-    "code": "let status = 'fail';\nif (status = 'ok') console.log('Pass');",
-    "payload": {
-      "prompt": "Fix line 2 so it compares `status` to `'ok'` instead of assigning.",
-      "code": "let status = 'fail';\nif (status = 'ok') console.log('Pass');",
-      "language": "javascript",
-      "editableLineIndices": [1],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["if (status === 'ok') console.log('Pass');"]
-    },
-    "correctAnswer": "if (status === 'ok') console.log('Pass');",
-    "acceptedVariants": [],
-    "explanation": "Use `===` to compare `status` against `'ok'`.",
-    "trap": "Using `=` inside `if (...)`.",
-    "feedback": {
-      "onCorrect": "status === 'ok'!",
-      "onWrong": "Change `=` to `===`."
-    },
-    "tags": ["equality", "fix-bug"],
+    "tags": [
+      "switch",
+      "strict-equality"
+    ],
     "status": "draft"
   },
   {
@@ -1174,7 +389,9 @@
       "prompt": "Watch the missing `{ }` braces! What does this print when `ok = false`?",
       "code": "const ok = false;\nif (ok)\n  console.log('Line 1');\n  console.log('Line 2');",
       "language": "javascript",
-      "acceptedAnswers": ["Line 2"],
+      "acceptedAnswers": [
+        "Line 2"
+      ],
       "caseSensitive": true,
       "ignoreWhitespace": false
     },
@@ -1186,74 +403,169 @@
       "onCorrect": "Line 2! Indentation doesn't create blocks in JS — `{ }` does.",
       "onWrong": "JS ignores indentation: without `{ }`, `Line 2` is outside the `if` and always runs."
     },
-    "tags": ["missing-braces", "indentation"],
+    "tags": [
+      "missing-braces",
+      "indentation"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-058-04",
+    "id": "lrn-js-054-10",
     "level": "learner",
     "category": "js",
     "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
+    "subtopic": "if / else if / else",
+    "coverage_map_item": "JS-054",
     "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "That semicolon right after `if (false);` makes `'Allowed'` ALWAYS print! Tap the buggy line.",
-    "code": "const isAdmin = false;\nif (isAdmin);\n{\n  console.log('Allowed');\n}",
+    "difficulty": 3,
+    "prompt": "Tap the line with an unreachable `else if` condition.",
+    "code": "if (n > 0) console.log('Pos');\nelse if (n < 0) console.log('Neg');\nelse if (n > 10) console.log('Big');\nelse console.log('Zero');",
     "payload": {
-      "prompt": "That semicolon right after `if (false);` makes `'Allowed'` ALWAYS print! Tap the buggy line.",
+      "prompt": "Tap the line with an unreachable `else if` condition.",
       "language": "javascript",
       "lines": [
-        "const isAdmin = false;",
-        "if (isAdmin);",
-        "{",
-        "  console.log('Allowed');",
-        "}"
+        "if (n > 0) console.log('Pos');",
+        "else if (n < 0) console.log('Neg');",
+        "else if (n > 10) console.log('Big');",
+        "else console.log('Zero');"
       ],
-      "buggyLineIndices": [1]
+      "buggyLineIndices": [
+        2
+      ]
     },
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "acceptedVariants": [],
-    "explanation": "A stray `;` after `if (isAdmin);` acts as an empty body, turning `{ console.log('Allowed'); }` into a normal block that always runs.",
-    "trap": "Putting `;` at the end of `if (...)`.",
+    "explanation": "Any `n > 10` already matched `n > 0` on line 1, so `n > 10` on line 3 is dead/unreachable code.",
+    "trap": "Putting `n > 10` after `n > 0`.",
     "feedback": {
-      "onCorrect": "Stray `;` after `if (...)` caught!",
-      "onWrong": "Line 2 has a stray `;` right after `if (isAdmin)`."
+      "onCorrect": "Dead branch spotted on line 3!",
+      "onWrong": "Line 3 (`n > 10`) can never run because `n > 0` already caught it on line 1."
     },
-    "tags": ["semicolon-trap", "spot-line"],
+    "tags": [
+      "dead-code",
+      "branch-order"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-058-05",
+    "id": "lrn-js-055-01",
     "level": "learner",
     "category": "js",
     "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
-    "style": "read-error",
-    "difficulty": 2,
-    "prompt": "Running `if (const x = 1) {}` throws this error. Why?",
-    "code": "SyntaxError: Unexpected token 'const'",
+    "subtopic": "Nested if vs Guard Clauses",
+    "coverage_map_item": "JS-055",
+    "style": "refactor-pick",
+    "difficulty": 1,
+    "prompt": "Which function avoids deep nesting by returning early (guard clause)?",
+    "code": "// A: if (user) { if (user.active) { return 'OK'; } }\n// B: if (!user || !user.active) return 'No'; return 'OK';",
     "payload": {
-      "prompt": "Running `if (const x = 1) {}` throws this error. Why?",
-      "logOutput": "SyntaxError: Unexpected token 'const'",
-      "responseMode": "tap-cause",
-      "options": [
-        { "id": "c1", "label": "You cannot put a `const`/`let` declaration inside `if (...)`" },
-        { "id": "c2", "label": "`const` cannot hold `1`" },
-        { "id": "c3", "label": "`if` blocks must be empty" }
-      ],
-      "correctAnswer": "c1"
+      "prompt": "Which function avoids deep nesting by returning early (guard clause)?",
+      "language": "javascript",
+      "versionA": "if (user) { if (user.active) { return 'OK'; } }",
+      "versionB": "if (!user || !user.active) return 'No';\nreturn 'OK';",
+      "correctVersion": "B"
     },
-    "correctAnswer": "c1",
+    "correctAnswer": "B",
     "acceptedVariants": [],
-    "explanation": "`if (...)` expects an expression, not a `const`/`let` variable declaration.",
-    "trap": "Trying to declare a variable inside `if (const x = ...)`.",
+    "explanation": "Guard clauses handle invalid cases up front and return early, keeping the happy path flat and readable.",
+    "trap": "Nesting 4 levels of `if { if { if { ... } } }`.",
     "feedback": {
-      "onCorrect": "Declare before `if`, then test in `if (...)`!",
-      "onWrong": "Variable declarations aren't allowed inside `if (...)`."
+      "onCorrect": "Flat code with guard clauses!",
+      "onWrong": "Version B uses an early-return guard clause instead of nested `if`s."
     },
-    "tags": ["syntaxerror", "conditionals"],
+    "tags": [
+      "guard-clause",
+      "refactor-pick"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-056-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Conditionals",
+    "subtopic": "Ternary Operator (? :)",
+    "coverage_map_item": "JS-056",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 1 — the ternary is missing its `: 'No'` fallback branch!",
+    "code": "const msg = ok ? 'Yes';",
+    "payload": {
+      "prompt": "Fix line 1 — the ternary is missing its `: 'No'` fallback branch!",
+      "code": "const msg = ok ? 'Yes';",
+      "language": "javascript",
+      "editableLineIndices": [
+        0
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [],
+      "acceptedLineFixes": [
+        "const msg = ok ? 'Yes' : 'No';"
+      ]
+    },
+    "correctAnswer": "const msg = ok ? 'Yes' : 'No';",
+    "acceptedVariants": [],
+    "explanation": "A ternary operator ALWAYS requires both `?` and `:` branches (`ok ? 'Yes' : 'No'`).",
+    "trap": "Trying to omit the `: ...` branch of a ternary.",
+    "feedback": {
+      "onCorrect": "Both branches present!",
+      "onWrong": "Add `: 'No'` before `;`."
+    },
+    "tags": [
+      "ternary",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-057-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Conditionals",
+    "subtopic": "switch (case, break, default, fall-through)",
+    "coverage_map_item": "JS-057",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Add the fallback label and exit keyword in `switch`.",
+    "code": "switch (code) {\n  case 200:\n    msg = 'OK';\n    {{0}};\n  {{1}}:\n    msg = 'Unknown';\n}",
+    "payload": {
+      "prompt": "Add the fallback label and exit keyword in `switch`.",
+      "template": "switch (code) {\n  case 200:\n    msg = 'OK';\n    {{0}};\n  {{1}}:\n    msg = 'Unknown';\n}",
+      "language": "javascript",
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "break"
+          ],
+          "caseSensitive": true
+        },
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "default"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": []
+    },
+    "correctAnswer": [
+      "break",
+      "default"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`break` exits the switch after a matched case, and `default` handles any unmatched value.",
+    "trap": "Writing `else:` instead of `default:`.",
+    "feedback": {
+      "onCorrect": "break + default!",
+      "onWrong": "Use `break` to exit a case and `default` for the fallback."
+    },
+    "tags": [
+      "switch",
+      "default"
+    ],
     "status": "draft"
   },
   {
@@ -1273,12 +585,26 @@
       "language": null,
       "multiSelect": false,
       "options": [
-        { "id": "a", "label": "Without `{ }`, only the first line belongs to `if`; later lines always execute" },
-        { "id": "b", "label": "JS requires `{ }` even for single-line `if`s" },
-        { "id": "c", "label": "Braces make variables global" },
-        { "id": "d", "label": "Braces prevent `===` from working" }
+        {
+          "id": "a",
+          "label": "Without `{ }`, only the first line belongs to `if`; later lines always execute"
+        },
+        {
+          "id": "b",
+          "label": "JS requires `{ }` even for single-line `if`s"
+        },
+        {
+          "id": "c",
+          "label": "Braces make variables global"
+        },
+        {
+          "id": "d",
+          "label": "Braces prevent `===` from working"
+        }
       ],
-      "correctOptionIds": ["a"]
+      "correctOptionIds": [
+        "a"
+      ]
     },
     "correctAnswer": "a",
     "acceptedVariants": [],
@@ -1288,137 +614,147 @@
       "onCorrect": "Braces prevent dangling-line bugs!",
       "onWrong": "Without `{ }`, only the single next statement belongs to `if`."
     },
-    "tags": ["braces", "conditionals"],
+    "tags": [
+      "braces",
+      "conditionals"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-058-07",
+    "id": "lrn-js-054-03",
     "level": "learner",
     "category": "js",
     "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does `if (a = 0)` print? (`a = 0` assigns `0` and evaluates to `0`!)",
-    "code": "let a = 5;\nif (a = 0) {\n  console.log('Yes');\n} else {\n  console.log('No', a);\n}",
+    "subtopic": "if / else if / else",
+    "coverage_map_item": "JS-054",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Order the `if / else if / else` branches so `95` gets `'A'`, `85` gets `'B'`, and `60` gets `'C'`.",
+    "code": null,
     "payload": {
-      "prompt": "What does `if (a = 0)` print? (`a = 0` assigns `0` and evaluates to `0`!)",
-      "code": "let a = 5;\nif (a = 0) {\n  console.log('Yes');\n} else {\n  console.log('No', a);\n}",
+      "prompt": "Order the `if / else if / else` branches so `95` gets `'A'`, `85` gets `'B'`, and `60` gets `'C'`.",
       "language": "javascript",
-      "acceptedAnswers": ["No 0"],
+      "lines": [
+        {
+          "id": "l2",
+          "text": "else if (s >= 80) grade = 'B';"
+        },
+        {
+          "id": "l3",
+          "text": "else grade = 'C';"
+        },
+        {
+          "id": "l1",
+          "text": "if (s >= 90) grade = 'A';"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Check highest threshold (`>= 90`) first, then `>= 80`, then `else`.",
+    "trap": "Putting `>= 80` before `>= 90`.",
+    "feedback": {
+      "onCorrect": "Clean descending threshold order!",
+      "onWrong": "Check `s >= 90` first, then `s >= 80`, then `else`."
+    },
+    "tags": [
+      "if-else",
+      "arrange-code"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-055-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Conditionals",
+    "subtopic": "Nested if vs Guard Clauses",
+    "coverage_map_item": "JS-055",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does this nested `if` print when `a = true` and `b = false`?",
+    "code": "const a = true, b = false;\nif (a) {\n  if (b) console.log('1');\n  else console.log('2');\n}",
+    "payload": {
+      "prompt": "What does this nested `if` print when `a = true` and `b = false`?",
+      "code": "const a = true, b = false;\nif (a) {\n  if (b) console.log('1');\n  else console.log('2');\n}",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "2"
+      ],
       "caseSensitive": true,
       "ignoreWhitespace": false
     },
-    "correctAnswer": "No 0",
+    "correctAnswer": "2",
     "acceptedVariants": [],
-    "explanation": "`a = 0` sets `a` to `0` (falsy!), so the `else` branch runs and prints `'No 0'`.",
-    "trap": "Thinking `a` stayed `5`.",
+    "explanation": "`a` is true so we enter the outer block; `b` is false so the inner `else` prints `'2'`.",
+    "trap": "Skipping the inner `else`.",
     "feedback": {
-      "onCorrect": "No 0! Accidental `=` mutated `a` to `0`.",
-      "onWrong": "`a = 0` assigned `0` to `a` (falsy) -> `else` prints `No 0`."
+      "onCorrect": "2!",
+      "onWrong": "Outer `a` is true, inner `b` is false -> inner `else` prints `2`."
     },
-    "tags": ["assignment-in-if", "predict-output"],
+    "tags": [
+      "nested-if"
+    ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-058-08",
+    "id": "lrn-js-056-02",
     "level": "learner",
     "category": "js",
     "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
-    "style": "spot-line",
-    "difficulty": 3,
-    "prompt": "Tap the line where `else` has a syntax error because it includes a condition without `if`.",
-    "code": "if (n > 10) {\n  console.log('High');\n} else (n > 0) {\n  console.log('Low');\n}",
+    "subtopic": "Ternary Operator (? :)",
+    "coverage_map_item": "JS-056",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the ternary assigning `'Even'` or `'Odd'`.",
+    "code": "const label = n % 2 === 0 {{0}} 'Even' {{1}} 'Odd';",
     "payload": {
-      "prompt": "Tap the line where `else` has a syntax error because it includes a condition without `if`.",
+      "prompt": "Complete the ternary assigning `'Even'` or `'Odd'`.",
+      "template": "const label = n % 2 === 0 {{0}} 'Even' {{1}} 'Odd';",
       "language": "javascript",
-      "lines": [
-        "if (n > 10) {",
-        "  console.log('High');",
-        "} else (n > 0) {",
-        "  console.log('Low');",
-        "}"
+      "inputMode": "typed",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "?"
+          ],
+          "caseSensitive": true
+        },
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            ":"
+          ],
+          "caseSensitive": true
+        }
       ],
-      "buggyLineIndices": [2]
+      "wordBank": []
     },
-    "correctAnswer": 2,
+    "correctAnswer": [
+      "?",
+      ":"
+    ],
     "acceptedVariants": [],
-    "explanation": "`else` cannot take a `(condition)` — write `else if (n > 0)`.",
-    "trap": "Writing `else (condition)` instead of `else if (condition)`.",
+    "explanation": "Ternary syntax is `condition ? whenTrue : whenFalse`.",
+    "trap": "Swapping `?` and `:` or omitting `:`.",
     "feedback": {
-      "onCorrect": "Use `else if (n > 0)`!",
-      "onWrong": "Line 3 has `else (n > 0)` without `if`."
+      "onCorrect": "? then :!",
+      "onWrong": "Ternary uses `?` before the true branch and `:` before the false branch."
     },
-    "tags": ["else-if", "spot-line"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-058-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
-    "style": "fix-bug",
-    "difficulty": 3,
-    "prompt": "Fix line 3 to properly check `n > 0` in the second branch.",
-    "code": "if (n > 10) {\n  console.log('High');\n} else (n > 0) {\n  console.log('Low');\n}",
-    "payload": {
-      "prompt": "Fix line 3 to properly check `n > 0` in the second branch.",
-      "code": "if (n > 10) {\n  console.log('High');\n} else (n > 0) {\n  console.log('Low');\n}",
-      "language": "javascript",
-      "editableLineIndices": [2],
-      "validationMode": "normalized-line",
-      "testCases": [],
-      "acceptedLineFixes": ["} else if (n > 0) {"]
-    },
-    "correctAnswer": "} else if (n > 0) {",
-    "acceptedVariants": [],
-    "explanation": "Add `if` after `else` whenever adding another condition.",
-    "trap": "Omitting `if` in `else if`.",
-    "feedback": {
-      "onCorrect": "} else if (n > 0) {!",
-      "onWrong": "Add `if`: `} else if (n > 0) {`."
-    },
-    "tags": ["else-if", "fix-bug"],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-058-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Conditionals",
-    "subtopic": "Common Conditional Mistakes",
-    "coverage_map_item": "JS-058",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "When comparing a constant on the left (`if ('admin' === role)`), why do some devs use this \"Yoda condition\" style?",
-    "code": null,
-    "payload": {
-      "prompt": "When comparing a constant on the left (`if ('admin' === role)`), why do some devs use this \"Yoda condition\" style?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        { "id": "a", "label": "If you accidentally type `=`, `'admin' = role` immediately throws a SyntaxError instead of silently assigning" },
-        { "id": "b", "label": "It makes `===` run faster" },
-        { "id": "c", "label": "JS requires constants on the left" },
-        { "id": "d", "label": "It converts `role` to lowercase" }
-      ],
-      "correctOptionIds": ["a"]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "You can't assign to a literal (`'admin' = role`), so accidental `=` gets caught immediately (though ESLint `no-cond-assign` also catches `role = 'admin'`).",
-    "trap": "Thinking `'admin' === role` behaves differently at runtime from `role === 'admin'`.",
-    "feedback": {
-      "onCorrect": "Catches accidental = at parse time!",
-      "onWrong": "Putting the literal on the left turns accidental `=` into an immediate SyntaxError."
-    },
-    "tags": ["conditionals", "safety"],
+    "tags": [
+      "ternary"
+    ],
     "status": "draft"
   }
 ]

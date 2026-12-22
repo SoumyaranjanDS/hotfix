@@ -1,124 +1,5 @@
 [
   {
-    "id": "lrn-js-078-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this log?",
-    "code": "const fruits = ['apple', 'banana', 'pear'];\nconsole.log(fruits[1]);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const fruits = ['apple', 'banana', 'pear'];\nconsole.log(fruits[1]);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "banana"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "banana",
-    "acceptedVariants": [],
-    "explanation": "Array indices are 0-based: index 0 is `'apple'`, index 1 is `'banana'`.",
-    "trap": "Thinking index 1 is `'apple'`.",
-    "feedback": {
-      "onCorrect": "0-based indexing!",
-      "onWrong": "Arrays start at index 0, so index 1 is the second item."
-    },
-    "tags": [
-      "arrays",
-      "indexing"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-078-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does an out-of-range index return?",
-    "code": "const a = [10, 20];\nconsole.log(a[5]);",
-    "payload": {
-      "prompt": "What does an out-of-range index return?",
-      "code": "const a = [10, 20];\nconsole.log(a[5]);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "undefined"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "undefined",
-    "acceptedVariants": [],
-    "explanation": "Reading an index that doesn't exist in an array returns `undefined` instead of throwing an error.",
-    "trap": "Expecting an IndexOutOfBounds error or `null`.",
-    "feedback": {
-      "onCorrect": "Out-of-range = undefined!",
-      "onWrong": "JS returns `undefined` for missing array indices."
-    },
-    "tags": [
-      "arrays",
-      "indexing",
-      "undefined"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-078-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Get the last item of any non-empty array `arr`.",
-    "code": "const arr = ['x', 'y', 'z'];\nconsole.log(arr[___]);",
-    "payload": {
-      "prompt": "Get the last item of any non-empty array `arr`.",
-      "template": "const arr = ['x', 'y', 'z'];\nconsole.log(arr[{{0}}]);",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "arr.length - 1"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "arr.length - 1",
-        "arr.length",
-        "-1",
-        "arr.last"
-      ]
-    },
-    "correctAnswer": [
-      "arr.length - 1"
-    ],
-    "acceptedVariants": [],
-    "explanation": "The last element sits at index `arr.length - 1`. Note `arr[-1]` looks for a property named `'-1'` and returns `undefined`!",
-    "trap": "Using `arr[-1]` (Python) or `arr[arr.length]`.",
-    "feedback": {
-      "onCorrect": "Length minus one!",
-      "onWrong": "In JS bracket indexing, `arr[-1]` is `undefined`; use `arr.length - 1`."
-    },
-    "tags": [
-      "arrays",
-      "length"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-078-04",
     "level": "learner",
     "category": "js",
@@ -154,111 +35,202 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-078-05",
+    "id": "lrn-js-079-06",
     "level": "learner",
     "category": "js",
     "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "Can you update an element inside a `const` array?",
-    "code": "const nums = [1, 2, 3];\nnums[0] = 99;",
-    "payload": {
-      "prompt": "Can you update an element inside a `const` array?",
-      "code": "const nums = [1, 2, 3];\nnums[0] = 99;",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "Yes, `const` prevents reassigning `nums`, not mutating its elements"
-        },
-        {
-          "id": "b",
-          "label": "No, throws TypeError: Assignment to constant variable"
-        },
-        {
-          "id": "c",
-          "label": "Yes, only if the array has numbers"
-        },
-        {
-          "id": "d",
-          "label": "No, arrays are immutable"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`const` locks the variable binding, not the contents of the array.",
-    "trap": "Thinking `const` makes arrays read-only.",
-    "feedback": {
-      "onCorrect": "Binding vs mutation!",
-      "onWrong": "`nums[0] = 99` mutates the array, which `const` allows."
-    },
-    "tags": [
-      "arrays",
-      "const",
-      "mutation"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-078-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
+    "subtopic": "push, pop, shift, unshift",
+    "coverage_map_item": "JS-079",
     "style": "spot-line",
     "difficulty": 2,
-    "prompt": "Tap the line that throws a TypeError.",
-    "code": "const list = [1, 2];\nlist[0] = 5;\nlist = [3, 4];\nconsole.log(list);",
+    "prompt": "Tap the line that causes `nums` to become a number `3` instead of `[1, 2, 3]`.",
+    "code": "let nums = [1, 2];\nnums = nums.push(3);\nconsole.log(nums);",
     "payload": {
-      "prompt": "Tap the line that throws a TypeError.",
+      "prompt": "Tap the line that causes `nums` to become a number `3` instead of `[1, 2, 3]`.",
       "language": "javascript",
       "lines": [
-        "const list = [1, 2];",
-        "list[0] = 5;",
-        "list = [3, 4];",
-        "console.log(list);"
+        "let nums = [1, 2];",
+        "nums = nums.push(3);",
+        "console.log(nums);"
       ],
       "buggyLineIndices": [
-        2
+        1
       ]
     },
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "acceptedVariants": [],
-    "explanation": "Line 3 attempts to reassign a `const` variable (`list = ...`), which throws `TypeError: Assignment to constant variable`.",
-    "trap": "Picking line 2 (`list[0] = 5`, which is valid).",
+    "explanation": "`push` mutates in place and returns the new length `3`. Assigning `nums = nums.push(3)` overwrites `nums` with `3`!",
+    "trap": "Thinking `push` returns the updated array.",
     "feedback": {
-      "onCorrect": "Reassignment caught!",
-      "onWrong": "Mutating `list[0]` is fine; reassigning `list = ...` throws."
+      "onCorrect": "Classic `nums = nums.push()` bug!",
+      "onWrong": "Don't assign the return value of `push` back to `nums`."
     },
     "tags": [
       "arrays",
-      "const",
+      "push",
       "spot-line"
     ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-078-07",
+    "id": "lrn-js-080-09",
     "level": "learner",
     "category": "js",
     "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
+    "subtopic": "includes, indexOf, join, concat, reverse",
+    "coverage_map_item": "JS-080",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each method to its return type.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each method to its return type.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "inc",
+          "label": "includes()"
+        },
+        {
+          "id": "idx",
+          "label": "indexOf()"
+        },
+        {
+          "id": "jn",
+          "label": "join()"
+        },
+        {
+          "id": "cc",
+          "label": "concat()"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "r1",
+          "label": "Boolean"
+        },
+        {
+          "id": "r2",
+          "label": "Number (index or -1)"
+        },
+        {
+          "id": "r3",
+          "label": "String"
+        },
+        {
+          "id": "r4",
+          "label": "New Array"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "inc",
+          "to": "r1"
+        },
+        {
+          "from": "idx",
+          "to": "r2"
+        },
+        {
+          "from": "jn",
+          "to": "r3"
+        },
+        {
+          "from": "cc",
+          "to": "r4"
+        }
+      ]
+    },
+    "correctAnswer": {
+      "inc": [
+        "r1"
+      ],
+      "idx": [
+        "r2"
+      ],
+      "jn": [
+        "r3"
+      ],
+      "cc": [
+        "r4"
+      ]
+    },
+    "acceptedVariants": [],
+    "explanation": "`includes` -> boolean, `indexOf` -> number, `join` -> string, `concat` -> new array.",
+    "trap": "Mixing up `join` and `concat`.",
+    "feedback": {
+      "onCorrect": "Return types locked in!",
+      "onWrong": "`join` returns a string; `concat` returns a new array."
+    },
+    "tags": [
+      "arrays",
+      "match-nodes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-081-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Arrays",
+    "subtopic": "slice vs splice",
+    "coverage_map_item": "JS-081",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Copy the first 2 items of `items` without changing `items`.",
+    "code": "const items = [10, 20, 30, 40];\nconst topTwo = items.___(0, 2);",
+    "payload": {
+      "prompt": "Copy the first 2 items of `items` without changing `items`.",
+      "template": "const items = [10, 20, 30, 40];\nconst topTwo = items.{{0}}(0, 2);",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "slice"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "slice",
+        "splice",
+        "cut",
+        "split"
+      ]
+    },
+    "correctAnswer": [
+      "slice"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`slice(0, 2)` copies indices 0 and 1 without modifying `items`.",
+    "trap": "Using `splice(0, 2)`, which removes them from `items`.",
+    "feedback": {
+      "onCorrect": "Safe copy!",
+      "onWrong": "`splice` mutates `items`; use `slice`."
+    },
+    "tags": [
+      "arrays",
+      "slice"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-082-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Arrays",
+    "subtopic": "sort default lexicographical trap",
+    "coverage_map_item": "JS-082",
     "style": "fix-bug",
     "difficulty": 2,
-    "prompt": "Fix line 2 so it logs the last item `'c'` instead of `undefined`.",
-    "code": "const items = ['a', 'b', 'c'];\nconsole.log(items[items.length]);",
+    "prompt": "Fix line 2 so `nums` sorts numerically ascending `[ 1, 2, 10 ]`.",
+    "code": "const nums = [10, 2, 1];\nnums.sort();\nconsole.log(nums);",
     "payload": {
-      "prompt": "Fix line 2 so it logs the last item `'c'` instead of `undefined`.",
-      "code": "const items = ['a', 'b', 'c'];\nconsole.log(items[items.length]);",
+      "prompt": "Fix line 2 so `nums` sorts numerically ascending `[ 1, 2, 10 ]`.",
+      "code": "const nums = [10, 2, 1];\nnums.sort();\nconsole.log(nums);",
       "language": "javascript",
       "editableLineIndices": [
         1
@@ -266,93 +238,90 @@
       "validationMode": "normalized-line",
       "testCases": [
         {
-          "expectedOutput": "c"
+          "expectedOutput": "[ 1, 2, 10 ]"
         }
       ],
       "acceptedLineFixes": [
-        "console.log(items[items.length - 1]);",
-        "console.log(items.at(-1));"
+        "nums.sort((a, b) => a - b);"
       ]
     },
-    "correctAnswer": "const items = ['a', 'b', 'c'];\nconsole.log(items[items.length - 1]);",
-    "acceptedVariants": [
-      "const items = ['a', 'b', 'c'];\nconsole.log(items.at(-1));"
-    ],
-    "explanation": "Subtracting 1 from `items.length` gives the last valid index (2).",
-    "trap": "Leaving `items[items.length]`.",
+    "correctAnswer": "const nums = [10, 2, 1];\nnums.sort((a, b) => a - b);\nconsole.log(nums);",
+    "acceptedVariants": [],
+    "explanation": "Passing `(a, b) => a - b` sorts numbers in ascending numerical order.",
+    "trap": "Leaving `nums.sort()` empty.",
     "feedback": {
-      "onCorrect": "Fixed!",
-      "onWrong": "Use `items.length - 1`."
+      "onCorrect": "Numerical sort!",
+      "onWrong": "Pass `(a, b) => a - b` to `sort`."
     },
     "tags": [
       "arrays",
-      "length",
+      "sort",
       "fix-bug"
     ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-078-08",
+    "id": "lrn-js-083-03",
     "level": "learner",
     "category": "js",
     "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
+    "subtopic": "spread, destructuring, nested arrays",
+    "coverage_map_item": "JS-083",
     "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does `arr.length` become?",
-    "code": "const arr = ['a', 'b'];\narr[4] = 'e';\nconsole.log(arr.length);",
+    "difficulty": 2,
+    "prompt": "How do you read `4` from a nested array?",
+    "code": "const grid = [[1, 2], [3, 4]];\nconsole.log(grid[1][1]);",
     "payload": {
-      "prompt": "What does `arr.length` become?",
-      "code": "const arr = ['a', 'b'];\narr[4] = 'e';\nconsole.log(arr.length);",
+      "prompt": "How do you read `4` from a nested array?",
+      "code": "const grid = [[1, 2], [3, 4]];\nconsole.log(grid[1][1]);",
       "language": "javascript",
       "acceptedAnswers": [
-        "5"
+        "4"
       ],
       "caseSensitive": true,
       "ignoreWhitespace": false
     },
-    "correctAnswer": "5",
+    "correctAnswer": "4",
     "acceptedVariants": [],
-    "explanation": "Assigning index 4 makes `arr.length` equal `4 + 1 = 5`, leaving empty slots at indices 2 and 3.",
-    "trap": "Answering 3 because only 3 items were assigned.",
+    "explanation": "`grid[1]` is `[3, 4]`, and `[1]` on that inner array is `4`.",
+    "trap": "Confusing 0-based row/column indices.",
     "feedback": {
-      "onCorrect": "`length` is highest index + 1!",
-      "onWrong": "`arr.length` is always `highestIndex + 1`."
+      "onCorrect": "Grid indexing!",
+      "onWrong": "Row 1 is `[3, 4]`, column 1 is `4`."
     },
     "tags": [
       "arrays",
-      "length",
-      "sparse"
+      "nested"
     ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-078-09",
+    "id": "lrn-js-084-05",
     "level": "learner",
     "category": "js",
     "topic": "Arrays",
-    "subtopic": "creating, indexing, length, out-of-range",
-    "coverage_map_item": "JS-078",
+    "subtopic": "Array.isArray and typeof []",
+    "coverage_map_item": "JS-084",
     "style": "true-or-myth",
-    "difficulty": 1,
-    "prompt": "All items in a JavaScript array must have the same data type.",
+    "difficulty": 2,
+    "prompt": "`typeof [] === typeof {}` is `true` in JavaScript.",
     "code": null,
     "payload": {
-      "statement": "A JavaScript array can only hold one type (e.g., all numbers or all strings).",
-      "isTrue": false
+      "statement": "`typeof [] === typeof {}` evaluates to `true`.",
+      "isTrue": true
     },
-    "correctAnswer": "myth",
+    "correctAnswer": "true",
     "acceptedVariants": [],
-    "explanation": "JS arrays can mix any types: `[1, 'hi', true, { a: 2 }]` is completely valid.",
-    "trap": "Applying typed-language rules (Java/C) to JS.",
+    "explanation": "Both `typeof []` and `typeof {}` evaluate to `'object'`, so `'object' === 'object'` is `true`.",
+    "trap": "Thinking `typeof []` is `'array'`.",
     "feedback": {
-      "onCorrect": "Myth busted!",
-      "onWrong": "JS arrays can hold mixed types."
+      "onCorrect": "True!",
+      "onWrong": "Both return `'object'`."
     },
     "tags": [
       "arrays",
-      "types"
+      "typeof",
+      "true-or-myth"
     ],
     "status": "draft"
   },
@@ -399,72 +368,320 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-079-01",
+    "id": "lrn-js-079-07",
     "level": "learner",
     "category": "js",
     "topic": "Arrays",
     "subtopic": "push, pop, shift, unshift",
     "coverage_map_item": "JS-079",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `pop()` return here?",
-    "code": "const stack = [10, 20, 30];\nconst last = stack.pop();\nconsole.log(last, stack.length);",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 2 so `nums` logs `[ 1, 2, 3 ]`.",
+    "code": "let nums = [1, 2];\nnums = nums.push(3);\nconsole.log(nums);",
     "payload": {
-      "prompt": "What does `pop()` return here?",
-      "code": "const stack = [10, 20, 30];\nconst last = stack.pop();\nconsole.log(last, stack.length);",
+      "prompt": "Fix line 2 so `nums` logs `[ 1, 2, 3 ]`.",
+      "code": "let nums = [1, 2];\nnums = nums.push(3);\nconsole.log(nums);",
       "language": "javascript",
-      "acceptedAnswers": [
-        "30 2"
+      "editableLineIndices": [
+        1
       ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "[ 1, 2, 3 ]"
+        }
+      ],
+      "acceptedLineFixes": [
+        "nums.push(3);",
+        "nums = [...nums, 3];"
+      ]
     },
-    "correctAnswer": "30 2",
-    "acceptedVariants": [],
-    "explanation": "`pop()` removes and returns the last element (`30`), leaving `[10, 20]` (length 2).",
-    "trap": "Thinking `pop()` returns the remaining array.",
+    "correctAnswer": "let nums = [1, 2];\nnums.push(3);\nconsole.log(nums);",
+    "acceptedVariants": [
+      "let nums = [1, 2];\nnums = [...nums, 3];\nconsole.log(nums);"
+    ],
+    "explanation": "Call `nums.push(3);` directly without reassigning `nums` to its return value.",
+    "trap": "Keeping `nums = nums.push(3)`.",
     "feedback": {
-      "onCorrect": "Popped 30!",
-      "onWrong": "`pop()` returns the removed item (`30`) and mutates `stack`."
+      "onCorrect": "Fixed!",
+      "onWrong": "Just call `nums.push(3);`."
     },
     "tags": [
       "arrays",
-      "pop"
+      "push",
+      "fix-bug"
     ],
     "status": "draft"
   },
   {
-    "id": "lrn-js-079-02",
+    "id": "lrn-js-080-08",
     "level": "learner",
     "category": "js",
     "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "predict-output",
+    "subtopic": "includes, indexOf, join, concat, reverse",
+    "coverage_map_item": "JS-080",
+    "style": "mcq",
     "difficulty": 2,
-    "prompt": "What does `push()` return?",
-    "code": "const arr = ['a', 'b'];\nconst res = arr.push('c');\nconsole.log(res);",
+    "prompt": "Why does `if (arr.indexOf('a'))` fail when `'a'` is at index `0`?",
+    "code": "const arr = ['a', 'b'];\nif (arr.indexOf('a')) {\n  console.log('found');\n}",
     "payload": {
-      "prompt": "What does `push()` return?",
-      "code": "const arr = ['a', 'b'];\nconst res = arr.push('c');\nconsole.log(res);",
+      "prompt": "Why does `if (arr.indexOf('a'))` fail when `'a'` is at index `0`?",
+      "code": "const arr = ['a', 'b'];\nif (arr.indexOf('a')) {\n  console.log('found');\n}",
       "language": "javascript",
-      "acceptedAnswers": [
-        "3"
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`indexOf('a')` returns `0`, which is falsy, so the `if` skips!"
+        },
+        {
+          "id": "b",
+          "label": "`indexOf` returns `-1` for index 0"
+        },
+        {
+          "id": "c",
+          "label": "`indexOf` only checks numbers"
+        },
+        {
+          "id": "d",
+          "label": "It doesn't fail; it logs 'found'"
+        }
       ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
+      "correctOptionIds": [
+        "a"
+      ]
     },
-    "correctAnswer": "3",
+    "correctAnswer": "a",
     "acceptedVariants": [],
-    "explanation": "`push()` mutates the array and returns the NEW `.length` (`3`), NOT the array!",
-    "trap": "Expecting `['a', 'b', 'c']`.",
+    "explanation": "Index `0` is falsy! Always check `!== -1` or use `.includes('a')`.",
+    "trap": "Forgetting `0` is falsy.",
     "feedback": {
-      "onCorrect": "Returns new length!",
-      "onWrong": "`arr.push('c')` returns `3` (the new length), not the array."
+      "onCorrect": "Classic `0` is falsy trap!",
+      "onWrong": "Use `!== -1` or `.includes()` instead of truthiness."
     },
     "tags": [
       "arrays",
-      "push"
+      "indexOf",
+      "falsy"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-081-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Arrays",
+    "subtopic": "slice vs splice",
+    "coverage_map_item": "JS-081",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which statement about `slice` vs `splice` is true?",
+    "code": null,
+    "payload": {
+      "prompt": "Which statement about `slice` vs `splice` is true?",
+      "code": null,
+      "language": null,
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "`slice` returns a shallow copy without mutating; `splice` mutates in place"
+        },
+        {
+          "id": "b",
+          "label": "`splice` never mutates the original array"
+        },
+        {
+          "id": "c",
+          "label": "`slice` deletes elements from the original array"
+        },
+        {
+          "id": "d",
+          "label": "Both are identical aliases"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "`slice` is non-mutating (copy); `splice` mutates (insert/remove/replace in place).",
+    "trap": "Mixing up `slice` and `splice`.",
+    "feedback": {
+      "onCorrect": "Spot on!",
+      "onWrong": "Remember: `splice` has a `p` for 'in-place' mutation."
+    },
+    "tags": [
+      "arrays",
+      "slice",
+      "splice"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-082-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Arrays",
+    "subtopic": "sort default lexicographical trap",
+    "coverage_map_item": "JS-082",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Sort `scores` from highest to lowest (descending).",
+    "code": "const scores = [5, 20, 12];\nscores.sort((a, b) => ___);",
+    "payload": {
+      "prompt": "Sort `scores` from highest to lowest (descending).",
+      "template": "const scores = [5, 20, 12];\nscores.sort((a, b) => {{0}});",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "b - a"
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "b - a",
+        "a - b",
+        "a < b",
+        "a + b"
+      ]
+    },
+    "correctAnswer": [
+      "b - a"
+    ],
+    "acceptedVariants": [],
+    "explanation": "`b - a` sorts numbers in descending order (20, 12, 5).",
+    "trap": "Using `a - b` (ascending).",
+    "feedback": {
+      "onCorrect": "Descending!",
+      "onWrong": "Use `b - a` for largest-first."
+    },
+    "tags": [
+      "arrays",
+      "sort"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-083-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Arrays",
+    "subtopic": "spread, destructuring, nested arrays",
+    "coverage_map_item": "JS-083",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Skip the first item and grab `y` using destructuring.",
+    "code": "const [, y] = [10, 20];\n// or merge:\nconst copy = [___[1, 2]];",
+    "payload": {
+      "prompt": "Skip the first item and grab `y` using destructuring.",
+      "template": "const [, y] = [10, 20];\n// or merge:\nconst copy = [{{0}}[1, 2]];",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "..."
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "...",
+        "**",
+        "*",
+        "->"
+      ]
+    },
+    "correctAnswer": [
+      "..."
+    ],
+    "acceptedVariants": [],
+    "explanation": "`...` spreads elements of an array into a new array.",
+    "trap": "Using `*`.",
+    "feedback": {
+      "onCorrect": "Three dots!",
+      "onWrong": "Use `...` to spread an array."
+    },
+    "tags": [
+      "arrays",
+      "spread"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-084-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Arrays",
+    "subtopic": "Array.isArray and typeof []",
+    "coverage_map_item": "JS-084",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that will NEVER be true.",
+    "code": "function check(x) {\n  if (typeof x === 'array') {\n    return true;\n  }\n  return false;\n}",
+    "payload": {
+      "prompt": "Tap the line that will NEVER be true.",
+      "language": "javascript",
+      "lines": [
+        "function check(x) {",
+        "  if (typeof x === 'array') {",
+        "    return true;",
+        "  }",
+        "  return false;",
+        "}"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "`typeof` never returns `'array'` for any value in JS; it returns `'object'` for arrays.",
+    "trap": "Assuming `typeof x === 'array'` works.",
+    "feedback": {
+      "onCorrect": "Spotted!",
+      "onWrong": "`typeof []` is `'object'`, so line 2 is always false."
+    },
+    "tags": [
+      "arrays",
+      "typeof",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-078-09",
+    "level": "learner",
+    "category": "js",
+    "topic": "Arrays",
+    "subtopic": "creating, indexing, length, out-of-range",
+    "coverage_map_item": "JS-078",
+    "style": "true-or-myth",
+    "difficulty": 1,
+    "prompt": "All items in a JavaScript array must have the same data type.",
+    "code": null,
+    "payload": {
+      "statement": "A JavaScript array can only hold one type (e.g., all numbers or all strings).",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "JS arrays can mix any types: `[1, 'hi', true, { a: 2 }]` is completely valid.",
+    "trap": "Applying typed-language rules (Java/C) to JS.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "JS arrays can hold mixed types."
+    },
+    "tags": [
+      "arrays",
+      "types"
     ],
     "status": "draft"
   },
@@ -569,389 +786,6 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-079-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this log?",
-    "code": "const q = ['b', 'c'];\nq.unshift('a');\nconst first = q.shift();\nconsole.log(first, q);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const q = ['b', 'c'];\nq.unshift('a');\nconst first = q.shift();\nconsole.log(first, q);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "a [ 'b', 'c' ]",
-        "a ['b', 'c']"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "a [ 'b', 'c' ]",
-    "acceptedVariants": [
-      "a ['b', 'c']"
-    ],
-    "explanation": "`unshift('a')` adds `'a'` at index 0, then `shift()` removes and returns `'a'`.",
-    "trap": "Confusing `shift` with `pop`.",
-    "feedback": {
-      "onCorrect": "Front of the queue!",
-      "onWrong": "`unshift` adds to front, `shift` removes from front."
-    },
-    "tags": [
-      "arrays",
-      "shift",
-      "unshift"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-079-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Remove the first item from `queue`.",
-    "code": "const queue = ['first', 'second'];\nconst next = queue.___();",
-    "payload": {
-      "prompt": "Remove the first item from `queue`.",
-      "template": "const queue = ['first', 'second'];\nconst next = queue.{{0}}();",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "shift"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "shift",
-        "pop",
-        "unshift",
-        "push"
-      ]
-    },
-    "correctAnswer": [
-      "shift"
-    ],
-    "acceptedVariants": [],
-    "explanation": "`shift()` removes and returns the first element.",
-    "trap": "Picking `pop()` (removes from end) or `unshift()` (adds to start).",
-    "feedback": {
-      "onCorrect": "Shifted!",
-      "onWrong": "`shift()` removes from the start of the array."
-    },
-    "tags": [
-      "arrays",
-      "shift"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-079-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that causes `nums` to become a number `3` instead of `[1, 2, 3]`.",
-    "code": "let nums = [1, 2];\nnums = nums.push(3);\nconsole.log(nums);",
-    "payload": {
-      "prompt": "Tap the line that causes `nums` to become a number `3` instead of `[1, 2, 3]`.",
-      "language": "javascript",
-      "lines": [
-        "let nums = [1, 2];",
-        "nums = nums.push(3);",
-        "console.log(nums);"
-      ],
-      "buggyLineIndices": [
-        1
-      ]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "`push` mutates in place and returns the new length `3`. Assigning `nums = nums.push(3)` overwrites `nums` with `3`!",
-    "trap": "Thinking `push` returns the updated array.",
-    "feedback": {
-      "onCorrect": "Classic `nums = nums.push()` bug!",
-      "onWrong": "Don't assign the return value of `push` back to `nums`."
-    },
-    "tags": [
-      "arrays",
-      "push",
-      "spot-line"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-079-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so `nums` logs `[ 1, 2, 3 ]`.",
-    "code": "let nums = [1, 2];\nnums = nums.push(3);\nconsole.log(nums);",
-    "payload": {
-      "prompt": "Fix line 2 so `nums` logs `[ 1, 2, 3 ]`.",
-      "code": "let nums = [1, 2];\nnums = nums.push(3);\nconsole.log(nums);",
-      "language": "javascript",
-      "editableLineIndices": [
-        1
-      ],
-      "validationMode": "normalized-line",
-      "testCases": [
-        {
-          "expectedOutput": "[ 1, 2, 3 ]"
-        }
-      ],
-      "acceptedLineFixes": [
-        "nums.push(3);",
-        "nums = [...nums, 3];"
-      ]
-    },
-    "correctAnswer": "let nums = [1, 2];\nnums.push(3);\nconsole.log(nums);",
-    "acceptedVariants": [
-      "let nums = [1, 2];\nnums = [...nums, 3];\nconsole.log(nums);"
-    ],
-    "explanation": "Call `nums.push(3);` directly without reassigning `nums` to its return value.",
-    "trap": "Keeping `nums = nums.push(3)`.",
-    "feedback": {
-      "onCorrect": "Fixed!",
-      "onWrong": "Just call `nums.push(3);`."
-    },
-    "tags": [
-      "arrays",
-      "push",
-      "fix-bug"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-079-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does `[].pop()` return?",
-    "code": "const empty = [];\nconsole.log(empty.pop());",
-    "payload": {
-      "prompt": "What does `[].pop()` return?",
-      "code": "const empty = [];\nconsole.log(empty.pop());",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "undefined"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "undefined",
-    "acceptedVariants": [],
-    "explanation": "Calling `pop()` or `shift()` on an empty array returns `undefined` without throwing.",
-    "trap": "Expecting an error.",
-    "feedback": {
-      "onCorrect": "Safe undefined!",
-      "onWrong": "Popping an empty array returns `undefined`."
-    },
-    "tags": [
-      "arrays",
-      "pop",
-      "edge-case"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-079-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "true-or-myth",
-    "difficulty": 1,
-    "prompt": "`push`, `pop`, `shift`, and `unshift` all mutate the original array.",
-    "code": null,
-    "payload": {
-      "statement": "All four methods (`push`, `pop`, `shift`, `unshift`) modify the array in place.",
-      "isTrue": true
-    },
-    "correctAnswer": "true",
-    "acceptedVariants": [],
-    "explanation": "All four mutate the array directly in place.",
-    "trap": "Thinking `unshift` returns a new array.",
-    "feedback": {
-      "onCorrect": "All 4 mutate!",
-      "onWrong": "Every one of these four mutates the array."
-    },
-    "tags": [
-      "arrays",
-      "mutation"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-079-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "push, pop, shift, unshift",
-    "coverage_map_item": "JS-079",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does `arr` look like at the end?",
-    "code": "const arr = [2];\narr.push(3);\narr.unshift(1);\narr.pop();\nconsole.log(arr);",
-    "payload": {
-      "prompt": "What does `arr` look like at the end?",
-      "code": "const arr = [2];\narr.push(3);\narr.unshift(1);\narr.pop();\nconsole.log(arr);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 1, 2 ]",
-        "[1, 2]",
-        "[1,2]"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 1, 2 ]",
-    "acceptedVariants": [
-      "[1, 2]",
-      "[1,2]"
-    ],
-    "explanation": "`[2]` -> push 3 `[2, 3]` -> unshift 1 `[1, 2, 3]` -> pop `[1, 2]`.",
-    "trap": "Losing track of which end each method touches.",
-    "feedback": {
-      "onCorrect": "Clean trace!",
-      "onWrong": "Step through: `[2]` -> `[2,3]` -> `[1,2,3]` -> `[1,2]`."
-    },
-    "tags": [
-      "arrays",
-      "push",
-      "pop",
-      "unshift"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this log?",
-    "code": "console.log(['a', 'b', 'c'].includes('b'));",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "console.log(['a', 'b', 'c'].includes('b'));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "true"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "true",
-    "acceptedVariants": [],
-    "explanation": "`includes()` returns `true` if the array contains the element, `false` otherwise.",
-    "trap": "Thinking it returns the index `1`.",
-    "feedback": {
-      "onCorrect": "Boolean true!",
-      "onWrong": "`includes()` returns a boolean; `indexOf()` returns the index."
-    },
-    "tags": [
-      "arrays",
-      "includes"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `indexOf` return when an item is NOT found?",
-    "code": "console.log(['x', 'y'].indexOf('z'));",
-    "payload": {
-      "prompt": "What does `indexOf` return when an item is NOT found?",
-      "code": "console.log(['x', 'y'].indexOf('z'));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "-1"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "-1",
-    "acceptedVariants": [],
-    "explanation": "`indexOf()` returns `-1` when the element is not in the array.",
-    "trap": "Expecting `null`, `false`, or `undefined`.",
-    "feedback": {
-      "onCorrect": "-1 means not found!",
-      "onWrong": "`indexOf` returns `-1` when missing."
-    },
-    "tags": [
-      "arrays",
-      "indexOf"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `join` log?",
-    "code": "console.log(['2026', '12', '22'].join('-'));",
-    "payload": {
-      "prompt": "What does `join` log?",
-      "code": "console.log(['2026', '12', '22'].join('-'));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "2026-12-22"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "2026-12-22",
-    "acceptedVariants": [],
-    "explanation": "`join('-')` combines all elements into a string separated by `'-'`.",
-    "trap": "Expecting an array.",
-    "feedback": {
-      "onCorrect": "Joined cleanly!",
-      "onWrong": "`join` returns a single string."
-    },
-    "tags": [
-      "arrays",
-      "join"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-080-04",
     "level": "learner",
     "category": "js",
@@ -983,314 +817,6 @@
     "tags": [
       "arrays",
       "join"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "Does `reverse()` mutate the original array `a`?",
-    "code": "const a = [1, 2, 3];\nconst b = a.reverse();\nconsole.log(a);",
-    "payload": {
-      "prompt": "Does `reverse()` mutate the original array `a`?",
-      "code": "const a = [1, 2, 3];\nconst b = a.reverse();\nconsole.log(a);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 3, 2, 1 ]",
-        "[3, 2, 1]",
-        "[3,2,1]"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 3, 2, 1 ]",
-    "acceptedVariants": [
-      "[3, 2, 1]",
-      "[3,2,1]"
-    ],
-    "explanation": "`reverse()` mutates the array IN PLACE and returns the same array reference.",
-    "trap": "Thinking `a` stays `[1, 2, 3]`.",
-    "feedback": {
-      "onCorrect": "`reverse()` mutates in place!",
-      "onWrong": "`a.reverse()` reverses `a` itself."
-    },
-    "tags": [
-      "arrays",
-      "reverse",
-      "mutation"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "Does `concat()` mutate `a`?",
-    "code": "const a = [1, 2];\nconst b = a.concat([3, 4]);\nconsole.log(a, b);",
-    "payload": {
-      "prompt": "Does `concat()` mutate `a`?",
-      "code": "const a = [1, 2];\nconst b = a.concat([3, 4]);\nconsole.log(a, b);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 1, 2 ] [ 1, 2, 3, 4 ]",
-        "[1, 2] [1, 2, 3, 4]"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 1, 2 ] [ 1, 2, 3, 4 ]",
-    "acceptedVariants": [
-      "[1, 2] [1, 2, 3, 4]"
-    ],
-    "explanation": "`concat()` does NOT mutate `a`; it returns a brand-new merged array.",
-    "trap": "Thinking `a` becomes `[1, 2, 3, 4]`.",
-    "feedback": {
-      "onCorrect": "`concat` is non-mutating!",
-      "onWrong": "`concat()` leaves `a` unchanged and returns a new array."
-    },
-    "tags": [
-      "arrays",
-      "concat"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Check whether `'admin'` is in `roles`.",
-    "code": "const roles = ['user', 'admin'];\nconst isAdmin = roles.___('admin');",
-    "payload": {
-      "prompt": "Check whether `'admin'` is in `roles`.",
-      "template": "const roles = ['user', 'admin'];\nconst isAdmin = roles.{{0}}('admin');",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "includes"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "includes",
-        "has",
-        "contains",
-        "in"
-      ]
-    },
-    "correctAnswer": [
-      "includes"
-    ],
-    "acceptedVariants": [],
-    "explanation": "Arrays use `.includes(value)` to check membership.",
-    "trap": "Guessing `.contains()` or `.has()` (Sets use `.has()`).",
-    "feedback": {
-      "onCorrect": "`.includes()`!",
-      "onWrong": "JS arrays use `.includes()`."
-    },
-    "tags": [
-      "arrays",
-      "includes"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Why does `if (arr.indexOf('a'))` fail when `'a'` is at index `0`?",
-    "code": "const arr = ['a', 'b'];\nif (arr.indexOf('a')) {\n  console.log('found');\n}",
-    "payload": {
-      "prompt": "Why does `if (arr.indexOf('a'))` fail when `'a'` is at index `0`?",
-      "code": "const arr = ['a', 'b'];\nif (arr.indexOf('a')) {\n  console.log('found');\n}",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "`indexOf('a')` returns `0`, which is falsy, so the `if` skips!"
-        },
-        {
-          "id": "b",
-          "label": "`indexOf` returns `-1` for index 0"
-        },
-        {
-          "id": "c",
-          "label": "`indexOf` only checks numbers"
-        },
-        {
-          "id": "d",
-          "label": "It doesn't fail; it logs 'found'"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Index `0` is falsy! Always check `!== -1` or use `.includes('a')`.",
-    "trap": "Forgetting `0` is falsy.",
-    "feedback": {
-      "onCorrect": "Classic `0` is falsy trap!",
-      "onWrong": "Use `!== -1` or `.includes()` instead of truthiness."
-    },
-    "tags": [
-      "arrays",
-      "indexOf",
-      "falsy"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "match-nodes",
-    "difficulty": 2,
-    "prompt": "Match each method to its return type.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each method to its return type.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        {
-          "id": "inc",
-          "label": "includes()"
-        },
-        {
-          "id": "idx",
-          "label": "indexOf()"
-        },
-        {
-          "id": "jn",
-          "label": "join()"
-        },
-        {
-          "id": "cc",
-          "label": "concat()"
-        }
-      ],
-      "rightNodes": [
-        {
-          "id": "r1",
-          "label": "Boolean"
-        },
-        {
-          "id": "r2",
-          "label": "Number (index or -1)"
-        },
-        {
-          "id": "r3",
-          "label": "String"
-        },
-        {
-          "id": "r4",
-          "label": "New Array"
-        }
-      ],
-      "correctEdges": [
-        {
-          "from": "inc",
-          "to": "r1"
-        },
-        {
-          "from": "idx",
-          "to": "r2"
-        },
-        {
-          "from": "jn",
-          "to": "r3"
-        },
-        {
-          "from": "cc",
-          "to": "r4"
-        }
-      ]
-    },
-    "correctAnswer": {
-      "inc": [
-        "r1"
-      ],
-      "idx": [
-        "r2"
-      ],
-      "jn": [
-        "r3"
-      ],
-      "cc": [
-        "r4"
-      ]
-    },
-    "acceptedVariants": [],
-    "explanation": "`includes` -> boolean, `indexOf` -> number, `join` -> string, `concat` -> new array.",
-    "trap": "Mixing up `join` and `concat`.",
-    "feedback": {
-      "onCorrect": "Return types locked in!",
-      "onWrong": "`join` returns a string; `concat` returns a new array."
-    },
-    "tags": [
-      "arrays",
-      "match-nodes"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-080-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "includes, indexOf, join, concat, reverse",
-    "coverage_map_item": "JS-080",
-    "style": "true-or-myth",
-    "difficulty": 3,
-    "prompt": "`[NaN].includes(NaN)` returns `true`, while `[NaN].indexOf(NaN)` returns `-1`.",
-    "code": null,
-    "payload": {
-      "statement": "`includes(NaN)` finds `NaN`, whereas `indexOf(NaN)` returns `-1`.",
-      "isTrue": true
-    },
-    "correctAnswer": "true",
-    "acceptedVariants": [],
-    "explanation": "`includes` uses SameValueZero (so `NaN` matches `NaN`), while `indexOf` uses strict `===` (where `NaN === NaN` is `false`).",
-    "trap": "Assuming `includes` and `indexOf` compare `NaN` the same way.",
-    "feedback": {
-      "onCorrect": "True! Great edge-case knowledge!",
-      "onWrong": "`includes` handles `NaN` properly; `indexOf` uses `===`."
-    },
-    "tags": [
-      "arrays",
-      "includes",
-      "indexOf",
-      "NaN"
     ],
     "status": "draft"
   },
@@ -1333,372 +859,6 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-081-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "slice vs splice",
-    "coverage_map_item": "JS-081",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does `a` contain after `splice`?",
-    "code": "const a = ['p', 'q', 'r', 's'];\na.splice(1, 2);\nconsole.log(a);",
-    "payload": {
-      "prompt": "What does `a` contain after `splice`?",
-      "code": "const a = ['p', 'q', 'r', 's'];\na.splice(1, 2);\nconsole.log(a);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 'p', 's' ]",
-        "['p', 's']",
-        "['p','s']"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 'p', 's' ]",
-    "acceptedVariants": [
-      "['p', 's']",
-      "['p','s']"
-    ],
-    "explanation": "`splice(1, 2)` mutates `a` by removing 2 items starting at index 1 (`'q'` and `'r'`).",
-    "trap": "Thinking the second argument `2` is an end index instead of delete count.",
-    "feedback": {
-      "onCorrect": "2 items removed from index 1!",
-      "onWrong": "In `splice(start, deleteCount)`, `2` is how many items to remove."
-    },
-    "tags": [
-      "arrays",
-      "splice",
-      "mutation"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-081-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "slice vs splice",
-    "coverage_map_item": "JS-081",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "Which statement about `slice` vs `splice` is true?",
-    "code": null,
-    "payload": {
-      "prompt": "Which statement about `slice` vs `splice` is true?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "`slice` returns a shallow copy without mutating; `splice` mutates in place"
-        },
-        {
-          "id": "b",
-          "label": "`splice` never mutates the original array"
-        },
-        {
-          "id": "c",
-          "label": "`slice` deletes elements from the original array"
-        },
-        {
-          "id": "d",
-          "label": "Both are identical aliases"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`slice` is non-mutating (copy); `splice` mutates (insert/remove/replace in place).",
-    "trap": "Mixing up `slice` and `splice`.",
-    "feedback": {
-      "onCorrect": "Spot on!",
-      "onWrong": "Remember: `splice` has a `p` for 'in-place' mutation."
-    },
-    "tags": [
-      "arrays",
-      "slice",
-      "splice"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-081-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "slice vs splice",
-    "coverage_map_item": "JS-081",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Copy the first 2 items of `items` without changing `items`.",
-    "code": "const items = [10, 20, 30, 40];\nconst topTwo = items.___(0, 2);",
-    "payload": {
-      "prompt": "Copy the first 2 items of `items` without changing `items`.",
-      "template": "const items = [10, 20, 30, 40];\nconst topTwo = items.{{0}}(0, 2);",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "slice"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "slice",
-        "splice",
-        "cut",
-        "split"
-      ]
-    },
-    "correctAnswer": [
-      "slice"
-    ],
-    "acceptedVariants": [],
-    "explanation": "`slice(0, 2)` copies indices 0 and 1 without modifying `items`.",
-    "trap": "Using `splice(0, 2)`, which removes them from `items`.",
-    "feedback": {
-      "onCorrect": "Safe copy!",
-      "onWrong": "`splice` mutates `items`; use `slice`."
-    },
-    "tags": [
-      "arrays",
-      "slice"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-081-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "slice vs splice",
-    "coverage_map_item": "JS-081",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does `a` look like after `splice` inserts `'X'`?",
-    "code": "const a = ['a', 'c'];\na.splice(1, 0, 'b');\nconsole.log(a);",
-    "payload": {
-      "prompt": "What does `a` look like after `splice` inserts `'X'`?",
-      "code": "const a = ['a', 'c'];\na.splice(1, 0, 'b');\nconsole.log(a);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 'a', 'b', 'c' ]",
-        "['a', 'b', 'c']",
-        "['a','b','c']"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 'a', 'b', 'c' ]",
-    "acceptedVariants": [
-      "['a', 'b', 'c']",
-      "['a','b','c']"
-    ],
-    "explanation": "`splice(1, 0, 'b')` deletes 0 items at index 1 and inserts `'b'` there.",
-    "trap": "Thinking `'c'` gets deleted.",
-    "feedback": {
-      "onCorrect": "Inserted in place!",
-      "onWrong": "Delete count `0` means nothing is removed; `'b'` is inserted at index 1."
-    },
-    "tags": [
-      "arrays",
-      "splice"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-082-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "sort default lexicographical trap",
-    "coverage_map_item": "JS-082",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does `[10, 2, 1].sort()` log?",
-    "code": "console.log([10, 2, 1].sort());",
-    "payload": {
-      "prompt": "What does `[10, 2, 1].sort()` log?",
-      "code": "console.log([10, 2, 1].sort());",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 1, 10, 2 ]",
-        "[1, 10, 2]",
-        "[1,10,2]"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 1, 10, 2 ]",
-    "acceptedVariants": [
-      "[1, 10, 2]",
-      "[1,10,2]"
-    ],
-    "explanation": "With no comparator, `.sort()` converts elements to strings and sorts alphabetically: `'1'`, `'10'`, `'2'`.",
-    "trap": "Expecting `[1, 2, 10]`.",
-    "feedback": {
-      "onCorrect": "String-order trap caught!",
-      "onWrong": "Default `.sort()` sorts as strings, so `'10'` comes before `'2'`."
-    },
-    "tags": [
-      "arrays",
-      "sort"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-082-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "sort default lexicographical trap",
-    "coverage_map_item": "JS-082",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so `nums` sorts numerically ascending `[ 1, 2, 10 ]`.",
-    "code": "const nums = [10, 2, 1];\nnums.sort();\nconsole.log(nums);",
-    "payload": {
-      "prompt": "Fix line 2 so `nums` sorts numerically ascending `[ 1, 2, 10 ]`.",
-      "code": "const nums = [10, 2, 1];\nnums.sort();\nconsole.log(nums);",
-      "language": "javascript",
-      "editableLineIndices": [
-        1
-      ],
-      "validationMode": "normalized-line",
-      "testCases": [
-        {
-          "expectedOutput": "[ 1, 2, 10 ]"
-        }
-      ],
-      "acceptedLineFixes": [
-        "nums.sort((a, b) => a - b);"
-      ]
-    },
-    "correctAnswer": "const nums = [10, 2, 1];\nnums.sort((a, b) => a - b);\nconsole.log(nums);",
-    "acceptedVariants": [],
-    "explanation": "Passing `(a, b) => a - b` sorts numbers in ascending numerical order.",
-    "trap": "Leaving `nums.sort()` empty.",
-    "feedback": {
-      "onCorrect": "Numerical sort!",
-      "onWrong": "Pass `(a, b) => a - b` to `sort`."
-    },
-    "tags": [
-      "arrays",
-      "sort",
-      "fix-bug"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-082-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "sort default lexicographical trap",
-    "coverage_map_item": "JS-082",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Does `arr.sort()` mutate the original array `arr`?",
-    "code": null,
-    "payload": {
-      "prompt": "Does `arr.sort()` mutate the original array `arr`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "Yes, `sort()` mutates `arr` in place"
-        },
-        {
-          "id": "b",
-          "label": "No, it always returns a new array"
-        },
-        {
-          "id": "c",
-          "label": "Only when sorting strings"
-        },
-        {
-          "id": "d",
-          "label": "Only when a comparator is passed"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`sort()` mutates the array in place and returns it. (Use `[...arr].sort()` or `toSorted()` to avoid mutating.)",
-    "trap": "Assuming `sort()` is non-mutating like `map()`.",
-    "feedback": {
-      "onCorrect": "`sort()` mutates!",
-      "onWrong": "`sort()` modifies the original array in place."
-    },
-    "tags": [
-      "arrays",
-      "sort",
-      "mutation"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-082-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "sort default lexicographical trap",
-    "coverage_map_item": "JS-082",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Sort `scores` from highest to lowest (descending).",
-    "code": "const scores = [5, 20, 12];\nscores.sort((a, b) => ___);",
-    "payload": {
-      "prompt": "Sort `scores` from highest to lowest (descending).",
-      "template": "const scores = [5, 20, 12];\nscores.sort((a, b) => {{0}});",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "b - a"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "b - a",
-        "a - b",
-        "a < b",
-        "a + b"
-      ]
-    },
-    "correctAnswer": [
-      "b - a"
-    ],
-    "acceptedVariants": [],
-    "explanation": "`b - a` sorts numbers in descending order (20, 12, 5).",
-    "trap": "Using `a - b` (ascending).",
-    "feedback": {
-      "onCorrect": "Descending!",
-      "onWrong": "Use `b - a` for largest-first."
-    },
-    "tags": [
-      "arrays",
-      "sort"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-082-05",
     "level": "learner",
     "category": "js",
@@ -1725,164 +885,6 @@
       "arrays",
       "sort",
       "true-or-myth"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-083-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "spread, destructuring, nested arrays",
-    "coverage_map_item": "JS-083",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this array spread log?",
-    "code": "const a = [1, 2];\nconst b = [...a, 3];\nconsole.log(b);",
-    "payload": {
-      "prompt": "What does this array spread log?",
-      "code": "const a = [1, 2];\nconst b = [...a, 3];\nconsole.log(b);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 1, 2, 3 ]",
-        "[1, 2, 3]",
-        "[1,2,3]"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 1, 2, 3 ]",
-    "acceptedVariants": [
-      "[1, 2, 3]",
-      "[1,2,3]"
-    ],
-    "explanation": "`...a` spreads the elements of `a` into the new array `b`.",
-    "trap": "Expecting `[[1, 2], 3]`.",
-    "feedback": {
-      "onCorrect": "Spread cleanly!",
-      "onWrong": "`...a` unpacks `1, 2` into `b`."
-    },
-    "tags": [
-      "arrays",
-      "spread"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-083-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "spread, destructuring, nested arrays",
-    "coverage_map_item": "JS-083",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does array destructuring log?",
-    "code": "const [first, second] = ['red', 'blue', 'green'];\nconsole.log(second);",
-    "payload": {
-      "prompt": "What does array destructuring log?",
-      "code": "const [first, second] = ['red', 'blue', 'green'];\nconsole.log(second);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "blue"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "blue",
-    "acceptedVariants": [],
-    "explanation": "Array destructuring assigns by position: `first` gets `'red'`, `second` gets `'blue'`.",
-    "trap": "Thinking missing variables for `'green'` cause an error.",
-    "feedback": {
-      "onCorrect": "Positional destructuring!",
-      "onWrong": "`second` gets index 1 (`'blue'`)."
-    },
-    "tags": [
-      "arrays",
-      "destructuring"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-083-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "spread, destructuring, nested arrays",
-    "coverage_map_item": "JS-083",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "How do you read `4` from a nested array?",
-    "code": "const grid = [[1, 2], [3, 4]];\nconsole.log(grid[1][1]);",
-    "payload": {
-      "prompt": "How do you read `4` from a nested array?",
-      "code": "const grid = [[1, 2], [3, 4]];\nconsole.log(grid[1][1]);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "4"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "4",
-    "acceptedVariants": [],
-    "explanation": "`grid[1]` is `[3, 4]`, and `[1]` on that inner array is `4`.",
-    "trap": "Confusing 0-based row/column indices.",
-    "feedback": {
-      "onCorrect": "Grid indexing!",
-      "onWrong": "Row 1 is `[3, 4]`, column 1 is `4`."
-    },
-    "tags": [
-      "arrays",
-      "nested"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-083-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "spread, destructuring, nested arrays",
-    "coverage_map_item": "JS-083",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Skip the first item and grab `y` using destructuring.",
-    "code": "const [, y] = [10, 20];\n// or merge:\nconst copy = [___[1, 2]];",
-    "payload": {
-      "prompt": "Skip the first item and grab `y` using destructuring.",
-      "template": "const [, y] = [10, 20];\n// or merge:\nconst copy = [{{0}}[1, 2]];",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "..."
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "...",
-        "**",
-        "*",
-        "->"
-      ]
-    },
-    "correctAnswer": [
-      "..."
-    ],
-    "acceptedVariants": [],
-    "explanation": "`...` spreads elements of an array into a new array.",
-    "trap": "Using `*`.",
-    "feedback": {
-      "onCorrect": "Three dots!",
-      "onWrong": "Use `...` to spread an array."
-    },
-    "tags": [
-      "arrays",
-      "spread"
     ],
     "status": "draft"
   },
@@ -1924,41 +926,6 @@
       "arrays",
       "destructuring",
       "rest"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-084-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "Array.isArray and typeof []",
-    "coverage_map_item": "JS-084",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `typeof []` log?",
-    "code": "console.log(typeof [1, 2, 3]);",
-    "payload": {
-      "prompt": "What does `typeof []` log?",
-      "code": "console.log(typeof [1, 2, 3]);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "object"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "object",
-    "acceptedVariants": [],
-    "explanation": "In JavaScript, arrays are a special kind of object, so `typeof []` returns `'object'`.",
-    "trap": "Expecting `'array'`.",
-    "feedback": {
-      "onCorrect": "Classic JS quirk!",
-      "onWrong": "`typeof []` is `'object'`, not `'array'`."
-    },
-    "tags": [
-      "arrays",
-      "typeof"
     ],
     "status": "draft"
   },
@@ -2011,108 +978,41 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-084-03",
+    "id": "lrn-js-078-06",
     "level": "learner",
     "category": "js",
     "topic": "Arrays",
-    "subtopic": "Array.isArray and typeof []",
-    "coverage_map_item": "JS-084",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this log?",
-    "code": "console.log(Array.isArray([]), Array.isArray({}));",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "console.log(Array.isArray([]), Array.isArray({}));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "true false"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "true false",
-    "acceptedVariants": [],
-    "explanation": "`Array.isArray([])` is `true`, and `Array.isArray({})` is `false`.",
-    "trap": "Thinking `{}` is also true.",
-    "feedback": {
-      "onCorrect": "Clean distinction!",
-      "onWrong": "Only real arrays return `true` for `Array.isArray()`."
-    },
-    "tags": [
-      "arrays",
-      "Array.isArray"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-084-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "Array.isArray and typeof []",
-    "coverage_map_item": "JS-084",
+    "subtopic": "creating, indexing, length, out-of-range",
+    "coverage_map_item": "JS-078",
     "style": "spot-line",
     "difficulty": 2,
-    "prompt": "Tap the line that will NEVER be true.",
-    "code": "function check(x) {\n  if (typeof x === 'array') {\n    return true;\n  }\n  return false;\n}",
+    "prompt": "Tap the line that throws a TypeError.",
+    "code": "const list = [1, 2];\nlist[0] = 5;\nlist = [3, 4];\nconsole.log(list);",
     "payload": {
-      "prompt": "Tap the line that will NEVER be true.",
+      "prompt": "Tap the line that throws a TypeError.",
       "language": "javascript",
       "lines": [
-        "function check(x) {",
-        "  if (typeof x === 'array') {",
-        "    return true;",
-        "  }",
-        "  return false;",
-        "}"
+        "const list = [1, 2];",
+        "list[0] = 5;",
+        "list = [3, 4];",
+        "console.log(list);"
       ],
       "buggyLineIndices": [
-        1
+        2
       ]
     },
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "acceptedVariants": [],
-    "explanation": "`typeof` never returns `'array'` for any value in JS; it returns `'object'` for arrays.",
-    "trap": "Assuming `typeof x === 'array'` works.",
+    "explanation": "Line 3 attempts to reassign a `const` variable (`list = ...`), which throws `TypeError: Assignment to constant variable`.",
+    "trap": "Picking line 2 (`list[0] = 5`, which is valid).",
     "feedback": {
-      "onCorrect": "Spotted!",
-      "onWrong": "`typeof []` is `'object'`, so line 2 is always false."
+      "onCorrect": "Reassignment caught!",
+      "onWrong": "Mutating `list[0]` is fine; reassigning `list = ...` throws."
     },
     "tags": [
       "arrays",
-      "typeof",
+      "const",
       "spot-line"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-084-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Arrays",
-    "subtopic": "Array.isArray and typeof []",
-    "coverage_map_item": "JS-084",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "`typeof [] === typeof {}` is `true` in JavaScript.",
-    "code": null,
-    "payload": {
-      "statement": "`typeof [] === typeof {}` evaluates to `true`.",
-      "isTrue": true
-    },
-    "correctAnswer": "true",
-    "acceptedVariants": [],
-    "explanation": "Both `typeof []` and `typeof {}` evaluate to `'object'`, so `'object' === 'object'` is `true`.",
-    "trap": "Thinking `typeof []` is `'array'`.",
-    "feedback": {
-      "onCorrect": "True!",
-      "onWrong": "Both return `'object'`."
-    },
-    "tags": [
-      "arrays",
-      "typeof",
-      "true-or-myth"
     ],
     "status": "draft"
   }

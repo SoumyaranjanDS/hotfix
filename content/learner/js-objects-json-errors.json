@@ -1,176 +1,5 @@
 [
   {
-    "id": "lrn-js-085-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this log?",
-    "code": "const key = 'role';\nconst user = { role: 'dev' };\nconsole.log(user[key], user.key);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const key = 'role';\nconst user = { role: 'dev' };\nconsole.log(user[key], user.key);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "dev undefined"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "dev undefined",
-    "acceptedVariants": [],
-    "explanation": "`user[key]` looks up `user['role']` (`'dev'`), while `user.key` looks for a literal `'key'` property (`undefined`).",
-    "trap": "Thinking `user.key` uses the `key` variable.",
-    "feedback": {
-      "onCorrect": "Dot vs bracket nailed!",
-      "onWrong": "Use brackets `user[key]` when the property name is in a variable."
-    },
-    "tags": [
-      "objects",
-      "bracket",
-      "dot"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-085-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `delete` do here?",
-    "code": "const cfg = { a: 1, b: 2 };\ndelete cfg.a;\nconsole.log('a' in cfg, cfg.a);",
-    "payload": {
-      "prompt": "What does `delete` do here?",
-      "code": "const cfg = { a: 1, b: 2 };\ndelete cfg.a;\nconsole.log('a' in cfg, cfg.a);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "false undefined"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "false undefined",
-    "acceptedVariants": [],
-    "explanation": "`delete cfg.a` removes the property `a` from `cfg`, so `'a' in cfg` is `false` and `cfg.a` is `undefined`.",
-    "trap": "Thinking `delete` leaves `'a' in cfg` as `true`.",
-    "feedback": {
-      "onCorrect": "Property removed!",
-      "onWrong": "`delete` removes the key from the object completely."
-    },
-    "tags": [
-      "objects",
-      "delete"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-085-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "How do you read a property named `'first-name'` (with a hyphen)?",
-    "code": "const p = { 'first-name': 'Ada' };",
-    "payload": {
-      "prompt": "How do you read a property named `'first-name'` (with a hyphen)?",
-      "code": "const p = { 'first-name': 'Ada' };",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "p['first-name']"
-        },
-        {
-          "id": "b",
-          "label": "p.first-name"
-        },
-        {
-          "id": "c",
-          "label": "p->first-name"
-        },
-        {
-          "id": "d",
-          "label": "p(first-name)"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "Property names with hyphens or spaces aren't valid identifiers, so you must use bracket notation `p['first-name']`.",
-    "trap": "Using `p.first-name`, which subtracts `name` from `p.first`!",
-    "feedback": {
-      "onCorrect": "Bracket notation for hyphens!",
-      "onWrong": "`p.first-name` parses as `p.first - name`."
-    },
-    "tags": [
-      "objects",
-      "bracket"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-085-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Remove the `temp` property from `box`.",
-    "code": "const box = { id: 1, temp: true };\n___ box.temp;",
-    "payload": {
-      "prompt": "Remove the `temp` property from `box`.",
-      "template": "const box = { id: 1, temp: true };\n{{0}} box.temp;",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "delete"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "delete",
-        "remove",
-        "drop",
-        "unset"
-      ]
-    },
-    "correctAnswer": [
-      "delete"
-    ],
-    "acceptedVariants": [],
-    "explanation": "JavaScript uses the `delete` operator to remove a property from an object.",
-    "trap": "Guessing `remove` or `unset`.",
-    "feedback": {
-      "onCorrect": "`delete`!",
-      "onWrong": "Use `delete box.temp;`."
-    },
-    "tags": [
-      "objects",
-      "delete"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-085-05",
     "level": "learner",
     "category": "js",
@@ -209,223 +38,6 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-085-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 3 so it logs `'Lin'`.",
-    "code": "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user.field);",
-    "payload": {
-      "prompt": "Fix line 3 so it logs `'Lin'`.",
-      "code": "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user.field);",
-      "language": "javascript",
-      "editableLineIndices": [
-        2
-      ],
-      "validationMode": "normalized-line",
-      "testCases": [
-        {
-          "expectedOutput": "Lin"
-        }
-      ],
-      "acceptedLineFixes": [
-        "console.log(user[field]);",
-        "console.log(user.name);"
-      ]
-    },
-    "correctAnswer": "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user[field]);",
-    "acceptedVariants": [
-      "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user.name);"
-    ],
-    "explanation": "Use bracket notation `user[field]` to look up the property stored in `field`.",
-    "trap": "Leaving `user.field`.",
-    "feedback": {
-      "onCorrect": "Fixed!",
-      "onWrong": "Replace `user.field` with `user[field]`."
-    },
-    "tags": [
-      "objects",
-      "bracket",
-      "fix-bug"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-085-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this log?",
-    "code": "const item = { price: 10 };\nitem.price = 15;\nitem.qty = 2;\nconsole.log(item.price * item.qty);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const item = { price: 10 };\nitem.price = 15;\nitem.qty = 2;\nconsole.log(item.price * item.qty);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "30"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "30",
-    "acceptedVariants": [],
-    "explanation": "`item.price` updates to 15, `item.qty` is added as 2, and `15 * 2 = 30`.",
-    "trap": "Thinking `const item` prevents updating `item.price`.",
-    "feedback": {
-      "onCorrect": "15 * 2 = 30!",
-      "onWrong": "`const` allows adding and updating object properties."
-    },
-    "tags": [
-      "objects",
-      "const",
-      "mutation"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-085-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does reading a missing property return?",
-    "code": "const obj = { a: 1 };\nconsole.log(obj.b);",
-    "payload": {
-      "prompt": "What does reading a missing property return?",
-      "code": "const obj = { a: 1 };\nconsole.log(obj.b);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "undefined"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "undefined",
-    "acceptedVariants": [],
-    "explanation": "Accessing a non-existent property on an object returns `undefined`.",
-    "trap": "Expecting a ReferenceError or `null`.",
-    "feedback": {
-      "onCorrect": "Missing prop = undefined!",
-      "onWrong": "Missing properties return `undefined` without throwing."
-    },
-    "tags": [
-      "objects",
-      "undefined"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-085-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "Object keys are always strings (or Symbols), even if you write `{ 1: 'one' }`.",
-    "code": null,
-    "payload": {
-      "statement": "In `{ 1: 'one' }`, the key `1` is converted to the string `'1'`.",
-      "isTrue": true
-    },
-    "correctAnswer": "true",
-    "acceptedVariants": [],
-    "explanation": "Plain object keys are coerced to strings (except Symbols), so `obj[1]` and `obj['1']` access the same property.",
-    "trap": "Thinking numeric keys stay numbers in plain objects.",
-    "feedback": {
-      "onCorrect": "True!",
-      "onWrong": "Object keys are always strings (or Symbols)."
-    },
-    "tags": [
-      "objects",
-      "keys",
-      "true-or-myth"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-085-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "literals, dot vs bracket, add, update, delete",
-    "coverage_map_item": "JS-085",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this log?",
-    "code": "const o = { a: 1, a: 2 };\nconsole.log(o.a);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const o = { a: 1, a: 2 };\nconsole.log(o.a);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "2"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "2",
-    "acceptedVariants": [],
-    "explanation": "When the same key appears twice in an object literal, the later value overwrites the earlier one.",
-    "trap": "Expecting a SyntaxError.",
-    "feedback": {
-      "onCorrect": "Last key wins!",
-      "onWrong": "Duplicate keys don't throw; the last one wins."
-    },
-    "tags": [
-      "objects",
-      "literals"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this nested object access log?",
-    "code": "const user = { name: 'Sam', addr: { city: 'NYC' } };\nconsole.log(user.addr.city);",
-    "payload": {
-      "prompt": "What does this nested object access log?",
-      "code": "const user = { name: 'Sam', addr: { city: 'NYC' } };\nconsole.log(user.addr.city);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "NYC"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "NYC",
-    "acceptedVariants": [],
-    "explanation": "Chain dot notation `user.addr.city` to drill into nested objects.",
-    "trap": "Trying `user.city`.",
-    "feedback": {
-      "onCorrect": "NYC!",
-      "onWrong": "Follow the chain: `user` -> `addr` -> `city`."
-    },
-    "tags": [
-      "objects",
-      "nested"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-086-02",
     "level": "learner",
     "category": "js",
@@ -458,516 +70,6 @@
       "objects",
       "methods",
       "this"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What is `this` inside a regular method `obj.fn()`?",
-    "code": null,
-    "payload": {
-      "prompt": "What is `this` inside a regular method `obj.fn()`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "The object `obj` that called the method"
-        },
-        {
-          "id": "b",
-          "label": "Always `undefined`"
-        },
-        {
-          "id": "c",
-          "label": "The method itself"
-        },
-        {
-          "id": "d",
-          "label": "The first parameter of `fn`"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "For a regular method call `obj.fn()`, `this` refers to `obj`.",
-    "trap": "Confusing `this` with the function itself.",
-    "feedback": {
-      "onCorrect": "Receiver object!",
-      "onWrong": "`this` is the object before the dot (`obj`)."
-    },
-    "tags": [
-      "objects",
-      "this"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "spot-line",
-    "difficulty": 3,
-    "prompt": "Tap the line that makes `this.name` fail to read `cat.name`.",
-    "code": "const cat = {\n  name: 'Milo',\n  speak: () => this.name\n};\nconsole.log(cat.speak());",
-    "payload": {
-      "prompt": "Tap the line that makes `this.name` fail to read `cat.name`.",
-      "language": "javascript",
-      "lines": [
-        "const cat = {",
-        "  name: 'Milo',",
-        "  speak: () => this.name",
-        "};",
-        "console.log(cat.speak());"
-      ],
-      "buggyLineIndices": [
-        2
-      ]
-    },
-    "correctAnswer": 2,
-    "acceptedVariants": [],
-    "explanation": "Arrow functions do NOT have their own `this`; `speak` inherits `this` from the outer scope instead of `cat`.",
-    "trap": "Assuming arrow methods bind `this` to `cat`.",
-    "feedback": {
-      "onCorrect": "Arrow functions don't bind `this`!",
-      "onWrong": "Use `speak() { return this.name; }` instead of an arrow function."
-    },
-    "tags": [
-      "objects",
-      "this",
-      "arrow",
-      "spot-line"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 3 so `counter.inc()` increments `counter.count` and logs `1`.",
-    "code": "const counter = {\n  count: 0,\n  inc() { count += 1; }\n};\ncounter.inc();\nconsole.log(counter.count);",
-    "payload": {
-      "prompt": "Fix line 3 so `counter.inc()` increments `counter.count` and logs `1`.",
-      "code": "const counter = {\n  count: 0,\n  inc() { count += 1; }\n};\ncounter.inc();\nconsole.log(counter.count);",
-      "language": "javascript",
-      "editableLineIndices": [
-        2
-      ],
-      "validationMode": "normalized-line",
-      "testCases": [
-        {
-          "expectedOutput": "1"
-        }
-      ],
-      "acceptedLineFixes": [
-        "  inc() { this.count += 1; }",
-        "  inc() { counter.count += 1; }"
-      ]
-    },
-    "correctAnswer": "const counter = {\n  count: 0,\n  inc() { this.count += 1; }\n};\ncounter.inc();\nconsole.log(counter.count);",
-    "acceptedVariants": [
-      "const counter = {\n  count: 0,\n  inc() { counter.count += 1; }\n};\ncounter.inc();\nconsole.log(counter.count);"
-    ],
-    "explanation": "Object properties aren't in local scope; you must write `this.count`.",
-    "trap": "Writing `count` without `this.` (which throws ReferenceError).",
-    "feedback": {
-      "onCorrect": "`this.count`!",
-      "onWrong": "Use `this.count += 1;`."
-    },
-    "tags": [
-      "objects",
-      "this",
-      "fix-bug"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Access the `name` property of the current object inside `greet()`.",
-    "code": "const bot = {\n  name: 'Neo',\n  greet() { return 'Hi ' + ___.name; }\n};",
-    "payload": {
-      "prompt": "Access the `name` property of the current object inside `greet()`.",
-      "template": "const bot = {\n  name: 'Neo',\n  greet() { return 'Hi ' + {{0}}.name; }\n};",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "this"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "this",
-        "self",
-        "me",
-        "obj"
-      ]
-    },
-    "correctAnswer": [
-      "this"
-    ],
-    "acceptedVariants": [],
-    "explanation": "Inside an object method, `this` refers to the object (`bot`).",
-    "trap": "Using `self` (Python).",
-    "feedback": {
-      "onCorrect": "`this`!",
-      "onWrong": "JS uses `this`, not `self`."
-    },
-    "tags": [
-      "objects",
-      "this"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does this log?",
-    "code": "const data = { stats: { wins: 3, losses: 1 } };\ndata.stats.wins += 1;\nconsole.log(data.stats.wins);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const data = { stats: { wins: 3, losses: 1 } };\ndata.stats.wins += 1;\nconsole.log(data.stats.wins);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "4"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "4",
-    "acceptedVariants": [],
-    "explanation": "`data.stats.wins` updates from 3 to 4.",
-    "trap": "Thinking nested objects inside `const` are frozen.",
-    "feedback": {
-      "onCorrect": "4 wins!",
-      "onWrong": "Nested properties can also be updated on a `const` object."
-    },
-    "tags": [
-      "objects",
-      "nested"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this log?",
-    "code": "const calc = {\n  val: 5,\n  add(n) { this.val += n; return this; }\n};\nconsole.log(calc.add(2).add(3).val);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const calc = {\n  val: 5,\n  add(n) { this.val += n; return this; }\n};\nconsole.log(calc.add(2).add(3).val);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "10"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "10",
-    "acceptedVariants": [],
-    "explanation": "Returning `this` allows method chaining: `5 + 2 + 3 = 10`.",
-    "trap": "Getting confused by `.add(2).add(3)`.",
-    "feedback": {
-      "onCorrect": "Method chaining!",
-      "onWrong": "Each `add()` returns `calc` (`this`), so the next `.add()` works."
-    },
-    "tags": [
-      "objects",
-      "methods",
-      "this"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "A function stored as a property on an object is called a method.",
-    "code": null,
-    "payload": {
-      "statement": "In `{ run() {} }`, `run` is called a method of the object.",
-      "isTrue": true
-    },
-    "correctAnswer": "true",
-    "acceptedVariants": [],
-    "explanation": "Yes! Functions attached as properties of an object are called methods.",
-    "trap": "Thinking only classes have methods.",
-    "feedback": {
-      "onCorrect": "True!",
-      "onWrong": "Object functions are called methods."
-    },
-    "tags": [
-      "objects",
-      "methods"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-086-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "nested objects, methods, and this",
-    "coverage_map_item": "JS-086",
-    "style": "arrange-code",
-    "difficulty": 2,
-    "prompt": "Arrange the lines to define a `dog` object with a `speak` method and call it.",
-    "code": null,
-    "payload": {
-      "prompt": "Arrange the lines to define a `dog` object with a `speak` method and call it.",
-      "language": "javascript",
-      "lines": [
-        {
-          "id": "l1",
-          "text": "const dog = {"
-        },
-        {
-          "id": "l2",
-          "text": "  name: 'Max',"
-        },
-        {
-          "id": "l3",
-          "text": "  speak() { return this.name; }"
-        },
-        {
-          "id": "l4",
-          "text": "};"
-        },
-        {
-          "id": "l5",
-          "text": "console.log(dog.speak());"
-        }
-      ],
-      "correctOrder": [
-        "l1",
-        "l2",
-        "l3",
-        "l4",
-        "l5"
-      ],
-      "equivalentOrders": []
-    },
-    "correctAnswer": [
-      "l1",
-      "l2",
-      "l3",
-      "l4",
-      "l5"
-    ],
-    "acceptedVariants": [],
-    "explanation": "Open `dog`, add `name` and `speak()`, close `};`, then call `dog.speak()`.",
-    "trap": "Calling `dog.speak()` before `dog` is defined.",
-    "feedback": {
-      "onCorrect": "Clean object!",
-      "onWrong": "Define `dog` before calling `dog.speak()`."
-    },
-    "tags": [
-      "objects",
-      "methods"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-087-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "Object.keys, values, entries",
-    "coverage_map_item": "JS-087",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `Object.keys(o)` log?",
-    "code": "const o = { a: 1, b: 2 };\nconsole.log(Object.keys(o));",
-    "payload": {
-      "prompt": "What does `Object.keys(o)` log?",
-      "code": "const o = { a: 1, b: 2 };\nconsole.log(Object.keys(o));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 'a', 'b' ]",
-        "['a', 'b']",
-        "['a','b']"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 'a', 'b' ]",
-    "acceptedVariants": [
-      "['a', 'b']",
-      "['a','b']"
-    ],
-    "explanation": "`Object.keys(o)` returns an array of the object's own property names.",
-    "trap": "Calling `o.keys()` (objects don't have `.keys()`!).",
-    "feedback": {
-      "onCorrect": "Array of keys!",
-      "onWrong": "`Object.keys(o)` returns `['a', 'b']`."
-    },
-    "tags": [
-      "objects",
-      "Object.keys"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-087-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "Object.keys, values, entries",
-    "coverage_map_item": "JS-087",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `Object.values(o)` log?",
-    "code": "const o = { a: 10, b: 20 };\nconsole.log(Object.values(o));",
-    "payload": {
-      "prompt": "What does `Object.values(o)` log?",
-      "code": "const o = { a: 10, b: 20 };\nconsole.log(Object.values(o));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ 10, 20 ]",
-        "[10, 20]",
-        "[10,20]"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ 10, 20 ]",
-    "acceptedVariants": [
-      "[10, 20]",
-      "[10,20]"
-    ],
-    "explanation": "`Object.values(o)` returns an array of the object's property values.",
-    "trap": "Expecting `[ 'a', 'b' ]`.",
-    "feedback": {
-      "onCorrect": "Array of values!",
-      "onWrong": "`Object.values` returns `[10, 20]`."
-    },
-    "tags": [
-      "objects",
-      "Object.values"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-087-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "Object.keys, values, entries",
-    "coverage_map_item": "JS-087",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does `Object.entries(o)` log?",
-    "code": "const o = { x: 1 };\nconsole.log(Object.entries(o));",
-    "payload": {
-      "prompt": "What does `Object.entries(o)` log?",
-      "code": "const o = { x: 1 };\nconsole.log(Object.entries(o));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "[ [ 'x', 1 ] ]",
-        "[['x', 1]]",
-        "[['x',1]]"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "[ [ 'x', 1 ] ]",
-    "acceptedVariants": [
-      "[['x', 1]]",
-      "[['x',1]]"
-    ],
-    "explanation": "`Object.entries(o)` returns an array of `[key, value]` pairs.",
-    "trap": "Expecting `['x', 1]` (flat array) instead of nested pairs.",
-    "feedback": {
-      "onCorrect": "Nested `[key, value]` pairs!",
-      "onWrong": "`Object.entries` wraps each `[key, value]` inside an outer array."
-    },
-    "tags": [
-      "objects",
-      "Object.entries"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-087-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "Object.keys, values, entries",
-    "coverage_map_item": "JS-087",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that throws `TypeError: user.keys is not a function`.",
-    "code": "const user = { name: 'Ada', role: 'dev' };\nconst k = user.keys();\nconsole.log(k);",
-    "payload": {
-      "prompt": "Tap the line that throws `TypeError: user.keys is not a function`.",
-      "language": "javascript",
-      "lines": [
-        "const user = { name: 'Ada', role: 'dev' };",
-        "const k = user.keys();",
-        "console.log(k);"
-      ],
-      "buggyLineIndices": [
-        1
-      ]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "Plain objects don't have a `.keys()` method; use `Object.keys(user)`.",
-    "trap": "Thinking `user.keys()` works like `Map.prototype.keys()`.",
-    "feedback": {
-      "onCorrect": "Static `Object.keys(user)`!",
-      "onWrong": "Line 2 should be `Object.keys(user)`."
-    },
-    "tags": [
-      "objects",
-      "Object.keys",
-      "spot-line"
     ],
     "status": "draft"
   },
@@ -1054,111 +156,6 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-088-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "shorthand, computed keys, in, hasOwnProperty",
-    "coverage_map_item": "JS-088",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does shorthand property syntax create?",
-    "code": "const name = 'Kai';\nconst age = 22;\nconst user = { name, age };\nconsole.log(user.name, user.age);",
-    "payload": {
-      "prompt": "What does shorthand property syntax create?",
-      "code": "const name = 'Kai';\nconst age = 22;\nconst user = { name, age };\nconsole.log(user.name, user.age);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "Kai 22"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Kai 22",
-    "acceptedVariants": [],
-    "explanation": "`{ name, age }` is shorthand for `{ name: name, age: age }`.",
-    "trap": "Thinking `{ name, age }` creates an array.",
-    "feedback": {
-      "onCorrect": "Clean shorthand!",
-      "onWrong": "`{ name }` sets property `name` to the variable `name`."
-    },
-    "tags": [
-      "objects",
-      "shorthand"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-088-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "shorthand, computed keys, in, hasOwnProperty",
-    "coverage_map_item": "JS-088",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does computed property syntax `{ [key]: val }` log?",
-    "code": "const key = 'score';\nconst obj = { [key]: 99 };\nconsole.log(obj.score);",
-    "payload": {
-      "prompt": "What does computed property syntax `{ [key]: val }` log?",
-      "code": "const key = 'score';\nconst obj = { [key]: 99 };\nconsole.log(obj.score);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "99"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "99",
-    "acceptedVariants": [],
-    "explanation": "Wrapping `[key]` in brackets evaluates the variable `key` (`'score'`) as the property name.",
-    "trap": "Thinking the property is literally named `'key'`.",
-    "feedback": {
-      "onCorrect": "Computed key!",
-      "onWrong": "`{ [key]: 99 }` creates `{ score: 99 }`."
-    },
-    "tags": [
-      "objects",
-      "computed-keys"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-088-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "shorthand, computed keys, in, hasOwnProperty",
-    "coverage_map_item": "JS-088",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does the `in` operator log?",
-    "code": "const car = { wheels: 4, sunRoof: undefined };\nconsole.log('sunRoof' in car, 'wings' in car);",
-    "payload": {
-      "prompt": "What does the `in` operator log?",
-      "code": "const car = { wheels: 4, sunRoof: undefined };\nconsole.log('sunRoof' in car, 'wings' in car);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "true false"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "true false",
-    "acceptedVariants": [],
-    "explanation": "`'sunRoof' in car` is `true` even though its value is `undefined`, because the key exists.",
-    "trap": "Thinking `'sunRoof' in car` is `false` because its value is `undefined`.",
-    "feedback": {
-      "onCorrect": "`in` checks key existence!",
-      "onWrong": "`in` returns `true` if the property exists, regardless of value."
-    },
-    "tags": [
-      "objects",
-      "in"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-088-04",
     "level": "learner",
     "category": "js",
@@ -1203,214 +200,6 @@
     "tags": [
       "objects",
       "computed-keys"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-088-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "shorthand, computed keys, in, hasOwnProperty",
-    "coverage_map_item": "JS-088",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "What does `obj.hasOwnProperty('a')` check?",
-    "code": null,
-    "payload": {
-      "prompt": "What does `obj.hasOwnProperty('a')` check?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "Whether `obj` directly owns a property named `'a'` (not inherited)"
-        },
-        {
-          "id": "b",
-          "label": "Whether `'a'` is truthy"
-        },
-        {
-          "id": "c",
-          "label": "Whether `obj.a` is a function"
-        },
-        {
-          "id": "d",
-          "label": "Whether `obj` is an array"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`hasOwnProperty('a')` (or `Object.hasOwn(obj, 'a')`) checks if `'a'` is an own property of `obj`, ignoring inherited prototype properties like `'toString'`.",
-    "trap": "Confusing own properties with inherited ones.",
-    "feedback": {
-      "onCorrect": "Own property check!",
-      "onWrong": "`hasOwnProperty` ignores inherited prototype properties."
-    },
-    "tags": [
-      "objects",
-      "hasOwnProperty"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this log?",
-    "code": "const a = { count: 1 };\nconst b = a;\nb.count = 5;\nconsole.log(a.count);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const a = { count: 1 };\nconst b = a;\nb.count = 5;\nconsole.log(a.count);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "5"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "5",
-    "acceptedVariants": [],
-    "explanation": "`b = a` copies the reference, not the object! Both `a` and `b` point to the same object, so `a.count` is `5`.",
-    "trap": "Expecting `1`.",
-    "feedback": {
-      "onCorrect": "Shared reference!",
-      "onWrong": "Objects are assigned by reference, so `b.count = 5` also changes `a.count`."
-    },
-    "tags": [
-      "objects",
-      "references"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this array reference example log?",
-    "code": "const x = [1, 2];\nconst y = x;\ny.push(3);\nconsole.log(x.length);",
-    "payload": {
-      "prompt": "What does this array reference example log?",
-      "code": "const x = [1, 2];\nconst y = x;\ny.push(3);\nconsole.log(x.length);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "3"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "3",
-    "acceptedVariants": [],
-    "explanation": "`x` and `y` point to the same array in memory, so `y.push(3)` changes `x` too.",
-    "trap": "Expecting `2`.",
-    "feedback": {
-      "onCorrect": "Arrays are references too!",
-      "onWrong": "`y = x` doesn't clone the array; use `[...x]` to copy."
-    },
-    "tags": [
-      "objects",
-      "arrays",
-      "references"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does `console.log({} === {})` log?",
-    "code": "console.log({} === {});",
-    "payload": {
-      "prompt": "What does `console.log({} === {})` log?",
-      "code": "console.log({} === {});",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "false"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "false",
-    "acceptedVariants": [],
-    "explanation": "Two separate object literals live at different memory references, so `===` compares references and returns `false`.",
-    "trap": "Expecting `true` because both are empty.",
-    "feedback": {
-      "onCorrect": "Reference equality!",
-      "onWrong": "`===` checks if two objects are the exact same instance, not if their contents match."
-    },
-    "tags": [
-      "objects",
-      "equality",
-      "references"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Create a shallow copy of `user` so changing `copy.name` does NOT mutate `user`.",
-    "code": "const user = { name: 'Ada' };\nconst copy = { ___user };\ncopy.name = 'Grace';",
-    "payload": {
-      "prompt": "Create a shallow copy of `user` so changing `copy.name` does NOT mutate `user`.",
-      "template": "const user = { name: 'Ada' };\nconst copy = { {{0}}user };\ncopy.name = 'Grace';",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "..."
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "...",
-        "*",
-        "**",
-        "&"
-      ]
-    },
-    "correctAnswer": [
-      "..."
-    ],
-    "acceptedVariants": [],
-    "explanation": "`{ ...user }` creates a new object with shallow copies of `user`'s properties.",
-    "trap": "Writing `const copy = user;`.",
-    "feedback": {
-      "onCorrect": "Shallow copy with spread!",
-      "onWrong": "Use object spread `{ ...user }`."
-    },
-    "tags": [
-      "objects",
-      "spread",
-      "copy"
     ],
     "status": "draft"
   },
@@ -1461,234 +250,6 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-089-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "mcq",
-    "difficulty": 3,
-    "prompt": "What happens when you mutate a nested object inside a shallow spread copy?",
-    "code": "const a = { info: { city: 'LA' } };\nconst b = { ...a };\nb.info.city = 'NYC';\nconsole.log(a.info.city);",
-    "payload": {
-      "prompt": "What happens when you mutate a nested object inside a shallow spread copy?",
-      "code": "const a = { info: { city: 'LA' } };\nconst b = { ...a };\nb.info.city = 'NYC';\nconsole.log(a.info.city);",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "Logs 'NYC' because `{ ...a }` only copies one level deep"
-        },
-        {
-          "id": "b",
-          "label": "Logs 'LA' because `{ ...a }` deep-clones everything"
-        },
-        {
-          "id": "c",
-          "label": "Throws TypeError"
-        },
-        {
-          "id": "d",
-          "label": "Logs undefined"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`{ ...a }` is a SHALLOW copy: `b.info` still points to the same nested object as `a.info`.",
-    "trap": "Assuming `{ ...a }` is a deep clone.",
-    "feedback": {
-      "onCorrect": "Shallow vs deep!",
-      "onWrong": "Spread only copies top-level properties; nested objects stay shared."
-    },
-    "tags": [
-      "objects",
-      "shallow-copy",
-      "references"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does passing an object into a function and mutating a property log?",
-    "code": "function promote(u) {\n  u.role = 'admin';\n}\nconst user = { role: 'user' };\npromote(user);\nconsole.log(user.role);",
-    "payload": {
-      "prompt": "What does passing an object into a function and mutating a property log?",
-      "code": "function promote(u) {\n  u.role = 'admin';\n}\nconst user = { role: 'user' };\npromote(user);\nconsole.log(user.role);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "admin"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "admin",
-    "acceptedVariants": [],
-    "explanation": "`u` receives a reference to `user`, so mutating `u.role` mutates `user.role`.",
-    "trap": "Expecting `'user'` like with primitives.",
-    "feedback": {
-      "onCorrect": "Mutated via shared reference!",
-      "onWrong": "Objects share the reference when passed to functions."
-    },
-    "tags": [
-      "objects",
-      "references",
-      "functions"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "`[1, 2] === [1, 2]` is `true` in JavaScript.",
-    "code": null,
-    "payload": {
-      "statement": "`[1, 2] === [1, 2]` evaluates to `true`.",
-      "isTrue": false
-    },
-    "correctAnswer": "myth",
-    "acceptedVariants": [],
-    "explanation": "Each `[1, 2]` creates a distinct array reference, so `===` returns `false`.",
-    "trap": "Assuming `===` compares array contents.",
-    "feedback": {
-      "onCorrect": "Myth busted!",
-      "onWrong": "Two array literals are two different objects in memory."
-    },
-    "tags": [
-      "objects",
-      "arrays",
-      "equality"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that accidentally mutates `defaults`.",
-    "code": "const defaults = { theme: 'dark' };\nconst custom = defaults;\ncustom.theme = 'light';\nconsole.log(defaults.theme);",
-    "payload": {
-      "prompt": "Tap the line that accidentally mutates `defaults`.",
-      "language": "javascript",
-      "lines": [
-        "const defaults = { theme: 'dark' };",
-        "const custom = defaults;",
-        "custom.theme = 'light';",
-        "console.log(defaults.theme);"
-      ],
-      "buggyLineIndices": [
-        2
-      ]
-    },
-    "correctAnswer": 2,
-    "acceptedVariants": [],
-    "explanation": "Because `custom` aliases `defaults`, line 3 mutates `defaults.theme` to `'light'`.",
-    "trap": "Missing the shared reference.",
-    "feedback": {
-      "onCorrect": "Spotted the mutation!",
-      "onWrong": "Line 3 mutates the shared object."
-    },
-    "tags": [
-      "objects",
-      "references",
-      "spot-line"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-089-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "references vs copies",
-    "coverage_map_item": "JS-089",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does this log?",
-    "code": "const a = { n: 1 };\nlet b = a;\nb = { n: 2 };\nconsole.log(a.n);",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "const a = { n: 1 };\nlet b = a;\nb = { n: 2 };\nconsole.log(a.n);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "1"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "1",
-    "acceptedVariants": [],
-    "explanation": "Reassigning `b = { n: 2 }` points `b` to a brand-new object without touching `a`.",
-    "trap": "Thinking reassigning `b` changes `a`.",
-    "feedback": {
-      "onCorrect": "Reassignment != mutation!",
-      "onWrong": "`b = { n: 2 }` only points `b` elsewhere; `a` stays `{ n: 1 }`."
-    },
-    "tags": [
-      "objects",
-      "references"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-090-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "destructuring and optional chaining",
-    "coverage_map_item": "JS-090",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does object destructuring log?",
-    "code": "const user = { name: 'Mia', age: 21 };\nconst { name } = user;\nconsole.log(name);",
-    "payload": {
-      "prompt": "What does object destructuring log?",
-      "code": "const user = { name: 'Mia', age: 21 };\nconst { name } = user;\nconsole.log(name);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "Mia"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "Mia",
-    "acceptedVariants": [],
-    "explanation": "`const { name } = user` extracts `user.name` into a variable `name`.",
-    "trap": "Thinking you must use `user.name`.",
-    "feedback": {
-      "onCorrect": "Destructured!",
-      "onWrong": "`{ name }` pulls the matching property from `user`."
-    },
-    "tags": [
-      "objects",
-      "destructuring"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-090-02",
     "level": "learner",
     "category": "js",
@@ -1724,446 +285,6 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-090-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "destructuring and optional chaining",
-    "coverage_map_item": "JS-090",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Safely read `user.meta.id` when `meta` might be `undefined`.",
-    "code": "const id = user.meta___id;",
-    "payload": {
-      "prompt": "Safely read `user.meta.id` when `meta` might be `undefined`.",
-      "template": "const id = user.meta{{0}}id;",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "?."
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "?.",
-        ".",
-        "??.",
-        "!."
-      ]
-    },
-    "correctAnswer": [
-      "?."
-    ],
-    "acceptedVariants": [],
-    "explanation": "Optional chaining uses `?.` before accessing `.id`.",
-    "trap": "Using `??.`.",
-    "feedback": {
-      "onCorrect": "`?.`!",
-      "onWrong": "Optional chaining is written `?.`."
-    },
-    "tags": [
-      "objects",
-      "optional-chaining"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-090-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "destructuring and optional chaining",
-    "coverage_map_item": "JS-090",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does renaming during destructuring log?",
-    "code": "const { id: userId } = { id: 42 };\nconsole.log(userId);",
-    "payload": {
-      "prompt": "What does renaming during destructuring log?",
-      "code": "const { id: userId } = { id: 42 };\nconsole.log(userId);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "42"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "42",
-    "acceptedVariants": [],
-    "explanation": "`{ id: userId }` reads `id` from the object and stores it in a new variable named `userId`.",
-    "trap": "Thinking `id` becomes a variable too (it doesn't).",
-    "feedback": {
-      "onCorrect": "Renamed cleanly!",
-      "onWrong": "`{ prop: alias }` creates the variable `alias`."
-    },
-    "tags": [
-      "objects",
-      "destructuring"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-090-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Objects",
-    "subtopic": "destructuring and optional chaining",
-    "coverage_map_item": "JS-090",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does combining `?.` and `??` log?",
-    "code": "const cfg = {};\nconst port = cfg.server?.port ?? 3000;\nconsole.log(port);",
-    "payload": {
-      "prompt": "What does combining `?.` and `??` log?",
-      "code": "const cfg = {};\nconst port = cfg.server?.port ?? 3000;\nconsole.log(port);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "3000"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "3000",
-    "acceptedVariants": [],
-    "explanation": "`cfg.server?.port` evaluates to `undefined`, and `?? 3000` provides the fallback `3000`.",
-    "trap": "Expecting `undefined`.",
-    "feedback": {
-      "onCorrect": "`?.` + `??` = clean defaults!",
-      "onWrong": "`??` catches the `undefined` from `?.` and returns `3000`."
-    },
-    "tags": [
-      "objects",
-      "optional-chaining",
-      "nullish"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does this log?",
-    "code": "console.log(Number('42'), Number('abc'));",
-    "payload": {
-      "prompt": "What does this log?",
-      "code": "console.log(Number('42'), Number('abc'));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "42 NaN"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "42 NaN",
-    "acceptedVariants": [],
-    "explanation": "`Number('42')` converts to `42`; non-numeric `'abc'` becomes `NaN`.",
-    "trap": "Expecting `Number('abc')` to throw or return `0`.",
-    "feedback": {
-      "onCorrect": "42 and NaN!",
-      "onWrong": "Invalid numeric strings convert to `NaN`, not `0`."
-    },
-    "tags": [
-      "type-conversion",
-      "Number"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `String()` log on `null` and `123`?",
-    "code": "console.log(String(null), String(123));",
-    "payload": {
-      "prompt": "What does `String()` log on `null` and `123`?",
-      "code": "console.log(String(null), String(123));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "null 123"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "null 123",
-    "acceptedVariants": [],
-    "explanation": "`String(null)` safely returns `'null'`, whereas `null.toString()` would throw a TypeError.",
-    "trap": "Thinking `String(null)` throws.",
-    "feedback": {
-      "onCorrect": "`String()` is null-safe!",
-      "onWrong": "`String(null)` returns `'null'` without throwing."
-    },
-    "tags": [
-      "type-conversion",
-      "String"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does unary `+` do to `'7'`?",
-    "code": "const s = '7';\nconsole.log(typeof +s, +s + 3);",
-    "payload": {
-      "prompt": "What does unary `+` do to `'7'`?",
-      "code": "const s = '7';\nconsole.log(typeof +s, +s + 3);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "number 10"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "number 10",
-    "acceptedVariants": [],
-    "explanation": "Unary `+s` converts `'7'` to the number `7`, so `7 + 3 = 10`.",
-    "trap": "Thinking `'7' + 3` = `'73'`.",
-    "feedback": {
-      "onCorrect": "Unary `+` converts to number!",
-      "onWrong": "`+s` converts `'7'` to `7` before adding `3`."
-    },
-    "tags": [
-      "type-conversion",
-      "unary-plus"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "predict-output",
-    "difficulty": 2,
-    "prompt": "What does `Boolean('false')` return?",
-    "code": "console.log(Boolean('false'), Boolean(''));",
-    "payload": {
-      "prompt": "What does `Boolean('false')` return?",
-      "code": "console.log(Boolean('false'), Boolean(''));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "true false"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "true false",
-    "acceptedVariants": [],
-    "explanation": "Any non-empty string (even `'false'`) is truthy (`true`); only empty `''` is falsy (`false`).",
-    "trap": "Thinking `Boolean('false')` is `false`.",
-    "feedback": {
-      "onCorrect": "Non-empty string = true!",
-      "onWrong": "`'false'` has 5 characters, so it's truthy."
-    },
-    "tags": [
-      "type-conversion",
-      "Boolean"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which of these throws a `TypeError`?",
-    "code": null,
-    "payload": {
-      "prompt": "Which of these throws a `TypeError`?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "String(undefined)"
-        },
-        {
-          "id": "b",
-          "label": "undefined.toString()"
-        },
-        {
-          "id": "c",
-          "label": "(42).toString()"
-        },
-        {
-          "id": "d",
-          "label": "Number('')"
-        }
-      ],
-      "correctOptionIds": [
-        "b"
-      ]
-    },
-    "correctAnswer": "b",
-    "acceptedVariants": [],
-    "explanation": "`null` and `undefined` have no methods, so `undefined.toString()` throws a TypeError. Use `String(val)` when `val` might be nullish.",
-    "trap": "Thinking `String(undefined)` throws.",
-    "feedback": {
-      "onCorrect": "`String()` beats `.toString()` for nullish safety!",
-      "onWrong": "You cannot call `.toString()` on `undefined` or `null`."
-    },
-    "tags": [
-      "type-conversion",
-      "toString",
-      "errors"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Convert user input string `qtyInput` to a number before adding `1`.",
-    "code": "const qtyInput = '4';\nconst next = ___(qtyInput) + 1;",
-    "payload": {
-      "prompt": "Convert user input string `qtyInput` to a number before adding `1`.",
-      "template": "const qtyInput = '4';\nconst next = {{0}}(qtyInput) + 1;",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "Number"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "Number",
-        "String",
-        "Boolean",
-        "Int"
-      ]
-    },
-    "correctAnswer": [
-      "Number"
-    ],
-    "acceptedVariants": [],
-    "explanation": "`Number('4')` gives `4`, so `4 + 1 = 5` instead of `'41'`.",
-    "trap": "Forgetting conversion and getting `'41'`.",
-    "feedback": {
-      "onCorrect": "`Number()`!",
-      "onWrong": "Wrap `qtyInput` with `Number(...)`."
-    },
-    "tags": [
-      "type-conversion",
-      "Number"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix line 2 so `total` logs `15` instead of `'105'`.",
-    "code": "const price = '10';\nconst total = price + 5;\nconsole.log(total);",
-    "payload": {
-      "prompt": "Fix line 2 so `total` logs `15` instead of `'105'`.",
-      "code": "const price = '10';\nconst total = price + 5;\nconsole.log(total);",
-      "language": "javascript",
-      "editableLineIndices": [
-        1
-      ],
-      "validationMode": "normalized-line",
-      "testCases": [
-        {
-          "expectedOutput": "15"
-        }
-      ],
-      "acceptedLineFixes": [
-        "const total = Number(price) + 5;",
-        "const total = +price + 5;"
-      ]
-    },
-    "correctAnswer": "const price = '10';\nconst total = Number(price) + 5;\nconsole.log(total);",
-    "acceptedVariants": [
-      "const price = '10';\nconst total = +price + 5;\nconsole.log(total);"
-    ],
-    "explanation": "Convert `'10'` with `Number(price)` (or `+price`) so `+` performs addition instead of string concatenation.",
-    "trap": "Leaving `price + 5`.",
-    "feedback": {
-      "onCorrect": "15, not '105'!",
-      "onWrong": "Use `Number(price) + 5`."
-    },
-    "tags": [
-      "type-conversion",
-      "fix-bug"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What does `Number('')` and `Number('  ')` log?",
-    "code": "console.log(Number(''), Number('  '));",
-    "payload": {
-      "prompt": "What does `Number('')` and `Number('  ')` log?",
-      "code": "console.log(Number(''), Number('  '));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "0 0"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "0 0",
-    "acceptedVariants": [],
-    "explanation": "Empty or whitespace-only strings convert to `0` with `Number()` (unlike `parseInt('')` which is `NaN`).",
-    "trap": "Expecting `NaN`.",
-    "feedback": {
-      "onCorrect": "Both are 0!",
-      "onWrong": "`Number('')` and `Number('  ')` both evaluate to `0`."
-    },
-    "tags": [
-      "type-conversion",
-      "Number"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-091-09",
     "level": "learner",
     "category": "js",
@@ -2190,470 +311,6 @@
       "type-conversion",
       "Boolean",
       "Number"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-091-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Type Conversion",
-    "subtopic": "String, Number, Boolean, toString, unary +",
-    "coverage_map_item": "JS-091",
-    "style": "match-nodes",
-    "difficulty": 2,
-    "prompt": "Match each conversion call to its output.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each conversion call to its output.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        {
-          "id": "n1",
-          "label": "Number('12')"
-        },
-        {
-          "id": "s1",
-          "label": "String(12)"
-        },
-        {
-          "id": "b1",
-          "label": "Boolean(0)"
-        }
-      ],
-      "rightNodes": [
-        {
-          "id": "r1",
-          "label": "12"
-        },
-        {
-          "id": "r2",
-          "label": "'12'"
-        },
-        {
-          "id": "r3",
-          "label": "false"
-        }
-      ],
-      "correctEdges": [
-        {
-          "from": "n1",
-          "to": "r1"
-        },
-        {
-          "from": "s1",
-          "to": "r2"
-        },
-        {
-          "from": "b1",
-          "to": "r3"
-        }
-      ]
-    },
-    "correctAnswer": {
-      "n1": [
-        "r1"
-      ],
-      "s1": [
-        "r2"
-      ],
-      "b1": [
-        "r3"
-      ]
-    },
-    "acceptedVariants": [],
-    "explanation": "`Number('12')` -> `12`, `String(12)` -> `'12'`, `Boolean(0)` -> `false`.",
-    "trap": "Confusing `12` and `'12'`.",
-    "feedback": {
-      "onCorrect": "Clean match!",
-      "onWrong": "Check the quotes for string vs number."
-    },
-    "tags": [
-      "type-conversion",
-      "match-nodes"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-01",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `JSON.stringify` log?",
-    "code": "const s = JSON.stringify({ a: 1 });\nconsole.log(typeof s, s);",
-    "payload": {
-      "prompt": "What does `JSON.stringify` log?",
-      "code": "const s = JSON.stringify({ a: 1 });\nconsole.log(typeof s, s);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "string {\"a\":1}"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "string {\"a\":1}",
-    "acceptedVariants": [],
-    "explanation": "`JSON.stringify()` converts a JS value into a JSON-formatted string with double-quoted keys.",
-    "trap": "Thinking `typeof s` is `'object'`.",
-    "feedback": {
-      "onCorrect": "JSON string!",
-      "onWrong": "`JSON.stringify` always returns a string."
-    },
-    "tags": [
-      "json",
-      "stringify"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "predict-output",
-    "difficulty": 1,
-    "prompt": "What does `JSON.parse` log?",
-    "code": "const data = JSON.parse('{\"ok\":true,\"n\":5}');\nconsole.log(data.ok, data.n);",
-    "payload": {
-      "prompt": "What does `JSON.parse` log?",
-      "code": "const data = JSON.parse('{\"ok\":true,\"n\":5}');\nconsole.log(data.ok, data.n);",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "true 5"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "true 5",
-    "acceptedVariants": [],
-    "explanation": "`JSON.parse()` converts a valid JSON string back into a JavaScript object.",
-    "trap": "Thinking `data` is still a string.",
-    "feedback": {
-      "onCorrect": "Parsed to JS object!",
-      "onWrong": "`JSON.parse` turns the JSON string into a live JS object."
-    },
-    "tags": [
-      "json",
-      "parse"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which string is VALID JSON?",
-    "code": null,
-    "payload": {
-      "prompt": "Which string is VALID JSON?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "{\"name\": \"Ada\", \"age\": 30}"
-        },
-        {
-          "id": "b",
-          "label": "{name: \"Ada\", age: 30}"
-        },
-        {
-          "id": "c",
-          "label": "{'name': 'Ada'}"
-        },
-        {
-          "id": "d",
-          "label": "{\"name\": \"Ada\",}"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "JSON requires double quotes around all keys and string values, and forbids trailing commas.",
-    "trap": "Picking single quotes or unquoted keys (valid in JS, invalid in JSON).",
-    "feedback": {
-      "onCorrect": "Valid JSON!",
-      "onWrong": "JSON requires double quotes on keys/strings and no trailing commas."
-    },
-    "tags": [
-      "json",
-      "syntax"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "fill-blank",
-    "difficulty": 1,
-    "prompt": "Convert a JS object `payload` into a JSON string.",
-    "code": "const payload = { id: 1 };\nconst body = JSON.___(payload);",
-    "payload": {
-      "prompt": "Convert a JS object `payload` into a JSON string.",
-      "template": "const payload = { id: 1 };\nconst body = JSON.{{0}}(payload);",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "stringify"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "stringify",
-        "parse",
-        "encode",
-        "toString"
-      ]
-    },
-    "correctAnswer": [
-      "stringify"
-    ],
-    "acceptedVariants": [],
-    "explanation": "`JSON.stringify()` turns a JS value into a JSON string; `JSON.parse()` does the reverse.",
-    "trap": "Swapping `stringify` and `parse`.",
-    "feedback": {
-      "onCorrect": "`JSON.stringify`!",
-      "onWrong": "Object -> string is `stringify`; string -> object is `parse`."
-    },
-    "tags": [
-      "json",
-      "stringify"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "spot-line",
-    "difficulty": 2,
-    "prompt": "Tap the line that throws `SyntaxError` inside `JSON.parse`.",
-    "code": "const a = JSON.parse('{\"x\": 1}');\nconst b = JSON.parse(\"{'x': 1}\");\nconsole.log(a, b);",
-    "payload": {
-      "prompt": "Tap the line that throws `SyntaxError` inside `JSON.parse`.",
-      "language": "javascript",
-      "lines": [
-        "const a = JSON.parse('{\"x\": 1}');",
-        "const b = JSON.parse(\"{'x': 1}\");",
-        "console.log(a, b);"
-      ],
-      "buggyLineIndices": [
-        1
-      ]
-    },
-    "correctAnswer": 1,
-    "acceptedVariants": [],
-    "explanation": "Line 2 uses single quotes `'x'` inside the JSON string, which is invalid JSON.",
-    "trap": "Thinking single quotes are fine in JSON.",
-    "feedback": {
-      "onCorrect": "Single quotes rejected!",
-      "onWrong": "JSON only allows double quotes for keys and strings."
-    },
-    "tags": [
-      "json",
-      "parse",
-      "spot-line"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix the JSON string on line 1 so `JSON.parse` logs `1`.",
-    "code": "const raw = '{x: 1}';\nconsole.log(JSON.parse(raw).x);",
-    "payload": {
-      "prompt": "Fix the JSON string on line 1 so `JSON.parse` logs `1`.",
-      "code": "const raw = '{x: 1}';\nconsole.log(JSON.parse(raw).x);",
-      "language": "javascript",
-      "editableLineIndices": [
-        0
-      ],
-      "validationMode": "normalized-line",
-      "testCases": [
-        {
-          "expectedOutput": "1"
-        }
-      ],
-      "acceptedLineFixes": [
-        "const raw = '{\"x\": 1}';"
-      ]
-    },
-    "correctAnswer": "const raw = '{\"x\": 1}';\nconsole.log(JSON.parse(raw).x);",
-    "acceptedVariants": [],
-    "explanation": "Keys in JSON must be wrapped in double quotes: `'{\"x\": 1}'`.",
-    "trap": "Leaving `{x: 1}` unquoted.",
-    "feedback": {
-      "onCorrect": "Valid JSON!",
-      "onWrong": "Wrap `x` in double quotes: `\"x\"`."
-    },
-    "tags": [
-      "json",
-      "parse",
-      "fix-bug"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "predict-output",
-    "difficulty": 3,
-    "prompt": "What happens to `undefined` properties and functions in `JSON.stringify`?",
-    "code": "const o = { a: 1, b: undefined, fn: () => {} };\nconsole.log(JSON.stringify(o));",
-    "payload": {
-      "prompt": "What happens to `undefined` properties and functions in `JSON.stringify`?",
-      "code": "const o = { a: 1, b: undefined, fn: () => {} };\nconsole.log(JSON.stringify(o));",
-      "language": "javascript",
-      "acceptedAnswers": [
-        "{\"a\":1}"
-      ],
-      "caseSensitive": true,
-      "ignoreWhitespace": false
-    },
-    "correctAnswer": "{\"a\":1}",
-    "acceptedVariants": [],
-    "explanation": "`JSON.stringify` omits object properties whose values are `undefined` or functions.",
-    "trap": "Expecting `{\"a\":1,\"b\":undefined}`.",
-    "feedback": {
-      "onCorrect": "Omitted cleanly!",
-      "onWrong": "JSON has no `undefined` or function type, so those keys are dropped."
-    },
-    "tags": [
-      "json",
-      "stringify"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "JSON supports comments (`//`) and trailing commas just like JavaScript objects.",
-    "code": null,
-    "payload": {
-      "statement": "Standard JSON allows `// comments` and trailing commas.",
-      "isTrue": false
-    },
-    "correctAnswer": "myth",
-    "acceptedVariants": [],
-    "explanation": "Standard JSON forbids both comments and trailing commas; `JSON.parse` throws a SyntaxError on either.",
-    "trap": "Confusing `.json` with `.jsonc` or JS object literals.",
-    "feedback": {
-      "onCorrect": "Myth busted!",
-      "onWrong": "JSON allows neither comments nor trailing commas."
-    },
-    "tags": [
-      "json",
-      "syntax"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-092-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "JSON",
-    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
-    "coverage_map_item": "JS-092",
-    "style": "match-nodes",
-    "difficulty": 2,
-    "prompt": "Match each JSON method to its job.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each JSON method to its job.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        {
-          "id": "st",
-          "label": "JSON.stringify(obj)"
-        },
-        {
-          "id": "pa",
-          "label": "JSON.parse(str)"
-        }
-      ],
-      "rightNodes": [
-        {
-          "id": "r1",
-          "label": "JS value -> JSON string"
-        },
-        {
-          "id": "r2",
-          "label": "JSON string -> JS value"
-        }
-      ],
-      "correctEdges": [
-        {
-          "from": "st",
-          "to": "r1"
-        },
-        {
-          "from": "pa",
-          "to": "r2"
-        }
-      ]
-    },
-    "correctAnswer": {
-      "st": [
-        "r1"
-      ],
-      "pa": [
-        "r2"
-      ]
-    },
-    "acceptedVariants": [],
-    "explanation": "`stringify` serializes to string; `parse` deserializes back to JS.",
-    "trap": "Swapping them.",
-    "feedback": {
-      "onCorrect": "Clean match!",
-      "onWrong": "`stringify` = to string; `parse` = from string."
-    },
-    "tags": [
-      "json",
-      "match-nodes"
     ],
     "status": "draft"
   },
@@ -2759,6 +416,494 @@
     "status": "draft"
   },
   {
+    "id": "lrn-js-094-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Errors",
+    "subtopic": "ReferenceError, TypeError, SyntaxError",
+    "coverage_map_item": "JS-094",
+    "style": "short-answer",
+    "difficulty": 1,
+    "prompt": "Which error type is thrown when you write `if (x === 1 {` with a missing closing `)`?",
+    "code": null,
+    "payload": {
+      "prompt": "Which error type is thrown when you write `if (x === 1 {` with a missing closing `)`?",
+      "code": null,
+      "maxLength": 25,
+      "requiredKeywordGroups": [
+        [
+          "SyntaxError",
+          "syntaxerror",
+          "syntax error"
+        ]
+      ],
+      "forbiddenKeywords": [],
+      "rubricHint": "A missing parenthesis breaks JavaScript grammar and throws a `SyntaxError`."
+    },
+    "correctAnswer": "SyntaxError",
+    "acceptedVariants": [
+      "syntaxerror",
+      "syntax error"
+    ],
+    "explanation": "A missing parenthesis breaks JavaScript grammar and throws a `SyntaxError`.",
+    "trap": "Saying `ReferenceError`.",
+    "feedback": {
+      "onCorrect": "SyntaxError!",
+      "onWrong": "Broken punctuation/brackets always cause a `SyntaxError`."
+    },
+    "tags": [
+      "errors",
+      "SyntaxError"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-095-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Errors & Modules",
+    "subtopic": "try/catch and import/export vs require recognition",
+    "coverage_map_item": "JS-095",
+    "style": "mcq",
+    "difficulty": 1,
+    "prompt": "Which pair is ES Modules (ESM) syntax vs CommonJS (older Node) syntax?",
+    "code": "// A: import x from './a.js'; export default y;\n// B: const x = require('./a'); module.exports = y;",
+    "payload": {
+      "prompt": "Which pair is ES Modules (ESM) syntax vs CommonJS (older Node) syntax?",
+      "code": "// A: import x from './a.js'; export default y;\n// B: const x = require('./a'); module.exports = y;",
+      "language": "javascript",
+      "multiSelect": false,
+      "options": [
+        {
+          "id": "a",
+          "label": "A is ES Modules (`import`/`export`); B is CommonJS (`require`/`module.exports`)"
+        },
+        {
+          "id": "b",
+          "label": "B is ES Modules; A is CommonJS"
+        },
+        {
+          "id": "c",
+          "label": "Both are ES Modules"
+        },
+        {
+          "id": "d",
+          "label": "A only works in Python"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ]
+    },
+    "correctAnswer": "a",
+    "acceptedVariants": [],
+    "explanation": "Modern JS uses `import` / `export` (ES Modules), while older Node codebases often use `require()` / `module.exports` (CommonJS).",
+    "trap": "Swapping ESM and CommonJS.",
+    "feedback": {
+      "onCorrect": "ESM vs CommonJS recognized!",
+      "onWrong": "`import`/`export` is ESM; `require`/`module.exports` is CommonJS."
+    },
+    "tags": [
+      "modules",
+      "esm",
+      "commonjs",
+      "recognition"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-085-06",
+    "level": "learner",
+    "category": "js",
+    "topic": "Objects",
+    "subtopic": "literals, dot vs bracket, add, update, delete",
+    "coverage_map_item": "JS-085",
+    "style": "fix-bug",
+    "difficulty": 2,
+    "prompt": "Fix line 3 so it logs `'Lin'`.",
+    "code": "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user.field);",
+    "payload": {
+      "prompt": "Fix line 3 so it logs `'Lin'`.",
+      "code": "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user.field);",
+      "language": "javascript",
+      "editableLineIndices": [
+        2
+      ],
+      "validationMode": "normalized-line",
+      "testCases": [
+        {
+          "expectedOutput": "Lin"
+        }
+      ],
+      "acceptedLineFixes": [
+        "console.log(user[field]);",
+        "console.log(user.name);"
+      ]
+    },
+    "correctAnswer": "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user[field]);",
+    "acceptedVariants": [
+      "const user = { name: 'Lin' };\nconst field = 'name';\nconsole.log(user.name);"
+    ],
+    "explanation": "Use bracket notation `user[field]` to look up the property stored in `field`.",
+    "trap": "Leaving `user.field`.",
+    "feedback": {
+      "onCorrect": "Fixed!",
+      "onWrong": "Replace `user.field` with `user[field]`."
+    },
+    "tags": [
+      "objects",
+      "bracket",
+      "fix-bug"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-086-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Objects",
+    "subtopic": "nested objects, methods, and this",
+    "coverage_map_item": "JS-086",
+    "style": "arrange-code",
+    "difficulty": 2,
+    "prompt": "Arrange the lines to define a `dog` object with a `speak` method and call it.",
+    "code": null,
+    "payload": {
+      "prompt": "Arrange the lines to define a `dog` object with a `speak` method and call it.",
+      "language": "javascript",
+      "lines": [
+        {
+          "id": "l1",
+          "text": "const dog = {"
+        },
+        {
+          "id": "l2",
+          "text": "  name: 'Max',"
+        },
+        {
+          "id": "l3",
+          "text": "  speak() { return this.name; }"
+        },
+        {
+          "id": "l4",
+          "text": "};"
+        },
+        {
+          "id": "l5",
+          "text": "console.log(dog.speak());"
+        }
+      ],
+      "correctOrder": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "equivalentOrders": []
+    },
+    "correctAnswer": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "acceptedVariants": [],
+    "explanation": "Open `dog`, add `name` and `speak()`, close `};`, then call `dog.speak()`.",
+    "trap": "Calling `dog.speak()` before `dog` is defined.",
+    "feedback": {
+      "onCorrect": "Clean object!",
+      "onWrong": "Define `dog` before calling `dog.speak()`."
+    },
+    "tags": [
+      "objects",
+      "methods"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-087-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Objects",
+    "subtopic": "Object.keys, values, entries",
+    "coverage_map_item": "JS-087",
+    "style": "spot-line",
+    "difficulty": 2,
+    "prompt": "Tap the line that throws `TypeError: user.keys is not a function`.",
+    "code": "const user = { name: 'Ada', role: 'dev' };\nconst k = user.keys();\nconsole.log(k);",
+    "payload": {
+      "prompt": "Tap the line that throws `TypeError: user.keys is not a function`.",
+      "language": "javascript",
+      "lines": [
+        "const user = { name: 'Ada', role: 'dev' };",
+        "const k = user.keys();",
+        "console.log(k);"
+      ],
+      "buggyLineIndices": [
+        1
+      ]
+    },
+    "correctAnswer": 1,
+    "acceptedVariants": [],
+    "explanation": "Plain objects don't have a `.keys()` method; use `Object.keys(user)`.",
+    "trap": "Thinking `user.keys()` works like `Map.prototype.keys()`.",
+    "feedback": {
+      "onCorrect": "Static `Object.keys(user)`!",
+      "onWrong": "Line 2 should be `Object.keys(user)`."
+    },
+    "tags": [
+      "objects",
+      "Object.keys",
+      "spot-line"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-088-02",
+    "level": "learner",
+    "category": "js",
+    "topic": "Objects",
+    "subtopic": "shorthand, computed keys, in, hasOwnProperty",
+    "coverage_map_item": "JS-088",
+    "style": "predict-output",
+    "difficulty": 2,
+    "prompt": "What does computed property syntax `{ [key]: val }` log?",
+    "code": "const key = 'score';\nconst obj = { [key]: 99 };\nconsole.log(obj.score);",
+    "payload": {
+      "prompt": "What does computed property syntax `{ [key]: val }` log?",
+      "code": "const key = 'score';\nconst obj = { [key]: 99 };\nconsole.log(obj.score);",
+      "language": "javascript",
+      "acceptedAnswers": [
+        "99"
+      ],
+      "caseSensitive": true,
+      "ignoreWhitespace": false
+    },
+    "correctAnswer": "99",
+    "acceptedVariants": [],
+    "explanation": "Wrapping `[key]` in brackets evaluates the variable `key` (`'score'`) as the property name.",
+    "trap": "Thinking the property is literally named `'key'`.",
+    "feedback": {
+      "onCorrect": "Computed key!",
+      "onWrong": "`{ [key]: 99 }` creates `{ score: 99 }`."
+    },
+    "tags": [
+      "objects",
+      "computed-keys"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-089-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Objects",
+    "subtopic": "references vs copies",
+    "coverage_map_item": "JS-089",
+    "style": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Create a shallow copy of `user` so changing `copy.name` does NOT mutate `user`.",
+    "code": "const user = { name: 'Ada' };\nconst copy = { ___user };\ncopy.name = 'Grace';",
+    "payload": {
+      "prompt": "Create a shallow copy of `user` so changing `copy.name` does NOT mutate `user`.",
+      "template": "const user = { name: 'Ada' };\nconst copy = { {{0}}user };\ncopy.name = 'Grace';",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "..."
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "...",
+        "*",
+        "**",
+        "&"
+      ]
+    },
+    "correctAnswer": [
+      "..."
+    ],
+    "acceptedVariants": [],
+    "explanation": "`{ ...user }` creates a new object with shallow copies of `user`'s properties.",
+    "trap": "Writing `const copy = user;`.",
+    "feedback": {
+      "onCorrect": "Shallow copy with spread!",
+      "onWrong": "Use object spread `{ ...user }`."
+    },
+    "tags": [
+      "objects",
+      "spread",
+      "copy"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-090-03",
+    "level": "learner",
+    "category": "js",
+    "topic": "Objects",
+    "subtopic": "destructuring and optional chaining",
+    "coverage_map_item": "JS-090",
+    "style": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Safely read `user.meta.id` when `meta` might be `undefined`.",
+    "code": "const id = user.meta___id;",
+    "payload": {
+      "prompt": "Safely read `user.meta.id` when `meta` might be `undefined`.",
+      "template": "const id = user.meta{{0}}id;",
+      "language": "javascript",
+      "inputMode": "word-bank",
+      "blanks": [
+        {
+          "index": 0,
+          "acceptedAnswers": [
+            "?."
+          ],
+          "caseSensitive": true
+        }
+      ],
+      "wordBank": [
+        "?.",
+        ".",
+        "??.",
+        "!."
+      ]
+    },
+    "correctAnswer": [
+      "?."
+    ],
+    "acceptedVariants": [],
+    "explanation": "Optional chaining uses `?.` before accessing `.id`.",
+    "trap": "Using `??.`.",
+    "feedback": {
+      "onCorrect": "`?.`!",
+      "onWrong": "Optional chaining is written `?.`."
+    },
+    "tags": [
+      "objects",
+      "optional-chaining"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-091-10",
+    "level": "learner",
+    "category": "js",
+    "topic": "Type Conversion",
+    "subtopic": "String, Number, Boolean, toString, unary +",
+    "coverage_map_item": "JS-091",
+    "style": "match-nodes",
+    "difficulty": 2,
+    "prompt": "Match each conversion call to its output.",
+    "code": null,
+    "payload": {
+      "prompt": "Match each conversion call to its output.",
+      "mode": "connect",
+      "cardinality": "one-to-one",
+      "leftNodes": [
+        {
+          "id": "n1",
+          "label": "Number('12')"
+        },
+        {
+          "id": "s1",
+          "label": "String(12)"
+        },
+        {
+          "id": "b1",
+          "label": "Boolean(0)"
+        }
+      ],
+      "rightNodes": [
+        {
+          "id": "r1",
+          "label": "12"
+        },
+        {
+          "id": "r2",
+          "label": "'12'"
+        },
+        {
+          "id": "r3",
+          "label": "false"
+        }
+      ],
+      "correctEdges": [
+        {
+          "from": "n1",
+          "to": "r1"
+        },
+        {
+          "from": "s1",
+          "to": "r2"
+        },
+        {
+          "from": "b1",
+          "to": "r3"
+        }
+      ]
+    },
+    "correctAnswer": {
+      "n1": [
+        "r1"
+      ],
+      "s1": [
+        "r2"
+      ],
+      "b1": [
+        "r3"
+      ]
+    },
+    "acceptedVariants": [],
+    "explanation": "`Number('12')` -> `12`, `String(12)` -> `'12'`, `Boolean(0)` -> `false`.",
+    "trap": "Confusing `12` and `'12'`.",
+    "feedback": {
+      "onCorrect": "Clean match!",
+      "onWrong": "Check the quotes for string vs number."
+    },
+    "tags": [
+      "type-conversion",
+      "match-nodes"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-092-08",
+    "level": "learner",
+    "category": "js",
+    "topic": "JSON",
+    "subtopic": "JSON.stringify, JSON.parse, JSON rules",
+    "coverage_map_item": "JS-092",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "JSON supports comments (`//`) and trailing commas just like JavaScript objects.",
+    "code": null,
+    "payload": {
+      "statement": "Standard JSON allows `// comments` and trailing commas.",
+      "isTrue": false
+    },
+    "correctAnswer": "myth",
+    "acceptedVariants": [],
+    "explanation": "Standard JSON forbids both comments and trailing commas; `JSON.parse` throws a SyntaxError on either.",
+    "trap": "Confusing `.json` with `.jsonc` or JS object literals.",
+    "feedback": {
+      "onCorrect": "Myth busted!",
+      "onWrong": "JSON allows neither comments nor trailing commas."
+    },
+    "tags": [
+      "json",
+      "syntax"
+    ],
+    "status": "draft"
+  },
+  {
     "id": "lrn-js-093-02",
     "level": "learner",
     "category": "js",
@@ -2845,440 +990,6 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-094-02",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "read-error",
-    "difficulty": 1,
-    "prompt": "What caused this `TypeError`?",
-    "code": "const x = 5;\nx = 6;",
-    "payload": {
-      "prompt": "What caused this `TypeError`?",
-      "logOutput": "TypeError: Assignment to constant variable.",
-      "responseMode": "tap-cause",
-      "options": [
-        {
-          "id": "a",
-          "label": "You tried to reassign a `const` variable"
-        },
-        {
-          "id": "b",
-          "label": "`x` was never declared"
-        },
-        {
-          "id": "c",
-          "label": "6 is not a number"
-        },
-        {
-          "id": "d",
-          "label": "Missing `let` before `6`"
-        }
-      ],
-      "correctAnswer": "a"
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`const` variables cannot be reassigned; use `let` if the value needs to change.",
-    "trap": "Thinking it's a `SyntaxError`.",
-    "feedback": {
-      "onCorrect": "Const reassignment!",
-      "onWrong": "Reassigning a `const` throws a `TypeError` at runtime."
-    },
-    "tags": [
-      "errors",
-      "TypeError",
-      "const"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-03",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "read-error",
-    "difficulty": 1,
-    "prompt": "What caused this `TypeError`?",
-    "code": "const user = undefined;\nconsole.log(user.name);",
-    "payload": {
-      "prompt": "What caused this `TypeError`?",
-      "logOutput": "TypeError: Cannot read properties of undefined (reading 'name')",
-      "responseMode": "tap-cause",
-      "options": [
-        {
-          "id": "a",
-          "label": "Reading `.name` on `undefined`"
-        },
-        {
-          "id": "b",
-          "label": "`user` was not declared"
-        },
-        {
-          "id": "c",
-          "label": "Invalid syntax on line 2"
-        },
-        {
-          "id": "d",
-          "label": "`name` is a reserved keyword"
-        }
-      ],
-      "correctAnswer": "a"
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "You cannot access properties (`.name`) on `undefined` or `null`.",
-    "trap": "Thinking `user.name` returns `undefined` when `user` itself is `undefined`.",
-    "feedback": {
-      "onCorrect": "Nullish property access!",
-      "onWrong": "If `user` is `undefined`, `user.name` throws a `TypeError`."
-    },
-    "tags": [
-      "errors",
-      "TypeError",
-      "read-error"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-04",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "match-nodes",
-    "difficulty": 1,
-    "prompt": "Match each error type to its common beginner cause.",
-    "code": null,
-    "payload": {
-      "prompt": "Match each error type to its common beginner cause.",
-      "mode": "connect",
-      "cardinality": "one-to-one",
-      "leftNodes": [
-        {
-          "id": "ref",
-          "label": "ReferenceError"
-        },
-        {
-          "id": "typ",
-          "label": "TypeError"
-        },
-        {
-          "id": "syn",
-          "label": "SyntaxError"
-        }
-      ],
-      "rightNodes": [
-        {
-          "id": "r1",
-          "label": "Using an undeclared variable"
-        },
-        {
-          "id": "r2",
-          "label": "Calling a non-function or reading prop of null"
-        },
-        {
-          "id": "r3",
-          "label": "Missing bracket or unclosed quote"
-        }
-      ],
-      "correctEdges": [
-        {
-          "from": "ref",
-          "to": "r1"
-        },
-        {
-          "from": "typ",
-          "to": "r2"
-        },
-        {
-          "from": "syn",
-          "to": "r3"
-        }
-      ]
-    },
-    "correctAnswer": {
-      "ref": [
-        "r1"
-      ],
-      "typ": [
-        "r2"
-      ],
-      "syn": [
-        "r3"
-      ]
-    },
-    "acceptedVariants": [],
-    "explanation": "ReferenceError = missing identifier; TypeError = wrong value type for operation; SyntaxError = invalid code grammar.",
-    "trap": "Mixing up ReferenceError and TypeError.",
-    "feedback": {
-      "onCorrect": "Error types mastered!",
-      "onWrong": "Check whether the issue is a name (Reference), value type (Type), or grammar (Syntax)."
-    },
-    "tags": [
-      "errors",
-      "match-nodes"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-05",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "spot-line",
-    "difficulty": 1,
-    "prompt": "Tap the line with a `SyntaxError`.",
-    "code": "const msg = 'hello;\nconsole.log(msg);",
-    "payload": {
-      "prompt": "Tap the line with a `SyntaxError`.",
-      "language": "javascript",
-      "lines": [
-        "const msg = 'hello;",
-        "console.log(msg);"
-      ],
-      "buggyLineIndices": [
-        0
-      ]
-    },
-    "correctAnswer": 0,
-    "acceptedVariants": [],
-    "explanation": "Line 1 is missing the closing single quote `'` after `hello`.",
-    "trap": "Blaming line 2.",
-    "feedback": {
-      "onCorrect": "Unclosed string!",
-      "onWrong": "Check the quotes on line 1."
-    },
-    "tags": [
-      "errors",
-      "SyntaxError",
-      "spot-line"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-06",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "fix-bug",
-    "difficulty": 2,
-    "prompt": "Fix the `TypeError` on line 2 so it logs `5`.",
-    "code": "const n = 5;\nconsole.log(n());",
-    "payload": {
-      "prompt": "Fix the `TypeError` on line 2 so it logs `5`.",
-      "code": "const n = 5;\nconsole.log(n());",
-      "language": "javascript",
-      "editableLineIndices": [
-        1
-      ],
-      "validationMode": "normalized-line",
-      "testCases": [
-        {
-          "expectedOutput": "5"
-        }
-      ],
-      "acceptedLineFixes": [
-        "console.log(n);"
-      ]
-    },
-    "correctAnswer": "const n = 5;\nconsole.log(n);",
-    "acceptedVariants": [],
-    "explanation": "`n` is a number, not a function, so calling `n()` throws `TypeError: n is not a function`.",
-    "trap": "Leaving `n()`.",
-    "feedback": {
-      "onCorrect": "Fixed!",
-      "onWrong": "Remove `()` after `n`."
-    },
-    "tags": [
-      "errors",
-      "TypeError",
-      "fix-bug"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-07",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "mcq",
-    "difficulty": 2,
-    "prompt": "Which error prevents ANY line of your script from even starting to run?",
-    "code": null,
-    "payload": {
-      "prompt": "Which error prevents ANY line of your script from even starting to run?",
-      "code": null,
-      "language": null,
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "SyntaxError"
-        },
-        {
-          "id": "b",
-          "label": "ReferenceError"
-        },
-        {
-          "id": "c",
-          "label": "TypeError"
-        },
-        {
-          "id": "d",
-          "label": "RangeError"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
-    },
-    "correctAnswer": "a",
-    "acceptedVariants": [],
-    "explanation": "`SyntaxError` happens during parsing before execution begins, so even earlier `console.log` lines won't run.",
-    "trap": "Thinking lines above a SyntaxError still execute.",
-    "feedback": {
-      "onCorrect": "Parse-time error!",
-      "onWrong": "JS parses the whole file first; a `SyntaxError` stops it before line 1 runs."
-    },
-    "tags": [
-      "errors",
-      "SyntaxError"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-08",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "fill-blank",
-    "difficulty": 2,
-    "prompt": "Accessing `score` before `let score = 10;` throws a ___.",
-    "code": "console.log(score);\nlet score = 10;",
-    "payload": {
-      "prompt": "Accessing `score` before `let score = 10;` throws a ___.",
-      "template": "console.log(score);\nlet score = 10;",
-      "language": "javascript",
-      "inputMode": "word-bank",
-      "blanks": [
-        {
-          "index": 0,
-          "acceptedAnswers": [
-            "ReferenceError"
-          ],
-          "caseSensitive": true
-        }
-      ],
-      "wordBank": [
-        "ReferenceError",
-        "TypeError",
-        "SyntaxError",
-        "RangeError"
-      ]
-    },
-    "correctAnswer": [
-      "ReferenceError"
-    ],
-    "acceptedVariants": [],
-    "explanation": "Accessing a `let` or `const` variable in the Temporal Dead Zone throws a `ReferenceError`.",
-    "trap": "Picking `TypeError` or `SyntaxError`.",
-    "feedback": {
-      "onCorrect": "ReferenceError!",
-      "onWrong": "TDZ access throws `ReferenceError`."
-    },
-    "tags": [
-      "errors",
-      "ReferenceError",
-      "tdz"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-09",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "true-or-myth",
-    "difficulty": 2,
-    "prompt": "A `TypeError` can happen when you misspell a built-in method name like `'hi'.toUppercase()`.",
-    "code": null,
-    "payload": {
-      "statement": "Calling `'hi'.toUppercase()` (lowercase `c`) throws a `TypeError`.",
-      "isTrue": true
-    },
-    "correctAnswer": "true",
-    "acceptedVariants": [],
-    "explanation": "`'hi'.toUppercase` evaluates to `undefined`, and calling `undefined()` throws `TypeError: \"hi\".toUppercase is not a function`.",
-    "trap": "Expecting a `ReferenceError`.",
-    "feedback": {
-      "onCorrect": "True!",
-      "onWrong": "Misspelled methods are `undefined`, so calling them throws `TypeError`."
-    },
-    "tags": [
-      "errors",
-      "TypeError"
-    ],
-    "status": "draft"
-  },
-  {
-    "id": "lrn-js-094-10",
-    "level": "learner",
-    "category": "js",
-    "topic": "Errors",
-    "subtopic": "ReferenceError, TypeError, SyntaxError",
-    "coverage_map_item": "JS-094",
-    "style": "short-answer",
-    "difficulty": 1,
-    "prompt": "Which error type is thrown when you write `if (x === 1 {` with a missing closing `)`?",
-    "code": null,
-    "payload": {
-      "prompt": "Which error type is thrown when you write `if (x === 1 {` with a missing closing `)`?",
-      "code": null,
-      "maxLength": 25,
-      "requiredKeywordGroups": [
-        [
-          "SyntaxError",
-          "syntaxerror",
-          "syntax error"
-        ]
-      ],
-      "forbiddenKeywords": [],
-      "rubricHint": "A missing parenthesis breaks JavaScript grammar and throws a `SyntaxError`."
-    },
-    "correctAnswer": "SyntaxError",
-    "acceptedVariants": [
-      "syntaxerror",
-      "syntax error"
-    ],
-    "explanation": "A missing parenthesis breaks JavaScript grammar and throws a `SyntaxError`.",
-    "trap": "Saying `ReferenceError`.",
-    "feedback": {
-      "onCorrect": "SyntaxError!",
-      "onWrong": "Broken punctuation/brackets always cause a `SyntaxError`."
-    },
-    "tags": [
-      "errors",
-      "SyntaxError"
-    ],
-    "status": "draft"
-  },
-  {
     "id": "lrn-js-095-01",
     "level": "learner",
     "category": "js",
@@ -3315,56 +1026,73 @@
     "status": "draft"
   },
   {
-    "id": "lrn-js-095-02",
+    "id": "lrn-js-085-09",
     "level": "learner",
     "category": "js",
-    "topic": "Errors & Modules",
-    "subtopic": "try/catch and import/export vs require recognition",
-    "coverage_map_item": "JS-095",
-    "style": "mcq",
-    "difficulty": 1,
-    "prompt": "Which pair is ES Modules (ESM) syntax vs CommonJS (older Node) syntax?",
-    "code": "// A: import x from './a.js'; export default y;\n// B: const x = require('./a'); module.exports = y;",
+    "topic": "Objects",
+    "subtopic": "literals, dot vs bracket, add, update, delete",
+    "coverage_map_item": "JS-085",
+    "style": "true-or-myth",
+    "difficulty": 2,
+    "prompt": "Object keys are always strings (or Symbols), even if you write `{ 1: 'one' }`.",
+    "code": null,
     "payload": {
-      "prompt": "Which pair is ES Modules (ESM) syntax vs CommonJS (older Node) syntax?",
-      "code": "// A: import x from './a.js'; export default y;\n// B: const x = require('./a'); module.exports = y;",
-      "language": "javascript",
-      "multiSelect": false,
-      "options": [
-        {
-          "id": "a",
-          "label": "A is ES Modules (`import`/`export`); B is CommonJS (`require`/`module.exports`)"
-        },
-        {
-          "id": "b",
-          "label": "B is ES Modules; A is CommonJS"
-        },
-        {
-          "id": "c",
-          "label": "Both are ES Modules"
-        },
-        {
-          "id": "d",
-          "label": "A only works in Python"
-        }
-      ],
-      "correctOptionIds": [
-        "a"
-      ]
+      "statement": "In `{ 1: 'one' }`, the key `1` is converted to the string `'1'`.",
+      "isTrue": true
     },
-    "correctAnswer": "a",
+    "correctAnswer": "true",
     "acceptedVariants": [],
-    "explanation": "Modern JS uses `import` / `export` (ES Modules), while older Node codebases often use `require()` / `module.exports` (CommonJS).",
-    "trap": "Swapping ESM and CommonJS.",
+    "explanation": "Plain object keys are coerced to strings (except Symbols), so `obj[1]` and `obj['1']` access the same property.",
+    "trap": "Thinking numeric keys stay numbers in plain objects.",
     "feedback": {
-      "onCorrect": "ESM vs CommonJS recognized!",
-      "onWrong": "`import`/`export` is ESM; `require`/`module.exports` is CommonJS."
+      "onCorrect": "True!",
+      "onWrong": "Object keys are always strings (or Symbols)."
     },
     "tags": [
-      "modules",
-      "esm",
-      "commonjs",
-      "recognition"
+      "objects",
+      "keys",
+      "true-or-myth"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "lrn-js-086-04",
+    "level": "learner",
+    "category": "js",
+    "topic": "Objects",
+    "subtopic": "nested objects, methods, and this",
+    "coverage_map_item": "JS-086",
+    "style": "spot-line",
+    "difficulty": 3,
+    "prompt": "Tap the line that makes `this.name` fail to read `cat.name`.",
+    "code": "const cat = {\n  name: 'Milo',\n  speak: () => this.name\n};\nconsole.log(cat.speak());",
+    "payload": {
+      "prompt": "Tap the line that makes `this.name` fail to read `cat.name`.",
+      "language": "javascript",
+      "lines": [
+        "const cat = {",
+        "  name: 'Milo',",
+        "  speak: () => this.name",
+        "};",
+        "console.log(cat.speak());"
+      ],
+      "buggyLineIndices": [
+        2
+      ]
+    },
+    "correctAnswer": 2,
+    "acceptedVariants": [],
+    "explanation": "Arrow functions do NOT have their own `this`; `speak` inherits `this` from the outer scope instead of `cat`.",
+    "trap": "Assuming arrow methods bind `this` to `cat`.",
+    "feedback": {
+      "onCorrect": "Arrow functions don't bind `this`!",
+      "onWrong": "Use `speak() { return this.name; }` instead of an arrow function."
+    },
+    "tags": [
+      "objects",
+      "this",
+      "arrow",
+      "spot-line"
     ],
     "status": "draft"
   }
