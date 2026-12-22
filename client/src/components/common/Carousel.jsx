@@ -8,7 +8,7 @@ const ROOT_FRAMED = `${ROOT} gap-4`;
 const STAGE_BASE =
   'relative box-border flex flex-col items-center gap-3 self-stretch group-focus-visible/root:outline-2 group-focus-visible/root:outline-offset-4 group-focus-visible/root:outline-[var(--carousel-ink)]';
 const STAGE_PANEL =
-  'overflow-hidden p-2.5 [background:var(--carousel-frame)] [box-shadow:var(--carousel-frame-shadow)] backdrop-blur-[20px] backdrop-saturate-[1.6]';
+  'overflow-hidden p-2.5 [background:var(--carousel-frame)] [box-shadow:var(--carousel-frame-shadow)] backdrop-blur-[10px]';
 const STAGE = `${STAGE_BASE} rounded-[var(--carousel-radius)]`;
 const STAGE_FRAME = `${STAGE_BASE} ${STAGE_PANEL} rounded-[calc(var(--carousel-radius)+10px)]`;
 const STAGE_RING = `${STAGE_BASE} ${STAGE_PANEL} rounded-full`;
