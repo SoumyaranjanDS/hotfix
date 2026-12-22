@@ -17,6 +17,7 @@ export function FeedPage() {
   const [categories, setCategories] = useState([]);
   const [levelProgress, setLevelProgress] = useState(null);
   const [leveledUpBanner, setLeveledUpBanner] = useState(null);
+  const [xpToast, setXpToast] = useState(null);
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [activeLevel, setActiveLevel] = useState(initialLevel);
   const [loading, setLoading] = useState(true);
@@ -95,10 +96,14 @@ export function FeedPage() {
     }
   };
 
-  const handleAnswered = (isCorrect, nextProgress, leveledUpTo, syncOnly = false) => {
+  const handleAnswered = (isCorrect, nextProgress, leveledUpTo, syncOnly = false, xpEarned = 0) => {
     if (!syncOnly) {
       setWashState(isCorrect ? 'correct' : 'wrong');
       setCombo((prev) => (isCorrect ? prev + 1 : 0));
+    }
+    if (xpEarned > 0) {
+      setXpToast(`+${xpEarned} XP`);
+      setTimeout(() => setXpToast(null), 1600);
     }
     if (nextProgress) setLevelProgress(nextProgress);
     if (leveledUpTo) {
@@ -120,7 +125,10 @@ export function FeedPage() {
   };
 
   const progressPct = levelProgress
-    ? Math.min(100, Math.round((levelProgress.windowCount / Math.max(1, levelProgress.windowSize)) * 100))
+    ? Math.min(
+        100,
+        Math.round(((levelProgress.solvedPct ?? 0) / Math.max(1, levelProgress.requiredPct ?? 45)) * 100)
+      )
     : 0;
 
   return (
@@ -168,10 +176,15 @@ export function FeedPage() {
                 <LevelEmblem levelKey={levelProgress.currentLevelKey} size="xs" />
                 {levelProgress.categoryName} · {levelProgress.currentLevelKey}
               </span>
-              <span className="font-mono text-[11px] opacity-70">
-                {levelProgress.readyForBoss
-                  ? 'Boss ready'
-                  : `${levelProgress.accuracy}%`}
+              <span className="font-mono text-[11px] opacity-80 inline-flex items-center gap-2">
+                {xpToast && <span className="text-emerald-400 font-bold">{xpToast}</span>}
+                <span>
+                  {levelProgress.readyForBoss
+                    ? 'Boss ready'
+                    : levelProgress.meetsCutoff
+                      ? `${levelProgress.accuracy}% acc`
+                      : `${levelProgress.solvedPct ?? 0}% / ${levelProgress.requiredPct ?? 45}% for next`}
+                </span>
               </span>
             </div>
             <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
@@ -179,9 +192,11 @@ export function FeedPage() {
                 className={`relative overflow-hidden h-full rounded-full transition-all duration-500 ${
                   levelProgress.readyForBoss
                     ? 'bg-emerald-400 animate-bar-shimmer'
-                    : 'bg-[#f4f4f5]/80'
+                    : levelProgress.meetsCutoff
+                      ? 'bg-emerald-400/80'
+                      : 'bg-[#f4f4f5]/80'
                 }`}
-                style={{ width: `${Math.max(8, progressPct)}%` }}
+                style={{ width: `${Math.max(6, progressPct)}%` }}
               />
             </div>
           </div>

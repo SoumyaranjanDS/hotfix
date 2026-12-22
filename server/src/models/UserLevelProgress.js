@@ -9,6 +9,11 @@ const userLevelProgressSchema = new Schema(
       enum: ['learner', 'intern', 'junior', 'sde1', 'sde2', 'senior', 'staff'],
       default: 'learner',
     },
+    highestUnlockedLevelKey: {
+      type: String,
+      enum: ['learner', 'intern', 'junior', 'sde1', 'sde2', 'senior', 'staff'],
+      default: 'learner',
+    },
     inPracticeMode: { type: Boolean, default: false },
     recentWindow: { type: [Boolean], default: [] },
     bossPassed: { type: Boolean, default: false },

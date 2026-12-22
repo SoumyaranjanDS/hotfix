@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { User } from '../models/User.js';
+import { getXpLevelInfo } from './gamificationService.js';
 
 export function signAuthToken(payload) {
   if (!env.JWT_EXPIRES_IN || env.JWT_EXPIRES_IN === 'never') {
@@ -27,7 +28,10 @@ export function sanitizeUser(user) {
     avatarUrl: user.avatarUrl,
     role: user.role,
     preferences: user.preferences,
-    gamification: user.gamification,
+    gamification: {
+      ...(user.gamification?.toObject ? user.gamification.toObject() : user.gamification),
+      ...getXpLevelInfo(user.gamification?.totalXp ?? 0),
+    },
     createdAt: user.createdAt,
   };
 }

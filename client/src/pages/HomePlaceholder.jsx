@@ -27,6 +27,9 @@ export function HomePlaceholder() {
   const [fullName, setFullName] = useState(user?.fullName || '');
   const [username, setUsername] = useState(user?.username || '');
   const [selectedLevel, setSelectedLevel] = useState('learner');
+  const [highestUnlockedLevel, setHighestUnlockedLevel] = useState('learner');
+  const [overallProgress, setOverallProgress] = useState(null);
+  const [xpInfo, setXpInfo] = useState(null);
   const [updatingAvatar, setUpdatingAvatar] = useState(false);
 
   const avatarUrl = user?.avatarUrl || getRandomAnimeAvatar(user?.username);
@@ -41,9 +44,24 @@ export function HomePlaceholder() {
       .then((res) => {
         const first = res.categories?.[0];
         if (first?.currentLevelKey) setSelectedLevel(first.currentLevelKey);
+        if (res.highestUnlockedLevelKey) setHighestUnlockedLevel(res.highestUnlockedLevelKey);
+        if (res.overallProgress) setOverallProgress(res.overallProgress);
+        if (res.xpInfo) setXpInfo(res.xpInfo);
       })
       .catch(() => {});
   }, []);
+
+  const highestUnlockedIdx = Math.max(
+    0,
+    LEVELS.findIndex((l) => l.key === highestUnlockedLevel)
+  );
+  const selectedLevelIdx = Math.max(
+    0,
+    LEVELS.findIndex((l) => l.key === selectedLevel)
+  );
+  const isSelectedLevelLocked = selectedLevelIdx > highestUnlockedIdx;
+  const selectedLevelLabel = LEVELS[selectedLevelIdx]?.label || selectedLevel;
+  const unlockedLevelLabel = LEVELS[highestUnlockedIdx]?.label || highestUnlockedLevel;
 
   const updateAvatar = async (nextUrl) => {
     setUpdatingAvatar(true);
@@ -224,13 +242,23 @@ export function HomePlaceholder() {
                 value={selectedLevel}
                 onChange={setSelectedLevel}
               />
+              <p
+                className={`text-[11px] leading-relaxed ${
+                  isSelectedLevelLocked ? 'text-amber-300' : 'text-[#f4f4f5]/55'
+                }`}
+              >
+                {isSelectedLevelLocked
+                  ? `Locked: Solve at least 45% of ${unlockedLevelLabel} questions to unlock ${selectedLevelLabel} (${overallProgress?.solvedPct ?? 0}% / 45% solved).`
+                  : `Minimum 45% questions solved required to unlock the next level (${overallProgress?.solvedPct ?? 0}% / 45% solved in ${unlockedLevelLabel}).`}
+              </p>
             </div>
 
             <div className="pt-1 flex justify-center">
               <SlideCommit
-                label="Slide to save"
+                label={isSelectedLevelLocked ? 'Level locked (45%)' : 'Slide to save'}
                 doneLabel="Saved"
                 errorLabel="Save failed"
+                disabled={isSelectedLevelLocked}
                 onConfirm={saveProfileChanges}
                 trackColor="#181a20"
                 handleColor="#f4f4f5"
@@ -267,12 +295,25 @@ export function HomePlaceholder() {
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <div className="al-tile rounded-[14px] p-4">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f4f4f5]/65">
-                <Zap className="w-4 h-4" />
-                <span>Total XP</span>
+            <div className="al-tile rounded-[14px] p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#f4f4f5]/65">
+                <span className="inline-flex items-center gap-1.5">
+                  <Zap className="w-4 h-4" />
+                  <span>Total XP</span>
+                </span>
+                <span className="font-mono text-[11px] text-emerald-400">
+                  Lv.{xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}
+                </span>
               </div>
-              <p className="text-2xl font-bold mt-1">{user?.gamification?.totalXp ?? 0}</p>
+              <p className="text-2xl font-bold">{user?.gamification?.totalXp ?? 0}</p>
+              <div className="h-1 w-full rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                  style={{
+                    width: `${Math.max(4, xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0)}%`,
+                  }}
+                />
+              </div>
             </div>
             <div className="al-tile rounded-[14px] p-4">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#f4f4f5]/65">

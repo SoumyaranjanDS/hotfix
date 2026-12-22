@@ -222,7 +222,9 @@ export function PostCard({
           method: 'POST',
           data: { questionId: post.id, selectedAnswer: answer, comboCount },
         })
-          .then((res) => onAnswered?.(res.isCorrect, res.levelProgress, res.leveledUpTo, true))
+          .then((res) =>
+            onAnswered?.(res.isCorrect, res.levelProgress, res.leveledUpTo, true, res.xpEarned)
+          )
           .catch(() => {});
         return;
       }
@@ -243,7 +245,9 @@ export function PostCard({
         method: 'POST',
         data: { questionId: post.id, selectedAnswer: answer, comboCount },
       })
-        .then((res) => onAnswered?.(res.isCorrect, res.levelProgress, res.leveledUpTo, true))
+        .then((res) =>
+          onAnswered?.(res.isCorrect, res.levelProgress, res.leveledUpTo, true, res.xpEarned)
+        )
         .catch(() => {});
       return;
     }
@@ -256,11 +260,11 @@ export function PostCard({
       });
       if (!res.isCorrect) {
         triggerRefuse(answer);
-        onAnswered?.(false, res.levelProgress, res.leveledUpTo, true);
+        onAnswered?.(false, res.levelProgress, res.leveledUpTo, true, res.xpEarned);
       } else {
         setResult(res);
         haptics.success();
-        onAnswered?.(true, res.levelProgress, res.leveledUpTo, true);
+        onAnswered?.(true, res.levelProgress, res.leveledUpTo, true, res.xpEarned);
         scheduleAutoNext();
       }
     } finally {

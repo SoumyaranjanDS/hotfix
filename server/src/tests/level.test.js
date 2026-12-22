@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { calculateXp, updateStreakState } from '../services/gamificationService.js';
+import { calculateXp, getXpLevelInfo, updateStreakState } from '../services/gamificationService.js';
 import { computeNextReview, evaluateProgressUpdate, getNextLevelKey } from '../services/levelService.js';
 
 describe('levelService', () => {
-  it('promotes user when accuracy >= 80% and boss post passes', () => {
+  it('promotes user when >= 45% solved, accuracy >= 80%, and boss post passes', () => {
     const state = {
       currentLevelKey: 'learner',
       recentWindow: [true, true, true, true, true, true, true],
@@ -13,10 +13,38 @@ describe('levelService', () => {
       targetAccuracy: 0.8,
       windowSize: 8,
       requireBossPost: true,
+      totalQuestions: 100,
+      solvedCount: 45,
+      hasBossInLevel: true,
     });
+    expect(res.meetsCutoff).toBe(true);
+    expect(res.solvedPct).toBe(45);
     expect(res.leveledUpTo).toBe('intern');
     expect(res.currentLevelKey).toBe('intern');
+    expect(res.highestUnlockedLevelKey).toBe('intern');
     expect(res.recentWindow).toEqual([]);
+  });
+
+  it('blocks level-up when solved questions are below 45% cutoff even with 100% accuracy and boss pass', () => {
+    const state = {
+      currentLevelKey: 'learner',
+      recentWindow: [true, true, true, true, true, true, true],
+      inPracticeMode: false,
+    };
+    const res = evaluateProgressUpdate(state, true, true, {
+      targetAccuracy: 0.8,
+      windowSize: 8,
+      requireBossPost: true,
+      totalQuestions: 100,
+      solvedCount: 44,
+      hasBossInLevel: true,
+    });
+    expect(res.meetsCutoff).toBe(false);
+    expect(res.solvedPct).toBe(44);
+    expect(res.requiredSolved).toBe(45);
+    expect(res.leveledUpTo).toBeNull();
+    expect(res.currentLevelKey).toBe('learner');
+    expect(res.readyForBoss).toBe(false);
   });
 
   it('moves user into practice mode without demoting when falling short', () => {
@@ -29,6 +57,8 @@ describe('levelService', () => {
       targetAccuracy: 0.8,
       windowSize: 8,
       requireBossPost: true,
+      totalQuestions: 100,
+      solvedCount: 50,
     });
     expect(res.currentLevelKey).toBe('intern');
     expect(res.inPracticeMode).toBe(true);
@@ -48,10 +78,23 @@ describe('levelService', () => {
 });
 
 describe('gamificationService', () => {
-  it('applies combo multiplier to XP', () => {
-    expect(calculateXp(true, 0)).toBe(10);
-    expect(calculateXp(true, 6)).toBe(20);
+  it('applies level, style, combo, and repeat multipliers to XP', () => {
+    expect(calculateXp(true, 0, { levelKey: 'learner', postType: 'mcq' })).toBe(10);
+    expect(calculateXp(true, 6, { levelKey: 'learner', postType: 'mcq' })).toBe(15);
+    expect(calculateXp(true, 0, { levelKey: 'learner', postType: 'boss-post' })).toBe(25);
+    expect(calculateXp(true, 0, { levelKey: 'intern', postType: 'fix-bug' })).toBe(26);
+    expect(calculateXp(true, 0, { levelKey: 'learner', postType: 'mcq', isRepeat: true })).toBe(3);
     expect(calculateXp(false, 5)).toBe(2);
+  });
+
+  it('computes progressive XP level info', () => {
+    const lv1 = getXpLevelInfo(0);
+    expect(lv1.xpLevel).toBe(1);
+    expect(lv1.xpForNextLevel).toBe(100);
+
+    const lv2 = getXpLevelInfo(120);
+    expect(lv2.xpLevel).toBe(2);
+    expect(lv2.xpInLevel).toBe(20);
   });
 
   it('increments streak on consecutive days and resets after gap', () => {

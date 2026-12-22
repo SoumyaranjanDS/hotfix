@@ -57,16 +57,21 @@ placementRouter.post('/submit', requireAuth, validateBody(submitPlacementSchema)
       }
     }
 
-    const ratio = answers.length > 0 ? correctCount / answers.length : 0;
-    const assignedLevel =
-      ratio >= 0.8 ? 'sde1' : ratio >= 0.6 ? 'junior' : ratio >= 0.4 ? 'intern' : 'learner';
+    const assignedLevel = 'learner';
 
     const categories = await Category.find({ isActive: true }).lean();
     await Promise.all(
       categories.map((cat) =>
         UserLevelProgress.updateOne(
           { userId: req.user.sub, categoryId: cat._id },
-          { $set: { currentLevelKey: assignedLevel, recentWindow: [], inPracticeMode: false } },
+          {
+            $setOnInsert: {
+              currentLevelKey: assignedLevel,
+              highestUnlockedLevelKey: assignedLevel,
+              recentWindow: [],
+              inPracticeMode: false,
+            },
+          },
           { upsert: true }
         )
       )

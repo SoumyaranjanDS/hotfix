@@ -26,5 +26,6 @@ const attemptSchema = new Schema(
 );
 
 attemptSchema.index({ userId: 1, questionId: 1, createdAt: -1 });
+attemptSchema.index({ userId: 1, categoryId: 1, levelKey: 1, isCorrect: 1 });
 
 export const Attempt = mongoose.model('Attempt', attemptSchema);

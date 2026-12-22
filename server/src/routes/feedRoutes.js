@@ -11,8 +11,14 @@ import { SavedPost } from '../models/SavedPost.js';
 import { User } from '../models/User.js';
 import { UserLevelProgress } from '../models/UserLevelProgress.js';
 import { evaluateAnswer, pickReaction } from '../services/feedService.js';
-import { calculateXp, updateStreakState } from '../services/gamificationService.js';
-import { computeNextReview, evaluateProgressUpdate, getNextLevelKey } from '../services/levelService.js';
+import { calculateXp, getXpLevelInfo, updateStreakState } from '../services/gamificationService.js';
+import {
+  computeNextReview,
+  evaluateProgressUpdate,
+  getNextLevelKey,
+  MIN_LEVEL_CUTOFF_PCT,
+  MIN_LEVEL_CUTOFF_RATIO,
+} from '../services/levelService.js';
 
 export const feedRouter = Router();
 
@@ -32,23 +38,47 @@ async function buildProgressSnapshot(userId, categoryDoc) {
   if (!categoryDoc) return null;
   const prog = await UserLevelProgress.findOne({ userId, categoryId: categoryDoc._id }).lean();
   const currentLevelKey = prog?.currentLevelKey || 'learner';
-  const levelDoc = await Level.findOne({ key: currentLevelKey }).lean();
+  const highestUnlockedLevelKey = prog?.highestUnlockedLevelKey || currentLevelKey;
+  const [levelDoc, totalQuestions, solvedIds] = await Promise.all([
+    Level.findOne({ key: currentLevelKey }).lean(),
+    Question.countDocuments({ categoryId: categoryDoc._id, levelKey: currentLevelKey, status: 'approved' }),
+    Attempt.distinct('questionId', {
+      userId,
+      categoryId: categoryDoc._id,
+      levelKey: currentLevelKey,
+      isCorrect: true,
+    }),
+  ]);
+
   const windowSize = levelDoc?.levelUpConfig?.windowSize ?? 8;
   const targetAccuracy = levelDoc?.levelUpConfig?.targetAccuracy ?? 0.8;
   const recentWindow = prog?.recentWindow || [];
   const correctCount = recentWindow.filter(Boolean).length;
   const accuracy = recentWindow.length > 0 ? Math.round((correctCount / recentWindow.length) * 100) : 0;
 
+  const solvedCount = solvedIds.length;
+  const requiredSolved = totalQuestions > 0 ? Math.ceil(totalQuestions * MIN_LEVEL_CUTOFF_RATIO) : 0;
+  const solvedPct = totalQuestions > 0 ? Math.min(100, Math.round((solvedCount / totalQuestions) * 100)) : 0;
+  const meetsCutoff = totalQuestions > 0 && solvedCount >= requiredSolved;
+
   return {
     categorySlug: categoryDoc.slug,
     categoryName: categoryDoc.name,
     currentLevelKey,
+    highestUnlockedLevelKey,
     nextLevelKey: getNextLevelKey(currentLevelKey),
     windowCount: recentWindow.length,
     windowSize,
     accuracy,
+    solvedCount,
+    totalQuestions,
+    requiredSolved,
+    solvedPct,
+    requiredPct: MIN_LEVEL_CUTOFF_PCT,
+    meetsCutoff,
     readyForBoss:
       Boolean(getNextLevelKey(currentLevelKey)) &&
+      meetsCutoff &&
       recentWindow.length >= windowSize &&
       accuracy / 100 >= targetAccuracy,
     inPracticeMode: prog?.inPracticeMode || false,
@@ -142,7 +172,22 @@ feedRouter.post('/check', requireAuth, validateBody(checkAnswerSchema), async (r
 
     const isCorrect = evaluateAnswer(question, selectedAnswer);
     const reaction = pickReaction(question, isCorrect);
-    const xpEarned = calculateXp(isCorrect, comboCount);
+
+    const alreadySolved = isCorrect
+      ? Boolean(
+          await Attempt.exists({
+            userId: req.user.sub,
+            questionId: question._id,
+            isCorrect: true,
+          })
+        )
+      : false;
+
+    const xpEarned = calculateXp(isCorrect, comboCount, {
+      levelKey: question.levelKey,
+      postType: question.postType,
+      isRepeat: alreadySolved,
+    });
 
     // 1. Spaced repetition & Attempt log
     const lastAttempt = await Attempt.findOne({
@@ -173,7 +218,7 @@ feedRouter.post('/check', requireAuth, validateBody(checkAnswerSchema), async (r
       },
     });
 
-    // 3. Per-category level progress
+    // 3. Per-category level progress (with 45% solved cutoff)
     const existingProg =
       (await UserLevelProgress.findOne({
         userId: req.user.sub,
@@ -184,15 +229,41 @@ feedRouter.post('/check', requireAuth, validateBody(checkAnswerSchema), async (r
         categoryId: question.categoryId,
       });
 
-    const levelDoc = await Level.findOne({ key: existingProg.currentLevelKey }).lean();
+    const [levelDoc, totalQuestions, solvedIds, bossCount] = await Promise.all([
+      Level.findOne({ key: existingProg.currentLevelKey }).lean(),
+      Question.countDocuments({
+        categoryId: question.categoryId,
+        levelKey: existingProg.currentLevelKey,
+        status: 'approved',
+      }),
+      Attempt.distinct('questionId', {
+        userId: req.user.sub,
+        categoryId: question.categoryId,
+        levelKey: existingProg.currentLevelKey,
+        isCorrect: true,
+      }),
+      Question.countDocuments({
+        categoryId: question.categoryId,
+        levelKey: existingProg.currentLevelKey,
+        isBoss: true,
+        status: 'approved',
+      }),
+    ]);
+
     const updatedProg = evaluateProgressUpdate(
       existingProg,
       isCorrect,
       Boolean(question.isBoss),
-      levelDoc?.levelUpConfig
+      {
+        ...levelDoc?.levelUpConfig,
+        totalQuestions,
+        solvedCount: solvedIds.length,
+        hasBossInLevel: bossCount > 0,
+      }
     );
 
     existingProg.currentLevelKey = updatedProg.currentLevelKey;
+    existingProg.highestUnlockedLevelKey = updatedProg.highestUnlockedLevelKey;
     existingProg.inPracticeMode = updatedProg.inPracticeMode;
     existingProg.recentWindow = updatedProg.recentWindow;
     existingProg.totalAttempts += 1;
@@ -202,22 +273,32 @@ feedRouter.post('/check', requireAuth, validateBody(checkAnswerSchema), async (r
 
     // 4. User XP & daily streak (atomic update)
     const user = await User.findById(req.user.sub).select('gamification').lean();
+    let xpInfo = null;
     if (user) {
       const streak = updateStreakState(user.gamification || {});
-      await User.findByIdAndUpdate(req.user.sub, {
-        $inc: { 'gamification.totalXp': xpEarned },
-        $set: {
-          'gamification.currentStreak': streak.currentStreak,
-          'gamification.longestStreak': streak.longestStreak,
-          'gamification.lastActiveDate': streak.lastActiveDate,
+      const updatedUser = await User.findByIdAndUpdate(
+        req.user.sub,
+        {
+          $inc: { 'gamification.totalXp': xpEarned },
+          $set: {
+            'gamification.currentStreak': streak.currentStreak,
+            'gamification.longestStreak': streak.longestStreak,
+            'gamification.lastActiveDate': streak.lastActiveDate,
+          },
         },
-      });
+        { new: true }
+      )
+        .select('gamification')
+        .lean();
+      xpInfo = getXpLevelInfo(updatedUser?.gamification?.totalXp ?? 0);
     }
 
     const categoryDoc = await Category.findById(question.categoryId).lean();
 
     res.json({
       isCorrect,
+      xpEarned,
+      xpInfo,
       correctAnswer: question.correctAnswer,
       explanation: question.explanation,
       followUpWhy: isCorrect ? question.followUpWhy || null : null,

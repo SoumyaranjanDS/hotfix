@@ -2,20 +2,13 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Shuffle, Upload } from 'lucide-react';
 import { apiFetch } from '../api/client';
-import { LevelSlider } from '../components/common/LevelSlider';
+import { LevelEmblem } from '../components/common/LevelEmblem';
 import { useAuth } from '../context/AuthContext';
 import {
   getRandomAnimeAvatar,
   PRESET_ANIME_AVATARS,
   uploadAvatarImage,
 } from '../lib/avatars';
-
-const STARTING_LEVELS = [
-  { key: 'learner', label: 'Learner', desc: 'Syntax, types, loops, foundational mental models' },
-  { key: 'intern', label: 'Intern', desc: 'Variables, scope, basic control flow, simple bugs' },
-  { key: 'junior', label: 'Junior Dev', desc: 'Functions, array/object methods, basic async' },
-  { key: 'sde1', label: 'SDE-1', desc: 'Closures, React state, Express, Mongo, edge cases' },
-];
 
 export function OnboardingPage() {
   const { user, refreshMe } = useAuth();
@@ -27,7 +20,7 @@ export function OnboardingPage() {
   const [avatarUrl, setAvatarUrl] = useState(
     () => user?.avatarUrl || PRESET_ANIME_AVATARS[0].url
   );
-  const [startingLevel, setStartingLevel] = useState('learner');
+  const startingLevel = 'learner';
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -176,13 +169,25 @@ export function OnboardingPage() {
           </div>
         )}
 
-        {/* Step 3: Starting Level Slider */}
+        {/* Step 3: Starting Level (Learner) & 45% Cutoff */}
         {step === 3 && (
-          <LevelSlider
-            levels={STARTING_LEVELS}
-            value={startingLevel}
-            onChange={setStartingLevel}
-          />
+          <div className="al-tile rounded-[14px] p-4 space-y-3">
+            <div className="flex items-center gap-3">
+              <LevelEmblem levelKey="learner" size="md" />
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-[#f4f4f5]/55">
+                  Starting Level
+                </p>
+                <h2 className="text-base font-bold text-[#f4f4f5]">Learner</h2>
+              </div>
+            </div>
+            <p className="text-xs text-[#f4f4f5]/75 leading-relaxed">
+              Everyone starts at <span className="font-semibold text-[#f4f4f5]">Learner</span>.
+              Earn XP as you practice and solve at least{' '}
+              <span className="font-semibold text-emerald-400">45% of questions</span> in your
+              current level to unlock the next level.
+            </p>
+          </div>
         )}
 
         {/* Stepper Footer Controls */}

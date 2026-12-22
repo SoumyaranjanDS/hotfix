@@ -13,6 +13,7 @@ export function HomePage() {
   const navigate = useNavigate();
 
   const [categories, setCategories] = useState([]);
+  const [xpInfo, setXpInfo] = useState(null);
   const [selectedSlug, setSelectedSlug] = useState('js');
   const [loading, setLoading] = useState(true);
 
@@ -21,6 +22,7 @@ export function HomePage() {
       .then((res) => {
         const list = res.categories || [];
         setCategories(list);
+        setXpInfo(res.xpInfo || null);
         if (list.length > 0) {
           setSelectedSlug(list[0].slug);
         }
@@ -47,7 +49,9 @@ export function HomePage() {
             ) : null}
           </div>
           <span className="text-xs font-mono text-white/55">
-            {locked ? 'Locked' : `${lvl.questionCount} questions`}
+            {locked
+              ? '45% cutoff'
+              : `${lvl.solvedCount ?? 0}/${lvl.questionCount ?? 0} (${lvl.solvedPct ?? 0}%)`}
           </span>
         </div>
 
@@ -56,8 +60,29 @@ export function HomePage() {
             {lvl.name}
           </h3>
           <p className="text-xs leading-relaxed text-white/65 line-clamp-2">
-            {locked ? 'Complete the previous level to unlock' : lvl.description}
+            {locked
+              ? 'Solve at least 45% of the previous level to unlock'
+              : lvl.description}
           </p>
+          {!locked && (
+            <div className="pt-1 space-y-1">
+              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${
+                    lvl.meetsCutoff ? 'bg-emerald-400' : 'bg-[#f4f4f5]/80'
+                  }`}
+                  style={{
+                    width: `${Math.min(100, Math.round(((lvl.solvedPct ?? 0) / 45) * 100))}%`,
+                  }}
+                />
+              </div>
+              <p className="text-[10px] font-mono text-white/50">
+                {lvl.meetsCutoff
+                  ? '45% cutoff reached'
+                  : `Solve 45% (${lvl.requiredSolved ?? 0} Qs) for next level`}
+              </p>
+            </div>
+          )}
         </div>
 
           <button
@@ -90,7 +115,9 @@ export function HomePage() {
         </div>
 
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-semibold text-[#f4f4f5]/60">@{user?.username}</span>
+          <span className="text-xs font-semibold text-[#f4f4f5]/60">
+            @{user?.username} · Lv.{xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}
+          </span>
           <div className="al-tile px-3 py-1.5 rounded-[12px] flex items-center gap-2.5 text-xs font-semibold text-[#f4f4f5]">
             <span className="inline-flex items-center gap-1">
               <Flame className="w-3.5 h-3.5 opacity-80" />
@@ -99,20 +126,37 @@ export function HomePage() {
             <span className="opacity-25">|</span>
             <span className="inline-flex items-center gap-1">
               <Zap className="w-3.5 h-3.5 opacity-80" />
-              {user?.gamification?.totalXp ?? 0}
+              {user?.gamification?.totalXp ?? 0} XP
             </span>
           </div>
         </div>
 
         <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
-          <div className="al-tile rounded-[14px] p-4 space-y-1.5">
+          <div className="al-tile rounded-[14px] p-4 space-y-2">
             <h1 className="text-xl font-bold tracking-tight leading-snug">
               Hey @{user?.username}, ready for a 5-minute sprint?
             </h1>
             <p className="text-xs text-[#f4f4f5]/65 leading-relaxed">
-              Pick a track below and clear each career level with 80% accuracy + a boss ticket to
-              unlock the next tier.
+              Solve at least 45% of questions in your current level (with 80% accuracy) to unlock
+              the next tier.
             </p>
+            <div className="pt-1 space-y-1">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/60">
+                <span>XP Level {xpInfo?.xpLevel ?? user?.gamification?.xpLevel ?? 1}</span>
+                <span>
+                  {xpInfo?.xpInLevel ?? user?.gamification?.xpInLevel ?? 0}/
+                  {xpInfo?.xpForNextLevel ?? user?.gamification?.xpForNextLevel ?? 100} XP
+                </span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                  style={{
+                    width: `${Math.max(4, xpInfo?.progressPct ?? user?.gamification?.progressPct ?? 0)}%`,
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <Link
