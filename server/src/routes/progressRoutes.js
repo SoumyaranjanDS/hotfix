@@ -129,3 +129,80 @@ progressRouter.get('/overview', requireAuth, async (req, res, next) => {
     next(err);
   }
 });
+
+progressRouter.get('/solved', requireAuth, async (req, res, next) => {
+  try {
+    const userObjectId = new Types.ObjectId(req.user.sub);
+    const { category, level, limit = '30', skip = '0' } = req.query;
+
+    const match = { userId: userObjectId, isCorrect: true };
+    if (level && level !== 'all') {
+      match.levelKey = String(level);
+    }
+    if (category && category !== 'all') {
+      const catDoc = await Category.findOne({ slug: String(category).toLowerCase() }).lean();
+      if (catDoc) match.categoryId = catDoc._id;
+    }
+
+    const limitNum = Math.min(100, Math.max(1, Number(limit) || 30));
+    const skipNum = Math.max(0, Number(skip) || 0);
+
+    const [grouped, totalResult] = await Promise.all([
+      Attempt.aggregate([
+        { $match: match },
+        {
+          $group: {
+            _id: '$questionId',
+            solvedAt: { $max: '$createdAt' },
+            xpEarned: { $max: '$xpEarned' },
+            attempts: { $sum: 1 },
+          },
+        },
+        { $sort: { solvedAt: -1 } },
+        { $skip: skipNum },
+        { $limit: limitNum },
+      ]),
+      Attempt.aggregate([
+        { $match: match },
+        { $group: { _id: '$questionId' } },
+        { $count: 'total' },
+      ]),
+    ]);
+
+    const questionIds = grouped.map((g) => g._id);
+    const questions = await Question.find({ _id: { $in: questionIds } })
+      .populate('categoryId', 'slug name icon')
+      .lean();
+    const qMap = new Map(questions.map((q) => [q._id.toString(), q]));
+
+    const items = grouped
+      .map((g) => {
+        const q = qMap.get(g._id.toString());
+        if (!q) return null;
+        return {
+          id: q._id.toString(),
+          solvedAt: g.solvedAt,
+          xpEarned: g.xpEarned,
+          attempts: g.attempts,
+          category: q.categoryId,
+          levelKey: q.levelKey,
+          postType: q.postType,
+          ticketTitle: q.ticketTitle,
+          prompt: q.prompt,
+          code: q.code || q.payload?.code || null,
+          payload: q.payload,
+          correctAnswer: q.correctAnswer,
+          explanation: q.explanation,
+          tags: q.tags || [],
+        };
+      })
+      .filter(Boolean);
+
+    res.json({
+      items,
+      total: totalResult[0]?.total || 0,
+    });
+  } catch (err) {
+    next(err);
+  }
+});

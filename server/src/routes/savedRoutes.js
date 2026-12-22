@@ -28,9 +28,11 @@ savedRouter.get('/', requireAuth, async (req, res, next) => {
           postType: q.postType,
           ticketTitle: q.ticketTitle,
           prompt: q.prompt,
+          code: q.code || q.payload?.code || null,
           payload: q.payload,
           explanation: q.explanation,
           correctAnswer: q.correctAnswer,
+          tags: q.tags || [],
         };
       });
 

@@ -87,7 +87,7 @@ async function buildProgressSnapshot(userId, categoryDoc) {
 
 feedRouter.get('/', requireAuth, async (req, res, next) => {
   try {
-    const { category, level, exclude } = req.query;
+    const { category, level, exclude, includeSolved } = req.query;
     const filter = { status: 'approved' };
     let activeCategoryDoc = null;
 
@@ -107,19 +107,36 @@ feedRouter.get('/', requireAuth, async (req, res, next) => {
       .map((s) => s.trim())
       .filter((s) => /^[0-9a-fA-F]{24}$/.test(s));
 
+    const solvedObjectIds =
+      includeSolved === '1'
+        ? []
+        : await Attempt.distinct('questionId', {
+            userId: req.user.sub,
+            isCorrect: true,
+          });
+
     const matchStage = { ...filter, isBoss: { $ne: true } };
-    if (excludeIds.length > 0) {
-      const { Types } = await import('mongoose');
-      matchStage._id = { $nin: excludeIds.map((id) => new Types.ObjectId(id)) };
+    const { Types } = await import('mongoose');
+    const excludedObjectIds = [
+      ...solvedObjectIds,
+      ...excludeIds.map((id) => new Types.ObjectId(id)),
+    ];
+    if (excludedObjectIds.length > 0) {
+      matchStage._id = { $nin: excludedObjectIds };
     }
 
     const isInitialBatch = excludeIds.length === 0;
+    const bossMatch = { ...filter, isBoss: true };
+    if (solvedObjectIds.length > 0) {
+      bossMatch._id = { $nin: solvedObjectIds };
+    }
+
     const [sampledRegular, bossDocs, remainingCount, savedDocs, categories] = await Promise.all([
       Question.aggregate([
         { $match: matchStage },
         { $sample: { size: 24 } },
       ]),
-      isInitialBatch ? Question.find({ ...filter, isBoss: true }).limit(2).lean() : Promise.resolve([]),
+      isInitialBatch ? Question.find(bossMatch).limit(2).lean() : Promise.resolve([]),
       Question.countDocuments(matchStage),
       SavedPost.find({ userId: req.user.sub }).select('questionId').lean(),
       Category.find({ isActive: true }).sort({ order: 1 }).select('slug name icon').lean(),

@@ -4,6 +4,8 @@ import { ArrowRight, Bookmark, Trash2 } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { HotfixCardNav } from '../components/common/HotfixCardNav';
 import { LevelEmblem } from '../components/common/LevelEmblem';
+import { CodeCard } from '../components/post-types/CodeCard';
+import { formatCorrectAnswer, formatShortDate } from '../lib/formatQuestion';
 
 export function StashPage() {
   const [items, setItems] = useState([]);
@@ -76,32 +78,57 @@ export function StashPage() {
           </div>
         ) : (
           <div className="space-y-3">
-            {items.map((item) => (
-              <div key={item.id} className="al-frame rounded-[26px] p-[12px]">
-                <div className="al-tile rounded-[14px] p-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-semibold">
-                      <LevelEmblem levelKey={item.levelKey} size="xs" />
-                      <span>{item.category?.name}</span>
-                      <span className="opacity-30">•</span>
-                      <span className="capitalize text-[#f4f4f5]/55">{item.levelKey}</span>
+            {items.map((item) => {
+              const formattedAnswer = formatCorrectAnswer(item);
+              const savedDate = formatShortDate(item.savedAt);
+              return (
+                <div key={item.id} className="al-frame rounded-[26px] p-[12px]">
+                  <div className="al-tile rounded-[14px] p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold min-w-0">
+                        <LevelEmblem levelKey={item.levelKey} size="xs" />
+                        <span className="truncate">{item.category?.name}</span>
+                        <span className="opacity-30">•</span>
+                        <span className="capitalize text-[#f4f4f5]/55">{item.levelKey}</span>
+                        {savedDate && (
+                          <>
+                            <span className="opacity-30">•</span>
+                            <span className="text-[11px] font-mono text-[#f4f4f5]/45">{savedDate}</span>
+                          </>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void removeSaved(item.id)}
+                        aria-label="Remove from saved"
+                        className="al-well w-8 h-8 rounded-[10px] text-[#f4f4f5]/50 hover:text-rose-400 flex items-center justify-center transition shrink-0"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => void removeSaved(item.id)}
-                      aria-label="Remove from saved"
-                      className="al-well w-8 h-8 rounded-[10px] text-[#f4f4f5]/50 hover:text-rose-400 flex items-center justify-center transition"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+
+                    <p className="text-sm font-semibold leading-snug">{item.prompt}</p>
+
+                    {item.code && <CodeCard code={item.code} filename="snippet.js" />}
+
+                    {formattedAnswer && (
+                      <div className="rounded-[12px] bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 space-y-0.5">
+                        <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-300/80">
+                          Answer
+                        </p>
+                        <p className="text-xs font-mono text-emerald-200 whitespace-pre-wrap break-words">
+                          {formattedAnswer}
+                        </p>
+                      </div>
+                    )}
+
+                    <p className="text-xs text-[#f4f4f5]/75 border-t border-white/10 pt-2.5 leading-relaxed">
+                      {item.explanation}
+                    </p>
                   </div>
-                  <p className="text-sm font-semibold leading-snug">{item.prompt}</p>
-                  <p className="text-xs text-[#f4f4f5]/70 border-t border-white/10 pt-2.5 leading-relaxed">
-                    {item.explanation}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

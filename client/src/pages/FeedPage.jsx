@@ -23,17 +23,19 @@ export function FeedPage() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
+  const [includeSolved, setIncludeSolved] = useState(false);
   const { washState, setWashState } = useBackdrop();
   const [combo, setCombo] = useState(0);
   const feedRef = useRef(null);
 
-  const loadFeed = useCallback(async (categorySlug, levelKey) => {
+  const loadFeed = useCallback(async (categorySlug, levelKey, showSolved = false) => {
     setLoading(true);
     setWashState('idle');
     try {
       const params = {};
       if (categorySlug && categorySlug !== 'all') params.category = categorySlug;
       if (levelKey && levelKey !== 'all') params.level = levelKey;
+      if (showSolved) params.includeSolved = '1';
       const res = await apiFetch('/api/feed', { params });
       setPosts(res.posts || []);
       setCategories(res.categories || []);
@@ -51,6 +53,7 @@ export function FeedPage() {
       const params = {};
       if (activeCategory && activeCategory !== 'all') params.category = activeCategory;
       if (activeLevel && activeLevel !== 'all') params.level = activeLevel;
+      if (includeSolved) params.includeSolved = '1';
       const recentIds = posts.slice(-150).map((p) => p.id).join(',');
       if (recentIds) params.exclude = recentIds;
       const res = await apiFetch('/api/feed', { params });
@@ -68,15 +71,16 @@ export function FeedPage() {
     } finally {
       setLoadingMore(false);
     }
-  }, [activeCategory, activeLevel, hasMore, loading, loadingMore, posts]);
+  }, [activeCategory, activeLevel, hasMore, includeSolved, loading, loadingMore, posts]);
 
   useEffect(() => {
-    void loadFeed(activeCategory, activeLevel);
-  }, [activeCategory, activeLevel, loadFeed]);
+    void loadFeed(activeCategory, activeLevel, includeSolved);
+  }, [activeCategory, activeLevel, includeSolved, loadFeed]);
 
   const selectCategory = (slug) => {
     setActiveCategory(slug);
     setActiveLevel('all');
+    setIncludeSolved(false);
     setSearchParams(slug === 'all' ? {} : { category: slug });
   };
 
@@ -244,19 +248,30 @@ export function FeedPage() {
               </div>
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-[#f4f4f5]">
-                  No questions in this filter yet
+                  All questions solved in this filter!
                 </p>
                 <p className="text-xs text-[#f4f4f5]/55">
-                  Try switching back to all categories to continue your streak.
+                  Solved questions are hidden so you never get repeats. You can review solved ones or switch tracks.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => selectCategory('all')}
-                className="al-well px-4 py-2 rounded-[12px] text-xs font-semibold text-[#f4f4f5] hover:brightness-115 transition"
-              >
-                Show all questions
-              </button>
+              <div className="flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIncludeSolved(true)}
+                  className="al-well px-4 py-2 rounded-[12px] text-xs font-semibold text-[#f4f4f5] hover:brightness-115 transition"
+                >
+                  Review solved
+                </button>
+                {activeCategory !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => selectCategory('all')}
+                    className="al-well px-4 py-2 rounded-[12px] text-xs font-semibold text-[#f4f4f5] hover:brightness-115 transition"
+                  >
+                    Show all
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
