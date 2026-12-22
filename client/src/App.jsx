@@ -17,6 +17,7 @@ import { LeaderboardPage } from './pages/LeaderboardPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { PlacementPage } from './pages/PlacementPage';
 import { StashPage } from './pages/StashPage';
+import { TracksPage } from './pages/TracksPage';
 
 const TAB_ORDER = ['/', '/feed', '/leaderboard', '/stash', '/profile'];
 
@@ -65,9 +66,12 @@ function AnimatedRoutes() {
     setWashState('idle');
   }, [currentIndex, setWashState]);
 
-  const showBottomNav = TAB_ORDER.some((t) =>
-    t === '/' ? location.pathname === '/' : location.pathname.startsWith(t)
-  );
+  const { user } = useAuth();
+  const showBottomNav =
+    Boolean(user && user.role !== 'admin') &&
+    TAB_ORDER.some((t) =>
+      t === '/' ? location.pathname === '/' : location.pathname.startsWith(t)
+    );
 
   return (
     <div className="min-h-dvh w-full bg-[#06090F] text-[#f4f4f5] relative overflow-x-hidden">
@@ -75,14 +79,8 @@ function AnimatedRoutes() {
       <div key={location.pathname} className={`relative z-10 ${slideClass}`}>
         <Routes location={location}>
           <Route path="/auth" element={<AuthPage />} />
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <HomePage />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/tracks" element={<TracksPage />} />
           <Route
             path="/feed"
             element={
