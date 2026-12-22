@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'mot
 import { apiFetch } from '../api/client';
 import { HotfixCardNav } from '../components/common/HotfixCardNav';
 import { HotfixLogoAnimation } from '../components/common/HotfixLogoAnimation';
+import ReflectiveCard from '../components/common/ReflectiveCard';
 import { useAuth } from '../context/AuthContext';
 import { LEVEL_METADATA, TRACK_METADATA } from '../lib/curriculum';
 
@@ -309,6 +310,135 @@ function WorkflowScrollStage({ onLaunch }) {
   );
 }
 
+function ReflectiveTracksSection({ displayTracks, user, navigate }) {
+  const sectionRef = useRef(null);
+  const [levelBySlug, setLevelBySlug] = useState({});
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.45 });
+  const swipeX = useTransform(smooth, [0.08, 0.92], ['4%', '-62%']);
+
+  return (
+    <section ref={sectionRef} className="space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-2">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7BA0FF]">
+            02 · Engineering Stacks
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.05]">
+            Eight tracks. Zero filler.
+          </h2>
+        </div>
+        <Link
+          to="/tracks"
+          className="text-xs font-mono text-[#F5F0DE]/60 hover:text-white transition self-start sm:self-end"
+        >
+          Explore full syllabus ↗
+        </Link>
+      </div>
+
+      <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-x-auto no-scrollbar py-4">
+        <motion.div
+          style={{ x: swipeX }}
+          className="flex items-stretch gap-5 px-5 sm:px-12 w-max"
+        >
+          {displayTracks.map((cat, idx) => {
+            const selectedKey = levelBySlug[cat.slug] || cat.currentLevelKey || 'learner';
+            const activeLevel =
+              (cat.levels || []).find((l) => l.key === selectedKey) || cat.levels?.[0];
+            const levelPct = activeLevel?.solvedPct ?? 0;
+            const levelHasQuestions = !user || (activeLevel?.questionCount ?? 0) > 0;
+
+            return (
+              <div
+                key={cat.slug}
+                onClick={() => {
+                  if (!levelHasQuestions) return;
+                  navigate(
+                    user
+                      ? `/feed?category=${cat.slug}&level=${activeLevel?.key || 'learner'}`
+                      : '/auth'
+                  );
+                }}
+                className="shrink-0 cursor-pointer"
+              >
+                <ReflectiveCard
+                  theme="dark"
+                  tint="#dbeafe"
+                  metalness={0.92}
+                  roughness={0.3}
+                  blurStrength={6}
+                  shine={1.15}
+                  glare={0.45}
+                  tiltStrength={10}
+                  intro={false}
+                  width={284}
+                  height={360}
+                  radius={22}
+                >
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#f4f4f5]/55">
+                    <span>{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{user ? `${cat.categoryXp ?? 0} XP` : cat.short}</span>
+                  </div>
+
+                  <div className="mt-8 space-y-2">
+                    <h3 className="font-display text-[28px] font-bold tracking-[-0.03em] leading-[1.05] text-[#f4f4f5]">
+                      {cat.name}
+                    </h3>
+                    <p className="text-[13px] leading-relaxed text-[#f4f4f5]/60 line-clamp-3">
+                      {cat.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-auto space-y-3 pt-4 border-t border-white/10">
+                    <div
+                      className="flex items-center gap-1 overflow-x-auto no-scrollbar"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {(cat.levels || []).map((lvl, lIdx) => {
+                        const isSel = lvl.key === activeLevel?.key;
+                        return (
+                          <button
+                            key={lvl.key}
+                            type="button"
+                            onClick={() =>
+                              setLevelBySlug((prev) => ({ ...prev, [cat.slug]: lvl.key }))
+                            }
+                            className={`px-2 py-1 rounded-md text-[10px] font-mono whitespace-nowrap transition-colors ${
+                              isSel
+                                ? 'bg-white text-[#090d16] font-semibold'
+                                : 'bg-white/6 text-[#f4f4f5]/55 hover:text-white'
+                            }`}
+                          >
+                            L{lIdx + 1}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="text-[#f4f4f5]/75 truncate">
+                        {activeLevel?.name}
+                        {user ? ` · ${levelPct}%` : ''}
+                      </span>
+                      <span className={levelHasQuestions ? 'text-[#7BA0FF]' : 'text-[#f4f4f5]/35'}>
+                        {levelHasQuestions ? 'Open →' : 'Soon'}
+                      </span>
+                    </div>
+                  </div>
+                </ReflectiveCard>
+              </div>
+            );
+          })}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -316,8 +446,6 @@ export function HomePage() {
   const [categories, setCategories] = useState([]);
   const [xpInfo, setXpInfo] = useState(null);
   const [userRank, setUserRank] = useState(null);
-  const [expandedSlug, setExpandedSlug] = useState('js');
-  const [selectedLevelKey, setSelectedLevelKey] = useState('learner');
 
   const { scrollYProgress } = useScroll();
   const scrollScaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
@@ -330,10 +458,6 @@ export function HomePage() {
         setCategories(list);
         setXpInfo(res.xpInfo || null);
         setUserRank(res.userRank || null);
-        if (list.length > 0) {
-          setExpandedSlug(list[0].slug);
-          setSelectedLevelKey(list[0].currentLevelKey || 'learner');
-        }
       })
       .catch(() => {});
   }, [user]);
@@ -467,185 +591,12 @@ export function HomePage() {
         {/* FULL-BLEED KINETIC SCROLL MARQUEE */}
         <KineticScrollBand />
 
-        {/* SECTION 3: Editorial Stack Index (Scroll-Revealed Hairline Rows) */}
-        <section className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7BA0FF]">
-                02 · Engineering Stacks
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F5F0DE] leading-[1.05]">
-                Eight tracks. Zero filler.
-              </h2>
-            </div>
-            <Link
-              to="/tracks"
-              className="text-xs font-mono text-[#F5F0DE]/60 hover:text-white transition self-start sm:self-end"
-            >
-              Explore full syllabus ↗
-            </Link>
-          </div>
-
-          <div className="divide-y divide-white/10 border-y border-white/10">
-            {displayTracks.map((cat, idx) => {
-              const isOpen = expandedSlug === cat.slug;
-              const activeLevel =
-                (cat.levels || []).find((l) => l.key === selectedLevelKey) ||
-                cat.levels?.[0];
-              const levelPct = activeLevel?.solvedPct ?? 0;
-              const cutoffBar = Math.min(100, Math.round((levelPct / 45) * 100));
-              const levelHasQuestions = !user || (activeLevel?.questionCount ?? 0) > 0;
-
-              return (
-                <motion.div
-                  key={cat.slug}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.2), ease: EASE_EXPO }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (isOpen) {
-                        setExpandedSlug(null);
-                      } else {
-                        setExpandedSlug(cat.slug);
-                        if (cat.currentLevelKey) setSelectedLevelKey(cat.currentLevelKey);
-                      }
-                    }}
-                    className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left group"
-                  >
-                    <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
-                      <span className="font-mono text-xs text-[#F5F0DE]/35 group-hover:text-[#7BA0FF] transition-colors">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <div className="min-w-0">
-                        <h3
-                          className={`font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] transition-colors truncate ${
-                            isOpen ? 'text-[#F5F0DE]' : 'text-[#F5F0DE]/75 group-hover:text-[#F5F0DE]'
-                          }`}
-                        >
-                          {cat.name}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4 shrink-0">
-                      <span className="hidden sm:inline font-mono text-xs text-[#F5F0DE]/45">
-                        {user ? `${cat.categoryXp ?? 0} XP` : cat.short}
-                      </span>
-                      <motion.span
-                        animate={{ rotate: isOpen ? 45 : 0 }}
-                        transition={{ duration: 0.25, ease: EASE_EXPO }}
-                        className="font-mono text-lg text-[#7BA0FF]"
-                      >
-                        +
-                      </motion.span>
-                    </div>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.35, ease: EASE_EXPO }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pb-6 pl-8 sm:pl-11 space-y-5">
-                          <p className="text-sm text-[#F5F0DE]/65 max-w-xl leading-relaxed">
-                            {cat.description}
-                          </p>
-
-                          {/* 7-Tier Level Selector */}
-                          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                            {(cat.levels || []).map((lvl, lIdx) => {
-                              const isSel = lvl.key === activeLevel?.key;
-                              return (
-                                <button
-                                  key={lvl.key}
-                                  type="button"
-                                  onClick={() => setSelectedLevelKey(lvl.key)}
-                                  className={`relative px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-colors ${
-                                    isSel
-                                      ? 'text-white font-semibold'
-                                      : 'text-[#F5F0DE]/45 hover:text-[#F5F0DE]/85'
-                                  }`}
-                                >
-                                  {isSel && (
-                                    <motion.span
-                                      layoutId={`track-lvl-${cat.slug}`}
-                                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                                      className="absolute inset-0 rounded-lg bg-[#1F4FFF]/25 border border-[#60A5FA]/40"
-                                    />
-                                  )}
-                                  <span className="relative z-10">
-                                    {String(lIdx + 1).padStart(2, '0')} {lvl.name}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                          {activeLevel && (
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/8">
-                              <div className="space-y-1.5 max-w-md">
-                                <div className="flex items-center gap-3">
-                                  <span className="font-mono text-xs text-[#7BA0FF]">
-                                    {activeLevel.name}
-                                  </span>
-                                  {user && (
-                                    <span className="font-mono text-[11px] text-[#F5F0DE]/45">
-                                      {activeLevel.solvedCount ?? 0}/{activeLevel.questionCount ?? 0} solved ({levelPct}% · 45% cutoff)
-                                    </span>
-                                  )}
-                                </div>
-                                <p className="text-xs text-[#F5F0DE]/55 leading-relaxed">
-                                  {activeLevel.description}
-                                </p>
-                                {user && (
-                                  <div className="h-1 w-48 bg-white/10 rounded-full overflow-hidden">
-                                    <div
-                                      className={`h-full transition-all duration-500 ${
-                                        activeLevel.meetsCutoff ? 'bg-emerald-400' : 'bg-[#60A5FA]'
-                                      }`}
-                                      style={{ width: `${levelPct > 0 ? Math.max(4, cutoffBar) : 0}%` }}
-                                    />
-                                  </div>
-                                )}
-                              </div>
-
-                              <button
-                                type="button"
-                                disabled={!levelHasQuestions}
-                                onClick={() =>
-                                  navigate(
-                                    user
-                                      ? `/feed?category=${cat.slug}&level=${activeLevel.key}`
-                                      : '/auth'
-                                  )
-                                }
-                                className={`shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition ${
-                                  levelHasQuestions
-                                    ? 'bg-white text-[#06090F] hover:bg-[#7BA0FF] hover:text-white'
-                                    : 'bg-white/5 text-[#F5F0DE]/30 cursor-not-allowed'
-                                }`}
-                              >
-                                {levelHasQuestions ? 'Launch Feed →' : 'Coming Soon'}
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-          </div>
-        </section>
+        {/* SECTION 3: Reflective Track Cards (Scroll-Linked Horizontal Swipe) */}
+        <ReflectiveTracksSection
+          displayTracks={displayTracks}
+          user={user}
+          navigate={navigate}
+        />
 
         {/* SECTION 4: Interactive 3-Beat Workflow */}
         <WorkflowScrollStage onLaunch={() => navigate(user ? '/feed' : '/auth')} />
