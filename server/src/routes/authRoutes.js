@@ -10,12 +10,19 @@ import { Category } from '../models/Category.js';
 import { User } from '../models/User.js';
 import { UserLevelProgress } from '../models/UserLevelProgress.js';
 import {
+  escapeRegex,
   findOrCreateGoogleUser,
   loginUser,
   registerUser,
   sanitizeUser,
 } from '../services/authService.js';
 import { getLevelOrder } from '../services/levelService.js';
+import {
+  addUsernameToBloom,
+  bloomMightContainUsername,
+  ensureUsernameBloomInitialized,
+  exportUsernameBloom,
+} from '../services/usernameBloomService.js';
 import { loginSchema, registerSchema } from '../validators/authValidator.js';
 
 export const authRouter = Router();
@@ -123,12 +130,54 @@ authRouter.get('/cloudinary-signature', requireAuth, (_req, res) => {
   });
 });
 
+authRouter.get('/username-bloom', requireAuth, async (_req, res, next) => {
+  try {
+    await ensureUsernameBloomInitialized();
+    res.json(exportUsernameBloom());
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.get('/username-available', requireAuth, async (req, res, next) => {
+  try {
+    const raw = String(req.query.username || '').trim();
+    if (!/^[a-zA-Z0-9_]{3,24}$/.test(raw)) {
+      res.json({ available: false, reason: 'invalid_format' });
+      return;
+    }
+
+    await ensureUsernameBloomInitialized();
+    if (!bloomMightContainUsername(raw)) {
+      res.json({ available: true, source: 'bloom' });
+      return;
+    }
+
+    const exists = await User.exists({
+      _id: { $ne: req.user.sub },
+      username: new RegExp(`^${escapeRegex(raw)}$`, 'i'),
+    });
+    res.json({ available: !exists, source: 'db' });
+  } catch (err) {
+    next(err);
+  }
+});
+
 authRouter.patch('/profile', requireAuth, validateBody(updateProfileSchema), async (req, res, next) => {
   try {
     const updates = {};
     if (req.body.avatarUrl !== undefined) updates.avatarUrl = req.body.avatarUrl;
     if (req.body.fullName !== undefined) updates.fullName = req.body.fullName;
-    if (req.body.username !== undefined) updates.username = req.body.username;
+    if (req.body.username !== undefined) {
+      const taken = await User.exists({
+        _id: { $ne: req.user.sub },
+        username: new RegExp(`^${escapeRegex(req.body.username)}$`, 'i'),
+      });
+      if (taken) {
+        throw new AppError('Username already taken', 409, 'USERNAME_TAKEN');
+      }
+      updates.username = req.body.username;
+    }
     if (req.body.onboardingCompleted !== undefined) {
       updates['preferences.onboardingCompleted'] = req.body.onboardingCompleted;
     }
@@ -140,6 +189,9 @@ authRouter.patch('/profile', requireAuth, validateBody(updateProfileSchema), asy
     );
     if (!user) {
       throw new AppError('User not found', 404, 'USER_NOT_FOUND');
+    }
+    if (req.body.username !== undefined) {
+      addUsernameToBloom(user.username);
     }
 
     if (req.body.startingLevel) {

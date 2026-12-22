@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Shuffle, Upload } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { LevelEmblem } from '../components/common/LevelEmblem';
 import { useAuth } from '../context/AuthContext';
+import { decodeBloomFilter } from '../lib/bloomFilter';
 import {
   getRandomAnimeAvatar,
   PRESET_ANIME_AVATARS,
@@ -24,6 +25,51 @@ export function OnboardingPage() {
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
+  const [usernameStatus, setUsernameStatus] = useState('idle'); // idle | invalid | checking | available | taken
+  const bloomRef = useRef(null);
+
+  useEffect(() => {
+    apiFetch('/api/auth/username-bloom')
+      .then((res) => {
+        bloomRef.current = decodeBloomFilter(res);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const trimmed = username.trim();
+    if (!trimmed) {
+      setUsernameStatus('idle');
+      return;
+    }
+    if (!/^[a-zA-Z0-9_]{3,24}$/.test(trimmed)) {
+      setUsernameStatus('invalid');
+      return;
+    }
+    if (user?.username && trimmed.toLowerCase() === user.username.toLowerCase()) {
+      setUsernameStatus('available');
+      return;
+    }
+
+    // Instant O(1) Bloom filter check on client before hitting server
+    if (bloomRef.current && !bloomRef.current.mightContain(trimmed)) {
+      setUsernameStatus('available');
+      return;
+    }
+
+    setUsernameStatus('checking');
+    const timer = setTimeout(() => {
+      apiFetch('/api/auth/username-available', { params: { username: trimmed } })
+        .then((res) => {
+          setUsernameStatus(res.available ? 'available' : 'taken');
+        })
+        .catch(() => {
+          setUsernameStatus('idle');
+        });
+    }, 150);
+
+    return () => clearTimeout(timer);
+  }, [username, user?.username]);
 
   const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
@@ -102,7 +148,23 @@ export function OnboardingPage() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#f4f4f5]/70">Username</label>
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-semibold text-[#f4f4f5]/70">Username</label>
+                {usernameStatus === 'available' && (
+                  <span className="text-[11px] font-mono text-emerald-400">Available</span>
+                )}
+                {usernameStatus === 'taken' && (
+                  <span className="text-[11px] font-mono text-rose-400">Already taken</span>
+                )}
+                {usernameStatus === 'checking' && (
+                  <span className="text-[11px] font-mono text-[#f4f4f5]/50">Checking...</span>
+                )}
+                {usernameStatus === 'invalid' && (
+                  <span className="text-[11px] font-mono text-amber-300">
+                    3–24 chars (a-z, 0-9, _)
+                  </span>
+                )}
+              </div>
               <input
                 type="text"
                 minLength={3}
@@ -206,7 +268,14 @@ export function OnboardingPage() {
           {step < 3 ? (
             <button
               type="button"
-              disabled={uploading || (step === 1 && username.trim().length < 3)}
+              disabled={
+                uploading ||
+                (step === 1 &&
+                  (username.trim().length < 3 ||
+                    usernameStatus === 'invalid' ||
+                    usernameStatus === 'taken' ||
+                    usernameStatus === 'checking'))
+              }
               onClick={() => setStep((s) => s + 1)}
               className="al-tile flex-1 py-3 px-4 rounded-[14px] text-sm font-semibold flex items-center justify-center gap-1.5 hover:brightness-115 transition disabled:opacity-50"
             >

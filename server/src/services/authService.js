@@ -5,6 +5,7 @@ import { env } from '../config/env.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { User } from '../models/User.js';
 import { getXpLevelInfo } from './gamificationService.js';
+import { addUsernameToBloom } from './usernameBloomService.js';
 
 export function signAuthToken(payload) {
   if (!env.JWT_EXPIRES_IN || env.JWT_EXPIRES_IN === 'never') {
@@ -44,6 +45,10 @@ function buildTokenForUser(user) {
   });
 }
 
+export function escapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 async function generateUniqueUsername(base) {
   const cleaned = base
     .toLowerCase()
@@ -54,7 +59,9 @@ async function generateUniqueUsername(base) {
 
   let candidate = seed;
   for (let i = 0; i < 5; i++) {
-    const exists = await User.exists({ username: candidate });
+    const exists = await User.exists({
+      username: new RegExp(`^${escapeRegex(candidate)}$`, 'i'),
+    });
     if (!exists) return candidate;
     candidate = `${seed.slice(0, 18)}_${crypto.randomBytes(2).toString('hex')}`;
   }
@@ -63,7 +70,10 @@ async function generateUniqueUsername(base) {
 
 export async function registerUser(input) {
   const existing = await User.findOne({
-    $or: [{ email: input.email }, { username: input.username }],
+    $or: [
+      { email: input.email },
+      { username: new RegExp(`^${escapeRegex(input.username)}$`, 'i') },
+    ],
   });
   if (existing) {
     throw new AppError(
@@ -79,6 +89,7 @@ export async function registerUser(input) {
     username: input.username,
     passwordHash,
   });
+  addUsernameToBloom(user.username);
 
   return { user: sanitizeUser(user), token: buildTokenForUser(user) };
 }
@@ -132,6 +143,7 @@ export async function findOrCreateGoogleUser(profile) {
       avatarUrl: profile.avatarUrl,
       googleId: profile.googleId,
     });
+    addUsernameToBloom(user.username);
   }
 
   return { user: sanitizeUser(user), token: buildTokenForUser(user) };
