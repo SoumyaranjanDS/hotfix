@@ -112,6 +112,12 @@ progressRouter.get('/overview', requireAuth, async (req, res, next) => {
         ? Math.min(100, Math.round((currentLevelSolved / currentLevelTotalQuestions) * 100))
         : 0;
 
+    const userTotalXp = userDoc?.gamification?.totalXp ?? 0;
+    const [higherXpCount, totalActiveUsers] = await Promise.all([
+      User.countDocuments({ isBanned: { $ne: true }, 'gamification.totalXp': { $gt: userTotalXp } }),
+      User.countDocuments({ isBanned: { $ne: true } }),
+    ]);
+
     res.json({
       categories: categoryCards,
       highestUnlockedLevelKey,
@@ -123,7 +129,71 @@ progressRouter.get('/overview', requireAuth, async (req, res, next) => {
         solvedPct: overallSolvedPct,
         requiredPct: MIN_LEVEL_CUTOFF_PCT,
       },
-      xpInfo: getXpLevelInfo(userDoc?.gamification?.totalXp ?? 0),
+      xpInfo: getXpLevelInfo(userTotalXp),
+      userRank: {
+        rank: higherXpCount + 1,
+        totalUsers: Math.max(1, totalActiveUsers),
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+progressRouter.get('/leaderboard', requireAuth, async (req, res, next) => {
+  try {
+    const [topUsers, solvedAgg, currentUser, totalUsers] = await Promise.all([
+      User.find({ isBanned: { $ne: true } })
+        .sort({ 'gamification.totalXp': -1, 'gamification.currentStreak': -1, createdAt: 1 })
+        .limit(50)
+        .select('username fullName avatarUrl gamification')
+        .lean(),
+      Attempt.aggregate([
+        { $match: { isCorrect: true } },
+        { $group: { _id: { userId: '$userId', questionId: '$questionId' } } },
+        { $group: { _id: '$_id.userId', solvedCount: { $sum: 1 } } },
+      ]),
+      User.findById(req.user.sub).select('username fullName avatarUrl gamification').lean(),
+      User.countDocuments({ isBanned: { $ne: true } }),
+    ]);
+
+    const solvedByUser = new Map(solvedAgg.map((s) => [s._id.toString(), s.solvedCount]));
+
+    const entries = topUsers.map((u, idx) => {
+      const id = u._id.toString();
+      const totalXp = u.gamification?.totalXp ?? 0;
+      const xpInfo = getXpLevelInfo(totalXp);
+      return {
+        rank: idx + 1,
+        id,
+        username: u.username,
+        fullName: u.fullName || '',
+        avatarUrl: u.avatarUrl || null,
+        totalXp,
+        xpLevel: xpInfo.xpLevel,
+        currentStreak: u.gamification?.currentStreak ?? 0,
+        solvedCount: solvedByUser.get(id) || 0,
+        isCurrentUser: id === req.user.sub,
+      };
+    });
+
+    const myXp = currentUser?.gamification?.totalXp ?? 0;
+    const myRankIdx = entries.findIndex((e) => e.isCurrentUser);
+    const higherCount =
+      myRankIdx !== -1
+        ? myRankIdx
+        : await User.countDocuments({ isBanned: { $ne: true }, 'gamification.totalXp': { $gt: myXp } });
+
+    res.json({
+      entries,
+      currentUserRank: {
+        rank: higherCount + 1,
+        totalUsers: Math.max(1, totalUsers),
+        totalXp: myXp,
+        xpLevel: getXpLevelInfo(myXp).xpLevel,
+        currentStreak: currentUser?.gamification?.currentStreak ?? 0,
+        solvedCount: solvedByUser.get(req.user.sub) || 0,
+      },
     });
   } catch (err) {
     next(err);

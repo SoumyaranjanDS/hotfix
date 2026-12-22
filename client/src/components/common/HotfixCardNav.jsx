@@ -20,6 +20,7 @@ export function HotfixCardNav({ maxWidth = 420 }) {
       description: 'Level-wise developer tickets from Learner to Staff.',
       links: [
         { label: 'Quick Feed', href: '/feed' },
+        { label: 'Leaderboard', href: '/leaderboard' },
         { label: 'Placement Quiz', href: '/placement' },
         { label: 'Saved Stash', href: '/stash' },
       ],

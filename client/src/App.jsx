@@ -10,11 +10,12 @@ import { AuthPage } from './pages/AuthPage';
 import { FeedPage } from './pages/FeedPage';
 import { HomePage } from './pages/HomePage';
 import { HomePlaceholder } from './pages/HomePlaceholder';
+import { LeaderboardPage } from './pages/LeaderboardPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { PlacementPage } from './pages/PlacementPage';
 import { StashPage } from './pages/StashPage';
 
-const TAB_ORDER = ['/', '/feed', '/stash', '/profile'];
+const TAB_ORDER = ['/', '/feed', '/leaderboard', '/stash', '/profile'];
 
 function getTabIndex(path) {
   if (path === '/') return 0;
@@ -100,6 +101,14 @@ function AnimatedRoutes() {
             element={
               <ProtectedRoute>
                 <PlacementPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/leaderboard"
+            element={
+              <ProtectedRoute>
+                <LeaderboardPage />
               </ProtectedRoute>
             }
           />

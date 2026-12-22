@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, Flame, Home, User } from 'lucide-react';
+import { Bookmark, Flame, Home, Trophy, User } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 const TABS = [
   { to: '/', label: 'Home', Icon: Home, end: true },
   { to: '/feed', label: 'Feed', Icon: Flame },
+  { to: '/leaderboard', label: 'Ranks', Icon: Trophy },
   { to: '/stash', label: 'Save', Icon: Bookmark },
   { to: '/profile', label: 'Profile', Icon: User },
 ];
@@ -34,11 +35,11 @@ export function BottomNav() {
   return (
     <nav className="fixed bottom-0 inset-x-0 z-30 flex justify-center px-4 pb-3 pt-1 pointer-events-none">
       <div className="pointer-events-auto al-frame w-full max-w-[420px] rounded-[22px] p-1.5">
-        <div className="relative grid grid-cols-4">
+        <div className="relative grid grid-cols-5">
           {/* Shared morphing squeeze-slide-squash highlight button */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0.5 left-0 w-1/4 px-0.5"
+            className="pointer-events-none absolute inset-y-0.5 left-0 w-1/5 px-0.5"
             style={{
               transform: `translate3d(${activeIdx * 100}%, 0, 0)`,
               transition: 'transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1)',

@@ -1,5 +1,16 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, ChevronDown, Flame, LogOut, Shield, Shuffle, Upload, Zap } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  Flame,
+  LogOut,
+  Shield,
+  Shuffle,
+  Trophy,
+  Upload,
+  Zap,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../api/client';
 import { BellToggle } from '../components/common/BellToggle';
@@ -34,6 +45,7 @@ export function HomePlaceholder() {
   const [highestUnlockedLevel, setHighestUnlockedLevel] = useState('learner');
   const [overallProgress, setOverallProgress] = useState(null);
   const [xpInfo, setXpInfo] = useState(null);
+  const [userRank, setUserRank] = useState(null);
   const [categoryStats, setCategoryStats] = useState([]);
   const [solvedItems, setSolvedItems] = useState([]);
   const [solvedTotal, setSolvedTotal] = useState(0);
@@ -57,6 +69,7 @@ export function HomePlaceholder() {
         if (res.highestUnlockedLevelKey) setHighestUnlockedLevel(res.highestUnlockedLevelKey);
         if (res.overallProgress) setOverallProgress(res.overallProgress);
         if (res.xpInfo) setXpInfo(res.xpInfo);
+        if (res.userRank) setUserRank(res.userRank);
         if (res.categories) setCategoryStats(res.categories);
       })
       .catch(() => {});
@@ -173,9 +186,32 @@ export function HomePlaceholder() {
           </div>
         </div>
 
-        {/* Solved Questions Ring + Dropdown */}
+        {/* Solved Questions Ring + Ranking + Dropdown */}
         <section className="al-frame rounded-[26px] p-[12px] space-y-2.5 text-[#f4f4f5]">
           <SolvedRing categories={categoryStats} activeLevelKey={selectedLevel} />
+
+          <div className="al-tile rounded-[14px] px-4 py-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="al-well w-8 h-8 rounded-[10px] flex items-center justify-center text-amber-300 shrink-0">
+                <Trophy className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-xs font-bold leading-tight">
+                  {userRank ? `Rank #${userRank.rank}` : 'Your Ranking'}
+                </p>
+                <p className="text-[11px] text-[#f4f4f5]/55">
+                  {userRank ? `Out of ${userRank.totalUsers} developers` : 'View global standings'}
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/leaderboard"
+              className="al-well px-3 py-1.5 rounded-[10px] text-xs font-semibold text-[#f4f4f5] inline-flex items-center gap-1 hover:brightness-115 transition shrink-0"
+            >
+              <span>Leaderboard</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
           <button
             type="button"
