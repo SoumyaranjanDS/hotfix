@@ -146,7 +146,7 @@ export function HomePlaceholder() {
           <div className="h-[320px] w-full rounded-[16px] bg-black/25 overflow-hidden relative">
             <Lanyard
               frontImage={avatarUrl}
-              backImage="/hotfix-logo.jpg"
+              backImage="/logo.svg"
               cardColor="#20232a"
               strapColor="#111111"
               metal="silver"
